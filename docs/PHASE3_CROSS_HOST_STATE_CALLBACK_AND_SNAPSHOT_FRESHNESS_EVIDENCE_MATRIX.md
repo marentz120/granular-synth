@@ -28,3 +28,17 @@ See [PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md](PHASE3_VST3_STA
 | Logic Pro / VST3 | Not an R1 VST3 target in the reviewed format scope | N/A; evaluate Logic under AU | N/A |
 
 The observation must capture component getState/setState, controller getState/setComponentState/setState, every IBStream result/count/position, host-visible Save/Restore result, project dirty/on-disk state and reopened required-chunk hashes. No row is host-certified; no prototype is authorized by this matrix.
+
+
+## 13. VST3 state failure propagation — host-observation boundary
+
+See [PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md](PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md) for the controlled fixture and acceptance oracles.
+
+| Host / format | Documentary state evidence | Component/controller failure behavior | Evidence class now |
+|---|---|---|---|
+| Ableton Live / VST3 | Opaque per-instance plug-in state block documented | tresult handling, partial stream, rollback and required-audio round-trip unknown | API + host documentation |
+| Bitwig Studio / VST3 | Project-associated plugin-states storage; hosting modes documented | Component/controller failure and stream buffering behavior unknown | API + host documentation |
+| REAPER / VST3 | General project/FX state and VST3 workflows documented | tresult handling, partial stream, rollback and required-audio round-trip unknown | API + host documentation |
+| Logic Pro / VST3 | Not an R1 VST3 target in the reviewed format scope | N/A; evaluate Logic under AU | N/A |
+
+The observation must capture component getState/setState, controller getState/setComponentState/setState, every IBStream result/count/position, host-visible Save/Restore result, project dirty/on-disk state and reopened required-chunk hashes. No row is host-certified; no prototype is authorized by this matrix.
