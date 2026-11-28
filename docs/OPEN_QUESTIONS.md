@@ -268,3 +268,16 @@ The dedicated **PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md** def
 - Observe realtime/offline callback context and host handling of component/controller failures; Steinberg API annotations do not establish host rollback or save atomicity.
 
 Q-T15/Q-P09 remain open. DEC-025/DEC-042, AR-06, the 124 R1 requirements and 53/124 acceptance/release-gate links are unchanged. No tresult mapping, error constant, payload limit, host certification or prototype authorization is introduced.
+
+
+## L. Cross-host VST3 state failure propagation evidence — 2026-11-28
+
+The dedicated **PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md** defines the future VST3 component/controller and stream-failure observations for Ableton Live, Bitwig Studio and REAPER.
+
+- Record component getState and controller getState results separately; the documented load sequence is component setState, controller setComponentState, then controller setState.
+- Record every IBStream read/write tresult, requested count, actual count and checked int64 position. Positive short progress, zero progress, EOF, stream error and host-visible save result are distinct observations.
+- Verify that a failed/truncated required component stream is never reported as a complete DEC-025 document and that the prior runtime remains active after failed restore preparation.
+- Verify controller synchronization against the same component generation and detect duplicate host parameter writes.
+- Observe realtime/offline callback context and host handling of component/controller failures; Steinberg API annotations do not establish host rollback or save atomicity.
+
+Q-T15/Q-P09 remain open. DEC-025/DEC-042, AR-06, the 124 R1 requirements and 53/124 acceptance/release-gate links are unchanged. No tresult mapping, error constant, payload limit, host certification or prototype authorization is introduced.
