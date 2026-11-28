@@ -18,3 +18,27 @@ The protocol and evidence record are defined in [PHASE3_CROSS_HOST_AU_SAVE_RESTO
 | AU-SR-10 | Corrupt/incomplete document payload | No false complete restore or stale-state success | DEC-025 / Q-T15 |
 
 These are planned fixtures, not formal AC IDs, executed tests or pass results. Host prototypes remain separately gated; no benchmark or payload threshold is introduced.
+
+
+## 17. Cross-host VST3 state failure fixtures
+
+The protocol and evidence record are defined in [PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md](PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md). The following are planned fixtures only; they are not formal AC IDs or executed tests.
+
+| Fixture family | Stimulus | Required observable/assertion | Gate |
+|---|---|---|---|
+| VST3-SR-01 | Component getState success | Complete component container and required recording/Freeze chunks emitted | DEC-025/042 |
+| VST3-SR-02 | Component getState write error after prefix | Non-success callback result; partial container never reported complete | Q-T15 |
+| VST3-SR-03 | Controller getState failure after component success | Component/controller results and host save outcome recorded separately | Q-P09 |
+| VST3-SR-04 | Truncated/corrupt component setState input | Candidate rejected; previous runtime preserved | DEC-025 |
+| VST3-SR-05 | Positive short reads | Exact declared bytes reconstructed without omission/duplication | Q-T15 |
+| VST3-SR-06 | Zero-progress read before declared end | Bounded termination; no spin; restore rejected | Q-T15 |
+| VST3-SR-07 | Positive short writes | Exact bytes emitted over bounded calls | Q-T15 |
+| VST3-SR-08 | Zero-progress or failing write | Non-success; partial output not reported complete | Q-T15 |
+| VST3-SR-09 | Seek/tell failure, wrong position or int64 overflow | Stream operation rejected without offset alias | Q-T15 |
+| VST3-SR-10 | Controller setComponentState/setState failure | Separate outcomes; no duplicate parameter echo or component mutation | Q-P09 |
+| VST3-SR-11 | Component/controller generation mismatch | Controller cannot mirror a different component generation | Q-T15 |
+| VST3-SR-12 | Offline state callback shares process thread | No lock/wait/unbounded work; context recorded | GS-NFR-001 |
+| VST3-SR-13 | Memory admission rejects candidate | Previous runtime and required payloads remain authoritative | GS-NFR-001 |
+| VST3-SR-14 | Save/reopen in Live, Bitwig and REAPER | Host result and exact required-payload round-trip captured | Q-P09 |
+
+Host prototypes remain separately gated. No test execution, benchmark, error-code mapping or payload threshold is introduced.
