@@ -7,7 +7,7 @@ See [PHASE3_CROSS_HOST_AU_SAVE_RESTORE_FAILURE_EVIDENCE_PROTOCOL.md](PHASE3_CROS
 | Host / format | Documentary persistence evidence | AU save-failure behavior | AU document-restore fallback | Evidence class now |
 |---|---|---|---|---|
 | Logic Pro / AU | Plug-in settings saved with project and recalled on reopen | Unknown | Unknown for required DEC-025 chunks | API + host documentation |
-| Ableton Live / AU | AU supported; plug-in configuration is instance/Set scoped | Unknown | Unknown for required DEC-025 chunks | API + host documentation |
+| Ableton Live / AU | AU supported; configured parameter-panel assignments are per-instance and Set-saved; opaque state payload is not proven | Unknown | Unknown for required DEC-025 chunks | API + host documentation |
 | REAPER / AU | General FX workflow documented; reviewed VST compatibility controls do not establish AU semantics | Unknown | Unknown for required DEC-025 chunks | API + host documentation |
 | Bitwig / VST3 | Separate VST3 project-state evidence | Out of AU scope | Out of AU scope | Separate VST3 gate |
 
