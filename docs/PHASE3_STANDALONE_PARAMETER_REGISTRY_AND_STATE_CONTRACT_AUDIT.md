@@ -81,6 +81,7 @@ Descriptor metadata must be immutable. Current parameter values, automation ramp
 - Invalid, deprecated or missing target IDs are retained as a recoverable mapping error or explicitly disabled; never silently retarget to another parameter.
 - MIDI mappings remain distinct from parameter identity and may be user/project scoped according to the approved persistence policy.
 - DEC-021 controller-only operation remains a requirement: no UI-only parameter is presumed accessible merely because it has a widget.
+- Structural commands and native protocol actions are not parameter descriptors. The operation-to-target classification, action-key rules and planned controller fixtures are maintained separately in [PHASE3_STANDALONE_CONTROLLER_ACTION_MAPPING_AUDIT.md](PHASE3_STANDALONE_CONTROLLER_ACTION_MAPPING_AUDIT.md); this does not approve physical MIDI assignments or a command wire schema.
 
 ## 6. Preset, project, undo and migration contract
 
