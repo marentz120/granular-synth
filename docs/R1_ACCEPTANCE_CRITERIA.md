@@ -1,6 +1,6 @@
-# R1 Acceptance Criteria — Phase 2 Draft
+# R1 Acceptance Criteria — Product-level coverage complete; execution pending
 
-**Status:** Testable product-level criteria drafted in Phase 2; test harness, numeric thresholds and architecture-dependent tests are Phase 5/3 work.
+**Status:** Product-level acceptance criteria are documented for all 124 R1 requirements (121 direct AC-table rows + three cross-domain release-gate-only NFRs). This closes documentation link coverage only; test harness, numeric thresholds, implementation fixtures and execution remain Phase 3/5/7 work.
 **Authority:** GRANULAR_SYNTH_REQUIREMENTS.md, R1_PRODUCT_SPECIFICATION.md, domain specifications in this branch.
 **Important:** A criterion for a proposed feature does not make that feature approved R1 scope.
 
