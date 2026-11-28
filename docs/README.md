@@ -10,14 +10,15 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 | [R1_PRODUCT_SPECIFICATION.md](R1_PRODUCT_SPECIFICATION.md) | Authoritative R1 product decisions and behavior | Approved product scope v1.0 |
 | [GR_MEGA_FEATURE_MAP.md](GR_MEGA_FEATURE_MAP.md) | Traceable GR-MEGA 1.8.d feature inventory with evidence classes | Phase 1 draft (Issue #1) |
 | [PHASE1_REFERENCE_SUMMARY.md](PHASE1_REFERENCE_SUMMARY.md) | Executive summary of the reference analysis | Phase 1 draft (Issue #1) |
-| [GRANULAR_SYNTH_REQUIREMENTS.md](GRANULAR_SYNTH_REQUIREMENTS.md) | Requirements with proposed tiers and traceability | Draft v0.5 |
+| [GRANULAR_SYNTH_REQUIREMENTS.md](GRANULAR_SYNTH_REQUIREMENTS.md) | Approved R1/L2/L3/OPT requirement inventory (168 rows; 124 R1) | v1.1 |
 | [DSP_ARCHITECTURE.md](DSP_ARCHITECTURE.md) | Architecture options, RT model, framework comparison | Investigation v0.4 |
 | [UI_UX_SPECIFICATION.md](UI_UX_SPECIFICATION.md) | UI/UX specification | Discovery not started (Phase 4) |
 | [LIVE_PERFORMANCE_SPECIFICATION.md](LIVE_PERFORMANCE_SPECIFICATION.md) | Controller-only live-performance and R1 sequencer behavior; detailed UI/acceptance work remains later-phase | Product behavior approved v0.3; UI design pending |
-| [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) | Phases, dependencies, exit criteria, milestone plan | Proposal v1.5 |
+| [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) | Phases, dependencies, exit criteria, milestone plan | Proposal v1.6 |
 | [DECISIONS_LOG.md](DECISIONS_LOG.md) | Decision records and approval status | Living |
 | [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) | Owner decisions, technical decisions, evidence gaps | Living, v1.3 |
 | [R1_REQUIREMENTS_MAPPING.md](R1_REQUIREMENTS_MAPPING.md) | Initial audit mapping requirements against R1_PRODUCT_SPECIFICATION.md; findings and non-binding recommendations | Initial pass, findings addressed 2026-11-27 |
+| [R1_ACCEPTANCE_CRITERIA.md](R1_ACCEPTANCE_CRITERIA.md) | Product-level acceptance criteria for all 124 R1 requirements; 121 direct AC rows + 3 release-gate-only NFRs | Coverage complete; execution pending |
 | [TESTING_STRATEGY.md](TESTING_STRATEGY.md) | Test approach and release validation | Initial principles (Phase 5) |
 
 ## Active Phase 3 — Standalone
@@ -32,8 +33,9 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 - [PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md](PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md) — R1 parameter-family reconciliation across granular, sampler, voice, modulation, sequencer, recording and FX; known ranges vs OPEN metadata, cardinality and PREG-01…15 design fixtures.
 - [PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md](PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md) — consolidated SG-00…SG-11 Standalone Phase 3 exit gates, objective closure criteria, current evidence states and stop/go policy.
 - [PHASE3_STANDALONE_CLOSURE_DOSSIER.md](PHASE3_STANDALONE_CLOSURE_DOSSIER.md) — final Q-T01…Q-T17 recommendation matrix, owner/legal gates, parameter-registry closure checklist, evidence requirements and exact design-complete/verified exit rules.
-- [PHASE3_API_SYMBOL_TRACEABILITY.md](PHASE3_API_SYMBOL_TRACEABILITY.md) — candidate class/API-operation mapping for all 124 R1 requirements; acceptance gaps and owner gates remain explicit.
-- [PHASE3_ARCHITECTURE_TRACEABILITY.md](PHASE3_ARCHITECTURE_TRACEABILITY.md) — requirement-to-module/interface and validation mapping.
+- [PHASE3_API_SYMBOL_TRACEABILITY.md](PHASE3_API_SYMBOL_TRACEABILITY.md) — candidate class/API-operation mapping for all 124 R1 requirements; acceptance-link coverage is complete, while technical owner gates remain explicit.
+- [PHASE3_ARCHITECTURE_TRACEABILITY.md](PHASE3_ARCHITECTURE_TRACEABILITY.md) — 124/124 R1 requirement-to-module/interface and acceptance/release-gate mapping.
+- [PHASE3_ARCHITECTURE_COMPLETION_AUDIT.md](PHASE3_ARCHITECTURE_COMPLETION_AUDIT.md) — consolidated Phase 3 architecture assessment and historical audit trail.
 - [PHASE5_TEST_DESIGN_BACKLOG.md](PHASE5_TEST_DESIGN_BACKLOG.md) — 124/124 R1 requirements linked to acceptance/release gates; Phase 5 fixture execution remains pending.
 
 ## Supporting Phase 3 architecture and evidence
