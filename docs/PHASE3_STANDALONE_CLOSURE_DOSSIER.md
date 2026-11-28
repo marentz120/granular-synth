@@ -44,9 +44,9 @@ This does **not** close Phase 3 engineering readiness. The remaining blockers ar
 
 ## 4. Parameter registry completion checklist
 
-The family-level inventory is not the final registry. To close Q-T12, produce a generated/reviewable descriptor manifest with one row per unique semantic parameter and fields:
+The family-level inventory has now been expanded into a 217-row candidate descriptor manifest at `PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md`. It is not yet the final registry: candidate keys are not canonical IDs, potential aliases remain separate, and composite scope is unresolved. To close Q-T12, reconcile and approve that manifest with:
 
-- Canonical string ID and approved grammar.
+- Canonical string ID and approved grammar, including a representation for composite layer/voice/envelope-stage scope.
 - Requirement IDs and source specification.
 - Scope and deterministic instance expansion (global/layer/voice/pattern/project).
 - Type (continuous, boolean, enum, command exclusion).
