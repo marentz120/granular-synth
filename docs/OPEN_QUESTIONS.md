@@ -314,7 +314,7 @@ The dedicated **PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md** def
 - Verify controller synchronization against the same component generation and detect duplicate host parameter writes.
 - Observe realtime/offline callback context and host handling of component/controller failures; Steinberg API annotations do not establish host rollback or save atomicity.
 
-Q-T15/Q-P09 remain open. DEC-025/DEC-042, AR-06, the 124 R1 requirements and 53/124 acceptance/release-gate links are unchanged. No tresult mapping, error constant, payload limit, host certification or prototype authorization is introduced.
+Q-T15/Q-P09 remain open. DEC-025/DEC-042, AR-06, the 124 R1 requirements and 124/124 acceptance/release-gate links (121 direct AC rows + 3 release-gate-only NFRs) are unchanged. No tresult mapping, error constant, payload limit, host certification or prototype authorization is introduced.
 
 
 
@@ -329,6 +329,6 @@ The dedicated **PHASE3_VST3_DIRTY_STATE_NOTIFICATION_AND_SAVE_TRIGGER_AUDIT.md**
 - A successful `getState` is not proof of project commit. Newer generations racing the captured snapshot remain pending for post-callback reassertion.
 - Ableton Live, Bitwig Studio and REAPER support/behavior are not established by the reviewed host documentation and require a separately authorized prototype.
 
-Q-T15 and Q-P09 remain open. DEC-025/DEC-042/DEC-026, AR-06, the 124 R1 requirements and 53/124 acceptance/release-gate links are unchanged. No host minimum version, dispatcher, retry policy, queue capacity, product behavior or certification is selected.
+Q-T15 and Q-P09 remain open. DEC-025/DEC-042/DEC-026, AR-06, the 124 R1 requirements and 124/124 acceptance/release-gate links (121 direct AC rows + 3 release-gate-only NFRs) are unchanged. No host minimum version, dispatcher, retry policy, queue capacity, product behavior or certification is selected.
 
 *End of OPEN_QUESTIONS.md*
