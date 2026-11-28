@@ -263,3 +263,17 @@ The VST3 dirty-state path transports generation metadata, not audio payload:
 - Audio Thread publication must use pre-existing bounded storage and cannot allocate or wait.
 
 See **PHASE3_VST3_DIRTY_STATE_NOTIFICATION_AND_SAVE_TRIGGER_AUDIT.md**. This section does not alter the state-I/O peak payload model.
+
+
+## 10. DEC-043 Standalone execution refinement
+
+For the active Standalone target, the device callback's configured maximum is the prepared capacity source; actual negotiated sample rate, channel layout and device generation are part of the render-resource key. The AU/VST3-specific capacity rows above remain historical reference and are not active Phase 3 execution blockers until the Standalone readiness gate.
+
+The dedicated [PHASE3_STANDALONE_AUDIO_RATE_DECODE_AND_RESOURCE_ADMISSION_AUDIT.md](PHASE3_STANDALONE_AUDIO_RATE_DECODE_AND_RESOURCE_ADMISSION_AUDIT.md) adds:
+- native source-rate asset retention and compensated playback increments;
+- AudioToolbox-first random-access WAV/AIFF/FLAC decoding and required fixture coverage;
+- the Standalone 44.1–192 kHz / 16–4096-frame validation envelope, without claiming all devices support every combination;
+- deterministic preallocated global grain-pool admission and explicit overload behavior;
+- exact six-minute stereo float32 payload arithmetic and the 26-fixture Standalone validation plan.
+
+The raw sample payload is 138.24 MB decimal per six-minute stereo 48 kHz float32 layer and 552.96 MB decimal for four independent layers. This is not a memory ceiling. The numeric global grain cap, per-layer reservation floors, voice maximum, process-memory budget, device compatibility matrix and overload policy remain open pending authorized reference-machine/device evidence. No test or benchmark has been run.
