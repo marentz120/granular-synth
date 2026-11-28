@@ -208,3 +208,17 @@ See **PHASE3_AU_STATE_FAILURE_SIGNALLING_AND_DEC025_COMPATIBILITY_AUDIT.md**. Th
 - A host-visible successful save with missing/stale required payload is a DEC-025 compatibility blocker; do not silently omit audio or substitute stale state.
 
 See **PHASE3_CROSS_HOST_AU_SAVE_RESTORE_FAILURE_EVIDENCE_PROTOCOL.md**. This is an evidence contract, not a frozen ABI, host certification or authorization to run a host prototype.
+
+
+### 3.7 VST3 component/controller state and failure boundary — IF-11
+
+- The component stream is the authoritative processing/product state for parameters, layers, sequencer and required DEC-025/DEC-042 document payloads. The controller stream is a separate controller/editor projection and is not the sole owner of required audio data.
+- Preserve Steinberg's sequence: save component getState then controller getState; restore component setState, controller setComponentState, then controller setState.
+- Record each callback result independently. The VST3 API sequence does not document a cross-interface rollback transaction or host project-save rollback after a partial stream write.
+- IBStream adapters record tresult, requested/actual byte counts and checked int64 positions for every operation. Positive short transfers require progress handling; zero progress before the declared extent terminates safely; no unbounded retry loop is allowed.
+- Component setState validates a complete immutable candidate and aggregate memory admission before safe-point publication. Failed parsing, stream I/O, integrity validation, migration or admission leaves the prior runtime authoritative.
+- Controller setComponentState mirrors the same component generation and must not echo parameter changes through IComponentHandler. Controller-only failure is a separate synchronization defect, not permission to omit required component payload.
+- The host callback is synchronous: a worker cannot complete host-stream writes after the callback returns. Any prepared snapshot/container must be fresh before callback entry; stream transfer itself is synchronous and host buffering remains unknown.
+- No callback may wait for render acknowledgement, perform file I/O, or make the Audio Thread wait. Offline same-process-thread state handling remains a host-specific evidence gate.
+
+See [PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md](PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md). No tresult mapping, callback deadline, stream slice, payload limit or ABI is approved.
