@@ -323,7 +323,7 @@ The Standalone parameter-domain contract and fixture plan is maintained in [PHAS
 | GS-NFR-001, IF-02/03 | Resolve IDs before render; bounded typed updates; audio owns live values | PAR-12…13, PAR-15 | Contract proposed; no RT instrumentation |
 | DEC-043 | Numeric AU/VST3 host IDs and host automation remain deferred | Not in active Standalone fixtures | Deferred; DEC-004/026 unchanged |
 
-The 15 PAR fixture IDs are listed in PHASE5_TEST_DESIGN_BACKLOG.md §20.
+The 15 PAR fixture IDs are listed in PHASE5_TEST_DESIGN_BACKLOG.md §21; the PREG-01…15 inventory-completeness fixtures are in §22.
 
 
 ## 10. R1 parameter-family inventory crosswalk — DEC-043
