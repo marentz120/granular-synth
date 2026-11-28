@@ -45,9 +45,9 @@ A gate is **closed** only when its required state is explicitly achieved. “Doc
 ### SG-00 — Scope and product baseline
 
 Close when:
-- [ ] DEC-043 remains the active execution boundary and is not misread as removing AU/VST3 from the product's approved format scope.
-- [ ] All active work maps to an R1 requirement, an approved decision or a documented technical gate.
-- [ ] No deferred L2/L3/OPT feature is introduced into the R1 architecture without a decision change.
+- [x] DEC-043 remains the active execution boundary and is not misread as removing AU/VST3 from the product's approved format scope.
+- [x] All active work maps to an R1 requirement, an approved decision or a documented technical gate.
+- [x] No deferred L2/L3/OPT feature is introduced into the R1 architecture without a decision change.
 - [ ] The owner explicitly authorizes the next implementation phase.
 
 Evidence: `PHASE3_STANDALONE_FIRST_EXECUTION_SCOPE.md`, `DECISIONS_LOG.md`, `GRANULAR_SYNTH_REQUIREMENTS.md`.
@@ -161,10 +161,10 @@ Evidence: Live Performance Specification; MIDI Specification; GS-MID-008/GS-UI-0
 ### SG-10 — Integration and requirement traceability
 
 Close when:
-- [ ] IF-01…IF-12 have producer/consumer, data ownership, timing, failure behavior and lifecycle contracts.
-- [ ] All 124 R1 requirements have primary architecture owners, interface mapping and observable validation family.
-- [ ] Every R1 requirement has a direct acceptance-table link or explicit release-gate link; 124/124 are now linked (121 direct AC rows + 3 release-gate-only NFRs), zero unlinked.
-- [ ] API/service symbols map to requirements without treating candidate signatures as approved public ABI.
+- [x] IF-01…IF-12 have producer/consumer, data ownership, timing, failure behavior and lifecycle contracts.
+- [x] All 124 R1 requirements have primary architecture owners, interface mapping and observable validation family.
+- [x] Every R1 requirement has a direct acceptance-table link or explicit release-gate link; 124/124 are now linked (121 direct AC rows + 3 release-gate-only NFRs), zero unlinked.
+- [x] API/service symbols map to requirements without treating candidate signatures as approved public ABI.
 - [ ] Conflicting assumptions across audio, MIDI, state, parameter and signal-flow documents are resolved.
 
 Evidence: Interface Contracts; API and Signal-Flow Specification; Architecture Traceability; Phase 5 backlog.
