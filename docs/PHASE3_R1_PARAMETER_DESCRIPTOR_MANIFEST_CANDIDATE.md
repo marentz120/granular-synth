@@ -37,14 +37,14 @@
 | 16 | `grain.rate` | Grain rate | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous | YES | OPEN | GS-GRN-001; 0.1–1000 grains/s per voice. |
 | 17 | `grain.size` | Grain size | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous | YES | OPEN | GS-GRN-002; 0.1–5000 ms. |
 | 18 | `grain.source_position` | Grain source position | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous | YES | YES | GS-GRN-004; DEC-016; At least 14-bit control resolution; base-vs-per-grain scope open. |
-| 19 | `grain.spray.amount` | Grain position spray amount | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous | YES | OPEN | GS-GRN-005; 0→full sample; distribution equation/default open. |
-| 20 | `grain.spray.polarity` | Grain spray polarity | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | enum | NO | OPEN | GS-GRN-005; Bipolar/+unipolar/−unipolar. |
+| 19 | `grain.spray.amount` | Grain position spray amount | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous | YES | OPEN | GS-GRN-005; 0→full sample; 0→full sample; distribution equation/default open; sampler reuse is a candidate alias pending equivalence review. |
+| 20 | `grain.spray.polarity` | Grain spray polarity | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | enum | NO | OPEN | GS-GRN-005; Bipolar/+unipolar/−unipolar; sampler reuse/availability requires source confirmation. |
 | 21 | `grain.pan` | Grain pan | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous | YES | OPEN | GS-GRN-006; Potential alias with layer pan; confirm whether independent. |
-| 22 | `grain.pan_spray.amount` | Grain pan spray amount | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous | YES | OPEN | GS-GRN-006; Range/default open. |
+| 22 | `grain.pan_spray.amount` | Grain pan spray amount | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous | YES | OPEN | GS-GRN-006; Range/default open; sampler reuse is a candidate alias pending equivalence review. |
 | 23 | `grain.pan_spray.distribution` | Grain pan-spray distribution | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | enum | NO | OPEN | GS-GRN-006; At least uniform and centre-weighted. |
-| 24 | `grain.direction.probability` | Forward/reverse direction probability | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous | YES | OPEN | GS-GRN-008; All reverse↔50/50↔all forward; encoding open. |
-| 25 | `grain.scan.rate` | Grain scan rate | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous | YES | YES | GS-GRN-009; DEC-016; −2×…+2×; exact semantic split from position open. |
-| 26 | `grain.scan.position` | Grain scan position | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous | YES | YES | GS-GRN-009; DEC-016; Domain and relation to source position open. |
+| 24 | `grain.direction.probability` | Forward/reverse direction probability | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous | YES | OPEN | GS-GRN-008; All reverse↔50/50↔all forward; All reverse↔50/50↔all forward; encoding open; sampler reuse is a candidate alias pending equivalence review. |
+| 25 | `grain.scan.rate` | Grain scan rate | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous | YES | YES | GS-GRN-009; DEC-016; −2×…+2×; −2×…+2×; exact semantic split from position open; sampler scan behavior may share this descriptor, subject to equivalence review. |
+| 26 | `grain.scan.position` | Grain scan position | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous | YES | YES | GS-GRN-009; DEC-016; Domain and relation to source position open; sampler scan behavior may share this descriptor, subject to equivalence review. |
 | 27 | `grain.scan.mode` | Grain scan fine/snap mode | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | enum | NO | OPEN | GS-GRN-009; Fine and ±0.25 snap modes. |
 | 28 | `grain.pitch.coarse` | Grain coarse pitch | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous | YES | YES | GS-GRN-010; DEC-016; ±1 octave. |
 | 29 | `grain.pitch.fine` | Grain fine pitch | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous | YES | YES | GS-GRN-010; DEC-016; ±1 semitone. |
@@ -64,14 +64,14 @@
 | 43 | `grain.trigger.voice_clock_sync` | Voice clock-sync mode | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | boolean/enum | NO | OPEN | GS-GRN-014; Exact value set and phase/reset semantics open. |
 | 44 | `grain.spawn.mode` | Grain spawn mode | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | enum | NO | OPEN | GS-GRN-015; Gradual/Direct/Direct reset/Recycle. |
 | 45 | `grain.pitch.local_mode` | Local/birth-pitch mode | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | boolean | NO | OPEN | GS-GRN-016; ON/OFF. |
-| 46 | `grain.reclamation.stealing_threshold` | Grain-stealing threshold | Layer | 4 instances (DEC-017) | continuous | YES | OPEN | GS-GRN-017; 0=off; max and interaction with global budget unresolved. |
+| 46 | `grain.reclamation.stealing_threshold` | Grain-stealing threshold | Layer | 4 instances (DEC-017) | continuous | NO | OPEN | GS-GRN-017; 0=off; 0=off; max and interaction with global budget unresolved; reclamation policy control is not a modulation destination. |
 | 47 | `grain.normalization.enabled` | Grain-count normalization/compression | Layer | 4 instances (DEC-017) | boolean | NO | OPEN | GS-GRN-018; ON/OFF. |
 | 48 | `grain.interpolation.quality` | Granular interpolation quality | Layer | 4 instances (DEC-017) | enum | NO | OPEN | GS-GRN-020; Linear and at least cubic-Hermite-quality mode. |
 | 49 | `sampler.playback_speed_pitch` | Sampler playback speed/pitch | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous | YES | YES | GS-SMP-001; DEC-016; Pitch=speed; range/default open. |
-| 50 | `sampler.loop.sample_start` | Sample region start | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous/position | YES | OPEN | GS-SMG-006; Frame/time/normalized representation open. |
-| 51 | `sampler.loop.sample_stop` | Sample region stop | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous/position | YES | OPEN | GS-SMG-006; Frame/time/normalized representation open. |
-| 52 | `sampler.loop.start` | Loop start | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous/position | YES | OPEN | GS-SMG-006; Boundary and storage representation open. |
-| 53 | `sampler.loop.end` | Loop end | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous/position | YES | OPEN | GS-SMG-006; Boundary and storage representation open. |
+| 50 | `sampler.loop.sample_start` | Sample region start | Sample asset | Per sample asset; active asset count OPEN | continuous/position | OPEN | OPEN | GS-SMG-006; Frame/time/normalized representation open; asset-region metadata, not per-voice state. |
+| 51 | `sampler.loop.sample_stop` | Sample region stop | Sample asset | Per sample asset; active asset count OPEN | continuous/position | OPEN | OPEN | GS-SMG-006; Frame/time/normalized representation open; asset-region metadata, not per-voice state. |
+| 52 | `sampler.loop.start` | Loop start | Sample asset | Per sample asset; active asset count OPEN | continuous/position | OPEN | OPEN | GS-SMG-006; Boundary and storage representation open; asset-region metadata, not per-voice state. |
+| 53 | `sampler.loop.end` | Loop end | Sample asset | Per sample asset; active asset count OPEN | continuous/position | OPEN | OPEN | GS-SMG-006; Boundary and storage representation open; asset-region metadata, not per-voice state. |
 | 54 | `sampler.loop.mode` | Sampler loop mode | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | enum | NO | OPEN | GS-SMG-006; One-shot/loop/ping-pong. |
 | 55 | `sampler.scan.trigger_mode` | Sampler scan trigger mode | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | enum | NO | OPEN | GS-SMG-006; Off/On/Legato/Poly. |
 | 56 | `sampler.scan.sync` | Sampler scan sync | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | boolean/enum | NO | OPEN | GS-SMG-006; Division and phase semantics open. |
@@ -81,7 +81,7 @@
 | 60 | `sampler.voice.env_pileup` | Sampler Env pile-up | Layer | 4 instances (DEC-017) | boolean | NO | OPEN | GS-SMP-004; DEC-037; Default OFF; user may enable. |
 | 61 | `sampler.edit.soft_cut_crossfade` | Sample soft-cut crossfade | Sample asset/editor | Asset/edit instances; count OPEN | continuous | OPEN | OPEN | GS-SMG-007; Exact crossfade unit/range and whether descriptor or edit-operation setting remain open. |
 | 62 | `chord.mode` | Chord mode | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | enum | NO | OPEN | GS-CHD-001; Mode set/default open. |
-| 63 | `chord.slot.fine_tune` | Chord-slot fine tune | Layer/patch slot | Up to 12 slots per chord | continuous | OPEN | OPEN | GS-CHD-001; Slot schema and range/default open; chord note payload itself is structured state. |
+| 63 | `chord.slot.fine_tune` | Chord-slot fine tune | Layer/patch slot | Up to 12 slots per chord | continuous | OPEN | OPEN | GS-CHD-001; Slot schema and range/default open; Slot schema and range/default open; chord note payload itself is structured state. |
 | 64 | `arp.mode` | Arpeggiator mode | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | enum | NO | OPEN | GS-CHD-003; Ten modes enumerated in family inventory. |
 | 65 | `scale.selection` | Scale selection | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | enum/reference | Layer/voice | NO | OPEN; GS-CHD-005 |
 | 66 | `scale.quantization_target_mode` | Scale quantization target mode | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | enum | Layer/voice | NO | OPEN; GS-CHD-005 |
@@ -172,7 +172,7 @@
 | 151 | `recording.buffer.length` | Fixed recording buffer length | Layer | 4 instances (DEC-017) | continuous | NO | OPEN | GS-SMG-011; Seconds/bars representation and capacity admission open. |
 | 152 | `recording.buffer.length_unit` | Recording buffer length unit | Layer | 4 instances (DEC-017) | enum | NO | OPEN | GS-SMG-011; Seconds or bars. |
 | 153 | `recording.buffer.channel_mode` | Initial recording buffer channel mode | Layer | 4 instances (DEC-017) | enum | NO | OPEN | GS-SMG-011; Mono/stereo. |
-| 154 | `recording.start_mode` | Record start mode | Layer | 4 instances (DEC-017) | enum/command | NO | YES | GS-SMG-008; DEC-016; Exact mode enumeration open; if trigger semantics, keep command channel separate. |
+| 154 | `recording.start_mode` | Record start mode | Layer | 4 instances (DEC-017) | enum/command | NO | OPEN | GS-SMG-008; DEC-016; Exact mode enumeration open; Exact mode enumeration open; recording start/stop are commands and are not listed as essential controller-only operations in the current Live Performance table. |
 | 155 | `recording.mode` | Recording one-shot/loop mode | Layer | 4 instances (DEC-017) | enum | NO | OPEN | GS-SMG-008; One-shot/loop. |
 | 156 | `recording.scrolling.enabled` | Scrolling recording enabled | Layer | 4 instances (DEC-017) | boolean | NO | OPEN | GS-SMG-010; Default open. |
 | 157 | `recording.head_distance` | Record/playhead distance | Layer | 4 instances (DEC-017) | continuous | NO | OPEN | GS-SMG-010; Unit/range/default open. |
@@ -193,9 +193,9 @@
 | 172 | `mod_matrix.row.polarity` | Modulation matrix row polarity | Layer/patch matrix row | ≥50 rows; matrix owner cardinality OPEN | enum | NO | OPEN | GS-MOD-003; Four polarity modes in MODULATION_SPECIFICATION. |
 | 173 | `mod_matrix.row.destination` | Modulation matrix row destination | Layer/patch matrix row | ≥50 rows; matrix owner cardinality OPEN | reference | NO | OPEN | GS-MOD-003/005; Reference to eligible descriptor; not a separate DSP destination. |
 | 174 | `lfo.direct_route.amount` | Direct LFO route amount | Layer/LFO | 16 LFO instances | continuous | NO | OPEN | GS-MOD-006; One destination per LFO; destination reference is mapping state. |
-| 175 | `envelope_follower.attack` | Envelope follower attack | Layer | 4 instances (DEC-017) | continuous | YES | OPEN | GS-MOD-004; Layer/input source; range/default open. |
-| 176 | `envelope_follower.release` | Envelope follower release | Layer | 4 instances (DEC-017) | continuous | YES | OPEN | GS-MOD-004; Layer/input source; range/default open. |
-| 177 | `envelope_follower.gain` | Envelope follower gain | Layer | 4 instances (DEC-017) | continuous | YES | OPEN | GS-MOD-004; Layer/input source; range/default open. |
+| 175 | `envelope_follower.attack` | Envelope follower attack | Layer | 4 instances (DEC-017) | continuous | OPEN | OPEN | GS-MOD-004; Layer/input source; range/default open. |
+| 176 | `envelope_follower.release` | Envelope follower release | Layer | 4 instances (DEC-017) | continuous | OPEN | OPEN | GS-MOD-004; Layer/input source; range/default open. |
+| 177 | `envelope_follower.gain` | Envelope follower gain | Layer | 4 instances (DEC-017) | continuous | OPEN | OPEN | GS-MOD-004; Layer/input source; range/default open. |
 | 178 | `macro.value` | Macro value | Layer patch macro | 10 macros per patch (DEC-036); number of patches OPEN | continuous | YES | YES | GS-MOD-008; DEC-036; DEC-016; Base value shared per layer patch (DEC-031); assignment records are separate mapping state. |
 | 179 | `transport.internal_bpm` | Internal transport BPM | Global transport | Singleton | continuous | OPEN | YES | GS-SEQ-005; DEC-016/019; Range/default/smoothing open. |
 | 180 | `sequencer.swing` | Sequencer swing | Global/pattern | Pattern count OPEN | continuous | OPEN | YES | GS-SEQ-003; DEC-016/019; Units/range/transform open. |
@@ -208,11 +208,11 @@
 | 187 | `performance.fill.intensity` | Performance Fill intensity | Global/performance | Singleton | continuous | OPEN | YES | GS-SEQ-011; DEC-016/019; Continuous intensity; range/transform open. |
 | 188 | `performance.layer.play_drone` | Layer play/drone mode | Layer | 4 instances | enum/boolean | NO | YES | GS-SEQ-008/011; DEC-016; Controller-reachable; exact state encoding open. |
 | 189 | `performance.layer.position` | Layer performance position | Layer | 4 instances | continuous | OPEN | YES | GS-SEQ-009; DEC-016; Possible alias to layer pan and/or grain position; preserve separate candidate until semantics reconcile. |
-| 190 | `fx.slot.dry` | FX slot dry amount | Layer | 4 instances (DEC-017) | continuous | YES | OPEN | EFFECTS_SPECIFICATION.md §1–4; Common per-slot mix control. |
-| 191 | `fx.slot.wet` | FX slot wet amount | Layer | 4 instances (DEC-017) | continuous | YES | OPEN | EFFECTS_SPECIFICATION.md §1–4; Common per-slot mix control. |
-| 192 | `fx.slot.enabled` | FX slot enabled/bypass | Layer | 4 instances (DEC-017) | boolean | NO | OPEN | EFFECTS_SPECIFICATION.md §2/7; Persisted slot state; whether parameter descriptor or structural state remains open. |
-| 193 | `fx.send.audio_input_gain` | FX audio-input send gain | Layer | 4 instances (DEC-017) | continuous | YES | OPEN | EFFECTS_SPECIFICATION.md §2; Benchmark-derived −100…+24 dB candidate; product range not approved. |
-| 194 | `fx.send.synth_gain` | FX synth send gain | Layer | 4 instances (DEC-017) | continuous | YES | OPEN | EFFECTS_SPECIFICATION.md §2; Benchmark-derived −100…+24 dB candidate; product range not approved. |
+| 190 | `fx.slot.dry` | FX slot dry amount | Layer/FX slot | 4 layers ×4 slots =16 slot instances | continuous | YES | OPEN | EFFECTS_SPECIFICATION.md §1–4; Common per-slot mix control. |
+| 191 | `fx.slot.wet` | FX slot wet amount | Layer/FX slot | 4 layers ×4 slots =16 slot instances | continuous | YES | OPEN | EFFECTS_SPECIFICATION.md §1–4; Common per-slot mix control. |
+| 192 | `fx.slot.enabled` | FX slot enabled/bypass | Layer/FX slot | 4 layers ×4 slots =16 slot instances | boolean | NO | OPEN | EFFECTS_SPECIFICATION.md §2/7; Persisted slot state; whether parameter descriptor or structural state remains open. |
+| 193 | `fx.send.audio_input_gain` | FX audio-input send gain | Layer | 4 instances | continuous | YES | OPEN | EFFECTS_SPECIFICATION.md §2; Benchmark-derived −100…+24 dB candidate; product range not approved. |
+| 194 | `fx.send.synth_gain` | FX synth send gain | Layer | 4 instances | continuous | YES | OPEN | EFFECTS_SPECIFICATION.md §2; Benchmark-derived −100…+24 dB candidate; product range not approved. |
 | 195 | `fx.delay.delay_time_length` | delay — Delay time/length | Layer/FX slot | Up to 4 slots/layer ×4 layers; active control count depends on selected slot type | continuous | YES | OPEN | EFFECTS_SPECIFICATION.md §3–5; Exact unit/range/default/curve OPEN; duplicate effect types are not an R1 commitment. |
 | 196 | `fx.delay.feedback_amount` | delay — feedback amount | Layer/FX slot | Up to 4 slots/layer ×4 layers; active control count depends on selected slot type | continuous | YES | OPEN | EFFECTS_SPECIFICATION.md §3–5; Exact unit/range/default/curve OPEN; duplicate effect types are not an R1 commitment. |
 | 197 | `fx.ping_pong_delay.ping_pong_delay_time_length` | ping pong delay — Ping-pong Delay time/length | Layer/FX slot | Up to 4 slots/layer ×4 layers; active control count depends on selected slot type | continuous | YES | OPEN | EFFECTS_SPECIFICATION.md §3–5; Exact unit/range/default/curve OPEN; duplicate effect types are not an R1 commitment. |
