@@ -120,6 +120,23 @@ For Q-T03, Universal 2 (arm64 + x86_64) remains the current R1 target requiremen
 
 Under DEC-043, AU/VST3 component, bus, host-persistence and plugin-validation research is deferred until the owner-approved Standalone readiness gate; those future-format questions do not block the active Standalone architecture decision. DEC-004/DEC-026 remain unchanged.
 
+### Q-T04 / Q-T07 / Q-T16 / Q-T17 Standalone technical refinement (2026-11-28)
+
+The DEC-043-aligned technical contract and acceptance design are documented in `PHASE3_STANDALONE_AUDIO_RATE_DECODE_AND_RESOURCE_ADMISSION_AUDIT.md`.
+
+| ID | Standalone recommendation | Status / closure evidence |
+|---|---|---|
+| Q-T04 | Preserve immutable samples at native source rate; compensate playback increment by sourceRate / actual renderRate × pitch/scan ratio. Keep optional SRC off the callback and use it only where a defined import/export or quality path requires it. | Remains PROPOSED until Granular and Sampler rate/aliasing/loop/reverse/device-change tests pass. |
+| Q-T07 | Fixed preallocated global grain pool; deterministic per-layer admission with a guaranteed-floor/shared-capacity model evaluated before selection. No adaptive CPU-feedback scheduling in initial R1. | OPEN. Numeric slot count, per-layer floor, max voices, valid combined rate/size demand and reject/steal policy require authorized M1 stress/CPU/RAM evidence. |
+| Q-T16 | AudioToolbox random-access file services / Extended Audio File Services as primary macOS WAV/AIFF/FLAC decoder. Add a portable fallback only if required fixtures fail on the approved macOS/CPU matrix. | Remains PROPOSED until required bit-depth/container/malformed-file fixtures pass on minimum macOS and Intel + Apple Silicon. A FLAC type identifier is not itself a compatibility guarantee. |
+| Q-T17 | Retain 44.1/48/88.2/96/176.4/192 kHz and 16–4096-frame capacities as validation targets; use actual device-negotiated rate, channel layout and prepared maximum. | Remains PROPOSED until Standalone device capability/reconfiguration tests pass. Do not promise every physical device supports every combination. Distinguish zero algorithmic latency from physical device I/O latency. |
+
+The audit calculates the raw six-minute stereo 48 kHz float32 payload at 138.24 MB decimal (about 131.84 MiB) per layer, or 552.96 MB decimal (about 527.34 MiB) for four independent sources. This is exact payload arithmetic, not a process-memory budget. Four additional full-length copies would raise only those source/snapshot payloads to about 1.03 GiB, excluding all other runtime memory.
+
+The same audit reconciles the R1 maximum granular demand range: 1,000 grains/s × 5,000 ms implies up to 5,000 overlapping grains per voice before polyphony and four-layer concurrency. Because the maximum active voice count and valid combined parameter policy are not yet fixed, no global grain-slot count is inferred.
+
+All new Standalone fixture IDs are planning identifiers, not executed tests or formal AC pass results. AU/VST3 host-specific validation remains deferred under DEC-043; DEC-004/DEC-026 remain unchanged.
+
 ## C. Manual ambiguities & inconsistencies (resolve by A/B test, Tasty Chips release notes, or owner ruling)
 
 | ID | Item | Manual evidence | Proposed resolution | Status |
