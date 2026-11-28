@@ -324,3 +324,19 @@ The Standalone parameter-domain contract and fixture plan is maintained in [PHAS
 | DEC-043 | Numeric AU/VST3 host IDs and host automation remain deferred | Not in active Standalone fixtures | Deferred; DEC-004/026 unchanged |
 
 The 15 PAR fixture IDs are listed in PHASE5_TEST_DESIGN_BACKLOG.md §20.
+
+
+## 10. R1 parameter-family inventory crosswalk — DEC-043
+
+The R1 parameter-family reconciliation is maintained in [PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md](PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md). It is a source-traceable working inventory, not the final canonical descriptor manifest.
+
+| Requirement area | Inventory coverage | Key reconciliation rule | Status |
+|---|---|---|---|
+| GS-ARC / GS-GRN / GS-SMP | Layer/voice cardinality, granular controls, sampler playback/loop controls | Separate unique semantic IDs from per-layer/per-voice instances; derived density is not a writable parameter | Working inventory; exact count open |
+| GS-CHD / GS-VOI | Chord/scale/arp, glide, velocity, pitch, ADSR, filters and sub-osc | Import only documented ranges/enums; defaults and curves remain OPEN where absent | Working inventory; metadata incomplete |
+| GS-SMG / DEC-042 | Input, wet/dry, recording configuration, sample flags and Freeze | Separate persistent asset state and structural commands from continuous parameters | Working inventory; state mapping open |
+| GS-MOD / DEC-024/031/032/036 | LFOs, matrix, source families, macros and destinations | 16 LFO instances and 10 macros per patch; 149 is a destination capability target, not a proven unique count | Working inventory; eligibility open |
+| GS-SEQ / DEC-019 | Transport timing, pattern/event data, lanes, Fill, mute and performance controls | Separate pattern/event data and commands from ordinary patch parameter values | Working inventory; precedence open |
+| DEC-023 / GS-ARC-007 | Seven FX types and four serial slots per layer | Four slots × four layers is 16 slot instances; effect type inventory remains seven | Working inventory; many ranges/defaults open |
+
+The PREG-01…15 fixture designs are in PHASE5_TEST_DESIGN_BACKLOG.md §22. The inventory does not claim a final parameter count, 149 implemented destinations, registry approval or test execution.
