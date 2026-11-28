@@ -112,6 +112,14 @@ These answers establish the product baseline; they do **not** close Phase 2, app
 
 ---
 
+### Q-T01 / Q-T03 execution clarification under DEC-043 (2026-11-28)
+
+The active scope is macOS Standalone only. The recommendation is now documented in `PHASE3_STANDALONE_FRAMEWORK_AND_MACOS_TARGET_DECISION_BRIEF.md`: C++20 + JUCE 8 is the leading Standalone shell candidate, with a framework-free C++ engine/domain core; native AppKit/SwiftUI + C++ remains the fallback. This is not framework approval. Q-T01 remains PROPOSED pending Q-P03/Q-L04 licence review, exact toolchain pinning and an owner-authorized minimal Standalone build/device-lifecycle spike.
+
+For Q-T03, Universal 2 (arm64 + x86_64) remains the current R1 target requirement/candidate. macOS 12+ is provisional, not an approved deployment minimum. Pin the framework/toolchain/API combination and validate clean installations plus audio-device lifecycle on minimum Intel and Apple Silicon configurations before closing the gate. No implementation, benchmark or hardware test has been run.
+
+Under DEC-043, AU/VST3 component, bus, host-persistence and plugin-validation research is deferred until the owner-approved Standalone readiness gate; those future-format questions do not block the active Standalone architecture decision. DEC-004/DEC-026 remain unchanged.
+
 ## C. Manual ambiguities & inconsistencies (resolve by A/B test, Tasty Chips release notes, or owner ruling)
 
 | ID | Item | Manual evidence | Proposed resolution | Status |
