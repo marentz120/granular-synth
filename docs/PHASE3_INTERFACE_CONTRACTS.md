@@ -196,3 +196,15 @@ This refinement does not change GS-MID-002, GS-MOD-004, DEC-034, DEC-038, the 12
 - Host save rollback, nil bridge mapping, callback context and restore fallback remain Q-T15/Q-P09 evidence gates.
 
 See **PHASE3_AU_STATE_FAILURE_SIGNALLING_AND_DEC025_COMPATIBILITY_AUDIT.md**. This does not alter DEC-025, DEC-042 or the 124-row R1 inventory.
+
+
+### 3.11 AU host save/restore evidence contract — IF-12 / DEC-025
+
+- Record the AU getter result (AUv3 dictionary/nil or AUv2 OSStatus) separately from the host-visible Save result, project dirty/on-disk state and reopened payload.
+- A completed document round-trip requires the document-kind marker and every required unsaved recording/Freeze chunk; parameter equality alone is insufficient.
+- A ClassInfoFromDocument restore fallback is accepted only after document-kind and required-chunk validation. The restore fallback rule is not a save rollback rule.
+- Save, Save As, autosave/recovery, project duplication, reopen and user-preset workflows are independent evidence cases.
+- Logic, Live and REAPER documentation does not establish AU getter-failure propagation. Do not infer host behavior from API return types or another host's documentation.
+- A host-visible successful save with missing/stale required payload is a DEC-025 compatibility blocker; do not silently omit audio or substitute stale state.
+
+See **PHASE3_CROSS_HOST_AU_SAVE_RESTORE_FAILURE_EVIDENCE_PROTOCOL.md**. This is an evidence contract, not a frozen ABI, host certification or authorization to run a host prototype.
