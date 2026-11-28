@@ -284,3 +284,18 @@ The [VST3 State Failure Propagation Evidence Protocol](PHASE3_VST3_STATE_FAILURE
 - Host IBStream buffering, callback timing, maximum state size and failure/rollback behavior remain unverified for Live, Bitwig and REAPER.
 
 No tresult mapping, error constant, codec, stream-slice size, maximum state size or callback deadline is selected. Q-T15/Q-P09 and AR-06 remain open; DEC-025/DEC-042 are unchanged.
+
+
+## 14. VST3 stream failure and component/controller consistency — 2026-11-28
+
+The [VST3 State Failure Propagation Evidence Protocol](PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md) defines the future stream and host-failure observations.
+
+- The component container is the authoritative processing state; the controller stream is a separate editor/controller projection. Required unsaved recording and Freeze chunks belong to the component's DAW-document payload under DEC-025/DEC-042.
+- Save and restore preserve Steinberg's component/controller call order. Their results are recorded separately; the API does not define a cross-interface rollback transaction.
+- Each IBStream call records tresult, requested bytes, actual bytes and checked int64 position. Positive short progress is continued; zero progress before the declared extent, invalid counts, failing results or invalid offsets terminate safely.
+- A component write that fails after a prefix is incomplete even if bytes already reached the host stream. A completion marker makes truncation detectable; it does not guarantee host project rollback.
+- A component restore parses and validates the full candidate, required chunk inventory and integrity metadata before safe-point publication. Failure preserves the previous runtime and required payloads.
+- Controller synchronization mirrors the same component generation and must not echo duplicate host parameter edits. Controller-only failure is recorded separately.
+- Host IBStream buffering, callback timing, maximum state size and failure/rollback behavior remain unverified for Live, Bitwig and REAPER.
+
+No tresult mapping, error constant, codec, stream-slice size, maximum state size or callback deadline is selected. Q-T15/Q-P09 and AR-06 remain open; DEC-025/DEC-042 are unchanged.
