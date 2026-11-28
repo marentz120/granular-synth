@@ -1,9 +1,9 @@
 # Development Roadmap
 
 **Status:** Proposal; gated by research and owner approval. No phase is automatically authorized by this roadmap. Do not build all features in parallel or skip real-time validation.
-**Version:** 0.7 (Freeze retention and global transaction contract, 2026-11-27)
+**Version:** 0.8 (Standalone project persistence and recovery architecture, 2026-11-28)
 
-## Change summary (v0.2 → v0.3)
+## Change summary (v0.7 → v0.8)\n\n- Added the Standalone project persistence and recovery audit: a recommended single-file project-container direction, coherent recording/Freeze snapshots, generation-aware save commits, autosave/recovery, migration, asset relink/collect and failure fixtures. No exact byte format, codec, numeric limit or filesystem durability guarantee is approved.\n- Clarified that Standalone persistence is the active DEC-043 path; AU/VST3 state-stream and host-save work remains deferred.\n\n## Change summary (v0.2 → v0.3)
 
 - Expanded Phase 3 deliverables to include parameter identity, RT threading/ownership, sample/state lifecycle, plugin component/bus, Freeze behavior and 100% R1 architecture traceability specifications.
 - Added the Phase 3 architecture completion audit and platform/plugin evidence note as supporting review documents.
@@ -108,7 +108,7 @@ flowchart LR
 - `FREEZE_BEHAVIOR_SPECIFICATION.md` — approved Freeze behavior and state machine.
 - `PHASE3_ARCHITECTURE_TRACEABILITY.md` — every R1 requirement mapped to architecture modules/interfaces and validation obligations.
 - `PHASE3_INTERFACE_CONTRACTS.md` — cross-module contracts for host process, parameters, structural commands, snapshots, samples, recording, Freeze, transport, MIDI, audio routing, plugin state and deterministic rendering.
-- `PHASE3_API_AND_SIGNAL_FLOW_SPECIFICATION.md` — proposed framework-independent service boundaries, illustrative API/data contracts, render-block ordering, signal-flow graph, recording tap options, Freeze source-retention contract and global transaction semantics.\n- `PHASE3_STANDALONE_DEVICE_AND_APP_LIFECYCLE_AUDIT.md` — Standalone application/document lifecycle, generation-safe device configuration, device-loss/privacy behavior, project save/autosave/recovery and DEC-025/DEC-042 validation fixtures; proposal only.
+- `PHASE3_API_AND_SIGNAL_FLOW_SPECIFICATION.md` — proposed framework-independent service boundaries, illustrative API/data contracts, render-block ordering, signal-flow graph, recording tap options, Freeze source-retention contract and global transaction semantics.\n- `PHASE3_STANDALONE_PROJECT_PERSISTENCE_AND_RECOVERY_AUDIT.md` — Standalone project container recommendation, coherent DEC-025/DEC-042 payload snapshots, generation-aware save/atomic replacement, autosave/recovery, schema migration, external-asset relink/collect and persistence failure fixtures; proposal only, no file-format implementation or durability claim.\n- `PHASE3_STANDALONE_DEVICE_AND_APP_LIFECYCLE_AUDIT.md` — Standalone application/document lifecycle, generation-safe device configuration, device-loss/privacy behavior, project save/autosave/recovery and DEC-025/DEC-042 validation fixtures; proposal only.
 - Updated `OPEN_QUESTIONS.md` and `DECISIONS_LOG.md` with final status of Q-T01…Q-T17 and related architecture decisions.
 
 **Measurable exit criteria**
