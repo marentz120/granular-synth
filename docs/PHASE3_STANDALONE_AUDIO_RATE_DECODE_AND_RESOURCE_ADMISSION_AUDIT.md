@@ -225,6 +225,8 @@ Four additional full-length copies would add another 552.96 MB decimal, taking j
 | SA-AUD-12 | 6-minute stereo 48 kHz float32 sample per layer | Exact expected decoded frame/byte count; progressive UI; memory ledger reconciliation |
 | SA-AUD-13 | Four full-length sources plus concurrent replacement | Peak coexistence admitted or safely rejected; active generations preserved |
 | SA-AUD-14 | Freeze/record/save while samples are retained by grains | Retention leases protect payload; no premature reuse/free |
+| SA-AUD-15 | Physical input-to-output loopback latency on reference device | Report device/driver round-trip separately from engine algorithmic latency |
+| SA-AUD-16 | Device negotiation with unsupported rate/channel/buffer combinations | Actual negotiated configuration is recorded; unsupported requests fail without partial activation |
 | SA-GRN-01 | 1,000 grains/s × 5,000 ms single voice | Demand estimate matches 5,000 overlapping grains before polyphony |
 | SA-GRN-02 | Four layers request maximum-valid stress simultaneously | Global pool remains bounded; per-layer fairness/floor verified |
 | SA-GRN-03 | Global pool exactly full, then one additional spawn | Declared overload policy occurs deterministically |
@@ -233,6 +235,8 @@ Four additional full-length copies would add another 552.96 MB decimal, taking j
 | SA-GRN-06 | Repeated load/cancel/supersede under memory pressure | Reservation ledger balances; current active sample remains valid |
 | SA-GRN-07 | Render callback allocation/lock/blocking instrumentation | No prohibited RT operation in tested paths |
 | SA-GRN-08 | Retirement queue reaches configured bound | Bounded safe fallback or explicit non-RT rejection; no audio-thread wait/destruction |
+| SA-GRN-09 | Same timestamped events rendered with different callback partitions | Deterministic grain admission/order independent of callback partition where contract requires it |
+| SA-GRN-10 | One layer bursts while three layers sustain baseline demand | Per-layer admission floor remains available; shared-capacity arbitration is deterministic |
 
 All fixture IDs above are planning identifiers, not formal acceptance-criteria IDs or test results. Phase 5/7 execution remains gated by the roadmap and explicit owner authorization.
 
