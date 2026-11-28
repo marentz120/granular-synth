@@ -1,6 +1,6 @@
 # Phase 3 Standalone Architecture Readiness Gate
 
-**Version:** 0.1 — DEC-043 execution-gate consolidation (2026-11-28)  
+**Version:** 0.2 — acceptance-link closure and gate-state reconciliation (2026-11-28)  
 **Status:** Proposed objective gate model; not an approval to implement or test.  
 **Active scope:** macOS Standalone R1 only. AU/VST3 implementation and host-specific research remain deferred until the owner-approved Standalone readiness gate.  
 **Authority:** DEC-043; approved R1 requirements and product decisions; IF-01…IF-12; the active Standalone architecture audits.
@@ -180,7 +180,7 @@ Evidence: Phase 5 backlog; framework/macOS target brief; RT-safety specification
 
 ## 4. Current readiness snapshot
 
-The active architecture work has broad **documented** coverage across application/device lifecycle, audio rate/decode, MIDI/transport, persistence/recovery, parameter identity and cross-domain interfaces. The most significant remaining gaps are not missing prose alone; they are unresolved technical decisions and the absence of implementation/evidence.
+The active architecture work now has complete R1 acceptance-link coverage (124/124) and consolidated Standalone exit criteria. Documentation coverage is complete for the requirement-to-acceptance link dimension. The remaining gaps are technical decision closure, a complete generated parameter descriptor manifest, owner approvals, implementation and verification evidence.
 
 | Readiness dimension | Current position |
 |---|---|
@@ -189,7 +189,7 @@ The active architecture work has broad **documented** coverage across applicatio
 | Architecture contracts | Broadly documented; several remain proposals |
 | Technical decision closure | Q-T01/Q-T03/Q-T04/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 remain open/proposed to varying degrees |
 | Parameter inventory | Family-level reconciliation exists; final descriptor manifest incomplete |
-| Acceptance traceability | 124/124 acceptance/release-gate links (121 direct AC rows + 3 release-gate-only NFRs); zero unlinked. Criteria are not executed test evidence. |
+| Acceptance traceability | <badge color="success">100% linked</badge> 124/124 acceptance/release-gate links (121 direct AC rows + 3 release-gate-only NFRs); zero unlinked. Criteria are not executed test evidence. |
 | Implementation | No production source/build system claimed in this workstream |
 | Verification | Fixture designs exist; no new code tests, benchmarks or hardware tests executed |
 | Owner approval | Required for framework, target, registry grammar and transition to implementation |
@@ -204,10 +204,10 @@ The active architecture work has broad **documented** coverage across applicatio
 
 ## 6. Next highest-value work
 
-1. Finish the one-row-per-unique-parameter R1 descriptor manifest and reconcile all four parameter counts.
-2. Convert the 124/124 linked criteria into implementation-level fixtures with explicit oracles and tolerances; no requirement-link gap remains.
-3. Turn the remaining Q-T07 grain/voice demand into a deterministic numeric measurement plan without inventing a budget.
-4. Convert Q-T01/Q-T03/Q-T16/Q-T17 into explicit owner/engineering approval packets.
-5. Perform a cross-document consistency audit against this gate model and update only when evidence changes.
+1. Complete the one-row-per-unique-parameter R1 descriptor manifest and reconcile unique, expanded, modulatable and MIDI-mappable counts.
+2. Close the remaining technical/owner gates in the Standalone Closure Dossier; no R1 requirement acceptance-link gap remains.
+3. Obtain authorization for the reference-machine spike needed to set Q-T07 and validate Q-T04/Q-T16/Q-T17.
+4. Obtain owner approval for framework/licensing and macOS target decisions before any implementation.
+5. Keep implementation, benchmarks, hardware tests and Phase 5 execution blocked until explicitly authorized.
 
 **Recommended disposition:** use this gate matrix as the controlling Phase 3 Standalone exit checklist. It consolidates existing architecture work; it does not declare any technical gate closed, authorize implementation or claim test completion.
