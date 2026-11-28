@@ -1,18 +1,18 @@
 # R1 Parameter Descriptor Manifest — Candidate Inventory
 
-**Version:** 0.2 — Sampler and cross-engine alias reconciliation (2026-11-28)  
+**Version:** 0.3 — Performance Position and spatial-control scope reconciliation (2026-11-28)  
 **Status:** Candidate only; not an approved registry, ID grammar, parameter count or host-exposure manifest.  
 **Active scope:** macOS Standalone R1 under DEC-043. AU/VST3 numeric host IDs, host parameter trees and host automation remain deferred.  
 **Authority:** R1 product requirements and domain specifications; DEC-017/018/021/023/024/030/031/036/037/038/042/043; Q-T12; the family inventory and Standalone registry audit.
 
 ## 1. Reading rules
 
-- Each row is one **candidate semantic descriptor**, not a runtime object instance. Repeated controls use a cardinality template in the fourth column.
+- Each numbered entry is either a **candidate semantic descriptor** or an explicitly labelled controller alias; it is not a runtime object instance. Row 191 is a controller alias and is excluded from the descriptor-candidate count. Repeated controls use a cardinality template in the fifth column.
 - `candidateKey` is a review key only. It is **not** a canonical ID and must not be persisted or published. The approved grammar is still open.
 - `YES` under Mod? is limited to continuous values in domains explicitly covered by GS-MOD-005 (R1 engines, voice, envelopes, filters, LFOs, effects and macros). `NO` means the current product rule excludes it (discrete/structural/source/reference). `OPEN` means the source or semantic boundary is insufficient.
 - `YES` under MIDI? means the control is explicitly within the controller-only essential-operation set or directly named as a required performance control. `OPEN` is not an implicit permission. Structural performance commands are listed separately in §4.
 - Ranges, defaults, units, normalized mapping, response curves, smoothing/update class and persistence details remain `OPEN` unless the notes explicitly cite source-backed information. Do not infer missing metadata.
-- Potential aliases are reconciled in `PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md`; unresolved pairs remain separate candidate rows and must not be merged silently.
+- Potential aliases are reconciled in `PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md` and `PHASE3_QT12_PERFORMANCE_POSITION_AND_SPATIAL_SCOPE_AUDIT.md`; unresolved pairs remain separate candidate rows and must not be merged silently.
 - AU/VST3 fields are intentionally absent under DEC-043.
 
 ## 2. Candidate descriptor rows
@@ -268,6 +268,7 @@
 | `grain.density` — Grain density = rate × size | Excluded from ordinary parameter descriptor rows: Derived/read-only; GS-GRN-003 |
 | `voice.sustain_runtime` — MIDI sustain/hold response | Excluded from ordinary parameter descriptor rows: Protocol/runtime state; GS-VOI-002 |
 | `sample.import.normalize` — Normalize-on-import | Excluded from ordinary parameter descriptor rows: Import operation option; GS-SMG-004 |
+| `performance.layer.position` — Per-layer Position performance operation | Controller alias, not a second stored Granular descriptor; Sampler target unresolved; GS-SEQ-009 / GS-GRN-004 |
 | `performance.layer.position` — Per-layer Position performance operation | Controller alias, not a second stored descriptor for Granular; Sampler target remains unresolved; GS-SEQ-009 / GS-GRN-004 |
 | `sample.edit.crop` — Crop mode/target and crop commit | Excluded from ordinary parameter descriptor rows: Structural edit command/state; GS-SMG-004/007 |
 | `sample.view.zoom_scroll` — Waveform zoom/scroll | Excluded from ordinary parameter descriptor rows: UI-only view state; GS-SMG-005 |
