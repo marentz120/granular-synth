@@ -485,3 +485,12 @@ Neither alternative is selected by this correction. AC-AUD-028 remains an owner 
 Cross-check retained the matching owner-gate language in `THREADING_AND_OWNERSHIP_SPECIFICATION.md` §4.1, `PHASE3_API_AND_SIGNAL_FLOW_SPECIFICATION.md` Freeze contract, `SAMPLE_AND_STATE_LIFECYCLE_SPECIFICATION.md`, `FREEZE_BEHAVIOR_SPECIFICATION.md` §8 and `PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md` SG-05/SG-10. The remaining SG-10 conflict criterion is not marked complete because AC-AUD-028 still requires owner resolution.
 
 No code, DSP, Plugin Shell, host prototype, benchmark, hardware test or Phase 5 test execution was performed.
+
+
+## Q-T12 candidate descriptor manifest — 2026-11-28
+
+Added [PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md](PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md), a reviewable one-row-per-candidate-semantic-control inventory covering the current R1 Standalone parameter families. The manifest contains 217 candidate rows; it classifies 95 as explicitly modulation-eligible, 101 as explicitly non-destination and 21 as unresolved. MIDI eligibility is 21 explicit YES, 1 explicit NO and 195 OPEN. These counts are generated from candidate rows and must not be represented as final unique parameter, expanded runtime instance, modulation destination or MIDI-mappable counts.
+
+The manifest also makes previously implicit blockers explicit: the current candidate ID grammar cannot directly encode simultaneous layer/voice/envelope-type/stage dimensions; several controls may be semantic aliases; structural and controller-only actions need a separate command map; and persistence scope/default/range/mapping/smoothing metadata is incomplete. The document preserves these as OPEN rather than assigning canonical IDs or inventing product policy.
+
+Integrated the manifest into the registry audit, family inventory, Open Questions, Standalone readiness gate, architecture traceability, Phase 5 design backlog, closure dossier, README and roadmap. DEC-043 remains unchanged: Standalone R1 is the active architecture scope; AU/VST3 host IDs, parameter trees, automation and implementation remain deferred. No code, DSP, Plugin Shell, host prototype, benchmark, hardware test or Phase 5 execution was performed. PR remains open/Draft and unmerged.
