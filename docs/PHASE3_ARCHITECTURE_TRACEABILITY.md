@@ -315,7 +315,7 @@ The 15 PAR fixture IDs are listed in PHASE5_TEST_DESIGN_BACKLOG.md §21; the PRE
 
 ## 10. R1 parameter-family inventory crosswalk — DEC-043
 
-The R1 parameter-family reconciliation is maintained in [PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md](PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md). It is a source-traceable working inventory, not the final canonical descriptor manifest.
+The R1 parameter-family reconciliation is maintained in [PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md](PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md). The first candidate descriptor manifest is [PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md](PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md) (217 candidate rows); it is review evidence, not the final canonical registry or approved count.
 
 | Requirement area | Inventory coverage | Key reconciliation rule | Status |
 |---|---|---|---|
