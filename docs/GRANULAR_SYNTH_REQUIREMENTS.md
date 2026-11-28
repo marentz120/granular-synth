@@ -1,7 +1,7 @@
 # GRANULAR SYNTH Requirements
 
 **Status:** Phase 2 requirement inventory and release-tier classification approved by DEC-041. Technical feasibility, numeric resource budgets and architecture remain subject to Phase 3/5 validation.
-**Version:** 1.0 (Phase 2 scope and specification completion, 2026-11-27)
+**Version:** 1.1 (DEC-030/042 cross-reference reconciliation, 2026-11-28; no R1 scope or tier changes)
 **Inputs:** GR_MEGA_FEATURE_MAP.md (manual 1.8.d + fw 1.8.x release notes), PRODUCT_VISION.md, CLAUDE.md.
 
 ## Change summary (v0.5 → v1.0)
@@ -17,7 +17,7 @@
 
 Corrections only — no decision status or R1 scope changed beyond what DEC-017…DEC-021 already approved:
 - GS-UI-007: removed the controller-feedback clause from its R1 text (DEC-021 excludes MIDI feedback from R1); the requirement itself is unchanged otherwise, still Approved.
-- Added **GS-SMG-021** (Freeze, per-layer and global) to complete DEC-020's already-approved scope — the only new requirement added. Per PR #4 review, its wording is deliberately neutral: it states per-layer and global availability only, and defers freeze semantics to Phase 3.
+- Added **GS-SMG-021** (Freeze, per-layer and global) to complete DEC-020's already-approved scope — the only new requirement added. Its requirement wording remains neutral; product semantics were subsequently approved under DEC-042 and are specified in `FREEZE_BEHAVIOR_SPECIFICATION.md`.
 - GS-ARC-001: fixed a stale citation (cited Q-P04 as open; it is ANSWERED via DEC-017) and cross-referenced GS-ARC-005.
 - GS-MID-007 and GS-SEQ-005 cross-reference each other instead of independently restating MIDI-Clock sync — no ID removed, no tier changed.
 - §6 Requirement summary fully recounted against §3/§4 and restructured per PR #4 review into an explicit counting method (§6.1), a plain-integer table that reconciles row-by-row and column-by-column (§6.2), and footnotes listing the split-tier, "Other" and Approved rows (§6.3). Corrects stale Slice/Sequencer/MIDI counts and the grand total (164 → 168).
@@ -239,7 +239,7 @@ Requirement IDs: `GS-<AREA>-<NNN>`. "Source" refers to feature-map IDs.
 | GS-SMG-018 | Tuning reference tone. | L2 | EDT-11 |
 | GS-SMG-019 | Maximum granular sample length ≥ 6 minutes stereo at 48 kHz per layer (exceeds benchmark 5m49s). | R1 | SMG-08, C-02 |
 | GS-SMG-020 | Record each layer independently and record the stereo master mix; save/export captured audio for later sample use. | R1 — product scope approved | DEC-020; R1_PRODUCT_SPECIFICATION.md §3 |
-| GS-SMG-021 | Freeze: provide an independently switchable per-layer Freeze and a global Freeze across all layers. MIDI-controller-reachable per GS-MID-008. | R1 — product scope approved | DEC-020; R1_PRODUCT_SPECIFICATION.md §3. **Exact freeze semantics are a Phase 3 architecture decision** — this row fixes only the product-level requirement (per-layer + global availability) and its tier, and deliberately makes no claim about what Freeze holds, suspends or continues. |
+| GS-SMG-021 | Freeze: provide an independently switchable per-layer Freeze and a global Freeze across all layers. MIDI-controller-reachable per GS-MID-008. | R1 — product scope approved | DEC-020/042; R1_PRODUCT_SPECIFICATION.md §3; `FREEZE_BEHAVIOR_SPECIFICATION.md`. Source Snapshot semantics are approved by DEC-042; numeric resource limits, mixed global-preparation failure policy and implementation remain Phase 3/5. |
 
 ### 3.11 Modulation (MOD)
 
@@ -420,7 +420,7 @@ The table in §6.2 is derived mechanically from the requirement rows in §3 and 
 | MOD-008 macros | MOD-003 | Macros are matrix sources and destinations |
 | SEQ | Transport abstraction (Arch §11), MOD (mod lanes, p-locks) | p-locks override registered parameters |
 | SMG-008…012 (live input) | Q-P06 (plugin input bus), ARC-006/007 | Bus layout and AU component type |
-| GS-SMG-021 (Freeze) | ARC-005 (engine/voice state), GS-MID-008 (controller reachability) | Freeze is switchable per layer and globally; its semantics are a Phase 3 architecture decision and are not specified at requirement level |
+| GS-SMG-021 (Freeze) | ARC-005 (engine/voice state), GS-MID-008 (controller reachability) | Per-layer/global Source Snapshot semantics approved by DEC-042; see FREEZE_BEHAVIOR_SPECIFICATION.md. AC-AUD-028 retains the unresolved mixed-preparation transaction policy |
 | FX | Parameter registry, ARC-007 | Slot host + registered FX params |
 | PRS | Parameter registry, SMG (sample refs), Q-P07/Q-P08 | Serialization of every registered parameter + sample references |
 | MID | Parameter registry, VOI (MPE voice mapping) | MIDI learn binds to parameter IDs; MPE binds to voices |
@@ -451,10 +451,10 @@ The following documents expand behavior, edge cases and acceptance coverage with
 
 - `MODULATION_SPECIFICATION.md` — GS-MOD-001…012; DEC-024 resolves Q-M11.
 - `EFFECTS_SPECIFICATION.md` — GS-FX-001…008; DEC-023 resolves Q-P11.
-- `SAMPLER_SPECIFICATION.md` — GS-SMP-001…007; Q-M05 remains open pending evidence.
+- `SAMPLER_SPECIFICATION.md` — GS-SMP-001…007; Loop Release ON/OFF product behavior is answered by DEC-030 (not a claim of benchmark parity).
 - `PRESET_LIBRARY_SPECIFICATION.md` — GS-PRS-001…010; DEC-022 resolves Q-P07 and DEC-025 resolves the product policy in Q-P08.
 - `MIDI_SPECIFICATION.md` — GS-MID-001…008; preserves DEC-016/021 and the controller-only operation set.
-- `AUDIO_IO_SPECIFICATION.md` — GS-SMG-001…021 and relevant GS-PLT/GS-NFR requirements; Freeze semantics remain Phase 3.
+- `AUDIO_IO_SPECIFICATION.md` — GS-SMG-001…021 and relevant GS-PLT/GS-NFR requirements; Source Snapshot Freeze semantics are approved by DEC-042; engineering/resource limits remain Phase 3/5.
 - `R1_RELEASE_SCOPE_MATRIX.md` — consolidated tier view; pending owner approvals are called out explicitly.
 - `R1_ACCEPTANCE_CRITERIA.md` — testable product-level pass conditions; numeric performance thresholds and implementation-level test design remain Phase 3/5.
 
