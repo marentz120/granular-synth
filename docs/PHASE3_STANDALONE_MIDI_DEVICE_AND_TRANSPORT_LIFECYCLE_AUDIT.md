@@ -1,6 +1,6 @@
 # Phase 3 Standalone MIDI Device, Clock and Transport Lifecycle Audit
 
-**Version:** 0.1 — Standalone MIDI/transport lifecycle architecture, 2026-11-28  
+**Version:** 0.2 — bounded multi-source MIDI ingress topology clarified (2026-11-29)  
 **Status:** Architecture proposal and acceptance design only. No MIDI API, framework, device policy, timing tolerance, numeric capacity or implementation is approved. No hardware test executed.  
 **Authority:** DEC-016/019/021/033/034/038/039/043; GS-MID-001…003/005…008; GS-SEQ-001…005/008…012; companion MIDI, Live Performance, Threading/Ownership, Interface Contracts and Standalone lifecycle specifications.
 
@@ -116,6 +116,21 @@ Do not retain platform packet pointers or endpoint callback memory after the cal
 - Continuous CC/parameter updates may be coalesced only where the mapping semantics permit it; note, transport and Program Change events are not treated as interchangeable latest-value updates.
 - Device callbacks never wait for the audio thread and the audio thread never waits for device callbacks.
 - Capacities, maximum event burst and overflow thresholds remain open pending measurement; no numeric capacity is selected.
+
+#### 5.3.1 Producer topology and queue selection
+
+The phrase “MIDI ingress” is a logical domain, not a single-producer guarantee. The number of concurrently active controller endpoints and the endpoint-role merge policy remain open; this section does not decide either product behavior.
+
+- Define a producer stream as one callback execution context proven to be serialized with respect to itself. Do not assume that one endpoint equals one producer unless the selected API guarantees serialized callbacks for that endpoint.
+- Use a preallocated bounded SPSC queue for a producer stream only when the API contract or adapter proves one producer and the audio thread is the sole consumer.
+- Give independently concurrent endpoint callback streams separate SPSC queues. Never let two concurrent callbacks write to one SPSC queue.
+- If callbacks for the same endpoint can run concurrently, select a reviewed bounded MPSC ingress or establish non-blocking serialization before the SPSC boundary. A callback-time mutex, blocking wait or unbounded retry is prohibited. If producer concurrency is undocumented, mark the primitive choice OPEN until the API is selected and verified.
+- Prepare the queue set outside callbacks as part of endpoint/configuration lifecycle. No queue allocation, resizing or topology mutation occurs in MIDI or audio callbacks.
+- Each event retains endpoint identity, connection generation and source-local sequence. On reconnect, the new generation is distinct; events already queued from the previous generation are rejected before routing.
+- The audio consumer drains each queue under a finite per-block budget and merges normalized events by time while preserving source-local order. A stable source-order key is required; callback arrival race is never a musical ordering rule. The actual cross-source same-offset precedence remains open under the existing event-ordering gate.
+- Queue overflow accounting is per producer stream. One stream's saturation must not overwrite another stream's records or block its callback. Existing note-loss accounting, recovery and reserved Panic/All Sound Off behavior still apply.
+
+This topology supports either a single selected endpoint or multiple explicitly enabled streams without choosing the product's endpoint merge policy, numeric queue capacity, platform API or cross-source precedence.
 
 ## 6. Standalone clock authority
 
@@ -255,6 +270,10 @@ Planning only; no tests or hardware runs executed. Numeric thresholds and endpoi
 | MIDI-DEV-07 | Two layers share a MIDI channel | Both layers receive the same eligible event per DEC-034 |
 | MIDI-DEV-08 | MPE overlapping notes and member-channel reuse | Expression remains associated with the correct note; stale identity rejected |
 | MIDI-DEV-09 | Unmapped Program Change value | No preset recall; current patch/pattern remain unchanged |
+| MIDI-DEV-10 | Two independently active endpoint callbacks deliver concurrent bursts | Each proven producer stream has an independent bounded queue; source-local order is preserved; no concurrent writers share an SPSC queue |
+| MIDI-DEV-11 | Same endpoint may invoke callbacks concurrently | Selected primitive is justified by API evidence; SPSC is rejected unless serialization is proven; no callback lock/wait |
+| MIDI-DEV-12 | One producer queue saturates while another source remains active | Per-source overflow is observable and isolated; other queue remains valid; bounded recovery and reserved Panic path remain available |
+| MIDI-DEV-13 | Disconnect/reconnect while old-generation events remain queued | Old-generation records are rejected; new-generation events cannot be confused with prior source sequence/state |
 | MIDI-CLK-01 | MIDI Clock Start | Shared transport resets to start; all four layers use the same position |
 | MIDI-CLK-02 | MIDI Clock Continue after Stop | Resume from preserved current position |
 | MIDI-CLK-03 | MIDI Clock Stop mid-pattern | Progress halts at current position; no rewind |
@@ -270,7 +289,7 @@ Planning only; no tests or hardware runs executed. Numeric thresholds and endpoi
 | MIDI-UX-01 | Run essential live workflow using generic controller only | All required operations in LIVE_PERFORMANCE_SPECIFICATION §1 are reachable without keyboard/mouse |
 | MIDI-UX-02 | Disconnect/reconnect controller during performance | Visible status; mappings and project state preserved; no silent device substitution |
 
-No numeric event capacity, jitter tolerance, MIDI tempo range, NRPN timeout, clock-lock threshold, reconnect deadline or source-switch phase policy is approved by these fixtures.
+No numeric event capacity, endpoint-count limit, jitter tolerance, MIDI tempo range, NRPN timeout, clock-lock threshold, reconnect deadline or source-switch phase policy is approved by these fixtures. MIDI-DEV-10…13 are planned evidence fixtures, not executed tests.
 
 ## 12. Open decisions and evidence gates
 
