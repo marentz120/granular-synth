@@ -6,6 +6,8 @@ project(GranularSynth
     LANGUAGES CXX
 )
 
+set(CMAKE_CXX_EXTENSIONS OFF)
+
 option(GS_BUILD_TESTS "Build the headless test targets" ON)
 
 add_library(gs_core INTERFACE)
