@@ -30,7 +30,7 @@ A gate is **closed** only when its required state is explicitly achieved. “Doc
 | SG-02 | Audio device lifecycle | Prepare/publish/retire generation model; device loss/reconnect and sleep/wake audit | Select CoreAudio/device API details; verify actual device changes, permissions and recovery | Documented |
 | SG-03 | Render and audio-rate contract | Prepared maximum capacity B; actual frame count N; source-rate playback; latency distinction | Q-T04/Q-T17; approve supported device matrix and prove no over-capacity access | Decision-ready |
 | SG-04 | Decode and sample lifecycle | AudioToolbox primary candidate; WAV/AIFF/FLAC fixture plan; immutable sample lifecycle | Q-T16; prove real format/bit-depth compatibility on approved macOS targets; fallback decision | Decision-ready |
-| SG-05 | Grain and memory admission | Fixed preallocated pool direction; deterministic overload design; memory ledger; 26 planned fixtures | Q-T07; resolve max valid voice/grain demand, pool size, fairness/reclamation and measured memory/CPU evidence | Decision-ready |
+| SG-05 | Grain and memory admission | Fixed preallocated pool direction; deterministic overload design; memory ledger; 26 planned fixtures | Q-T07; resolve max valid voice/grain demand, pool size, fairness/reclamation and measured memory/CPU evidence; owner must settle mixed global-Freeze preparation behavior (AC-AUD-028) | Decision-ready |
 | SG-06 | MIDI devices and transport | Endpoint identity/generation, bounded ingress, single clock authority, DEC-039 timeout semantics; 23 planned fixtures | Choose CoreMIDI/device API and source-switch policy; set measured burst/clock limits; hardware evidence | Documented |
 | SG-07 | Project persistence and recovery | DEC-025/042 payload boundary; coherent snapshots, generations, atomic/recoverable commit proposal; failure matrix | Q-T15; choose exact container encoding/chunk codec and validate crash/power-loss behavior and migration | Decision-ready |
 | SG-08 | Parameter registry and state semantics | Immutable descriptor/runtime separation; family inventory; PAR-01…15 and PREG-01…15 planned | Q-T12; complete one descriptor row per unique R1 parameter, eligibility map, metadata and owner approval | In progress |
@@ -103,6 +103,7 @@ Close when:
 - [ ] Overload decisions and tie-breaking are deterministic across callback partitioning and replay.
 - [ ] Every memory owner has a byte ledger, admission point, retirement rule and failure behavior.
 - [ ] Four-layer worst-case coexistence, replacement, Freeze, recording and save staging fit the approved memory envelope or reject safely before publication.
+- [ ] Mixed-preparation global-Freeze behavior is explicitly owner-approved under AC-AUD-028; implementation does not infer successful-subset or all-or-nothing semantics.
 - [ ] CPU, memory, glitch, latency and overload criteria pass on the approved reference machine.
 
 Evidence: Standalone audio rate/decode/resource audit §§5–7; memory admission audit; SA-GRN-01…10 and SA-AUD-12…16.
