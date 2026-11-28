@@ -53,6 +53,16 @@ int main()
         return fail("valid mono bus view was rejected or exposed a second channel");
     }
 
+    const std::array<std::span<float>, 2> empty_channels{};
+    const auto zero_frame_stereo = AudioBusView::create(empty_channels, 2U, FrameCount{0U});
+    if (!zero_frame_stereo.has_value() || !zero_frame_stereo->is_active()
+        || zero_frame_stereo->channel_count() != 2U
+        || !zero_frame_stereo->channel(0U).empty()
+        || !zero_frame_stereo->channel(1U).empty())
+    {
+        return fail("zero-frame stereo callback view was rejected");
+    }
+
     const std::array<std::span<float>, 2> no_channels{};
     const auto inactive = AudioBusView::create(no_channels, 0U, frames);
     if (!inactive.has_value() || inactive->is_active()
