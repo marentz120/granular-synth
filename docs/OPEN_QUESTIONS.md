@@ -150,14 +150,15 @@ The active Standalone parameter registry and state contract is documented in `PH
 
 ### Q-T12 inventory completeness refinement (2026-11-28)
 
-The working source reconciliation is maintained in `PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md`; the first one-row-per-candidate-semantic-control manifest is `PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md` and is indexed in the Phase 3 traceability and Phase 5 design backlog.
+The working source reconciliation is maintained in `PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md`; the one-row-per-candidate-semantic-control manifest is `PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md`. Sampler and cross-engine alias decisions are tracked in `PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md`.
 
 - It enumerates R1 parameter families across all approved domains and distinguishes stored values from derived displays, MIDI/transport protocol state, UI view state and structural commands.
 - It records only source-backed ranges/enums/cardinalities. Unknown units, ranges, defaults, normalized mappings, curves, smoothing classes and eligibility flags remain explicitly OPEN.
 - Exact metrics remain separate: unique semantic parameter count, expanded per-layer/per-voice instance count, modulation destination count and MIDI-mappable count.
 - The 149 benchmark destination figure is a capability target where corresponding R1 parameters exist, not evidence that 149 unique R1 destinations have been enumerated or implemented.
-- Candidate manifest v0.1 contains 217 rows: 95 explicit modulation-eligible, 101 explicit non-destination and 21 unresolved; MIDI eligibility is 21 explicit YES, 1 explicit NO and 195 OPEN. These are candidate-row classifications, not approved final unique/expanded/destination/MIDI counts.
-- The manifest preserves composite-scope, alias, state-vs-parameter and MIDI command-map questions instead of silently deciding them. Q-T12 remains PROPOSED pending resolution and owner review.
+- Candidate manifest v0.2 contains 219 rows: 97 explicit modulation-eligible, 101 explicit non-destination and 21 unresolved; MIDI eligibility is 21 explicit YES, 1 explicit NO and 197 OPEN. These are candidate-row classifications, not approved final unique/expanded/destination/MIDI counts.
+- The manifest adds separate Sampler per-note Spray/Pan Spray candidates, shares Direction/Scan review semantics only where the source supports it, and preserves unresolved Pan/Performance Position, Source/Scan Position and Live Input/Recording Gain pairs. Composite-scope, state-vs-parameter and MIDI command-map questions remain open. Q-T12 remains PROPOSED pending resolution and owner review.
+- Added [PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md](PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md) to record evidence-backed Sampler/Granular aliases and preserve unresolved pairs.
 - Added [PHASE3_STANDALONE_CONTROLLER_ACTION_MAPPING_AUDIT.md](PHASE3_STANDALONE_CONTROLLER_ACTION_MAPPING_AUDIT.md) to map the DEC-016/021 essential-operation set to parameter, command and native-protocol targets. It closes only the documentation-level operation-to-target gap; physical bindings, action semantics, mapping persistence and controller acceptance remain open.
 - PREG-01…15 are design fixtures only. No registry implementation or tests are claimed.
 
