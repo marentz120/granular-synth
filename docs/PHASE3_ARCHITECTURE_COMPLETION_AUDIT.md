@@ -464,3 +464,8 @@ No code, DSP, benchmark, hardware test or Phase 5 test execution was performed.
 The R1 Acceptance Criteria now contain 71 additional criteria for the previously unlinked requirement families. A fresh mechanical reconciliation against the canonical 124-row R1 architecture inventory confirms **124/124 requirements have an explicit acceptance/release-gate link**: 121 direct AC-table rows and three release-gate-only NFRs (GS-NFR-002/006/007). Zero requirements remain unlinked.
 
 This closes documentation-level acceptance traceability only. The new criteria are not executed tests or pass evidence; implementation fixtures, numeric tolerances, reference setup and verification remain later-phase work. See R1_ACCEPTANCE_CRITERIA.md §9 and PHASE3_ARCHITECTURE_TRACEABILITY.md §8.
+
+
+## Standalone closeout dossier — 2026-11-28
+
+The [PHASE3_STANDALONE_CLOSURE_DOSSIER.md](PHASE3_STANDALONE_CLOSURE_DOSSIER.md) consolidates the final Q-T01…Q-T17 recommendations, owner/legal gates, Q-T12 registry completion criteria and objective closure rules. R1 acceptance-link documentation is complete at 124/124; unresolved technical/owner evidence and the absence of implementation/verification still prevent a truthful 100% Phase 3 verified claim.
