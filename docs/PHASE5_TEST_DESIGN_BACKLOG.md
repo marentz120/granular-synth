@@ -79,11 +79,15 @@ Detailed scenarios are specified in [PHASE3_STANDALONE_MIDI_DEVICE_AND_TRANSPORT
 | MIDI-DEV-10…11 | GS-MID-001/003, GS-NFR-001 | Concurrent endpoint producers use isolated SPSC queues; same-endpoint concurrency cannot use SPSC without a serialization guarantee | Selected API callback-concurrency evidence; reviewed bounded MPSC/serialization design if required |
 | MIDI-DEV-12 | GS-MID-001/006, GS-NFR-001/005 | Per-source queue saturation is observable and isolated; no callback blocking; reserved Panic path remains available | Measured per-source burst/capacity and recovery acceptance |
 | MIDI-DEV-13 | GS-MID-001/003, GS-NFR-001 | Queued events from a disconnected generation are rejected after reconnect | Endpoint generation transition and queue-drain evidence |
+| MIDI-MEM-01 | GS-MID-001…003, GS-NFR-001/005 | Every fixed queue slot, aligned event stride and separately allocated metadata/recovery/mailbox/parser block is counted once | Concrete event-record layout and queue implementation design; no numeric capacity assumed |
+| MIDI-MEM-02 | GS-MID-001/003, GS-NFR-001 | Insufficient global headroom rejects a candidate queue set before callback activation and preserves active streams | Admission-coordinator design and observable failure state |
+| MIDI-MEM-03 | GS-MID-001/003, GS-NFR-001 | Distinct active, candidate and retiring queue generations are included in peak memory until producer/consumer quiescence | Disconnect/reconnect lifecycle and reader-retirement evidence |
+| MIDI-MEM-04 | GS-MID-001, GS-NFR-001/005 | Checked queue-byte multiplication/addition and size_t narrowing reject overflow before allocation; callback storage never grows | Concrete layout, checked-arithmetic tests and allocation guards |
 | MIDI-CLK-01…08 | GS-MID-007, DEC-039 | Start/Continue/Stop, exact two-beat timeout, SPP ignored, no free-run or implicit restart | Clock estimator, jitter/lock thresholds and MIDI hardware traces |
 | MIDI-CLK-09…12 | GS-SEQ-005, GS-SEQ-001 | One active authority; no dual clock; generation-safe source handoff | Internal/MIDI Clock/Link integration and switch-while-running UX decision |
 | MIDI-UX-01…02 | GS-MID-008, DEC-016/021 | Essential performance operations controller-only; disconnect does not erase mappings/state | Phase 4 workflow and generic-controller acceptance matrix |
 
-No numeric pass thresholds, queue capacity, tempo range, jitter tolerance, NRPN timeout or source-switch phase policy is assigned. Existing 71 unlinked R1 requirements remain tracked; this fixture catalogue does not silently mark them formally covered.
+The MIDI fixture family now contains 31 planned scenarios (27 existing device/clock/controller fixtures plus MIDI-MEM-01…04). No numeric pass thresholds, queue capacity, tempo range, jitter tolerance, NRPN timeout or source-switch phase policy is assigned. Existing 71 unlinked R1 requirements remain tracked; this fixture catalogue does not silently mark them formally covered.
 
 
 ## 20. Standalone audio rate, decoder and deterministic resource admission fixtures
