@@ -285,3 +285,5 @@ The dedicated **PHASE3_VST3_DIRTY_STATE_NOTIFICATION_AND_SAVE_TRIGGER_AUDIT.md**
 - Ableton Live, Bitwig Studio and REAPER support/behavior are not established by the reviewed host documentation and require a separately authorized prototype.
 
 Q-T15 and Q-P09 remain open. DEC-025/DEC-042/DEC-026, AR-06, the 124 R1 requirements and 53/124 acceptance/release-gate links are unchanged. No host minimum version, dispatcher, retry policy, queue capacity, product behavior or certification is selected.
+
+*End of OPEN_QUESTIONS.md*
