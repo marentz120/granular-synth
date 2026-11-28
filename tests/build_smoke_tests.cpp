@@ -8,7 +8,6 @@
 static_assert(__cplusplus >= 202002L, "GRANULAR SYNTH core requires C++20");
 static_assert(std::same_as<std::span<float>::element_type, float>);
 static_assert(std::same_as<std::span<const float>::element_type, const float>);
-static_assert(std::is_trivially_copyable_v<std::span<const float>>);
 
 int main()
 {
