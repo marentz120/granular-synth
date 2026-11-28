@@ -137,6 +137,16 @@ The same audit reconciles the R1 maximum granular demand range: 1,000 grains/s Ã
 
 All new Standalone fixture IDs are planning identifiers, not executed tests or formal AC pass results. AU/VST3 host-specific validation remains deferred under DEC-043; DEC-004/DEC-026 remain unchanged.
 
+### Q-T12 Standalone parameter-domain refinement (2026-11-28)
+
+The active Standalone parameter registry and state contract is documented in `PHASE3_STANDALONE_PARAMETER_REGISTRY_AND_STATE_CONTRACT_AUDIT.md`.
+
+- Recommend one immutable canonical string-ID registry for UI, DSP, modulation, MIDI Learn/manual mapping, presets/projects, undo/redo and tests.
+- Keep runtime values separate from immutable descriptors; audio/render owns live parameter state and receives bounded typed commands. Resolve strings to compact immutable registry keys off the audio thread.
+- Structural actions are commands, not continuous parameters.
+- Numeric AU/VST3 host IDs, host parameter trees and host automation gestures are deferred under DEC-043. Existing numeric ranges in `PARAMETER_ID_SPECIFICATION.md` remain future-format proposals, not Standalone commitments.
+- Q-T12 remains PROPOSED pending review of the final grammar, generated complete R1 inventory, descriptor semantics and migration policy. The 15 PAR fixtures are design only; no registry implementation or tests have been performed.
+
 ## C. Manual ambiguities & inconsistencies (resolve by A/B test, Tasty Chips release notes, or owner ruling)
 
 | ID | Item | Manual evidence | Proposed resolution | Status |
