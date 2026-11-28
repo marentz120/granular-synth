@@ -108,7 +108,7 @@ flowchart LR
 - `FREEZE_BEHAVIOR_SPECIFICATION.md` — approved Freeze behavior and state machine.
 - `PHASE3_ARCHITECTURE_TRACEABILITY.md` — every R1 requirement mapped to architecture modules/interfaces and validation obligations.
 - `PHASE3_INTERFACE_CONTRACTS.md` — cross-module contracts for host process, parameters, structural commands, snapshots, samples, recording, Freeze, transport, MIDI, audio routing, plugin state and deterministic rendering.
-- `PHASE3_API_AND_SIGNAL_FLOW_SPECIFICATION.md` — proposed framework-independent service boundaries, illustrative API/data contracts, render-block ordering, signal-flow graph, recording tap options, Freeze source-retention contract and global transaction semantics.
+- `PHASE3_API_AND_SIGNAL_FLOW_SPECIFICATION.md` — proposed framework-independent service boundaries, illustrative API/data contracts, render-block ordering, signal-flow graph, recording tap options, Freeze source-retention contract and global transaction semantics.\n- `PHASE3_STANDALONE_DEVICE_AND_APP_LIFECYCLE_AUDIT.md` — Standalone application/document lifecycle, generation-safe device configuration, device-loss/privacy behavior, project save/autosave/recovery and DEC-025/DEC-042 validation fixtures; proposal only.
 - Updated `OPEN_QUESTIONS.md` and `DECISIONS_LOG.md` with final status of Q-T01…Q-T17 and related architecture decisions.
 
 **Measurable exit criteria**
@@ -119,10 +119,10 @@ flowchart LR
 5. Every R1 row has class/API-level traceability, or the missing detail is explicitly deferred with a target phase and rationale. Domain-level grouping alone is not sufficient for an implementation-readiness claim.
 6. The API and signal-flow proposal is reconciled into one normative graph: voice/layer processing order, live-input/dry routing, per-layer/master recording taps, mute/solo behavior and output bus taps are either approved or explicitly deferred with an owner and rationale.
 6. Sample/state lifecycle implements the DEC-025 policy without changing it; Freeze semantics are explicitly approved and testable.
-7. Host component/bus decisions are supported by documented host/format evidence or explicitly deferred with an approved limitation.
+7. **Standalone-first gate (DEC-043):** application/document lifecycle, device selection/configuration/loss/recovery, project persistence/autosave/recovery, Standalone transport/MIDI/controller lifecycle, and DEC-025/DEC-042 recording/Freeze persistence have explicit ownership, failure behavior and validation fixtures. AU/VST3 component/bus and host-specific decisions are explicitly deferred until the owner-approved Standalone readiness gate and do not block this gate.
 8. No stale Phase 2 product policy remains in the architecture documents; all proposed values are distinguished from measured results and approved decisions.
 9. Rolling-source Freeze/state readers have a bounded lifetime/retention contract, global Freeze cannot be split across render boundaries, and ring-wrap/lease-exhaustion/partial-failure tests are specified before implementation.
-10. Owner resolves whether mixed-preparation global Freeze applies the ready subset at one boundary or aborts all four layers (AC-AUD-028); no implementation assumes either behavior before that decision.
+10. Owner resolves whether mixed-preparation global Freeze applies the ready subset at one boundary or aborts all four layers (AC-AUD-028); no implementation assumes either behavior before that decision.\n11. Standalone app/device/document lifecycle transitions are generation-safe, preserve open-document state through device loss, prevent silent input substitution, and specify save-generation/atomic-commit/recovery outcomes; validation fixtures are linked to R1 requirements before implementation.
 
 ---
 
