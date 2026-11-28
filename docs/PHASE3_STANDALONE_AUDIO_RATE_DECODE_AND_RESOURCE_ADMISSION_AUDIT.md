@@ -238,7 +238,7 @@ Four additional full-length copies would add another 552.96 MB decimal, taking j
 | SA-GRN-09 | Same timestamped events rendered with different callback partitions | Deterministic grain admission/order independent of callback partition where contract requires it |
 | SA-GRN-10 | One layer bursts while three layers sustain baseline demand | Per-layer admission floor remains available; shared-capacity arbitration is deterministic |
 
-All fixture IDs above are planning identifiers, not formal acceptance-criteria IDs or test results. Phase 5/7 execution remains gated by the roadmap and explicit owner authorization.
+The table contains 26 planned fixtures in total (SA-AUD-01…16 and SA-GRN-01…10). All fixture IDs above are planning identifiers, not formal acceptance-criteria IDs or test results. Phase 5/7 execution remains gated by the roadmap and explicit owner authorization.
 
 ## 8. Decisions and gates after this audit
 
