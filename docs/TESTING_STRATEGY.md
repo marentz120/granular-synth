@@ -24,6 +24,20 @@
 - AU/VST3 scanning, instantiation, automation and state restoration.
 - Session save/reopen in representative hosts.
 
+## CR-001 validation backlog — proposed, not yet release gates
+
+These cases translate the market-research review into validation work. No case below is claimed as executed. Numeric thresholds remain proposals until the prerequisites are defined and the relevant test is authorized.
+
+| ID | Validation intent | Current disposition / prerequisites |
+|---|---|---|
+| AT-MR-01 | Verify Absolute, Pickup/Soft-Takeover and Relative MIDI mapping behavior across preset/layer changes. | Define supported relative encodings, step semantics, pickup crossing behavior and eligible parameter set (Q-T12); then test no unintended jumps. |
+| AT-MR-02 | Compare interpolation modes and investigate aliasing/artifacts. | Define source material, pitch sweep, render settings, alias metric and quality threshold. Do not claim alias-free output without evidence; Q-T14 remains open. |
+| AT-MR-03 | Verify grain visualization under representative maximum load. | Define reference machine (Q-P10), worst-case scene, frame-time measurement, audio continuity oracle and RT-safe snapshot contract. 30 FPS is a candidate target only. |
+| AT-MR-04 | Evaluate Fast First Sound usability. | Pilot hypothesis: 4/5 representative new users reach a useful audible/controllable result within 10 seconds after dropping a supported sample. Define participant profile, task, start/stop, “useful result” rubric and sample size before treating as a gate. |
+| AT-MR-05 | Audit R1 factory-content coverage. | Tag all shipping presets into the five GS-CNT-001 categories. Proposed content-quality check: at least 30% have both Reverb and Delay OFF; define denominator and audit method before approval. |
+| AT-MR-06 | Publish reproducible performance information for each release. | Report hardware/OS, sample rate, buffer, workload/patch configuration, measurement method and observed results/limits. Benchmark comparison only when workloads are comparable. |
+| AT-MR-07 | Conduct a blind listening review for harsh/sizzly artifacts. | Phase 7 research proposal. Predefine source material, loudness matching, listener profile, rating scale, randomization and analysis; not a binary release gate yet. |
+
 ## Release validation
 Define supported macOS versions, hardware, hosts and measurable thresholds before release. Record build configuration, commands, results, environment and known limitations for every milestone.
 
