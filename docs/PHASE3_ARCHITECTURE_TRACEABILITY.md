@@ -340,3 +340,23 @@ The R1 parameter-family reconciliation is maintained in [PHASE3_R1_PARAMETER_FAM
 | DEC-023 / GS-ARC-007 | Seven FX types and four serial slots per layer | Four slots × four layers is 16 slot instances; effect type inventory remains seven | Working inventory; many ranges/defaults open |
 
 The PREG-01…15 fixture designs are in PHASE5_TEST_DESIGN_BACKLOG.md §22. The inventory does not claim a final parameter count, 149 implemented destinations, registry approval or test execution.
+
+
+## 11. Standalone Phase 3 exit-gate crosswalk — DEC-043
+
+The controlling gate matrix is [PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md](PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md). It defines SG-00…SG-11 and distinguishes documented, decision-ready, approved, implemented and verified states.
+
+| Gate | Traceability focus | Current evidence family | Closure status |
+|---|---|---|---|
+| SG-00 | DEC-015…043, R1 tiers, DEC-043 boundary | Decisions log, R1 requirements, Standalone-first scope | Documented; owner implementation authorization separate |
+| SG-01/02 | App/document and audio-device lifecycle | DOC/PERSIST and device lifecycle audits | Documented; API/device verification open |
+| SG-03/04 | Render capacity, sample rates, decode and sample lifecycle | SA-AUD-01…11; IF-01/04/05/09 | Decision-ready; Q-T04/Q-T16/Q-T17 evidence open |
+| SG-05 | Grain scheduling, memory admission and deterministic overload | SA-AUD-12…16; SA-GRN-01…10; AR-01/02 | Decision-ready; Q-T07 numeric/resource proof open |
+| SG-06 | MIDI endpoint, ingress, MPE and clock/transport lifecycle | MIDI device/transport fixtures; IF-08/09 | Documented; device API, source switch and measured limits open |
+| SG-07 | DEC-025/042 state, save, recovery and migration | PERSIST fixtures; IF-06/07/11/12 | Decision-ready; Q-T15 encoding/durability proof open |
+| SG-08 | Unique/expanded parameter inventory and state identity | PAR-01…15; PREG-01…15 | In progress; Q-T12 manifest/metadata approval open |
+| SG-09 | Essential controller-only operation | DEC-016/021; GS-MID-008/GS-UI-007 | Documented; Phase 4 UX and controller acceptance open |
+| SG-10 | IF-01…12 and all 124 R1 requirement mappings | Architecture Traceability; Phase 5 backlog | In progress; 71/124 direct acceptance links or rationale remain at last verified baseline |
+| SG-11 | Harness, RT instrumentation, reference setup and evidence | Phase 5 test-design backlog | Documented; implementation and execution authorization open |
+
+This crosswalk reports architecture design state only. It does not declare any SG gate approved, implemented or verified.
