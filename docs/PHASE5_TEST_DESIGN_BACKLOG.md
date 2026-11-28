@@ -76,6 +76,9 @@ Detailed scenarios are specified in [PHASE3_STANDALONE_MIDI_DEVICE_AND_TRANSPORT
 | MIDI-DEV-05…06 | GS-MID-003/006, GS-NFR-001 | Incomplete parser state discarded; bounded event overload and panic recovery | NRPN/14-bit parser rules and measured queue capacity |
 | MIDI-DEV-07…08 | GS-MID-001/002, GS-VOI-* | Shared-channel fan-out and MPE note/expression identity | MPE endpoint compatibility matrix |
 | MIDI-DEV-09 | GS-MID-005, DEC-033 | Unmapped Program Change ignored | Performance-bank mapping test data |
+| MIDI-DEV-10…11 | GS-MID-001/003, GS-NFR-001 | Concurrent endpoint producers use isolated SPSC queues; same-endpoint concurrency cannot use SPSC without a serialization guarantee | Selected API callback-concurrency evidence; reviewed bounded MPSC/serialization design if required |
+| MIDI-DEV-12 | GS-MID-001/006, GS-NFR-001/005 | Per-source queue saturation is observable and isolated; no callback blocking; reserved Panic path remains available | Measured per-source burst/capacity and recovery acceptance |
+| MIDI-DEV-13 | GS-MID-001/003, GS-NFR-001 | Queued events from a disconnected generation are rejected after reconnect | Endpoint generation transition and queue-drain evidence |
 | MIDI-CLK-01…08 | GS-MID-007, DEC-039 | Start/Continue/Stop, exact two-beat timeout, SPP ignored, no free-run or implicit restart | Clock estimator, jitter/lock thresholds and MIDI hardware traces |
 | MIDI-CLK-09…12 | GS-SEQ-005, GS-SEQ-001 | One active authority; no dual clock; generation-safe source handoff | Internal/MIDI Clock/Link integration and switch-while-running UX decision |
 | MIDI-UX-01…02 | GS-MID-008, DEC-016/021 | Essential performance operations controller-only; disconnect does not erase mappings/state | Phase 4 workflow and generic-controller acceptance matrix |
