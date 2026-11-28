@@ -457,3 +457,10 @@ These stale statements are now reconciled to DEC-030, DEC-042, `FREEZE_BEHAVIOR_
 **Remaining owner gate:** AC-AUD-028 still asks whether mixed-preparation global Freeze failure publishes the ready subset at one boundary or aborts all four layers. DEC-042 establishes the logical global action and safe/visible failure, but does not settle this transaction policy. No architecture document should silently choose either behavior before owner approval.
 
 No code, DSP, benchmark, hardware test or Phase 5 test execution was performed.
+
+
+## R1 acceptance-link closure — 2026-11-28
+
+The R1 Acceptance Criteria now contain 71 additional criteria for the previously unlinked requirement families. A fresh mechanical reconciliation against the canonical 124-row R1 architecture inventory confirms **124/124 requirements have an explicit acceptance/release-gate link**: 121 direct AC-table rows and three release-gate-only NFRs (GS-NFR-002/006/007). Zero requirements remain unlinked.
+
+This closes documentation-level acceptance traceability only. The new criteria are not executed tests or pass evidence; implementation fixtures, numeric tolerances, reference setup and verification remain later-phase work. See R1_ACCEPTANCE_CRITERIA.md §9 and PHASE3_ARCHITECTURE_TRACEABILITY.md §8.
