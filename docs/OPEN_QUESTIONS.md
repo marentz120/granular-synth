@@ -301,7 +301,7 @@ The new **PHASE3_CROSS_HOST_AU_SAVE_RESTORE_FAILURE_EVIDENCE_PROTOCOL.md** conve
 - Save, Save As, autosave/recovery, project duplication, reopen and user-preset workflows are independent evidence cases.
 - No maximum payload, callback deadline, error constant, checksum algorithm, host certification or host behavior is inferred.
 
-Q-T15 and Q-P09 remain open. AR-06 remains an owner decision. DEC-025/DEC-042, the 124 R1 requirements and 53/124 acceptance/release-gate links are unchanged. No host prototype or benchmark is authorized by this protocol.
+Q-T15 and Q-P09 remain open. AR-06 remains an owner decision. DEC-025/DEC-042, the 124 R1 requirements now have 124/124 acceptance/release-gate links (121 direct AC rows + 3 release-gate-only NFRs); execution evidence remains open. No host prototype or benchmark is authorized by this protocol.
 
 
 ## L. Cross-host VST3 state failure propagation evidence — 2026-11-28
