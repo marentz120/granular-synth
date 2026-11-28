@@ -1,0 +1,212 @@
+# Phase 3 Standalone Architecture Readiness Gate
+
+**Version:** 0.1 — DEC-043 execution-gate consolidation (2026-11-28)  
+**Status:** Proposed objective gate model; not an approval to implement or test.  
+**Active scope:** macOS Standalone R1 only. AU/VST3 implementation and host-specific research remain deferred until the owner-approved Standalone readiness gate.  
+**Authority:** DEC-043; approved R1 requirements and product decisions; IF-01…IF-12; the active Standalone architecture audits.
+
+## 1. Purpose
+
+This document consolidates the Standalone architecture deliverables into a single evidence-based readiness model. It prevents a design proposal, a written test fixture, a code implementation and a passing verification result from being counted as equivalent progress.
+
+A gate may be in one of five states:
+
+| State | Meaning | What it does not mean |
+|---|---|---|
+| Documented | A coherent architecture contract and source links exist | Decision approval, implementation or verification |
+| Decision-ready | Options, consequences, unresolved values and approval owner are explicit | Decision has been approved |
+| Approved | Required owner/technical authority has recorded the decision | Implementation exists |
+| Implemented | Code/build artifact exists and is traceable to the approved contract | Behavior is correct or tested |
+| Verified | Defined acceptance evidence passed on the declared target/configuration | Release approval unless all release gates pass |
+
+A gate is **closed** only when its required state is explicitly achieved. “Documented” is not “approved”; “planned fixture” is not “executed test”; “build succeeds” is not “audio behavior verified”.
+
+## 2. Gate summary
+
+| Gate | Scope | Current evidence | Open blocker / next proof | Current state |
+|---|---|---|---|---|
+| SG-00 | Scope and product baseline | DEC-015…043; 124 R1 requirement rows; DEC-043 Standalone-first execution boundary | Maintain no-scope-drift review; owner readiness authorization remains separate | Documented |
+| SG-01 | Application/document lifecycle | Standalone device/app lifecycle audit; open/close/shutdown/recovery sequences | Approve remaining app/document UX policy; implement and verify lifecycle transitions | Documented |
+| SG-02 | Audio device lifecycle | Prepare/publish/retire generation model; device loss/reconnect and sleep/wake audit | Select CoreAudio/device API details; verify actual device changes, permissions and recovery | Documented |
+| SG-03 | Render and audio-rate contract | Prepared maximum capacity B; actual frame count N; source-rate playback; latency distinction | Q-T04/Q-T17; approve supported device matrix and prove no over-capacity access | Decision-ready |
+| SG-04 | Decode and sample lifecycle | AudioToolbox primary candidate; WAV/AIFF/FLAC fixture plan; immutable sample lifecycle | Q-T16; prove real format/bit-depth compatibility on approved macOS targets; fallback decision | Decision-ready |
+| SG-05 | Grain and memory admission | Fixed preallocated pool direction; deterministic overload design; memory ledger; 26 planned fixtures | Q-T07; resolve max valid voice/grain demand, pool size, fairness/reclamation and measured memory/CPU evidence | Decision-ready |
+| SG-06 | MIDI devices and transport | Endpoint identity/generation, bounded ingress, single clock authority, DEC-039 timeout semantics; 23 planned fixtures | Choose CoreMIDI/device API and source-switch policy; set measured burst/clock limits; hardware evidence | Documented |
+| SG-07 | Project persistence and recovery | DEC-025/042 payload boundary; coherent snapshots, generations, atomic/recoverable commit proposal; failure matrix | Q-T15; choose exact container encoding/chunk codec and validate crash/power-loss behavior and migration | Decision-ready |
+| SG-08 | Parameter registry and state semantics | Immutable descriptor/runtime separation; family inventory; PAR-01…15 and PREG-01…15 planned | Q-T12; complete one descriptor row per unique R1 parameter, eligibility map, metadata and owner approval | In progress |
+| SG-09 | Controller-only performance boundary | DEC-016/021; live-performance spec; MIDI Learn/controller workflow requirements | Complete Phase 4 UI interaction design; map every essential operation to a controller action and verify usability | Documented |
+| SG-10 | Cross-domain integration and traceability | IF-01…IF-12; API/signal-flow specification; 124-row architecture mapping | Convert 71 remaining R1 rows to direct acceptance/release-gate links or justified cross-cutting rationale; reconcile conflicting/open interfaces | In progress |
+| SG-11 | Testability and reproducible evidence | Phase 5 design backlog with lifecycle, audio, MIDI, persistence and parameter fixture families | Approve reference hardware/software matrix and test harness; execute only after explicit authorization | Documented |
+
+## 3. Detailed closure criteria
+
+### SG-00 — Scope and product baseline
+
+Close when:
+- [ ] DEC-043 remains the active execution boundary and is not misread as removing AU/VST3 from the product's approved format scope.
+- [ ] All active work maps to an R1 requirement, an approved decision or a documented technical gate.
+- [ ] No deferred L2/L3/OPT feature is introduced into the R1 architecture without a decision change.
+- [ ] The owner explicitly authorizes the next implementation phase.
+
+Evidence: `PHASE3_STANDALONE_FIRST_EXECUTION_SCOPE.md`, `DECISIONS_LOG.md`, `GRANULAR_SYNTH_REQUIREMENTS.md`.
+
+### SG-01 — Application and document lifecycle
+
+Close when:
+- [ ] Launch, new/open, restore, close, quit and crash-recovery transitions have one owner for each state.
+- [ ] Concurrent open/save/close requests cannot publish stale document or audio generations.
+- [ ] Shutdown has a defined policy for active audio, MIDI, recording, Freeze and pending writes.
+- [ ] Recovery never silently discards unsaved recording/Freeze payloads.
+- [ ] Lifecycle fixtures pass on every approved Standalone target.
+
+Evidence: `PHASE3_STANDALONE_DEVICE_AND_APP_LIFECYCLE_AUDIT.md`; fixture design §7 therein.
+
+### SG-02 — Device lifecycle
+
+Close when:
+- [ ] Device identity, selected input/output, permission state and configuration generation are explicit.
+- [ ] Device prepare/publish/retire is generation-safe; old callback resources remain valid until retirement is safe.
+- [ ] Device loss produces the documented safe behavior and never silently substitutes another input.
+- [ ] Sample-rate, buffer, channel-layout, sleep/wake and reconnect transitions are verified.
+- [ ] Device permission denial and unavailable-device UX are tested.
+
+Evidence: device lifecycle audit; audio I/O specification; SG-03.
+
+### SG-03 — Render and audio-rate contract
+
+Close when:
+- [ ] The selected audio API supplies actual sample rate, frame count, channel layout and negotiated device configuration.
+- [ ] Prepared capacity B is immutable for a generation and each callback validates 0 ≤ N ≤ B.
+- [ ] A new configuration is prepared off the render thread; render never allocates or resizes.
+- [ ] Source-rate playback and playback increment math are verified for forward/reverse, pitch and scan boundaries.
+- [ ] Algorithmic latency and physical device/driver latency are measured and reported separately.
+- [ ] The supported sample-rate/buffer matrix is approved and tested on the reference target.
+
+Evidence: Standalone audio rate/decode/resource audit §§2/4; Audio I/O specification; SA-AUD-01…08.
+
+### SG-04 — Decode and sample lifecycle
+
+Close when:
+- [ ] WAV/AIFF/FLAC required variants have an explicit tested compatibility matrix.
+- [ ] Decode, metadata inspection, resampling/export and sample preparation never run on the render thread.
+- [ ] Prepared samples are immutable and sample replacement is atomic from the renderer's perspective.
+- [ ] Corrupt, truncated, unsupported and oversized assets fail without invalid reads or audio-thread blocking.
+- [ ] A fallback decoder is selected only if approved fixtures demonstrate the primary decoder is insufficient.
+
+Evidence: Standalone audio rate/decode/resource audit §3; sample/state lifecycle specification; SA-AUD-09…11.
+
+### SG-05 — Grain and memory admission
+
+Close when:
+- [ ] Maximum valid simultaneous voice and grain demand is derived from approved R1 parameter combinations.
+- [ ] Global grain pool capacity and per-layer fairness/reclamation policy are numerically defined from authorized measurements.
+- [ ] Overload decisions and tie-breaking are deterministic across callback partitioning and replay.
+- [ ] Every memory owner has a byte ledger, admission point, retirement rule and failure behavior.
+- [ ] Four-layer worst-case coexistence, replacement, Freeze, recording and save staging fit the approved memory envelope or reject safely before publication.
+- [ ] CPU, memory, glitch, latency and overload criteria pass on the approved reference machine.
+
+Evidence: Standalone audio rate/decode/resource audit §§5–7; memory admission audit; SA-GRN-01…10 and SA-AUD-12…16.
+
+### SG-06 — MIDI devices and transport
+
+Close when:
+- [ ] Endpoint identity, role selection, disconnect/reconnect and stale-event rejection are verified.
+- [ ] MIDI ingress is bounded; parser state and overload recovery are deterministic.
+- [ ] Note-on/off, sustain, MPE identity, 14-bit CC, NRPN and channel-mode cleanup are covered.
+- [ ] Internal BPM, MIDI Clock and Link have one selected authority and explicit transition behavior.
+- [ ] DEC-039 Start/Continue/Stop/clock-loss/SPP behavior is preserved.
+- [ ] Clock estimator, burst limits and source-switch policy are explicitly decided and tested.
+
+Evidence: Standalone MIDI/device/transport audit §§3–12; MIDI specification; MIDI lifecycle fixture set.
+
+### SG-07 — Project persistence and recovery
+
+Close when:
+- [ ] Every persisted field has an owner and a Patch/Multi/Pattern/Project/preferences/runtime scope.
+- [ ] DEC-025 unsaved recordings and DEC-042 Freeze snapshots are included in one coherent project transaction.
+- [ ] Snapshot capture uses committed-frame watermarks and retained source generations; no torn recording/Freeze payload is possible.
+- [ ] Save commit is atomic or demonstrably recoverable under interruption; durability claims match actual filesystem evidence.
+- [ ] Schema migration, unknown fields, corrupt chunks, external relink/collect and hash mismatch are covered.
+- [ ] Autosave/recovery behavior and user-visible dirty generations are verified.
+
+Evidence: Standalone project persistence and recovery audit; device/app lifecycle audit; PERSIST fixtures; DEC-025/042.
+
+### SG-08 — Parameter registry
+
+Close when:
+- [ ] The final canonical string-ID grammar is approved and stable.
+- [ ] One descriptor exists per unique R1 semantic parameter; repeated instances expand deterministically.
+- [ ] Unique parameter count, expanded instance count, modulation destination count and MIDI-mappable count reconcile independently.
+- [ ] Type, scope, unit, range/enum, default or explicit exception, normalized mapping, response curve, smoothing/update class and persistence scope are complete.
+- [ ] Derived values, protocol events, UI view state, structural commands and deferred features are excluded from the ordinary parameter count.
+- [ ] Every descriptor maps to source requirement IDs and acceptance fixtures.
+- [ ] State round-trip, migration, unknown IDs, event ordering and render-thread safety are verified.
+
+Evidence: Standalone parameter registry audit; R1 parameter-family inventory; PAR-01…15 and PREG-01…15.
+
+### SG-09 — Controller-only performance
+
+Close when:
+- [ ] Every essential live-performance operation in DEC-016/021 has an explicit MIDI controller action.
+- [ ] Mapping scope, conflict behavior, soft takeover and invalid-target recovery are defined.
+- [ ] No essential operation requires keyboard or mouse during performance after setup.
+- [ ] Phase 4 UI design supports discovery, feedback and recovery without adding R1 MIDI feedback or named-controller templates.
+- [ ] Controller-only acceptance scenarios pass with supported class-compliant devices.
+
+Evidence: Live Performance Specification; MIDI Specification; GS-MID-008/GS-UI-007; Phase 4 design.
+
+### SG-10 — Integration and requirement traceability
+
+Close when:
+- [ ] IF-01…IF-12 have producer/consumer, data ownership, timing, failure behavior and lifecycle contracts.
+- [ ] All 124 R1 requirements have primary architecture owners, interface mapping and observable validation family.
+- [ ] Every R1 requirement has a direct acceptance/release-gate link or a documented cross-cutting rationale; unresolved 71/124 baseline is reconciled.
+- [ ] API/service symbols map to requirements without treating candidate signatures as approved public ABI.
+- [ ] Conflicting assumptions across audio, MIDI, state, parameter and signal-flow documents are resolved.
+
+Evidence: Interface Contracts; API and Signal-Flow Specification; Architecture Traceability; Phase 5 backlog.
+
+### SG-11 — Testability and evidence
+
+Close when:
+- [ ] Reference machine, OS, SDK, compiler and audio device matrix are approved.
+- [ ] Test harness and deterministic offline render path are implemented.
+- [ ] Planned fixtures have explicit preconditions, stimulus, observable oracle, tolerances and evidence record.
+- [ ] RT-safety instrumentation covers allocation, lock, blocking I/O, logging and destruction on render.
+- [ ] Tests and benchmarks are run only under explicit authorization and produce reproducible artifacts.
+
+Evidence: Phase 5 backlog; framework/macOS target brief; RT-safety specification.
+
+## 4. Current readiness snapshot
+
+The active architecture work has broad **documented** coverage across application/device lifecycle, audio rate/decode, MIDI/transport, persistence/recovery, parameter identity and cross-domain interfaces. The most significant remaining gaps are not missing prose alone; they are unresolved technical decisions and the absence of implementation/evidence.
+
+| Readiness dimension | Current position |
+|---|---|
+| Product and R1 requirements baseline | Approved product scope; 124 R1 rows |
+| Standalone execution boundary | Recorded by DEC-043 |
+| Architecture contracts | Broadly documented; several remain proposals |
+| Technical decision closure | Q-T01/Q-T03/Q-T04/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 remain open/proposed to varying degrees |
+| Parameter inventory | Family-level reconciliation exists; final descriptor manifest incomplete |
+| Acceptance traceability | 124 architecture mappings; 53/124 direct acceptance/release-gate links at last verified baseline; remaining 71 require direct link or justified cross-cutting rationale |
+| Implementation | No production source/build system claimed in this workstream |
+| Verification | Fixture designs exist; no new code tests, benchmarks or hardware tests executed |
+| Owner approval | Required for framework, target, registry grammar and transition to implementation |
+
+## 5. Stop/go policy
+
+- **GO for documentation:** continue architecture reconciliation, requirement links, decision briefs, test design and consistency audits within DEC-043.
+- **STOP for production implementation:** until the owner explicitly authorizes the Standalone implementation gate and the required technical decisions are approved.
+- **STOP for benchmark/hardware/Phase 5 execution:** until separately authorized with a declared reference setup and measurement plan.
+- **STOP for AU/VST3 implementation or host prototypes:** until the owner-approved Standalone readiness gate is passed and the execution scope is explicitly reopened.
+- **Never merge automatically:** PR review and merge remain owner-controlled.
+
+## 6. Next highest-value work
+
+1. Finish the one-row-per-unique-parameter R1 descriptor manifest and reconcile all four parameter counts.
+2. Reconcile the 71/124 acceptance-traceability gaps against the Phase 5 backlog.
+3. Turn the remaining Q-T07 grain/voice demand into a deterministic numeric measurement plan without inventing a budget.
+4. Convert Q-T01/Q-T03/Q-T16/Q-T17 into explicit owner/engineering approval packets.
+5. Perform a cross-document consistency audit against this gate model and update only when evidence changes.
+
+**Recommended disposition:** use this gate matrix as the controlling Phase 3 Standalone exit checklist. It consolidates existing architecture work; it does not declare any technical gate closed, authorize implementation or claim test completion.
