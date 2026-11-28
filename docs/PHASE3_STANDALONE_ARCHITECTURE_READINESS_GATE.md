@@ -1,11 +1,13 @@
 # Phase 3 Standalone Architecture Readiness Gate
 
-**Version:** 0.2 — acceptance-link closure and gate-state reconciliation (2026-11-28)  
+**Version:** 0.3 — closure dossier and complete acceptance-link reconciliation (2026-11-28)  
 **Status:** Proposed objective gate model; not an approval to implement or test.  
 **Active scope:** macOS Standalone R1 only. AU/VST3 implementation and host-specific research remain deferred until the owner-approved Standalone readiness gate.  
 **Authority:** DEC-043; approved R1 requirements and product decisions; IF-01…IF-12; the active Standalone architecture audits.
 
 ## 1. Purpose
+
+The final decision/owner/evidence closeout packet is maintained in [PHASE3_STANDALONE_CLOSURE_DOSSIER.md](PHASE3_STANDALONE_CLOSURE_DOSSIER.md). This matrix remains the controlling objective gate checklist; the dossier assigns each remaining Q-T/Q-P/legal blocker a specific closure action.
 
 This document consolidates the Standalone architecture deliverables into a single evidence-based readiness model. It prevents a design proposal, a written test fixture, a code implementation and a passing verification result from being counted as equivalent progress.
 
