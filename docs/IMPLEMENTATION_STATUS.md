@@ -50,8 +50,8 @@ Added `ProcessBlockView` containing the main output, four layer outputs, physica
 | Environment | Configuration | Result |
 |---|---|---|
 | GNU 14.2.0, CMake 3.31.6, Linux container | Debug configure/build + CTest | PASS — 4/4 |
-| GNU 14.2.0, CMake 3.31.6, Linux container | Release configure/build + CTest | PASS — 3/3 |
-| Clang 17.0.0, CMake 3.31.6, Linux container | Debug configure/build + CTest | PASS — 3/3 |
+| GNU 14.2.0, CMake 3.31.6, Linux container | Release configure/build + CTest | PASS — 4/4 |
+| Clang 17.0.0, CMake 3.31.6, Linux container | Debug configure/build + CTest | PASS — 4/4 |
 
 The source files were read back from GitHub and reproduced in the local test workspace before executing these commands. This is local compiler evidence, not a macOS runner result.
 
@@ -80,7 +80,7 @@ The macOS 14 Debug/Release GitHub Actions workflow is committed. The automatical
 
 ## Next implementation increment
 
-Next: extend the framework-independent domain layer with immutable process/buffer views only after API/ownership review. Event ordering (AR-01), voice/grain overload (AR-02), parameter registry (Q-T12), framework (Q-T01) and target OS/architectures (Q-T03) remain gated.
+Next: add render-capacity and lifecycle-generation validation, then design bounded real-time infrastructure with explicit producer topology and saturation tests. Event ordering (AR-01), voice/grain overload (AR-02), parameter registry (Q-T12), framework (Q-T01) and target OS/architectures (Q-T03) remain gated.
 
 ## Progress accounting
 
