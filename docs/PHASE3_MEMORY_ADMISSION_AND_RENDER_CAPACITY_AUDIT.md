@@ -1,6 +1,6 @@
 # Phase 3 Memory Admission and Render Capacity Audit
 
-**Version:** 0.3 — VST3 dirty-notification metadata accounting  
+**Version:** 0.4 — Standalone MIDI ingress queue memory admission  
 **Status:** Proposed engineering contract; no numeric process-memory budget, host topology, framework, or implementation is approved.  
 **Baseline:** DEC-017/020/025/026/028/040; GS-ARC-006/007; AU/VST3 adapter contract; Q-T03/Q-T05/Q-T07/Q-T17.  
 **Scope:** Documentation-only audit. No code, host prototype, benchmark, or runtime measurement was performed.
@@ -277,3 +277,77 @@ The dedicated [PHASE3_STANDALONE_AUDIO_RATE_DECODE_AND_RESOURCE_ADMISSION_AUDIT.
 - exact six-minute stereo float32 payload arithmetic and the 26-fixture Standalone validation plan.
 
 The raw sample payload is 138.24 MB decimal per six-minute stereo 48 kHz float32 layer and 552.96 MB decimal for four independent layers. This is not a memory ceiling. The numeric global grain cap, per-layer reservation floors, voice maximum, process-memory budget, device compatibility matrix and overload policy remain open pending authorized reference-machine/device evidence. No test or benchmark has been run.
+
+## 14. Standalone MIDI ingress queue storage and lifecycle admission — 2026-11-29
+
+This section extends the existing physical-memory ledger to the active DEC-043 Standalone MIDI ingress. It is a symbolic admission contract only: no endpoint-count limit, queue capacity, event-record ABI, platform API, numeric memory budget or implementation is approved.
+
+### 14.1 Count producer streams, not device labels
+
+The queue unit is the **producer stream** defined in `THREADING_AND_OWNERSHIP_SPECIFICATION.md` §3.1.1: one callback execution context proven to be serialized with respect to itself. An endpoint is not automatically one producer. Independent callback streams require independent SPSC storage; same-endpoint concurrent callbacks require a separately reviewed bounded MPSC or a proven non-blocking serialization boundary.
+
+Let:
+
+- `P` = number of simultaneously admitted producer streams in one active configuration;
+- `K_p` = fixed number of event slots reserved for producer stream `p`;
+- `S_p` = aligned byte stride of the largest normalized event slot for that stream, including the complete inline event envelope;
+- `Q_p` = queue-control metadata owned for that stream (indices/sequences, generation state and fixed overflow counters);
+- `R` = any separately allocated reserved Panic/All Sound Off storage;
+- `C` = any separately allocated bounded coalescing-mailbox storage for continuous controls;
+- `A` = endpoint-scoped parser state actually allocated (for incomplete CC/NRPN and other parser state).
+
+The queue-set payload and owned metadata are:
+
+`M_queue_set = Σ(p=1…P) [K_p × S_p + Q_p]`
+
+The additional ingress state is:
+
+`M_ingress = M_queue_set + R + C + A`
+
+These are symbolic byte-accounting equations. If the reserved Panic slot is carved out of `K_p`, it is already counted in `M_queue_set` and must not be added again as `R`. If coalescing storage or a parser is embedded in an already counted fixed record/control block, count it once only. MPE source-note identity tables are accounted in the existing voice/runtime category, not duplicated here.
+
+### 14.2 Event-slot size and bounded payload
+
+`S_p` must be derived from the eventual concrete normalized record layout, including event kind/payload, endpoint identity, connection generation, channel/note or MPE identity where applicable, timestamp, source-local sequence, block-relative offset, origin and alignment/padding. This document does not invent a C++ struct size.
+
+- Platform packet pointers and callback-owned variable-length memory are never retained.
+- A variable-length payload cannot make a queue slot unbounded. If a future accepted event class requires variable payload, it needs a separately bounded preallocated payload pool with its own capacity/stride ledger and ownership/retirement rules.
+- A bounded MPSC implementation may require algorithm-specific sequence/control metadata beyond the SPSC expression; that metadata must be measured from the selected primitive and included explicitly. No MPSC algorithm is selected here.
+- Queue capacities are fixed for a prepared configuration. Dynamic growth, resize or allocation from a MIDI/device or render callback is prohibited.
+
+### 14.3 Admission and generation transition
+
+The non-RT resource coordinator must reserve the complete queue set and its parser/control storage before enabling the corresponding producer callbacks. Endpoint activation is not permitted to publish a partially allocated queue topology.
+
+1. Resolve the candidate producer-stream topology from the selected API's documented callback-concurrency guarantees.
+2. Compute all byte counts using checked wide arithmetic; validate `uint64_t` totals against `size_t` and the global ledger before allocation.
+3. Reserve and prepare the complete candidate queue set off callback, with its connection/ingress generation and overflow counters initialized.
+4. Only after successful preparation may the device service enable the new producer stream(s).
+5. If admission fails, keep the candidate endpoint/stream unavailable and report the failure; do not silently substitute another endpoint or corrupt an already active queue set.
+6. On disconnect/reconnect or topology replacement, invalidate the old generation. Old queued records are rejected by generation before routing.
+7. Retain old queue storage until producer callbacks are quiescent and the audio consumer has finished reading/draining or rejecting the old-generation records. Destroy it off RT only after those conditions hold.
+
+During a transition, count every physically distinct live queue set:
+
+`M_MIDI_transition_peak = M_active_queue_set + M_candidate_queue_set + M_retiring_queue_set + M_other_concurrent_reservations`
+
+Omit a term only when the corresponding allocation is demonstrably reused rather than simultaneously retained. Do not count the same queue storage twice merely because ownership changes. Do count distinct old/new allocations that coexist while callbacks or the consumer can still reference them.
+
+### 14.4 Global-ledger integration
+
+Add MIDI ingress as a distinct sub-ledger under the existing global physical-memory admission model. It covers fixed producer queues, queue metadata, reserved recovery storage, bounded continuous-control mailboxes and parser state. It does not represent audio payload, borrowed platform packet memory or host/device buffers.
+
+Admission for a new endpoint or producer stream must be atomic with respect to the global ledger: either the entire required queue set is reserved, or none of its allocations become active. The ledger must include overlap with sample loading/replacement, recording retention, Freeze, state save/restore, render scratch and pending retirement whenever those allocations are simultaneously live. Independent per-feature budgets cannot each spend the same remaining physical-memory headroom.
+
+No numeric `P_max`, `K_p`, `S_p`, MPSC overhead, queue burst threshold, process-memory budget or endpoint merge policy is selected. Until endpoint policy and API producer guarantees provide a finite maximum active stream count, the total queue-set bound cannot be numerically closed. This is an explicit SG-06/SG-05 evidence gate, not a reason to guess a cap.
+
+### 14.5 Planned validation fixtures — not executed
+
+| Fixture | Scenario | Required assertion |
+|---|---|---|
+| MIDI-MEM-01 | Reconcile a prepared multi-producer queue set against the memory ledger | Sum of every fixed slot, queue-control block, parser state, optional mailbox and separate recovery slot matches the reservation; embedded/reused storage is not double-counted |
+| MIDI-MEM-02 | Admit a new endpoint/producer stream when the global ledger has insufficient headroom | Candidate queue set is rejected before callback activation; existing active streams and their generations remain valid; failure is visible |
+| MIDI-MEM-03 | Disconnect/reconnect while old and new generation queue sets overlap | Peak reservation includes distinct active/candidate/retiring storage; old storage is not released until callbacks are quiescent and consumer access has ended |
+| MIDI-MEM-04 | Overflow and narrowing boundaries in queue-set admission arithmetic | Checked multiplication/addition and `uint64_t`→`size_t` validation reject overflow/unrepresentable totals before allocation; no callback-time growth occurs |
+
+These fixtures extend the 27 existing Standalone MIDI/device/transport fixtures to 31 planned fixtures. They are design obligations only; no tests, hardware runs or measurements were executed.
