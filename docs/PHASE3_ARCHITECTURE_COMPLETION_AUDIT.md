@@ -442,3 +442,18 @@ No host prototype, code, DSP, Plugin Shell, benchmark, product-scope change or m
 The controlling Standalone exit model is now maintained in [PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md](PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md), with SG-00…SG-11 closure criteria. It consolidates the app/device, audio/decode/resource, MIDI/transport, persistence/recovery, parameter-registry, controller-only, integration/traceability and testability evidence.
 
 The gate model distinguishes **Documented → Decision-ready → Approved → Implemented → Verified**. The current audits provide broad documented/decision-ready coverage but do not establish implementation or verification. Q-T01/Q-T03/Q-T04/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 and the 71/124 acceptance-traceability baseline remain material open gates. No implementation, benchmark, hardware test, Phase 5 execution, plugin work or merge is authorized by this consolidation.
+
+
+## DEC-030 / DEC-042 product-decision consistency pass — 2026-11-28
+
+A focused cross-document audit found that the authoritative decisions and acceptance criteria had been updated, but three Phase 2 source documents still contained earlier open/deferred wording:
+
+- `SAMPLER_SPECIFICATION.md` §3 still described Loop Release ON/OFF as unresolved even though DEC-030 and AC-SMP-007 define the product behavior. §6 also still deferred Freeze semantics despite DEC-042.
+- `AUDIO_IO_SPECIFICATION.md` §1 and §10 still deferred Freeze semantics, while §§8/11 already referenced approved DEC-042 behavior.
+- `GRANULAR_SYNTH_REQUIREMENTS.md` change summary, GS-SMG-021 notes, dependency table and domain-spec index still described Freeze semantics as a future Phase 3 decision and Q-M05 as open.
+
+These stale statements are now reconciled to DEC-030, DEC-042, `FREEZE_BEHAVIOR_SPECIFICATION.md` and the existing AC-SMP-007 / AC-AUD-005, AC-AUD-015…027 criteria. No requirement IDs, release tiers or product behavior were changed.
+
+**Remaining owner gate:** AC-AUD-028 still asks whether mixed-preparation global Freeze failure publishes the ready subset at one boundary or aborts all four layers. DEC-042 establishes the logical global action and safe/visible failure, but does not settle this transaction policy. No architecture document should silently choose either behavior before owner approval.
+
+No code, DSP, benchmark, hardware test or Phase 5 test execution was performed.
