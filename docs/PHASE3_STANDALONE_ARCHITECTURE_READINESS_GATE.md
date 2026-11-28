@@ -1,6 +1,6 @@
 # Phase 3 Standalone Architecture Readiness Gate
 
-**Version:** 0.5 — Q-T12 Position/Pan scope reconciliation (2026-11-28)  
+**Version:** 0.6 — SG-06 MIDI producer-topology refinement (2026-11-29)  
 **Status:** Proposed objective gate model; not an approval to implement or test.  
 **Active scope:** macOS Standalone R1 only. AU/VST3 implementation and host-specific research remain deferred until the owner-approved Standalone readiness gate.  
 **Authority:** DEC-043; approved R1 requirements and product decisions; IF-01…IF-12; the active Standalone architecture audits.
@@ -115,12 +115,14 @@ Evidence: Standalone audio rate/decode/resource audit §§5–7; memory admissio
 Close when:
 - [ ] Endpoint identity, role selection, disconnect/reconnect and stale-event rejection are verified.
 - [ ] MIDI ingress is bounded; parser state and overload recovery are deterministic.
+- [ ] Every SPSC ingress has a proven single producer; independent callback streams are isolated, and same-endpoint concurrent callbacks use a reviewed bounded multi-producer/serialization design.
+- [ ] Per-source queue saturation, stale-generation rejection and bounded merge are covered without callback blocking or arrival-race ordering.
 - [ ] Note-on/off, sustain, MPE identity, 14-bit CC, NRPN and channel-mode cleanup are covered.
 - [ ] Internal BPM, MIDI Clock and Link have one selected authority and explicit transition behavior.
 - [ ] DEC-039 Start/Continue/Stop/clock-loss/SPP behavior is preserved.
 - [ ] Clock estimator, burst limits and source-switch policy are explicitly decided and tested.
 
-Evidence: Standalone MIDI/device/transport audit §§3–12; MIDI specification; MIDI lifecycle fixture set.
+Evidence: Standalone MIDI/device/transport audit §§3–12 (including MIDI-DEV-10…13); Threading/Ownership §§3.1.1, 6.1 and 8; IF-09; Phase 5 MIDI fixture family.
 
 ### SG-07 — Project persistence and recovery
 
