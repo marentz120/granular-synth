@@ -1,8 +1,8 @@
 # Phase 3 Architecture Decision Register
 
-**Version:** 0.5 — cross-host AU save/restore evidence protocol added  
+**Version:** 0.6 — VST3 dirty-state notification evidence gate added  
 **Status:** Recommendations for owner review. None of the proposed technical decisions below is approved by this document.  
-**Authority:** `OPEN_QUESTIONS.md` v0.8, `DSP_ARCHITECTURE.md` v0.6 candidate, and the Phase 3 supporting specifications.
+**Authority:** `OPEN_QUESTIONS.md` v1.2, `DSP_ARCHITECTURE.md` v0.6 candidate, and the Phase 3 supporting specifications.
 
 ## 1. Recommended decisions
 
@@ -156,18 +156,19 @@ The controlled procedure is specified in **PHASE3_VST3_STATE_FAILURE_PROPAGATION
 This is an evidence gate only. It does not choose a tresult mapping, promise host rollback, approve a host prototype or weaken DEC-025/DEC-042.
 
 
-## 11. Cross-host VST3 state failure evidence gate
 
-The controlled procedure is specified in **PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md**.
+## 12. VST3 non-parameter dirty-state notification evidence gate
+
+The controlled procedure is specified in **PHASE3_VST3_DIRTY_STATE_NOTIFICATION_AND_SAVE_TRIGGER_AUDIT.md**.
 
 | Gate | Required evidence | Status |
 |---|---|---|
-| Component save | getState result, exact stream bytes and required chunk inventory | OPEN — Q-T15 |
-| Controller save | getState result and host outcome separated from component result | OPEN — Q-P09 |
-| Stream progress | Partial read/write, zero progress, EOF, seek/tell failure and checked offsets | OPEN — Q-T15 |
-| Component restore | Corrupt/truncated state rejected; old runtime preserved | OPEN — DEC-025 |
-| Controller mirror | setComponentState/setState use the same component generation without duplicate parameter writes | OPEN — Q-T15/Q-P09 |
-| Host behavior | Live, Bitwig and REAPER host-visible failure, project dirty state, rollback and reopen outcome | OPEN — Q-P09 |
-| Callback context | Realtime and offline callback thread/process overlap observed | OPEN — Q-T15/Q-P09 |
+| Optional interface | IComponentHandler2 presence/absence on each pinned VST3 host/build | OPEN — Q-P09 |
+| API context | setDirty called only UI-thread & Connected; raw tresult retained | OPEN — Q-P09 |
+| Non-parameter mutation | Recording/Freeze/structural state mutation advances persisted-state generation | OPEN — DEC-025/042 |
+| Coalescing | Sustained recording does not invoke host callbacks per audio block | OPEN — GS-NFR-001 |
+| Save race | Generation newer than getState snapshot remains pending and is reasserted after callback | OPEN — Q-T15/Q-P09 |
+| Host outcome | Project dirty indicator, save invocation, on-disk state and reopen payload are observed separately | OPEN — Q-P09 |
+| Unsupported/failure path | Missing optional interface or non-success result never clears local dirty generation | OPEN — Q-P09 |
 
-This is an evidence gate only. It does not choose a tresult mapping, promise host rollback, approve a host prototype or weaken DEC-025/DEC-042.
+This is an evidence gate only. It does not select a VST3 minimum host version, callback dispatcher, retry/clear policy, queue capacity, host certification or product behavior.
