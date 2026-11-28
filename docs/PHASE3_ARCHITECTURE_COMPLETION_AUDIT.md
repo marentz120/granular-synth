@@ -165,7 +165,7 @@ The current `DSP_ARCHITECTURE.md` has useful outlines, but the following design 
 
 ## 6. Freeze product behavior is approved; engineering details remain
 
-The owner approved Source Snapshot Freeze as DEC-042 on 2026-11-27. Product semantics are not open and must not be reopened as an architecture choice. The implementation architecture and validation plan must preserve the approved contract in `FREEZE_BEHAVIOR_SPECIFICATION.md` v1.0 and acceptance criteria AC-AUD-005, AC-AUD-015…026:
+The owner approved Source Snapshot Freeze as DEC-042 on 2026-11-27. Product semantics are not open and must not be reopened as an architecture choice. The implementation architecture and validation plan must preserve the approved contract in `FREEZE_BEHAVIOR_SPECIFICATION.md` v1.0 and acceptance criteria AC-AUD-005, AC-AUD-015…027; AC-AUD-028 remains an owner-gated transaction detail:
 
 1. Capture the current valid source region, respecting crop/loop bounds and excluding uncommitted frames; prepare the immutable snapshot off the audio thread.
 2. Existing grains/voices continue; new MIDI notes and sequencer events use the snapshot.
