@@ -289,3 +289,14 @@ See `PHASE3_STATE_IO_SCHEDULING_AND_PEAK_MEMORY_ADMISSION_AUDIT.md`. This addend
 - AUv2 returned CF state objects have an owned reference that must be released; nested Data backing and actual materialization are accounted separately.
 
 See **PHASE3_AU_STATE_FAILURE_SIGNALLING_AND_DEC025_COMPATIBILITY_AUDIT.md**. User-preset payload scope, AUv3 nil mapping, host save outcome and exact host versions remain open.
+
+
+## 15. Standalone project persistence authority — DEC-043
+
+For active macOS Standalone execution, use [PHASE3_STANDALONE_PROJECT_PERSISTENCE_AND_RECOVERY_AUDIT.md](PHASE3_STANDALONE_PROJECT_PERSISTENCE_AND_RECOVERY_AUDIT.md) as the focused project-file/save/recovery design companion to this generic sample/state lifecycle specification.
+
+- The Standalone project file is the active persistence boundary. The project container recommendation, generation-aware save commit, autosave/recovery discovery, migration and external-asset behavior are specified in that audit.
+- The existing §7–§14 host callback, AU dictionary, VST3 stream, host dirty-state and host-specific persistence material remains retained reference for future format work. Under DEC-043 it is not an active Standalone blocker and must not be used to import plugin-host constraints into the standalone file-save path.
+- DEC-025 and DEC-042 remain unchanged: required unsaved recording and Freeze snapshot payloads must be present and verified as one coherent document transaction.
+- No exact byte-level container, codec, maximum project size, autosave cadence, filesystem durability guarantee or implementation is approved by this cross-reference.
+
