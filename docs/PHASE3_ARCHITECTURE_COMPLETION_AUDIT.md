@@ -510,3 +510,19 @@ Added `PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md` and updated
 Added [PHASE3_QT12_PERFORMANCE_POSITION_AND_SPATIAL_SCOPE_AUDIT.md](PHASE3_QT12_PERFORMANCE_POSITION_AND_SPATIAL_SCOPE_AUDIT.md). Source review distinguishes Granular's layer-owned base Position (GS-GRN-004 / GRN-04) from Scan offset/movement and per-grain Pan (GS-GRN-006 / GRN-07). The per-layer Granular Performance Position operation (GS-SEQ-009) is proposed as a controller alias to the source Position descriptor, not a second stored parameter. Per-voice modulation outputs are derived runtime values, not extra stored descriptors. The current R1 sources do not explicitly require a separate Layer Pan control, so `layer.spatial.pan` remains an unverified candidate and is no longer attributed to GS-GRN-006 or marked MIDI-eligible. Sampler's Position operation remains owner-gated because its specification identifies a selected spawn position and a separate Scan offset but does not define the control binding.
 
 The 219 numbered manifest entries now classify as 218 parameter-descriptor candidates plus one controller alias. Candidate-row counts are 97 modulation YES / 101 NO / 20 OPEN / 1 N/A alias and 20 MIDI YES / 1 NO / 198 OPEN. These are not final unique parameter, expanded-instance, modulation-destination or unique MIDI-target counts. Q-T12 and SG-08 remain open; no canonical ID, product change, implementation or verification status is approved by this correction.
+
+
+## Standalone MIDI producer-topology refinement — 2026-11-29
+
+A targeted review of the Standalone MIDI lifecycle and Threading/Ownership specifications found that the generic queue inventory described one “MIDI/device → audio” SPSC path without establishing that this logical domain has only one callback producer. The endpoint lifecycle permits independently active endpoint streams, while the product decision on merging/selecting multiple endpoints remains open. An SPSC queue shared by concurrent callbacks would be invalid.
+
+Updated the architecture without deciding the endpoint product policy or selecting a platform API:
+
+- Threading/Ownership §3.1.1 now defines a producer stream as a serialized callback execution context, requires proof of a single producer before selecting SPSC, isolates independent callback streams, and leaves same-endpoint concurrent callbacks gated on a reviewed bounded MPSC or proven non-blocking serialization design.
+- Standalone MIDI lifecycle §5.3.1 now carries endpoint identity, connection generation and source-local sequence through bounded per-stream queues, rejects stale generations, bounds per-source drain/overflow accounting and prohibits callback-arrival race as event order.
+- IF-09 now states the producer/lifetime contract and separates active Standalone device ingress from deferred host ingress under DEC-043.
+- SG-06 and architecture traceability now include the producer-topology closure evidence. Four planned fixtures, MIDI-DEV-10…13, cover concurrent endpoints, same-endpoint callback concurrency, per-source saturation isolation and stale queued events after reconnect. The Phase 5 backlog and README index were updated to 27 planned Standalone MIDI fixtures.
+
+Consistency review: DEC-016/021 controller-only operation, DEC-034 shared-channel fan-out, DEC-039 clock behavior and DEC-043 Standalone-first scope remain unchanged. No decision was made about the number of active endpoints, endpoint-role merging, Core MIDI/API selection, numeric capacities or cross-source same-offset musical precedence. AU/VST3 host ingress remains deferred under DEC-043.
+
+Documentation-only verification: source links and fixture ranges cross-checked across Threading/Ownership, Standalone MIDI lifecycle, IF-09, SG-06, architecture traceability, Phase 5 backlog and README. No code, DSP, Plugin Shell, benchmark, hardware test or Phase 5 execution was performed. SG-06 remains documented, not approved/implemented/verified.
