@@ -1,7 +1,12 @@
 # Development Roadmap
 
 **Status:** Proposal; gated by research and owner approval. No phase is automatically authorized by this roadmap. Do not build all features in parallel or skip real-time validation.
-**Version:** 1.7 (R1 scope deferrals and Standalone state-container reconciliation, 2026-11-28)
+**Version:** 1.8 (Q-T12 candidate descriptor manifest, 2026-11-28)
+
+## Change summary (v1.7 → v1.8)
+
+- Generated a 217-row candidate R1 semantic-parameter descriptor manifest and linked it to the Standalone registry audit, readiness gate, traceability and PREG design backlog.
+- Kept canonical grammar, composite scope, alias resolution, final counts and owner approval open; no registry or host IDs are approved.
 
 ## Change summary (v1.6 → v1.7)
 
