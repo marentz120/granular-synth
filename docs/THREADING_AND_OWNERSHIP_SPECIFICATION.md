@@ -408,3 +408,17 @@ No queue capacity, lock-free primitive, capture-token ABI, retry count, callback
 - The getter callback context remains host-specific and unverified. No lock, callback deadline, OSStatus constant or copy factor is selected.
 
 See **PHASE3_AU_STATE_FAILURE_SIGNALLING_AND_DEC025_COMPATIBILITY_AUDIT.md**.
+
+
+## 18. VST3 state callback failure and ownership boundary — 2026-11-28
+
+- IComponent getState/setState are UI-thread annotated and may be called while the component is Processing. This does not stop process or grant direct access to mutable render-owned state. IEditController state calls are UI-thread/Connected.
+- Supplemental Steinberg guidance permits offline component state calls on the process thread in some offline contexts. Treat this as a host/mode evidence gate, not a universal guarantee.
+- State callbacks consume or produce immutable, generation-consistent component/controller snapshots. No render-thread lock, wait, allocation, deallocation, disk I/O, compression, whole-payload digest or worker acknowledgement wait is allowed.
+- The component state is authoritative for audio/product state. Controller state is a separate projection tied to the same component generation; it cannot overwrite component state or echo duplicate parameter edits to the host.
+- Every IBStream operation records tresult, requested and actual counts, and checked int64 positions. Positive short transfers are progress; zero progress before the declared extent terminates. No unbounded retry or spin is permitted.
+- Because the host stream callback is synchronous, a worker cannot finish writing after return. A fresh prepared container may be produced before callback entry, but the callback's IBStream transfer remains synchronous.
+- If state handling occurs on the process thread, any host stream operation that cannot be shown to meet the execution contract is a compatibility blocker; never solve it with a render-thread lock or wait.
+- Component restore validates a complete candidate and admission before publication; failed restore leaves the prior runtime authoritative. Old graph/asset retirement remains non-render.
+
+See PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md. No queue capacity, callback deadline, transfer slice, tresult mapping or numeric memory budget is selected.
