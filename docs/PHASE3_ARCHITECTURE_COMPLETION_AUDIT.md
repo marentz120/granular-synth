@@ -441,7 +441,7 @@ No host prototype, code, DSP, Plugin Shell, benchmark, product-scope change or m
 
 The controlling Standalone exit model is now maintained in [PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md](PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md), with SG-00…SG-11 closure criteria. It consolidates the app/device, audio/decode/resource, MIDI/transport, persistence/recovery, parameter-registry, controller-only, integration/traceability and testability evidence.
 
-The gate model distinguishes **Documented → Decision-ready → Approved → Implemented → Verified**. The current audits provide broad documented/decision-ready coverage but do not establish implementation or verification. Q-T01/Q-T03/Q-T04/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 and the 71/124 acceptance-traceability baseline remain material open gates. No implementation, benchmark, hardware test, Phase 5 execution, plugin work or merge is authorized by this consolidation.
+The gate model distinguishes **Documented → Decision-ready → Approved → Implemented → Verified**. The current audits provide broad documented/decision-ready coverage but do not establish implementation or verification. Q-T01/Q-T03/Q-T04/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 and the completed 124/124 acceptance-link baseline remain material open gates. No implementation, benchmark, hardware test, Phase 5 execution, plugin work or merge is authorized by this consolidation.
 
 
 ## DEC-030 / DEC-042 product-decision consistency pass — 2026-11-28
