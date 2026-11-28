@@ -14,7 +14,7 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 | [LIVE_PERFORMANCE_SPECIFICATION.md](LIVE_PERFORMANCE_SPECIFICATION.md) | Controller-only live-performance and R1 sequencer behavior; detailed UI/acceptance work remains later-phase | Product behavior approved v0.3; UI design pending |
 | [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) | Phases, dependencies, exit criteria, milestone plan | Proposal v0.2 |
 | [DECISIONS_LOG.md](DECISIONS_LOG.md) | Decision records and approval status | Living |
-| [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) | Owner decisions, technical decisions, evidence gaps | Living, v1.1 |
+| [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) | Owner decisions, technical decisions, evidence gaps | Living, v1.2 |
 | [R1_REQUIREMENTS_MAPPING.md](R1_REQUIREMENTS_MAPPING.md) | Initial audit mapping requirements against R1_PRODUCT_SPECIFICATION.md; findings and non-binding recommendations | Initial pass, findings addressed 2026-11-27 |
 | [TESTING_STRATEGY.md](TESTING_STRATEGY.md) | Test approach and release validation | Initial principles (Phase 5) |
 
@@ -50,4 +50,6 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 
 - [PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md](PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md) — reproducible VST3 component/controller and IBStream failure protocol for Ableton Live, Bitwig Studio and REAPER; separates API results, stream progress, host save outcome and DEC-025/DEC-042 payload oracles. Documentation/test design only; no host certified or prototype authorized.
 
-- [PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md](PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md) — reproducible VST3 component/controller and IBStream failure protocol for Ableton Live, Bitwig Studio and REAPER; separates API results, stream progress, host save outcome and DEC-025/DEC-042 payload oracles. Documentation/test design only; no host certified or prototype authorized.
+
+
+- [PHASE3_VST3_DIRTY_STATE_NOTIFICATION_AND_SAVE_TRIGGER_AUDIT.md](PHASE3_VST3_DIRTY_STATE_NOTIFICATION_AND_SAVE_TRIGGER_AUDIT.md) — optional VST3 IComponentHandler2::setDirty semantics, UI-thread/Connected and generation-coalescing contract, save-race handling, host evidence gaps and Phase 5 fixtures; documentation only, no host certified.
