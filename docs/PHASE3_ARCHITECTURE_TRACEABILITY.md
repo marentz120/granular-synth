@@ -1,6 +1,6 @@
 # Phase 3 R1 Architecture Traceability
 
-**Version:** 0.4 — Phase 3 proposal, acceptance traceability reconciled  
+**Version:** 0.5 — Standalone MIDI ingress producer-topology refinement (2026-11-29)  
 **Status:** Initial 124-row mapping against `GRANULAR_SYNTH_REQUIREMENTS.md` v1.0. This is an architecture coverage proposal, not evidence that the modules are implemented or tested.  
 **Baseline:** DEC-041 and `R1_RELEASE_SCOPE_MATRIX.md`.
 
@@ -347,3 +347,18 @@ The controlling gate matrix is [PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md
 | SG-11 | Harness, RT instrumentation, reference setup and evidence | Phase 5 test-design backlog | Documented; implementation and execution authorization open |
 
 This crosswalk reports architecture design state only. It does not declare any SG gate approved, implemented or verified.
+
+
+## 12. Standalone MIDI ingress producer-topology refinement
+
+The broad GS-MID area mapping is refined by the producer-topology contract in `THREADING_AND_OWNERSHIP_SPECIFICATION.md` §§3.1.1, 6.1 and 8, the Standalone MIDI lifecycle audit §§5.3–5.3.1, and IF-09.
+
+| Requirement linkage | Architecture responsibility | Planned validation |
+|---|---|---|
+| GS-MID-001…003 | Endpoint identity/generation, packet normalization and bounded per-producer ingress; queue primitive must match the proven callback concurrency model | MIDI-DEV-10/11/13; source-local ordering, stale-generation rejection and no unsound SPSC multi-writer |
+| GS-MID-005/006 | Controller/command routing and bounded recovery remain separate from queue topology | MIDI-DEV-12 plus existing Program Change, channel-mode and Panic fixtures |
+| GS-MID-007/008 | Clock/transport and controller-only operation consume normalized events without introducing another transport authority | Existing MIDI-CLK and MIDI-UX fixture families; no new clock or controller policy |
+| GS-VOI-001…010 / GS-SEQ-001…012 | Router delivers normalized events to voice and central sequencer with source-local order and deterministic merge inputs | Existing MPE, note lifecycle, sequencer and cross-source ordering fixtures |
+| GS-NFR-001/005 | Callback work remains bounded and non-blocking; queue saturation is observable and generation-safe | MIDI-DEV-10…13 plus RT instrumentation planned in the Threading specification |
+
+This refinement adds no R1 requirement, no numeric queue capacity, no platform API choice and no cross-source musical precedence. It does not claim that any fixture has been executed or that SG-06 is closed.
