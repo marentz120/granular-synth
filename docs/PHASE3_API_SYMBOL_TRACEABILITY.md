@@ -12,7 +12,7 @@
 | Q-P09 | **AUHostWorkflowEvidence.pinEnvironmentAndWorkflow** | Exact host/build/OS/architecture, AU path, Save/Save As/autosave/preset workflow and reopen outcome | AU-SR-06 |
 | DEC-025 | **AUCaptureBoundaryEvidence.compareTokenAndWatermarks** | All required recording/Freeze sources map to one coherent capture token | AU-SR-07 |
 
-These are candidate evidence operations, not production API or ABI commitments. The 124-row R1 inventory and 53/124 acceptance/release-gate baseline are unchanged; no AC IDs or formal test IDs are created.
+These are candidate evidence operations, not production API or ABI commitments. The 124-row R1 inventory and 124/124 acceptance/release-gate links (121 direct AC rows + 3 release-gate-only NFRs) are unchanged; no AC IDs or formal test IDs are created.
 
 
 ## 19. Cross-host VST3 state failure evidence traceability
@@ -26,7 +26,7 @@ These are candidate evidence operations, not production API or ABI commitments. 
 | Q-T15 / Q-P09 | **VST3ControllerMirrorRecord.compareComponentGeneration** | Controller mirrors same component generation without duplicate host parameter writes | VST3-SR-10/11 |
 | GS-NFR-001 | **VST3StateCallbackContextRecord.captureModeAndThread** | Realtime/offline callback context and render overlap are observed; no render wait/unbounded work | VST3-SR-12 |
 
-These are candidate evidence operations, not production API/ABI commitments. The 124-row R1 inventory and 53/124 acceptance/release-gate baseline are unchanged; no AC IDs are created.
+These are candidate evidence operations, not production API/ABI commitments. The 124-row R1 inventory and 124/124 acceptance/release-gate links (121 direct AC rows + 3 release-gate-only NFRs) are unchanged; no AC IDs are created.
 
 
 
@@ -40,4 +40,4 @@ These are candidate evidence operations, not production API/ABI commitments. The
 | Q-P09 | **VST3ComponentHandler2CapabilityRecord.captureInterfaceAndResult** | Optional interface presence/absence and raw setDirty tresult recorded per host/build | VST3-DS-05/06 |
 | Q-P09 / DEC-025 | **VST3HostDirtySaveRoundTripOracle.compareDirtySaveAndReopen** | Project dirty indication, save invocation, on-disk result and exact required payload round-trip separated | VST3-DS-10/11 |
 
-These are candidate evidence operations, not production API/ABI commitments. The 124-row R1 inventory and 53/124 acceptance/release-gate baseline are unchanged; no AC IDs are created.
+These are candidate evidence operations, not production API/ABI commitments. The 124-row R1 inventory and 124/124 acceptance/release-gate links (121 direct AC rows + 3 release-gate-only NFRs) are unchanged; no AC IDs are created.
