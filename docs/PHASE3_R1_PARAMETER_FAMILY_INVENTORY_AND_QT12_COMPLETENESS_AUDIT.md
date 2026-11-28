@@ -1,6 +1,6 @@
 # R1 Parameter Family Inventory and Q-T12 Completeness Audit
 
-**Version:** 0.2 — Sampler and cross-engine alias reconciliation (2026-11-28)  
+**Version:** 0.3 — Performance Position and spatial-control scope reconciliation (2026-11-28)  
 **Status:** Working inventory for architecture review; not an approved parameter registry.  
 **Scope:** R1 macOS Standalone parameter domain only. AU/VST3 numeric host IDs, host automation trees and host gestures remain deferred under DEC-043.  
 **Authority:** `GRANULAR_SYNTH_REQUIREMENTS.md` v1.0, domain specifications, DEC-021/024/031/036/038/039/040/042/043, Q-T12.
@@ -254,15 +254,15 @@ Every registry entry must ultimately resolve the following fields from approved 
 
 ## 8. Candidate manifest generation result — 2026-11-28
 
-A reviewable candidate descriptor inventory was generated in `PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md`. It contains 217 candidate semantic rows and keeps candidate keys separate from canonical IDs. The current classification is 97 explicit modulation-eligible candidates, 101 explicit non-destination candidates and 21 unresolved; MIDI classification is 21 explicit YES, 1 explicit NO and 197 OPEN. These are reproducible candidate-row counts only, not approved final metrics.
+A reviewable inventory in `PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md` contains 219 numbered entries: 218 parameter-descriptor candidates plus one controller/performance alias. Candidate classifications are 97 modulation YES, 101 NO, 20 OPEN and one N/A alias; MIDI is 20 YES, 1 NO and 198 OPEN. These are row classifications only, not approved unique-parameter, expanded-instance, modulation-destination or unique MIDI-target metrics.
 
 The manifest records deterministic expansion templates for 16 LFO instances, 4–80 active voices, 10 macros per patch, at least 50 matrix rows (matrix count unresolved), and 16 FX slot containers with type-dependent active controls. It does not claim a single expanded-instance total.
 
-The source-based alias pass is recorded in [PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md](PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md). It adds separate Sampler per-note Spray and Pan Spray candidates, treats Direction and Scan as shared cross-engine semantic candidates where the source supports that relationship, and preserves unresolved Layer Pan/Performance Position and Live Input Level/Recording Input Gain pairs. Remaining blockers: composite layer/voice/envelope-stage scope does not fit the current single-scope candidate ID grammar; Source Position/Scan Position composition remains OPEN; pitch ownership and metadata/persistence ownership remain incomplete. No owner decision is inferred and Q-T12 remains PROPOSED.
+The source-based alias passes are recorded in [PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md](PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md) and [PHASE3_QT12_PERFORMANCE_POSITION_AND_SPATIAL_SCOPE_AUDIT.md](PHASE3_QT12_PERFORMANCE_POSITION_AND_SPATIAL_SCOPE_AUDIT.md). Granular per-layer Performance Position is proposed as a controller alias to the layer-owned source Position descriptor; Layer Pan is unverified because GS-GRN-006 is per-grain Pan and no explicit R1 Layer Pan requirement was found. The Sampler performance-position target remains owner-gated. Remaining blockers include composite scope, Source Position/Scan composition, pitch ownership and metadata/persistence ownership. Q-T12 remains PROPOSED.
 
 ### 8.1 Sampler and cross-engine alias reconciliation
 
-The candidate manifest now has 219 rows. Two Sampler per-note controls were added rather than aliased to the Granular per-grain Spray and Pan Spray controls. Direction is represented once as a shared probability candidate because the Sampler specification says it behaves as in Granular. Scan is represented once as a shared control family under ARCH-02, while its Sampler spawn-centre behavior remains engine-specific. Source Position vs Scan Position, Layer Pan vs Performance Position, and Live Input Level vs Recording Input Gain remain unresolved and unmerged. See [PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md](PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md).
+The manifest has 219 numbered entries: 218 parameter candidates plus one controller alias. The Sampler-specific Spray/Pan Spray rows remain separate from Granular per-grain controls; Direction and Scan remain shared review families only where source evidence supports that relationship. The Performance Position audit now separates Granular's layer-owned source Position alias from the unresolved Sampler target and unverified Layer Pan candidate. See [PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md](PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md) and [PHASE3_QT12_PERFORMANCE_POSITION_AND_SPATIAL_SCOPE_AUDIT.md](PHASE3_QT12_PERFORMANCE_POSITION_AND_SPATIAL_SCOPE_AUDIT.md).
 
 ## 9. Planned validation fixtures
 
