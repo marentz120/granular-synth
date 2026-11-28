@@ -33,7 +33,7 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 - [PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md](PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md) — consolidated SG-00…SG-11 Standalone Phase 3 exit gates, objective closure criteria, current evidence states and stop/go policy.
 - [PHASE3_API_SYMBOL_TRACEABILITY.md](PHASE3_API_SYMBOL_TRACEABILITY.md) — candidate class/API-operation mapping for all 124 R1 requirements; acceptance gaps and owner gates remain explicit.
 - [PHASE3_ARCHITECTURE_TRACEABILITY.md](PHASE3_ARCHITECTURE_TRACEABILITY.md) — requirement-to-module/interface and validation mapping.
-- [PHASE5_TEST_DESIGN_BACKLOG.md](PHASE5_TEST_DESIGN_BACKLOG.md) — 71 R1 requirements still needing explicit acceptance/test links or cross-cutting rationale; planning only.
+- [PHASE5_TEST_DESIGN_BACKLOG.md](PHASE5_TEST_DESIGN_BACKLOG.md) — 124/124 R1 requirements linked to acceptance/release gates; Phase 5 fixture execution remains pending.
 
 ## Supporting Phase 3 architecture and evidence
 
