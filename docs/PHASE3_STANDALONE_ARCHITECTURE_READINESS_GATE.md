@@ -156,7 +156,7 @@ Close when:
 - [ ] Phase 4 UI design supports discovery, feedback and recovery without adding R1 MIDI feedback or named-controller templates.
 - [ ] Controller-only acceptance scenarios pass with supported class-compliant devices.
 
-Evidence: Live Performance Specification; MIDI Specification; GS-MID-008/GS-UI-007; Phase 4 design.
+Evidence: Live Performance Specification; MIDI Specification; [Standalone Controller Action Mapping Audit](PHASE3_STANDALONE_CONTROLLER_ACTION_MAPPING_AUDIT.md); GS-MID-008/GS-UI-007; Phase 4 design.
 
 ### SG-10 — Integration and requirement traceability
 
