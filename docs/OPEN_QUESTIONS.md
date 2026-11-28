@@ -332,3 +332,8 @@ The dedicated **PHASE3_VST3_DIRTY_STATE_NOTIFICATION_AND_SAVE_TRIGGER_AUDIT.md**
 Q-T15 and Q-P09 remain open. DEC-025/DEC-042/DEC-026, AR-06, the 124 R1 requirements and 124/124 acceptance/release-gate links (121 direct AC rows + 3 release-gate-only NFRs) are unchanged. No host minimum version, dispatcher, retry policy, queue capacity, product behavior or certification is selected.
 
 *End of OPEN_QUESTIONS.md*
+
+
+### Standalone Phase 3 closeout packet (2026-11-28)
+
+The consolidated technical recommendations, owner/legal approval dependencies and exact evidence required to close each remaining Q-T gate are in PHASE3_STANDALONE_CLOSURE_DOSSIER.md. Product decisions are not reopened. Q-T01/Q-T03/Q-T04/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 remain open/proposed until their stated approval or measurement criteria are met. The 124/124 acceptance-link gap is closed; no implementation/test pass is claimed.
