@@ -161,7 +161,7 @@ Evidence: Live Performance Specification; MIDI Specification; GS-MID-008/GS-UI-0
 Close when:
 - [ ] IF-01…IF-12 have producer/consumer, data ownership, timing, failure behavior and lifecycle contracts.
 - [ ] All 124 R1 requirements have primary architecture owners, interface mapping and observable validation family.
-- [ ] Every R1 requirement has a direct acceptance/release-gate link or a documented cross-cutting rationale; unresolved 71/124 baseline is reconciled.
+- [ ] Every R1 requirement has a direct acceptance-table link or explicit release-gate link; 124/124 are now linked (121 direct AC rows + 3 release-gate-only NFRs), zero unlinked.
 - [ ] API/service symbols map to requirements without treating candidate signatures as approved public ABI.
 - [ ] Conflicting assumptions across audio, MIDI, state, parameter and signal-flow documents are resolved.
 
@@ -189,7 +189,7 @@ The active architecture work has broad **documented** coverage across applicatio
 | Architecture contracts | Broadly documented; several remain proposals |
 | Technical decision closure | Q-T01/Q-T03/Q-T04/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 remain open/proposed to varying degrees |
 | Parameter inventory | Family-level reconciliation exists; final descriptor manifest incomplete |
-| Acceptance traceability | 124 architecture mappings; 53/124 direct acceptance/release-gate links at last verified baseline; remaining 71 require direct link or justified cross-cutting rationale |
+| Acceptance traceability | 124/124 acceptance/release-gate links (121 direct AC rows + 3 release-gate-only NFRs); zero unlinked. Criteria are not executed test evidence. |
 | Implementation | No production source/build system claimed in this workstream |
 | Verification | Fixture designs exist; no new code tests, benchmarks or hardware tests executed |
 | Owner approval | Required for framework, target, registry grammar and transition to implementation |
@@ -205,7 +205,7 @@ The active architecture work has broad **documented** coverage across applicatio
 ## 6. Next highest-value work
 
 1. Finish the one-row-per-unique-parameter R1 descriptor manifest and reconcile all four parameter counts.
-2. Reconcile the 71/124 acceptance-traceability gaps against the Phase 5 backlog.
+2. Convert the 124/124 linked criteria into implementation-level fixtures with explicit oracles and tolerances; no requirement-link gap remains.
 3. Turn the remaining Q-T07 grain/voice demand into a deterministic numeric measurement plan without inventing a budget.
 4. Convert Q-T01/Q-T03/Q-T16/Q-T17 into explicit owner/engineering approval packets.
 5. Perform a cross-document consistency audit against this gate model and update only when evidence changes.
