@@ -115,7 +115,7 @@ Numeric AU/VST3 host IDs, host parameter gestures and host automation validation
 
 ## 22. R1 parameter-family inventory and Q-T12 completeness fixtures
 
-Detailed source reconciliation is in [PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md](PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md). These are planning fixtures only; no registry generation, implementation or test pass is claimed.
+Detailed source reconciliation is in [PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md](PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md); the first 217-row candidate descriptor inventory is [PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md](PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md). These are planning/review artifacts only; no approved registry, implementation or test pass is claimed.
 
 | Fixture | Coverage | Required observable/assertion | Gate |
 |---|---|---|---|
@@ -124,4 +124,4 @@ Detailed source reconciliation is in [PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_Q
 | PREG-09…12 | MIDI eligibility, requirement links, source-preserved ranges/defaults, instance identity | Controller-only essential controls are mapped; every row has source IDs; generated inventory is stable and does not duplicate semantic identity | DEC-016/021 / Q-T12 |
 | PREG-13…15 | Persistence scope, invalid/deprecated values, deterministic generation | Patch/Multi/Pattern/Project ownership is explicit; invalid values never silently retarget; inventory diff is reproducible | DEC-022/025 / Q-T12 |
 
-The inventory is a working family-level reconciliation, not a final one-row-per-parameter descriptor manifest. The exact unique count, expanded instance count, modulation destination count and MIDI-mappable count remain separate open metrics. PREG fixtures are not executed tests or acceptance passes.
+The candidate manifest is now one row per candidate semantic control, but aliases and composite scope prevent treating its 217 rows as the final unique count. The expanded instance count, modulation destination count and MIDI-mappable count remain separate open metrics. PREG fixtures are not executed tests or acceptance passes.
