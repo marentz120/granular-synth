@@ -275,3 +275,22 @@ The 124 individual requirement rows have candidate symbol/operation assignments 
 The corrected acceptance cross-check is 53/124 linked and 71/124 unlinked. The requirement-level Phase 5 planning backlog is recorded in `PHASE5_TEST_DESIGN_BACKLOG.md`; it assigns candidate test intent and evidence types but does not invent AC IDs, pass thresholds or test results.
 
 Framework, AU component strategy, host bus layout, AR-01/AR-02, Q-T03/Q-T12, numeric resource limits and DEC-042 mixed-failure semantics remain open as recorded in the decision register.
+
+
+## 10. Standalone MIDI/device/transport lifecycle mapping — DEC-043
+
+The active Standalone lifecycle design is specified in [PHASE3_STANDALONE_MIDI_DEVICE_AND_TRANSPORT_LIFECYCLE_AUDIT.md](PHASE3_STANDALONE_MIDI_DEVICE_AND_TRANSPORT_LIFECYCLE_AUDIT.md). It refines the existing requirement-to-interface assignments; it does not add requirements or change the 124-row baseline.
+
+| Requirement | Standalone lifecycle coverage | Interface | Validation family |
+|---|---|---|---|
+| GS-MID-001 | Endpoint ingress, channel routing, shared-channel fan-out | IF-09 | MIDI-DEV-07 |
+| GS-MID-002 | MPE identity/connection-generation reset and 48-semitone policy preservation | IF-09 | MIDI-DEV-08 |
+| GS-MID-003 | Bounded CC/14-bit CC/NRPN parsing and controller mapping ingress | IF-02/IF-09 | MIDI-DEV-05/06 |
+| GS-MID-005 | Program Change active-bank lookup; unmapped values ignored | IF-09 | MIDI-DEV-09 |
+| GS-MID-006 | Channel-mode/panic delivery under endpoint loss and overload | IF-09 | MIDI-DEV-03/06 |
+| GS-MID-007 | Standalone external MIDI Clock input and DEC-039 timeout | IF-08/IF-09 | MIDI-CLK-01…08 |
+| GS-MID-008 | Controller-only essential live-performance operation | IF-02/IF-04/IF-09 | MIDI-UX-01/02 |
+| GS-SEQ-001…005 | One canonical four-layer transport; Internal/MIDI Clock/Link authority selection | IF-08/IF-09 | MIDI-CLK-01…12 |
+| GS-SEQ-008…009/011…012 | Shared transport and controller-reachable performance operations | IF-03/IF-08/IF-09 | MIDI-UX-01 |
+
+This adds **design-level acceptance traceability**, not AC-table coverage or passing test evidence. The corrected 53/124 existing AC/release-gate link count and 71 Phase 5 backlog remain unchanged until formal AC links are approved.
