@@ -53,3 +53,5 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 
 
 - [PHASE3_VST3_DIRTY_STATE_NOTIFICATION_AND_SAVE_TRIGGER_AUDIT.md](PHASE3_VST3_DIRTY_STATE_NOTIFICATION_AND_SAVE_TRIGGER_AUDIT.md) — optional VST3 IComponentHandler2::setDirty semantics, UI-thread/Connected and generation-coalescing contract, save-race handling, host evidence gaps and Phase 5 fixtures; documentation only, no host certified.
+
+- [PHASE3_AU_NON_PARAMETER_DIRTY_STATE_NOTIFICATION_FEASIBILITY_AUDIT.md](PHASE3_AU_NON_PARAMETER_DIRTY_STATE_NOTIFICATION_FEASIBILITY_AUDIT.md) — evaluates the absence of a documented AU equivalent to VST3 IComponentHandler2::setDirty for non-parameter recording/Freeze mutations; separates fullState serialization, parameter observers/KVO and render observers; defines internal persisted-generation tracking and host-prototype acceptance oracles. Documentation only; no AU host certified or workaround approved.
