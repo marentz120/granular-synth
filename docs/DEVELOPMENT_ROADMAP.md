@@ -1,7 +1,7 @@
 # Development Roadmap
 
 **Status:** Proposal; gated by research and owner approval. No phase is automatically authorized by this roadmap. Do not build all features in parallel or skip real-time validation.
-**Version:** 0.9 (Standalone MIDI device and transport lifecycle, 2026-11-28)
+**Version:** 1.0 (Standalone framework and macOS target decision brief, 2026-11-28)
 
 ## Change summary (v0.7 → v0.8)\n\n- Added the Standalone project persistence and recovery audit: a recommended single-file project-container direction, coherent recording/Freeze snapshots, generation-aware save commits, autosave/recovery, migration, asset relink/collect and failure fixtures. No exact byte format, codec, numeric limit or filesystem durability guarantee is approved.\n- Added the Standalone MIDI device/transport lifecycle audit: endpoint identity and reconnect generations, bounded MIDI ingress, one clock authority across Internal/MIDI Clock/Link, DEC-039 timeout semantics and controller-only acceptance fixtures. No MIDI API, clock thresholds or source-switch UX is approved.\n- Clarified that Standalone persistence is the active DEC-043 path; AU/VST3 state-stream and host-save work remains deferred.\n\n## Change summary (v0.2 → v0.3)
 
@@ -19,6 +19,8 @@
 - Numeric thresholds marked *(proposed)* are placeholders for owner/ChatGPT approval in Phase 5.
 
 ---
+
+**Change summary (v0.9 → v1.0):** Added a DEC-043-aligned Standalone framework/macOS target decision brief. JUCE 8 remains the leading candidate, not an approved framework; the engine/core boundary, Universal 2 candidate, provisional macOS 12+ target, licence gate and minimal Standalone build-spike criteria are explicit. No implementation or platform target was approved.
 
 ## Phase overview and dependencies
 
@@ -99,6 +101,7 @@ flowchart LR
 
 **Deliverables:**
 - `PHASE3_ARCHITECTURE_COMPLETION_AUDIT.md` — baseline review, stale-decision reconciliation, gaps and work sequence.
+- `PHASE3_STANDALONE_FRAMEWORK_AND_MACOS_TARGET_DECISION_BRIEF.md` — DEC-043-scoped JUCE/native macOS shell comparison, framework-free engine boundary, macOS/CPU target gates, licence review and minimal Standalone build-spike criteria.
 - `PHASE3_PLATFORM_AND_PLUGIN_RESEARCH.md` — current framework, licence, AU and VST3 evidence.
 - `DSP_ARCHITECTURE.md` v1.0 — approved module boundaries, signal flow, real-time model, host integration and resource policy.
 - `PARAMETER_ID_SPECIFICATION.md` v1.0 — stable IDs, host mapping, parameter metadata, automation and migration.
