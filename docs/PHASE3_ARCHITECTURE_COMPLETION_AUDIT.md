@@ -526,3 +526,19 @@ Updated the architecture without deciding the endpoint product policy or selecti
 Consistency review: DEC-016/021 controller-only operation, DEC-034 shared-channel fan-out, DEC-039 clock behavior and DEC-043 Standalone-first scope remain unchanged. No decision was made about the number of active endpoints, endpoint-role merging, Core MIDI/API selection, numeric capacities or cross-source same-offset musical precedence. AU/VST3 host ingress remains deferred under DEC-043.
 
 Documentation-only verification: source links and fixture ranges cross-checked across Threading/Ownership, Standalone MIDI lifecycle, IF-09, SG-06, architecture traceability, Phase 5 backlog and README. No code, DSP, Plugin Shell, benchmark, hardware test or Phase 5 execution was performed. SG-06 remains documented, not approved/implemented/verified.
+
+## Standalone MIDI ingress memory-admission refinement — 2026-11-29
+
+A review of the latest Standalone MIDI producer-topology work found that fixed queue boundedness had been specified, but the queue allocations were not yet explicitly reconciled with the global physical-memory ledger. The gap matters during endpoint activation and reconnect, when old and candidate queue generations may coexist.
+
+Documentation updates:
+- `PHASE3_MEMORY_ADMISSION_AND_RENDER_CAPACITY_AUDIT.md` §14 defines symbolic per-producer queue-slot, aligned event-stride, queue-metadata, optional recovery/mailbox/parser and transition-peak accounting. It adds checked-arithmetic and no-double-count rules.
+- `THREADING_AND_OWNERSHIP_SPECIFICATION.md` §3.1.2 requires complete off-callback reservation before producer activation and non-RT retirement after producer quiescence and consumer release.
+- `PHASE3_STANDALONE_MIDI_DEVICE_AND_TRANSPORT_LIFECYCLE_AUDIT.md` §5.3.2 binds queue memory to endpoint-generation lifecycle without choosing endpoint count or platform API.
+- `PHASE3_INTERFACE_CONTRACTS.md` §7.1 refines IF-09 with fixed-storage admission and failure behavior.
+- `PHASE3_ARCHITECTURE_TRACEABILITY.md` §13 maps the new memory obligations to GS-MID and GS-NFR requirements.
+- `PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md` updates SG-06 from the stale 23-fixture count to 31 and adds explicit queue-memory closure evidence.
+- `PHASE5_TEST_DESIGN_BACKLOG.md` adds MIDI-MEM-01…04; the Standalone MIDI fixture family now contains 31 planned scenarios (27 existing + 4 new).
+- `docs/README.md` updates the active audit and memory-ledger descriptions.
+
+The accounting remains symbolic because the endpoint/producer maximum, concrete normalized event-record layout, queue capacities and any MPSC implementation are not approved or evidenced. No numeric endpoint cap, byte budget, event ABI or platform API was selected. DEC-016/021/034/039/043 and DECISIONS_LOG remain unchanged. No code, DSP, Plugin Shell, benchmark, hardware test, Phase 5 execution or AU/VST3 implementation was performed.
