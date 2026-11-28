@@ -145,7 +145,7 @@ Close when:
 - [ ] Every descriptor maps to source requirement IDs and acceptance fixtures.
 - [ ] State round-trip, migration, unknown IDs, event ordering and render-thread safety are verified.
 
-Evidence: Standalone parameter registry audit; R1 parameter-family inventory; PAR-01…15 and PREG-01…15.
+Evidence: Standalone parameter registry audit; R1 parameter-family inventory; [candidate descriptor manifest](PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md); PAR-01…15 and PREG-01…15.
 
 ### SG-09 — Controller-only performance
 
