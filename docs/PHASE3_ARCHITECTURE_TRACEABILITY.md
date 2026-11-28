@@ -225,48 +225,35 @@ The following expansion maps each approved R1 row individually to its primary mo
 **Audit result:** 124/124 approved R1 requirements have individual proposed module/interface/validation-family assignments, and the cross-domain contract set IF-01…IF-12 is documented. This is not yet concrete C++ class/API design and does not show that tests pass. Implementation readiness remains blocked by open technical decisions, host evidence, signal-flow details and measured resource limits.
 
 
-## 8. R1 acceptance-criterion cross-check — corrected 2026-11-27
+## 8. R1 acceptance-criterion cross-check — reconciled 2026-11-28
 
-A mechanical reconciliation compared the 124 canonical R1 requirement IDs against the fully expanded requirement references in `R1_ACCEPTANCE_CRITERIA.md`. This is a **trace-link coverage check**, not evidence that a criterion has passed.
+A mechanical reconciliation compared the 124 canonical R1 requirement IDs in §6 against direct AC-table rows in R1_ACCEPTANCE_CRITERIA.md and the cross-domain release-gate criteria in that document's §7.
 
-The previous 47/77 count did not expand shorthand references consistently. The AC table now spells out each referenced requirement ID. The corrected inventory is:
+The acceptance coverage supplement adds 71 product-level criteria for the requirement IDs that previously had no direct AC row. One additional existing release-gate reference (GS-PLT-004) is now also directly covered by AC-UI-006. The current reconciliation is:
 
-| Area | R1 requirements | Direct AC-table references | Additional §7 release-gate links | Existing links | No explicit link |
+| Area | R1 requirements | Direct AC-table links | Release-gate-only links | Total linked | Unlinked |
 |---|---:|---:|---:|---:|---:|
-| PLT | 4 | 1 | 1 | 2 | 2 |
-| ARC | 8 | 1 | 0 | 1 | 7 |
-| GRN | 20 | 0 | 0 | 0 | 20 |
-| CHD | 5 | 0 | 0 | 0 | 5 |
+| PLT | 4 | 4 | 0 | 4 | 0 |
+| ARC | 8 | 8 | 0 | 8 | 0 |
+| GRN | 20 | 20 | 0 | 20 | 0 |
+| CHD | 5 | 5 | 0 | 5 | 0 |
 | SMP | 4 | 4 | 0 | 4 | 0 |
-| VOI | 9 | 0 | 0 | 0 | 9 |
-| SMG | 16 | 9 | 0 | 9 | 7 |
+| VOI | 9 | 9 | 0 | 9 | 0 |
+| SMG | 16 | 16 | 0 | 16 | 0 |
 | MOD | 9 | 9 | 0 | 9 | 0 |
-| SEQ | 9 | 1 | 0 | 1 | 8 |
+| SEQ | 9 | 9 | 0 | 9 | 0 |
 | MID | 7 | 7 | 0 | 7 | 0 |
 | FX | 4 | 4 | 0 | 4 | 0 |
-| PRS | 9 | 8 | 0 | 8 | 1 |
-| UI | 7 | 0 | 0 | 0 | 7 |
-| NFR | 13 | 5 | 3 | 8 | 5 |
-| **Total** | **124** | **49** | **4** | **53** | **71** |
+| PRS | 9 | 9 | 0 | 9 | 0 |
+| UI | 7 | 7 | 0 | 7 | 0 |
+| NFR | 13 | 10 | 3 | 13 | 0 |
+| **Total** | **124** | **121** | **3** | **124** | **0** |
 
-The four additional §7 cross-domain release-gate links, which are not individual AC table rows, are: `GS-PLT-004`, `GS-NFR-002`, `GS-NFR-006` and `GS-NFR-007`.
+The three release-gate-only IDs are GS-NFR-002 (reference-load no-dropout), GS-NFR-006 (post-release parameter-ID stability) and GS-NFR-007 (AU/pluginval and target-host validation). They remain separate release gates because their pass evidence depends on implementation, a public parameter manifest or deferred plugin-host validation.
 
-The **71 IDs without either a direct AC-table reference or a separate §7 release-gate link** are:
+**Mechanical result:** 124 unique R1 requirement IDs; 121 have direct AC-table rows; three have explicit cross-domain release-gate criteria; zero R1 requirements remain without an acceptance/release-gate link.
 
-- **PLT:** GS-PLT-002, GS-PLT-003
-- **ARC:** GS-ARC-001, GS-ARC-002, GS-ARC-003, GS-ARC-004, GS-ARC-006, GS-ARC-007, GS-ARC-008
-- **GRN:** GS-GRN-001…020
-- **CHD:** GS-CHD-001…005
-- **VOI:** GS-VOI-001…006, GS-VOI-008…010
-- **SMG:** GS-SMG-002…007, GS-SMG-019
-- **SEQ:** GS-SEQ-001…004, GS-SEQ-008, GS-SEQ-009, GS-SEQ-011, GS-SEQ-012
-- **PRS:** GS-PRS-009
-- **UI:** GS-UI-001…007
-- **NFR:** GS-NFR-004, GS-NFR-005, GS-NFR-009, GS-NFR-011, GS-NFR-013
-
-**Mechanical result:** 124 unique R1 requirements; 49 have direct AC-table references, four additional IDs have §7 release-gate links, 53/124 have an existing acceptance/release-gate link, and 71/124 remain unlinked. No requirement tier or approved product behavior changed.
-
-This is a Phase 5 traceability deliverable, not a Phase 3 product-scope defect. Phase 5 must add explicit AC/test links or document precise cross-cutting rationale for all 71. Existing criteria are not evidence of passing tests.
+This closes the documentation trace-link gap. It does not mean criteria have been implemented, test fixtures executed or requirements passed. Numeric thresholds and host-specific evidence remain in their respective Phase 3/5/7 gates. AU/VST3 execution remains deferred under DEC-043; DEC-004/DEC-026 product format scope is unchanged.
 
 ## 9. Candidate API-symbol traceability — 2026-11-27
 
