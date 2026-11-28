@@ -14,7 +14,7 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 | [DSP_ARCHITECTURE.md](DSP_ARCHITECTURE.md) | Architecture options, RT model, framework comparison | Investigation v0.4 |
 | [UI_UX_SPECIFICATION.md](UI_UX_SPECIFICATION.md) | UI/UX specification | Discovery not started (Phase 4) |
 | [LIVE_PERFORMANCE_SPECIFICATION.md](LIVE_PERFORMANCE_SPECIFICATION.md) | Controller-only live-performance and R1 sequencer behavior; detailed UI/acceptance work remains later-phase | Product behavior approved v0.3; UI design pending |
-| [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) | Phases, dependencies, exit criteria, milestone plan | Proposal v1.3 |
+| [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) | Phases, dependencies, exit criteria, milestone plan | Proposal v1.4 |
 | [DECISIONS_LOG.md](DECISIONS_LOG.md) | Decision records and approval status | Living |
 | [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) | Owner decisions, technical decisions, evidence gaps | Living, v1.3 |
 | [R1_REQUIREMENTS_MAPPING.md](R1_REQUIREMENTS_MAPPING.md) | Initial audit mapping requirements against R1_PRODUCT_SPECIFICATION.md; findings and non-binding recommendations | Initial pass, findings addressed 2026-11-27 |
@@ -30,6 +30,7 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 - [PHASE3_STANDALONE_AUDIO_RATE_DECODE_AND_RESOURCE_ADMISSION_AUDIT.md](PHASE3_STANDALONE_AUDIO_RATE_DECODE_AND_RESOURCE_ADMISSION_AUDIT.md) — Q-T04/Q-T07/Q-T16/Q-T17 Standalone contracts for native-rate sample playback, AudioToolbox decode, negotiated device rates/buffers, deterministic grain admission, memory arithmetic and 26 planned acceptance fixtures; no numeric budget or tests approved.
 - [PHASE3_STANDALONE_PARAMETER_REGISTRY_AND_STATE_CONTRACT_AUDIT.md](PHASE3_STANDALONE_PARAMETER_REGISTRY_AND_STATE_CONTRACT_AUDIT.md) — DEC-043-scoped canonical string-ID registry, immutable descriptors, real-time update ownership, MIDI Learn identity, preset migration and 15 planned validation fixtures; numeric host IDs/automation remain deferred.
 - [PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md](PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md) — R1 parameter-family reconciliation across granular, sampler, voice, modulation, sequencer, recording and FX; known ranges vs OPEN metadata, cardinality and PREG-01…15 design fixtures.
+- [PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md](PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md) — consolidated SG-00…SG-11 Standalone Phase 3 exit gates, objective closure criteria, current evidence states and stop/go policy.
 - [PHASE3_API_SYMBOL_TRACEABILITY.md](PHASE3_API_SYMBOL_TRACEABILITY.md) — candidate class/API-operation mapping for all 124 R1 requirements; acceptance gaps and owner gates remain explicit.
 - [PHASE3_ARCHITECTURE_TRACEABILITY.md](PHASE3_ARCHITECTURE_TRACEABILITY.md) — requirement-to-module/interface and validation mapping.
 - [PHASE5_TEST_DESIGN_BACKLOG.md](PHASE5_TEST_DESIGN_BACKLOG.md) — 71 R1 requirements still needing explicit acceptance/test links or cross-cutting rationale; planning only.
