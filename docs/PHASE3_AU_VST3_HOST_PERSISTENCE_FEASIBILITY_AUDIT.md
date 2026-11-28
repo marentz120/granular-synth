@@ -236,3 +236,17 @@ The prior §9 shorthand is refined: AU does have an explicit result at the AUv2 
 - An owned CF object returned by AUv2 must be released; do not assume that this reference duplication deep-copies the nested audio payload.
 
 A fallback to preset state must not be called a successful DEC-025 document restore unless all required document chunks are present. See [the dedicated AU failure-signalling audit](PHASE3_AU_STATE_FAILURE_SIGNALLING_AND_DEC025_COMPATIBILITY_AUDIT.md).
+
+
+## 11. VST3 state failure propagation protocol — 2026-11-28
+
+The dedicated [VST3 State Failure Propagation Evidence Protocol](PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md) expands the VST3 side of the persistence audit.
+
+- Component and controller states are distinct. Save order is component getState then controller getState; load order is component setState, controller setComponentState, then controller setState.
+- Component getState/setState are documented as UI-thread calls permitted while Processing; controller state methods are UI-thread/Connected. Supplemental Steinberg guidance says offline component state calls may share the process thread. Host-specific callback context remains unobserved.
+- IBStream reports both tresult and optional actual byte counts; read/write requests use int32 while seek/tell use int64. This is neither a total-size limit nor a host-streaming guarantee.
+- A positive short transfer is progress, not completion. Zero progress before a declared extent, a failed transfer, invalid count or invalid position rejects the operation without false success.
+- Component and controller results, stream results, host-visible Save outcome, project dirty/on-disk state and reopened payload are separate evidence fields. The VST3 API does not establish host rollback after partial output.
+- Component state remains authoritative for required DEC-025/DEC-042 payloads; controller state is a separate mirror/projection. Controller failure cannot make incomplete component state acceptable.
+
+Q-T15 and Q-P09 remain open. No error-code mapping, payload limit, callback deadline, host certification or prototype authorization is introduced.
