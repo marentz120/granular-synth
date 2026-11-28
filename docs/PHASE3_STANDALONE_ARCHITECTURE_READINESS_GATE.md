@@ -189,7 +189,7 @@ The active architecture work now has complete R1 acceptance-link coverage (124/1
 | Architecture contracts | Broadly documented; several remain proposals |
 | Technical decision closure | Q-T01/Q-T03/Q-T04/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 remain open/proposed to varying degrees |
 | Parameter inventory | Family-level reconciliation exists; final descriptor manifest incomplete |
-| Acceptance traceability | <badge color="success">100% linked</badge> 124/124 acceptance/release-gate links (121 direct AC rows + 3 release-gate-only NFRs); zero unlinked. Criteria are not executed test evidence. |
+| Acceptance traceability | 100% linked — 124/124 acceptance/release-gate links (121 direct AC rows + 3 release-gate-only NFRs); zero unlinked. Criteria are not executed test evidence. |
 | Implementation | No production source/build system claimed in this workstream |
 | Verification | Fixture designs exist; no new code tests, benchmarks or hardware tests executed |
 | Owner approval | Required for framework, target, registry grammar and transition to implementation |
