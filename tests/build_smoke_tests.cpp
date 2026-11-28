@@ -15,7 +15,7 @@ int main()
     std::span<float> mutable_view{samples};
     std::span<const float> read_only_view{samples};
 
-    if (mutable_view.size() != 4U || read_only_view.size() != 4U)
+    if (mutable_view.size() != std::size_t{4} || read_only_view.size() != std::size_t{4})
     {
         std::cerr << "std::span extent smoke test failed\n";
         return 1;
