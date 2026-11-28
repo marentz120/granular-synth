@@ -1,7 +1,13 @@
 # Development Roadmap
 
 **Status:** Proposal; gated by research and owner approval. No phase is automatically authorized by this roadmap. Do not build all features in parallel or skip real-time validation.
-**Version:** 1.4 (Standalone architecture readiness gate consolidation, 2026-11-28)
+**Version:** 1.5 (R1 acceptance-link closure and Standalone gate reconciliation, 2026-11-28)
+
+## Change summary (v1.4 → v1.5)
+
+- Added 71 R1 product-level acceptance criteria for requirement families that previously lacked direct AC-table rows.
+- Mechanically reconciled all 124 R1 requirement IDs: 121 direct AC-table links plus three explicit cross-domain release-gate-only NFRs; zero unlinked.
+- Updated the Standalone readiness gate and architecture completion audit to distinguish complete documentation traceability from unexecuted implementation/test evidence.
 
 ## Change summary (v1.3 → v1.4)
 
