@@ -172,3 +172,16 @@ The controlled procedure is specified in **PHASE3_VST3_DIRTY_STATE_NOTIFICATION_
 | Unsupported/failure path | Missing optional interface or non-success result never clears local dirty generation | OPEN — Q-P09 |
 
 This is an evidence gate only. It does not select a VST3 minimum host version, callback dispatcher, retry/clear policy, queue capacity, host certification or product behavior.
+
+
+## 5. DEC-043 Standalone-first refinement (2026-11-28)
+
+The active technical recommendation for Q-T01/Q-T03 is now scoped to the macOS Standalone application. The detailed rationale and gates are in [PHASE3_STANDALONE_FRAMEWORK_AND_MACOS_TARGET_DECISION_BRIEF.md](PHASE3_STANDALONE_FRAMEWORK_AND_MACOS_TARGET_DECISION_BRIEF.md).
+
+| ID | Standalone-first recommendation | What remains open |
+|---|---|---|
+| Q-T01 | Keep C++20 + JUCE 8 as the leading Standalone shell candidate; preserve a framework-free C++ engine/domain core. Compare native AppKit/SwiftUI + C++ as the fallback. | JUCE licence/entity fit (Q-L04/Q-P03), exact release/toolchain, minimal Standalone build spike, audio/MIDI device lifecycle proof. No framework approval yet. |
+| Q-T02 | Keep DSP, engine and state-domain public APIs framework-independent. | Header/API audit and headless deterministic test target; current status is a design proposal, not verified implementation. |
+| Q-T03 | Retain Universal 2 (arm64 + x86_64) as the current R1 target requirement/candidate; macOS 12+ remains provisional only. | Pin Xcode/SDK/framework/API set and pass clean-install/audio-device matrix on minimum Intel and Apple Silicon configurations. No deployment minimum is approved. |
+
+**Execution consequence:** AU/VST3 component, bus, host, host-persistence and plugin-validation work is deferred under DEC-043. Existing plugin-specific rows above remain historical future-format recommendations and must not be treated as active Standalone blockers. This refinement does not supersede DEC-004/DEC-026.
