@@ -236,3 +236,16 @@ See [PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md](PHASE3_VST3_STA
 - Missing interface, disconnected handler or non-success `tresult` retains local dirty state and is recorded as host evidence; no unbounded retry is allowed.
 
 No callback dispatcher, queue capacity, clear policy, host minimum version or public ABI is selected. See **PHASE3_VST3_DIRTY_STATE_NOTIFICATION_AND_SAVE_TRIGGER_AUDIT.md**.
+
+
+### 3.14 AU non-parameter dirty-state limitation — IF-11
+
+- AU fullState/fullStateForDocument provide persistable state snapshots; the reviewed public AU API does not document a general host-facing dirty notification for arbitrary non-parameter document mutations.
+- AUParameter observers report actual parameter-value changes; parameterTree KVO reports parameter-tree structure/static metadata changes. Neither is a substitute for a document-dirty callback for recording or Freeze payload.
+- AURenderObserver and scheduleParameterBlock have render/parameter scheduling semantics and must not be repurposed as UI or host-save notifications.
+- Maintain an internal PersistedStateGeneration and immutable StateSnapshotGeneration. Audio/render producers publish bounded generation metadata only; no host/UI call is made from render or arbitrary parameter-observer callbacks.
+- A successful fullStateForDocument getter is not evidence that the host marked the project dirty or committed the project file. Host-visible dirty state, save invocation, project-file commit and byte-exact reopen are separate observations.
+- Do not use hidden/dummy parameters, fake automation gestures, KVO misuse, private APIs or undocumented host hacks to force saves.
+- If a host does not persist committed recording/Freeze mutations under DEC-025/DEC-042, record a compatibility blocker; do not weaken the approved product requirements.
+
+See PHASE3_AU_NON_PARAMETER_DIRTY_STATE_NOTIFICATION_FEASIBILITY_AUDIT.md. No AU host is certified and no notification workaround is selected.
