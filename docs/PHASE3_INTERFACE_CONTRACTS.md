@@ -4,6 +4,10 @@
 **Status:** Proposed contracts for owner review. No public API, framework choice, numeric capacity, or production implementation is approved by this document.  
 **Baseline:** `GRANULAR_SYNTH_REQUIREMENTS.md` v1.0; DEC-017…DEC-042; companion Phase 3 specifications.
 
+## Current execution applicability (DEC-043, 2026-11-28)
+
+The active target is macOS Standalone. Shared-engine and domain-level contracts below remain useful where they directly support Standalone. AU/VST3 adapter-specific implementation, SDK semantics, host callbacks, host capability evidence and plugin-host validation are deferred until the Standalone readiness gate; references to those formats describe future adapter boundaries only and are not current work items. Do not let plugin-specific open questions block Standalone architecture closure.
+
 ## 1. Purpose and contract rules
 
 This document takes the domain-level 124/124 R1 mapping in `PHASE3_ARCHITECTURE_TRACEABILITY.md` one level deeper: it defines the information, ownership, timing, failure and validation obligations at the boundaries between architecture domains. It is not a class diagram and does not prescribe final C++ signatures.
