@@ -1,6 +1,6 @@
 # Audio, I/O and Recording Specification
 
-**Status:** Phase 2 product behavior specification; Standalone device/application architecture is refined by `PHASE3_STANDALONE_DEVICE_AND_APP_LIFECYCLE_AUDIT.md` and `PHASE3_STANDALONE_AUDIO_RATE_DECODE_AND_RESOURCE_ADMISSION_AUDIT.md`. Plugin-specific work is deferred under DEC-043.
+**Status:** Phase 2 product behavior specification; Standalone device/application architecture is refined by `PHASE3_STANDALONE_DEVICE_AND_APP_LIFECYCLE_AUDIT.md` and `PHASE3_STANDALONE_AUDIO_RATE_DECODE_AND_RESOURCE_ADMISSION_AUDIT.md`. Freeze semantics are approved by DEC-042. Plugin-specific work is deferred under DEC-043.
 **Authority:** DEC-020 and DEC-040; R1_PRODUCT_SPECIFICATION.md §3; GS-SMG-001…021; GS-PLT-003/006; GS-NFR-001…013; GR_MEGA_FEATURE_MAP.md §1.2 and §9.
 
 ## 1. Product behavior and scope
@@ -9,7 +9,7 @@
 - Plugin builds remain part of the approved product-format scope, but AU/VST3 implementation and host work are deferred until the Standalone readiness gate (DEC-043).
 - Live input is available independently to each of the four layers in Standalone and plugin contexts (DEC-020).
 - R1 supports recording each layer independently and recording the stereo master mix.
-- Each layer has an independently switchable Freeze and there is a global Freeze control. Exact Freeze capture/hold semantics are deferred to Phase 3 and are intentionally not specified here.
+- Each layer has an independently switchable Freeze and there is a global Freeze control. Source Snapshot semantics are approved by DEC-042 and specified in `FREEZE_BEHAVIOR_SPECIFICATION.md`; this document records I/O integration, not an alternative Freeze model.
 - Main stereo output and four stereo layer outputs are in the product requirements; exact host buses/device routing are Phase 3.
 - Audio processing is real-time safe: no blocking I/O, heap allocation, locks, logging or unbounded waits in the audio callback.
 
@@ -104,7 +104,7 @@ Not R1 by current tiering:
 - Standalone device selection, channel mapping and device-loss recovery.
 - Live input can be routed independently to each layer.
 - Input level and wet/dry controls function per layer.
-- Per-layer and global Freeze controls exist and are controller-reachable (semantics tested after Phase 3 definition).
+- Per-layer and global Source Snapshot Freeze controls exist and are controller-reachable; acceptance follows DEC-042 and AC-AUD-005/015…027. Mixed global-preparation failure policy remains the separate owner gate AC-AUD-028.
 - Per-layer capture and stereo master capture work independently.
 - One-shot, loop and scrolling recording work; AUTO/fixed buffer and mono/stereo initialization work.
 - Recording can be played/processed while active and safely retained/exported/discarded.
@@ -122,7 +122,7 @@ Not R1 by current tiering:
 - Exact recording start modes and scrolling-record distance controls.
 - Mono input behavior is set by DEC-040; exact channel mapping implementation remains Phase 3.
 - Exact signal tap points for per-layer and master recording.
-- Freeze semantics are approved by DEC-042; numeric resource limits and implementation remain Phase 3/5.
+- Freeze semantics are approved by DEC-042; numeric resource limits, mixed global-preparation failure policy (AC-AUD-028) and implementation remain Phase 3/5.
 - Numeric resource limits and overload thresholds — Phase 3/5.
 
 
