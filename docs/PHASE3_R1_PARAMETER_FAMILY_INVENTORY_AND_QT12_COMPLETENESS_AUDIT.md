@@ -234,7 +234,7 @@ Every registry entry must ultimately resolve the following fields from approved 
 | Item | Recommended handling | Status |
 |---|---|---|
 | Canonical string-ID grammar | Keep `gs.<scope>.<index>.<domain>.<parameter>` as the working candidate; reconcile scope vocabulary before approval | PROPOSED |
-| R1 inventory | Use this document as the reconciliation checklist; next generate one descriptor row per unique semantic parameter and expand repeated instances deterministically | IN PROGRESS |
+| R1 inventory | Family checklist reconciled into `PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md` with 217 candidate semantic rows; resolve aliases and scope before final uniqueness/expansion | IN PROGRESS — candidate manifest v0.1 |
 | Ranges/defaults | Import only values explicitly supported by requirement/specification; leave unknowns OPEN and route to product/engineering owner | OPEN |
 | Modulation eligibility | Build destination set from explicit descriptor flags; demonstrate GS-MOD-005 coverage without counting derived/structural/deferred items | OPEN |
 | MIDI Learn eligibility | Build explicit eligibility map from DEC-021/GS-MID-003/008 and controller-only performance operations | OPEN |
@@ -252,7 +252,15 @@ Every registry entry must ultimately resolve the following fields from approved 
 - [ ] Unique parameter count, expanded instance count, modulation destination count and MIDI-mappable count reconcile independently.
 - [ ] Owner approves the final grammar and inventory before implementation.
 
-## 8. Planned validation fixtures
+## 8. Candidate manifest generation result — 2026-11-28
+
+A reviewable candidate descriptor inventory was generated in `PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md`. It contains 217 candidate semantic rows and keeps candidate keys separate from canonical IDs. The current classification is 95 explicit modulation-eligible candidates, 101 explicit non-destination candidates and 21 unresolved; MIDI classification is 21 explicit YES, 1 explicit NO and 195 OPEN. These are reproducible candidate-row counts only, not approved final metrics.
+
+The manifest records deterministic expansion templates for 16 LFO instances, 4–80 active voices, 10 macros per patch, at least 50 matrix rows (matrix count unresolved), and 16 FX slot containers with type-dependent active controls. It does not claim a single expanded-instance total.
+
+Remaining reconciliation blockers: composite layer/voice/envelope-stage scope does not fit the current single-scope candidate ID grammar; potential aliases remain between pan/position, source/scan position, Sampler/Granular shared controls, pitch ownership and input/recording gain; controller-only command operations require a separate action map; metadata and persistence ownership remain incomplete. No owner decision is inferred and Q-T12 remains PROPOSED.
+
+## 9. Planned validation fixtures
 
 These extend the existing PAR-01…15 design; they are plans only and have not been executed.
 
