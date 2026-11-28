@@ -259,7 +259,7 @@ This closes the documentation trace-link gap. It does not mean criteria have bee
 
 The 124 individual requirement rows have candidate symbol/operation assignments in `PHASE3_API_SYMBOL_TRACEABILITY.md`, linked to IF-01…IF-12. The symbol vocabulary remains proposed: no final C++ signatures, ABI, implementation or public parameter IDs are approved.
 
-The corrected acceptance cross-check is 53/124 linked and 71/124 unlinked. The requirement-level Phase 5 planning backlog is recorded in `PHASE5_TEST_DESIGN_BACKLOG.md`; it assigns candidate test intent and evidence types but does not invent AC IDs, pass thresholds or test results.
+The corrected acceptance cross-check is 124/124 linked (121 direct AC rows + 3 release-gate-only NFRs); zero unlinked. The requirement-level Phase 5 planning backlog is recorded in `PHASE5_TEST_DESIGN_BACKLOG.md`; it assigns candidate test intent and evidence types but does not invent AC IDs, pass thresholds or test results.
 
 Framework, AU component strategy, host bus layout, AR-01/AR-02, Q-T03/Q-T12, numeric resource limits and DEC-042 mixed-failure semantics remain open as recorded in the decision register.
 
@@ -343,7 +343,7 @@ The controlling gate matrix is [PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md
 | SG-07 | DEC-025/042 state, save, recovery and migration | PERSIST fixtures; IF-06/07/11/12 | Decision-ready; Q-T15 encoding/durability proof open |
 | SG-08 | Unique/expanded parameter inventory and state identity | PAR-01…15; PREG-01…15 | In progress; Q-T12 manifest/metadata approval open |
 | SG-09 | Essential controller-only operation | DEC-016/021; GS-MID-008/GS-UI-007 | Documented; Phase 4 UX and controller acceptance open |
-| SG-10 | IF-01…12 and all 124 R1 requirement mappings | Architecture Traceability; Phase 5 backlog | In progress; 71/124 direct acceptance links or rationale remain at last verified baseline |
+| SG-10 | IF-01…12 and all 124 R1 requirement mappings | Architecture Traceability; Phase 5 backlog | In progress; 124/124 linked (121 direct AC rows + 3 release-gate-only NFRs); zero unlinked; tests not executed |
 | SG-11 | Harness, RT instrumentation, reference setup and evidence | Phase 5 test-design backlog | Documented; implementation and execution authorization open |
 
 This crosswalk reports architecture design state only. It does not declare any SG gate approved, implemented or verified.
