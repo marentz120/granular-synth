@@ -1,6 +1,6 @@
 # Open Questions
 
-**Version:** 1.3 (R1 parameter-family inventory and Q-T12 completeness audit, 2026-11-28). Product decisions delegated by the owner to ChatGPT as product manager are recorded as Approved in DECISIONS_LOG.md; technical, legal and evidence questions remain open until their relevant gate.
+**Version:** 1.4 (Standalone R1 deferral and Q-T15 container reconciliation, 2026-11-28). Product decisions delegated by the owner to ChatGPT as product manager are recorded as Approved in DECISIONS_LOG.md; technical, legal and evidence questions remain open until their relevant gate.
 
 **Change summary (v0.5 → v0.6):** Q-P02, Q-P07, Q-P08, Q-P11, Q-P15, Q-P16, Q-M01, Q-M05, Q-M06, Q-M11 and Q-M12 were resolved or tiered under the owner's explicit product-management delegation and recorded in DEC-022…DEC-037. Q-P18 is answered by DEC-018; MIDI and audio product behaviors were further settled by DEC-038…DEC-040; DEC-041 approves all 168 release-tier assignments. Six domain specifications, R1 Release Scope Matrix and R1 Acceptance Criteria are included. Architecture, numeric feasibility, remaining evidence and legal questions stay open for their proper gates.
 **Change summary (v0.6 → v0.7):** Added Q-T15 state I/O scheduling, capture-watermark, retention-lease, callback-context, cancellation and aggregate peak-admission evidence gates. No product decision or requirement tier changed.
@@ -9,6 +9,7 @@
 **Change summary (v0.9 → v1.0):** Added a reproducible Logic/Live/REAPER AU save/restore failure evidence protocol with document-payload oracles, nil/OSStatus separation, restore-fallback validation and host-workflow records. No host prototype, product decision or requirement tier changed.
 **Change summary (v1.0 → v1.1):** Added a VST3 component/controller and IBStream failure-propagation protocol, short-transfer/zero-progress fixtures, controller-generation synchronization evidence and host outcome separation. No host prototype, product decision or requirement tier changed.
 **Change summary (v1.1 → v1.2):** Added optional IComponentHandler2 dirty-state notification evidence, UI-thread/Connected constraints, generation coalescing, save-race handling and host compatibility fixtures. Removed an accidentally duplicated VST3 evidence section; no product decision or requirement tier changed.
+**Change summary (v1.3 → v1.4):** Q-T08 worker activation and Q-T10/Q-T11 Spectral decisions are explicitly deferred outside R1. Q-T15 now uses the Standalone single-file project-container recommendation; JSON is only a candidate manifest encoding, and AU/VST3 transport remains deferred under DEC-043.
 **Owners of answers:** **Owner** = product owner (human, final authority) · **CGPT** = ChatGPT (technical decision authority) · **Research** = Claude (investigation task)
 
 Status values: `OPEN` · `PROPOSED` (recommendation given, awaiting approval) · `RESOLVED-EVIDENCE` (settled by documentary evidence, no owner decision needed) · `ANSWERED` (move to DECISIONS_LOG.md).
