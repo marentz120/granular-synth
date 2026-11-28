@@ -1,6 +1,6 @@
 # R1 Parameter Family Inventory and Q-T12 Completeness Audit
 
-**Version:** 0.1 — DEC-043 Standalone inventory reconciliation (2026-11-28)  
+**Version:** 0.2 — Sampler and cross-engine alias reconciliation (2026-11-28)  
 **Status:** Working inventory for architecture review; not an approved parameter registry.  
 **Scope:** R1 macOS Standalone parameter domain only. AU/VST3 numeric host IDs, host automation trees and host gestures remain deferred under DEC-043.  
 **Authority:** `GRANULAR_SYNTH_REQUIREMENTS.md` v1.0, domain specifications, DEC-021/024/031/036/038/039/040/042/043, Q-T12.
@@ -77,7 +77,7 @@ The tables list parameter families and source authority. “Known” records onl
 | Family | Candidate stored controls / state | Scope / multiplicity | Source | Known metadata | Open metadata / notes |
 |---|---|---|---|---|---|
 | Playback | Playback speed/pitch | Layer/voice | GS-SMP-001 | Pitch = speed | Domain/default/curve |
-| Playback | Spray; pan spray; direction; scan | Layer/voice | GS-SMP-001 | Shared documented behavior with sampler | Reuse semantic IDs only where meaning/range is truly identical |
+| Playback | Sampler spray; Sampler pan spray; direction; scan; playback speed/pitch | Layer/voice | GS-SMP-001; SMP-04/05; ARCH-02 | Spray and pan spray apply per note/playback head; Direction is stated to behave as in Granular; Scan keeps cross-engine meaning but offsets Sampler spawn centre; pitch = playback speed | Sampler spray/pan spray are separate from per-grain Granular controls; Direction/Scan are shared semantic candidates; exact ranges/defaults and scope remain OPEN |
 | Loop region | Start; stop; loop start; loop end | Layer/sample asset | GS-SMG-006 | Four named flags | Normalized vs frame/time storage; boundary validation |
 | Loop mode | One-shot / loop / ping-pong | Layer/voice | GS-SMG-006 | Three modes | Default and transition behavior |
 | Scan trigger | Off / On / Legato / Poly | Layer/voice | GS-SMG-006 | Four modes | Enum/default and note lifecycle |
@@ -234,7 +234,7 @@ Every registry entry must ultimately resolve the following fields from approved 
 | Item | Recommended handling | Status |
 |---|---|---|
 | Canonical string-ID grammar | Keep `gs.<scope>.<index>.<domain>.<parameter>` as the working candidate; reconcile scope vocabulary before approval | PROPOSED |
-| R1 inventory | Family checklist reconciled into `PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md` with 217 candidate semantic rows; resolve aliases and scope before final uniqueness/expansion | IN PROGRESS — candidate manifest v0.1 |
+| R1 inventory | Family checklist reconciled into `PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md` with 219 candidate semantic rows; resolve aliases and scope before final uniqueness/expansion | IN PROGRESS — candidate manifest v0.1 |
 | Ranges/defaults | Import only values explicitly supported by requirement/specification; leave unknowns OPEN and route to product/engineering owner | OPEN |
 | Modulation eligibility | Build destination set from explicit descriptor flags; demonstrate GS-MOD-005 coverage without counting derived/structural/deferred items | OPEN |
 | MIDI Learn eligibility | Build explicit eligibility map from DEC-021/GS-MID-003/008 and controller-only performance operations | OPEN |
@@ -254,11 +254,15 @@ Every registry entry must ultimately resolve the following fields from approved 
 
 ## 8. Candidate manifest generation result — 2026-11-28
 
-A reviewable candidate descriptor inventory was generated in `PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md`. It contains 217 candidate semantic rows and keeps candidate keys separate from canonical IDs. The current classification is 95 explicit modulation-eligible candidates, 101 explicit non-destination candidates and 21 unresolved; MIDI classification is 21 explicit YES, 1 explicit NO and 195 OPEN. These are reproducible candidate-row counts only, not approved final metrics.
+A reviewable candidate descriptor inventory was generated in `PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md`. It contains 217 candidate semantic rows and keeps candidate keys separate from canonical IDs. The current classification is 97 explicit modulation-eligible candidates, 101 explicit non-destination candidates and 21 unresolved; MIDI classification is 21 explicit YES, 1 explicit NO and 197 OPEN. These are reproducible candidate-row counts only, not approved final metrics.
 
 The manifest records deterministic expansion templates for 16 LFO instances, 4–80 active voices, 10 macros per patch, at least 50 matrix rows (matrix count unresolved), and 16 FX slot containers with type-dependent active controls. It does not claim a single expanded-instance total.
 
-Remaining reconciliation blockers: composite layer/voice/envelope-stage scope does not fit the current single-scope candidate ID grammar; potential aliases remain between pan/position, source/scan position, Sampler/Granular shared controls, pitch ownership and input/recording gain; controller-only command operations require a separate action map; metadata and persistence ownership remain incomplete. No owner decision is inferred and Q-T12 remains PROPOSED.
+The source-based alias pass is recorded in [PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md](PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md). It adds separate Sampler per-note Spray and Pan Spray candidates, treats Direction and Scan as shared cross-engine semantic candidates where the source supports that relationship, and preserves unresolved Layer Pan/Performance Position and Live Input Level/Recording Input Gain pairs. Remaining blockers: composite layer/voice/envelope-stage scope does not fit the current single-scope candidate ID grammar; Source Position/Scan Position composition remains OPEN; pitch ownership and metadata/persistence ownership remain incomplete. No owner decision is inferred and Q-T12 remains PROPOSED.
+
+### 8.1 Sampler and cross-engine alias reconciliation
+
+The candidate manifest now has 219 rows. Two Sampler per-note controls were added rather than aliased to the Granular per-grain Spray and Pan Spray controls. Direction is represented once as a shared probability candidate because the Sampler specification says it behaves as in Granular. Scan is represented once as a shared control family under ARCH-02, while its Sampler spawn-centre behavior remains engine-specific. Source Position vs Scan Position, Layer Pan vs Performance Position, and Live Input Level vs Recording Input Gain remain unresolved and unmerged. See [PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md](PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md).
 
 ## 9. Planned validation fixtures
 
