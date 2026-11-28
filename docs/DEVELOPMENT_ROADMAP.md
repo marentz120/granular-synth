@@ -150,6 +150,7 @@ flowchart LR
 - `PHASE3_PLATFORM_AND_PLUGIN_RESEARCH.md` — current framework, licence, AU and VST3 evidence.
 - `DSP_ARCHITECTURE.md` v1.0 — approved module boundaries, signal flow, real-time model, host integration and resource policy.
 - `PARAMETER_ID_SPECIFICATION.md` v1.0 — stable IDs, host mapping, parameter metadata, automation and migration.
+- `PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md` — Standalone R1 candidate semantic descriptor rows, scope/cardinality templates and independent modulation/MIDI eligibility classifications; review artifact only, not an approved registry.
 - `THREADING_AND_OWNERSHIP_SPECIFICATION.md` v1.0 — threads, queues, capacities, ownership, retirement and overload behavior.
 - `SAMPLE_AND_STATE_LIFECYCLE_SPECIFICATION.md` v1.0 — loading, recording, sample assets, embedded buffers and state recovery.
 - `PLUGIN_COMPONENT_AND_BUS_SPECIFICATION.md` v1.0 — Standalone/AU/VST3 components, buses, MIDI and host capability matrix.
