@@ -1,6 +1,6 @@
 # Phase 3 VST3 State Failure Propagation Evidence Protocol
 
-**Version:** 0.1 — component/controller and IBStream failure protocol, 2026-11-28  
+**Version:** 0.2 — component/controller, IBStream and dirty-state evidence, 2026-11-28  
 **Status:** Documentation and future test design only. No VST3 host is certified; no error-code mapping, payload limit, stream-slice size, callback deadline, container ABI or recovery UX is approved. No host prototype, implementation, benchmark or Phase 5 test execution was performed.  
 **Authority:** DEC-025, DEC-042, DEC-026, Q-T15, Q-P09, GS-NFR-001/008; companion AU failure protocol and state-container/callback audits.  
 **Applicable R1 hosts:** Ableton Live, Bitwig Studio and REAPER for VST3. Logic Pro is not a VST3 target in the reviewed R1 host scope.
@@ -264,3 +264,13 @@ Checked 2026-11-28.
 - [REAPER User Guide](https://dlx.reaper.fm/userguide/html/)
 
 No host prototype or runtime observation was performed in this update.
+
+
+## 14. Non-parameter dirty-state notification
+
+Component-state serialization alone does not prove that a host knows its project has changed. The optional `IComponentHandler2::setDirty` path and its UI-thread/Connected constraints are specified in **PHASE3_VST3_DIRTY_STATE_NOTIFICATION_AND_SAVE_TRIGGER_AUDIT.md**.
+
+- Treat setDirty as a non-parameter dirty-state notification, not an immediate Save command.
+- Preserve recording/Freeze generation changes that occur after the component snapshot boundary; a successful getState callback is not a project commit acknowledgement.
+- Record optional-interface presence, raw tresult, project dirty state, host save invocation and exact payload reopen independently.
+- Do not call setDirty from render or offline process-thread callbacks.
