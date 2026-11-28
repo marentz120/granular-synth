@@ -1,6 +1,6 @@
 # Phase 3 R1 Cross-Module Interface Contracts
 
-**Version:** 0.5 — cross-format event and transport parity added  
+**Version:** 0.6 — VST3 state dirty-notification contract added  
 **Status:** Proposed contracts for owner review. No public API, framework choice, numeric capacity, or production implementation is approved by this document.  
 **Baseline:** `GRANULAR_SYNTH_REQUIREMENTS.md` v1.0; DEC-017…DEC-042; companion Phase 3 specifications.
 
@@ -210,7 +210,7 @@ See **PHASE3_AU_STATE_FAILURE_SIGNALLING_AND_DEC025_COMPATIBILITY_AUDIT.md**. Th
 See **PHASE3_CROSS_HOST_AU_SAVE_RESTORE_FAILURE_EVIDENCE_PROTOCOL.md**. This is an evidence contract, not a frozen ABI, host certification or authorization to run a host prototype.
 
 
-### 3.7 VST3 component/controller state and failure boundary — IF-11
+### 3.12 VST3 component/controller state and failure boundary — IF-11
 
 - The component stream is the authoritative processing/product state for parameters, layers, sequencer and required DEC-025/DEC-042 document payloads. The controller stream is a separate controller/editor projection and is not the sole owner of required audio data.
 - Preserve Steinberg's sequence: save component getState then controller getState; restore component setState, controller setComponentState, then controller setState.
@@ -224,15 +224,15 @@ See **PHASE3_CROSS_HOST_AU_SAVE_RESTORE_FAILURE_EVIDENCE_PROTOCOL.md**. This is 
 See [PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md](PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md). No tresult mapping, callback deadline, stream slice, payload limit or ABI is approved.
 
 
-### 3.7 VST3 component/controller state and failure boundary — IF-11
 
-- The component stream is the authoritative processing/product state for parameters, layers, sequencer and required DEC-025/DEC-042 document payloads. The controller stream is a separate controller/editor projection and is not the sole owner of required audio data.
-- Preserve Steinberg's sequence: save component getState then controller getState; restore component setState, controller setComponentState, then controller setState.
-- Record each callback result independently. The VST3 API sequence does not document a cross-interface rollback transaction or host project-save rollback after a partial stream write.
-- IBStream adapters record tresult, requested/actual byte counts and checked int64 positions for every operation. Positive short transfers require progress handling; zero progress before the declared extent terminates safely; no unbounded retry loop is allowed.
-- Component setState validates a complete immutable candidate and aggregate memory admission before safe-point publication. Failed parsing, stream I/O, integrity validation, migration or admission leaves the prior runtime authoritative.
-- Controller setComponentState mirrors the same component generation and must not echo parameter changes through IComponentHandler. Controller-only failure is a separate synchronization defect, not permission to omit required component payload.
-- The host callback is synchronous: a worker cannot complete host-stream writes after the callback returns. Any prepared snapshot/container must be fresh before callback entry; stream transfer itself is synchronous and host buffering remains unknown.
-- No callback may wait for render acknowledgement, perform file I/O, or make the Audio Thread wait. Offline same-process-thread state handling remains a host-specific evidence gate.
+### 3.13 VST3 non-parameter dirty-state notification — IF-11
 
-See [PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md](PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md). No tresult mapping, callback deadline, stream slice, payload limit or ABI is approved.
+- Persisted non-parameter mutations (committed recording content, Freeze commits and structural document edits not represented by host parameters) advance a monotonic persisted-state generation.
+- The controller may notify the host through optional `IComponentHandler2::setDirty(true)`; absence of the extension is a host capability gap, not a successful notification.
+- `setDirty` is UI-thread & Connected. Audio/process producers publish bounded generation metadata only; a connected controller/UI context coalesces and performs the host callback.
+- Parameter changes remain on the VST3 parameter-edit/automation channel. Transient meters, playheads, voices and transport progression do not mark document state dirty.
+- A state snapshot records its generation. A newer generation that races `getState` remains pending and must be reasserted after callback completion through the valid UI-thread path.
+- `getState` success is not a host project-save commit acknowledgement. Do not clear dirty state or call `setDirty(false)` solely on that basis.
+- Missing interface, disconnected handler or non-success `tresult` retains local dirty state and is recorded as host evidence; no unbounded retry is allowed.
+
+No callback dispatcher, queue capacity, clear policy, host minimum version or public ABI is selected. See **PHASE3_VST3_DIRTY_STATE_NOTIFICATION_AND_SAVE_TRIGGER_AUDIT.md**.
