@@ -1,6 +1,6 @@
 # Phase 3 Standalone Architecture Readiness Gate
 
-**Version:** 0.4 — SG-10 traceability reconciliation and R1 scope dispositions (2026-11-28)  
+**Version:** 0.5 — Q-T12 Position/Pan scope reconciliation (2026-11-28)  
 **Status:** Proposed objective gate model; not an approval to implement or test.  
 **Active scope:** macOS Standalone R1 only. AU/VST3 implementation and host-specific research remain deferred until the owner-approved Standalone readiness gate.  
 **Authority:** DEC-043; approved R1 requirements and product decisions; IF-01…IF-12; the active Standalone architecture audits.
