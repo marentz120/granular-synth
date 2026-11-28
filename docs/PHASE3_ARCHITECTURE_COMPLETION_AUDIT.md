@@ -487,7 +487,9 @@ Cross-check retained the matching owner-gate language in `THREADING_AND_OWNERSHI
 No code, DSP, Plugin Shell, host prototype, benchmark, hardware test or Phase 5 test execution was performed.
 
 
-## Q-T12 candidate descriptor manifest — 2026-11-28
+## Q-T12 candidate descriptor manifest — initial snapshot (superseded 2026-11-28)
+
+Historical snapshot of the first 217-row candidate manifest; later Sampler and Performance Position reconciliations below supersede its row totals and classifications.
 
 Added [PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md](PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md), a reviewable one-row-per-candidate-semantic-control inventory covering the current R1 Standalone parameter families. The manifest contains 217 candidate rows; it classifies 95 as explicitly modulation-eligible, 101 as explicitly non-destination and 21 as unresolved. MIDI eligibility is 21 explicit YES, 1 explicit NO and 195 OPEN. These counts are generated from candidate rows and must not be represented as final unique parameter, expanded runtime instance, modulation destination or MIDI-mappable counts.
 
