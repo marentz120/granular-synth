@@ -90,6 +90,9 @@ flowchart LR
 
 ## Phase 3 — DSP / application architecture
 
+**Active execution constraint (DEC-043, 2026-11-28):** Complete the macOS Standalone architecture first. AU/VST3 SDK research, component/bus decisions, host matrices, plugin prototypes and host-specific persistence/dirty-state investigations are deferred until the Standalone readiness gate. DEC-004/DEC-026 remain approved product-format scope; this is sequencing only. Prioritize Standalone lifecycle, audio-device reconfiguration, project/document persistence and recovery, MIDI Clock/controller connectivity, recording/Freeze persistence, UI workflow and Standalone acceptance/test traceability. Retain existing plugin documents as historical reference; do not treat them as active blockers.
+
+
 **Scope (v0.1):** Compare frameworks; design real-time audio architecture, DSP boundaries, sample management, parameter model and test strategy.
 
 **Depends on:** Phase 2 exit.
