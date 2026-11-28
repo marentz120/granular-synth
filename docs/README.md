@@ -5,6 +5,7 @@
 Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/README.md").
 
 | Document | Purpose | Status |
+| [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) | Active implementation milestone, build evidence and remaining gates | Milestone A in progress |
 | [BUILDING.md](../BUILDING.md) | Framework-independent C++20 build/test foundation and local commands | Milestone A in progress |
 |---|---|---|
 | [PRODUCT_VISION.md](PRODUCT_VISION.md) | Product intent, benchmark and approved R1 scope | Updated 2026-11-27 |
