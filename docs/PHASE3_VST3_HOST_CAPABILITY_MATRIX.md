@@ -149,3 +149,17 @@ The VST3 host cells are refined by [PHASE3_CROSS_HOST_STATE_RESTORE_AND_RESET_EV
 - **REAPER:** FX-chain parameter settings and optional hard-reset-on-playback-start behavior are documented; exact per-instance opaque VST3 state and embedded-audio round-trip remain unverified.
 
 Steinberg's VST3 persistence sequence is an **API contract**, not proof that a given host has been tested. Bus activation/routing after save/reopen remains unverified for the exact GRANULAR SYNTH topology. No host is certified.
+
+
+## 10. VST3 state failure propagation evidence — 2026-11-28
+
+The dedicated [PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md](PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md) adds the state-failure gate for the applicable VST3 hosts.
+
+| Host | General project/plugin-state evidence | Component/controller and IBStream failure behavior |
+|---|---|---|
+| Ableton Live | Opaque per-instance VST/AU state block documented | tresult propagation, partial transfers, rollback and large DEC-025 payload round-trip remain unverified |
+| Bitwig Studio | Project-associated plugin-states storage documented; hosting mode affects process/memory boundary | Component/controller failure, stream buffering and required-payload round-trip remain unverified |
+| REAPER | General VST3 project/FX state workflows documented | tresult propagation, partial transfers, rollback and required-payload round-trip remain unverified |
+| Logic Pro | Not a VST3 target in the reviewed R1 host scope | Evaluate Logic under AU |
+
+These are documentary evidence classifications, not observed-host results. No VST3 host is certified and no prototype is authorized by this matrix.
