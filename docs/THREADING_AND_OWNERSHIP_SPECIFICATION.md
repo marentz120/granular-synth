@@ -1,6 +1,6 @@
 # Threading and Ownership Specification
 
-**Version:** 0.7 — VST3 dirty-state notification context clarified  
+**Version:** 0.8 — Standalone multi-source MIDI producer topology clarified (2026-11-29)  
 **Status:** Proposed; requires architecture approval. No implementation is authorized.  
 **Authority:** REQ-AUD-001…003, GS-NFR-001/005/006, DEC-020/025, Q-T08/Q-T09.
 
@@ -41,6 +41,21 @@ The existing proposal uses an SPSC command queue, but UI, loader and housekeepin
 The audio callback drains queues in a fixed, documented order and processes at most a configured number of commands per block. Commands carry fully prepared immutable objects or bounded value payloads. They never contain callbacks, heap work or deferred work for the audio thread to perform.
 
 Queue capacities must be fixed at initialization and selected from measured worst-case producer bursts. They must not grow dynamically.
+
+#### 3.1.1 Standalone MIDI ingress — producer identity before queue choice
+
+The logical label `MIDI/device → audio` does not prove that there is one producer. The Standalone MIDI lifecycle model supports endpoint identity and connection generations, while the product policy for concurrently active/merged endpoints remains open. Queue topology must therefore be based on independently concurrent callback producers, not on the broad MIDI domain name.
+
+- Define a **producer stream** as one callback execution context that is serialized with respect to itself. A device endpoint is not automatically a producer stream unless the selected platform API guarantees that its callbacks are serialized.
+- Use one preallocated bounded SPSC queue per producer stream only when the platform/API contract or a serialized adapter proves there is exactly one producer at a time and the audio thread is the sole consumer.
+- Independent endpoint callback streams must not write into the same SPSC queue. Give each independently concurrent stream its own SPSC queue and let the audio thread consume them, subject to a bounded per-block drain budget.
+- If callbacks for one endpoint may execute concurrently, an SPSC queue is invalid for that endpoint. The implementation must either use a separately reviewed bounded multi-producer primitive or establish non-blocking serialization before the SPSC boundary. It must not add a callback-time mutex, wait or unbounded retry loop. If the selected API's producer guarantee is unknown, queue selection remains blocked pending evidence.
+- Establish and preallocate the active queue set during device/configuration preparation, not from a MIDI callback. Do not infer a maximum endpoint count or silently merge endpoints; the existing endpoint-role/merge policy remains open.
+- Every queued event carries endpoint identity, connection generation and source-local sequence. A reconnect starts a new generation; queued events from an old generation are rejected before routing.
+- Drain each source queue within a declared finite per-block budget. Preserve source-local order, then merge by normalized event time using a stable source-order key. The key must not depend on callback arrival race, pointer value or container iteration. This clarification does not select the still-open musical precedence policy for simultaneous events from different sources.
+- Track overflow per producer stream. Saturation of one source must not corrupt another source's queue or block either callback. Note/event loss remains observable and follows the existing bounded recovery contract; the reserved Panic/All Sound Off path must not be starved.
+
+This is a queue-safety contract, not a decision to accept multiple controllers, select a platform MIDI API, set endpoint/queue capacities or choose cross-source same-offset precedence.
 
 ### 3.2 Overflow policy
 
@@ -147,7 +162,7 @@ The following constraints refine §6 without selecting a product-level precedenc
 | Host automation | Preserve host-provided sample offset where exposed; otherwise apply at declared block/control boundary | Source-specific interaction with other writers remains open |
 | Host MIDI / MPE | Preserve event offset and source-local order; retain note identity/zone context | Same-offset cross-source tie-break must be explicit |
 | Internal sequencer | Generate deterministic offsets from shared transport and pattern timing; preserve step/event ordering | Parameter-lock interaction with host automation/MIDI remains open |
-| Device MIDI | Timestamp/copy into bounded owned records; do not use thread arrival order as musical order | Clock timestamp quality and same-offset merge policy require host/device validation |
+| Device MIDI | Copy into a bounded queue belonging to a proven single-producer callback stream; carry endpoint identity, connection generation and source-local sequence | Preserve source-local order; use a stable source-order key for merge; do not use callback arrival race. Producer serialization/API guarantee and cross-source precedence require evidence/review |
 | Modulation | Evaluate from current base values and source state at the declared update class; per-voice sources remain voice-scoped under DEC-031 | Modulation sum/order and smoothing are parameter-class rules, not event queue arrival order |
 | UI gestures | Publish bounded parameter updates; continuous values may coalesce only under the documented parameter policy | Never silently outrank sample-accurate host/sequencer events |
 
@@ -173,6 +188,7 @@ Required instrumentation/tests:
 - allocation and deallocation detection on RT thread;
 - lock acquisition and blocking-call detection where practical;
 - queue overflow/underflow counters;
+- concurrent MIDI producer-stream stress, SPSC single-producer proof, per-source overflow isolation and stale-generation rejection;
 - maximum command count and callback execution time;
 - retirement queue saturation tests;
 - rolling-ring wrap while a Freeze/state snapshot lease is held, including lease exhaustion and safe rejection;
