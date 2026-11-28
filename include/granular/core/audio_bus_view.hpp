@@ -11,6 +11,7 @@
 namespace granular::core
 {
 
+// Non-owning borrowed view. Backing storage must outlive the process call; never retain it.
 template <typename Sample>
 class BasicAudioBusView final
 {
