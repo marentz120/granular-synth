@@ -1,12 +1,12 @@
 # Audio, I/O and Recording Specification
 
-**Status:** Phase 2 product behavior specification; host/device implementation remains Phase 3.
+**Status:** Phase 2 product behavior specification; Standalone device/application architecture is refined by `PHASE3_STANDALONE_DEVICE_AND_APP_LIFECYCLE_AUDIT.md`. Plugin-specific work is deferred under DEC-043.
 **Authority:** DEC-020 and DEC-040; R1_PRODUCT_SPECIFICATION.md §3; GS-SMG-001…021; GS-PLT-003/006; GS-NFR-001…013; GR_MEGA_FEATURE_MAP.md §1.2 and §9.
 
 ## 1. Product behavior and scope
 
 - Standalone owns audio-device selection and device I/O.
-- Plugin builds receive audio/MIDI and expose audio outputs according to host-format support; exact AU/VST3 component and bus layout is Phase 3.
+- Plugin builds remain part of the approved product-format scope, but AU/VST3 implementation and host work are deferred until the Standalone readiness gate (DEC-043).
 - Live input is available independently to each of the four layers in Standalone and plugin contexts (DEC-020).
 - R1 supports recording each layer independently and recording the stereo master mix.
 - Each layer has an independently switchable Freeze and there is a global Freeze control. Exact Freeze capture/hold semantics are deferred to Phase 3 and are intentionally not specified here.
@@ -23,7 +23,7 @@ Product-level requirements:
 - On device loss, audio processing transitions to a safe stopped/silent state and informs the user; reconnect allows explicit recovery.
 - The application must not silently switch to an unintended input device and record private/unwanted audio.
 
-Exact device API, aggregate-device support, hot-swap behavior and macOS minimum version remain Phase 3.
+Exact device API, aggregate-device support, hot-swap behavior and macOS minimum version remain open. Standalone lifecycle states, generation-safe reconfiguration, device-loss behavior and recovery obligations are specified as proposals in `PHASE3_STANDALONE_DEVICE_AND_APP_LIFECYCLE_AUDIT.md`.
 
 ## 3. Live input routing and monitoring
 
@@ -88,7 +88,7 @@ Not R1 by current tiering:
 - R1 requires four independently switchable layer Freeze controls and one global Freeze control.
 - Global Freeze applies to all four layers as a single user action.
 - Controller reachability is mandatory under GS-MID-008.
-- This spec does not define whether Freeze captures input, grains, playback heads, buffers, modulation, effects or sequencer state; does not define whether transport continues; and does not define release/thaw behavior. Those are Phase 3 architecture decisions, as explicitly required by GS-SMG-021 and DEC-020.
+- Freeze behavior is approved by DEC-042: Source Snapshot semantics; voices/notes/sequencer/MIDI/modulation/transport/FX continue; independent recording continues; thaw crossfades to the prior live/rolling source; global Freeze applies to all four layers; static library samples report already static; state persists under DEC-025. See `FREEZE_BEHAVIOR_SPECIFICATION.md`.
 
 ## 9. Real-time, overload and recovery
 
@@ -115,12 +115,12 @@ Not R1 by current tiering:
 
 ## 11. Open items
 
-- Q-P06 format-specific AU/VST3 live-input behavior and bus layout — Phase 3.
+- Q-P06 format-specific AU/VST3 live-input behavior and bus layout — deferred under DEC-043 until the Standalone readiness gate.
 - Q-T04/Q-T16 sample-rate conversion and decoder choices — Phase 3.
 - Q-T17 sample-rate/buffer support values and latency — proposed, require technical validation.
-- Q-P08 unsaved recording embedding in plugin state — product policy approved by DEC-025; serialization/size policy remains Phase 3.
+- DEC-025 unsaved recording persistence is required in the Standalone project/document; container encoding, size and durability policy remain Phase 3/5.
 - Exact recording start modes and scrolling-record distance controls.
 - Mono input behavior is set by DEC-040; exact channel mapping implementation remains Phase 3.
 - Exact signal tap points for per-layer and master recording.
-- Freeze semantics — explicitly Phase 3.
+- Freeze semantics are approved by DEC-042; numeric resource limits and implementation remain Phase 3/5.
 - Numeric resource limits and overload thresholds — Phase 3/5.
