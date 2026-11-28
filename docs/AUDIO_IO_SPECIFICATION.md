@@ -1,6 +1,6 @@
 # Audio, I/O and Recording Specification
 
-**Status:** Phase 2 product behavior specification; Standalone device/application architecture is refined by `PHASE3_STANDALONE_DEVICE_AND_APP_LIFECYCLE_AUDIT.md`. Plugin-specific work is deferred under DEC-043.
+**Status:** Phase 2 product behavior specification; Standalone device/application architecture is refined by `PHASE3_STANDALONE_DEVICE_AND_APP_LIFECYCLE_AUDIT.md` and `PHASE3_STANDALONE_AUDIO_RATE_DECODE_AND_RESOURCE_ADMISSION_AUDIT.md`. Plugin-specific work is deferred under DEC-043.
 **Authority:** DEC-020 and DEC-040; R1_PRODUCT_SPECIFICATION.md §3; GS-SMG-001…021; GS-PLT-003/006; GS-NFR-001…013; GR_MEGA_FEATURE_MAP.md §1.2 and §9.
 
 ## 1. Product behavior and scope
@@ -69,10 +69,10 @@ Not R1 by current tiering:
 
 - R1 input formats: WAV, AIFF and FLAC; mono or stereo; sample rates supported by the application/host are handled by the shared sample subsystem (GS-SMG-001).
 - WAV save/export is supported.
-- The current requirements propose 44.1–192 kHz and buffer sizes 16–4096 with variable block sizes (GS-PLT-003); these are proposed technical values, not yet architecture-approved.
+- The proposed validation set is 44.1/48/88.2/96/176.4/192 kHz and 16–4096-frame capacities with variable actual callback sizes (GS-PLT-003); these are test targets, not a promise that every device supports every combination. The engine uses the actual negotiated device rate and prepared maximum.
 - Musical behavior should remain consistent across sample rates (GS-NFR-010).
 - No sample-rate conversion or decoding may occur on the audio callback.
-- Decoder choice and resampling strategy remain Q-T04/Q-T16 Phase 3 decisions.
+- Q-T04 recommends preserving immutable source-rate assets with compensated playback increments; Q-T16 recommends AudioToolbox random-access decoding first. Both remain conditional on the Standalone fixture matrix. See `PHASE3_STANDALONE_AUDIO_RATE_DECODE_AND_RESOURCE_ADMISSION_AUDIT.md`.
 
 ## 7. Outputs and routing
 
@@ -124,3 +124,8 @@ Not R1 by current tiering:
 - Exact signal tap points for per-layer and master recording.
 - Freeze semantics are approved by DEC-042; numeric resource limits and implementation remain Phase 3/5.
 - Numeric resource limits and overload thresholds — Phase 3/5.
+
+
+## 12. Standalone technical clarification — algorithmic versus device latency
+
+For R1 Granular and Sampler, zero added algorithmic latency means no intentional look-ahead or block-accumulation delay is introduced by the engine. It does not mean zero physical input/output latency: device, driver, safety offsets and hardware buffering remain. Report and measure these separately. The Standalone audio-rate audit defines the device-rate/buffer validation matrix and the required loopback evidence; no measured latency claim is currently available.
