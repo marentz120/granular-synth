@@ -35,7 +35,7 @@ A gate is **closed** only when its required state is explicitly achieved. “Doc
 | SG-05 | Grain and memory admission | Fixed preallocated pool direction; deterministic overload design; memory ledger; 26 planned fixtures | Q-T07; resolve max valid voice/grain demand, pool size, fairness/reclamation and measured memory/CPU evidence; owner must settle mixed global-Freeze preparation behavior (AC-AUD-028) | Decision-ready |
 | SG-06 | MIDI devices and transport | Endpoint identity/generation, bounded ingress, single clock authority, DEC-039 timeout semantics; 23 planned fixtures | Choose CoreMIDI/device API and source-switch policy; set measured burst/clock limits; hardware evidence | Documented |
 | SG-07 | Project persistence and recovery | DEC-025/042 payload boundary; coherent snapshots, generations, atomic/recoverable commit proposal; failure matrix | Q-T15; choose exact container encoding/chunk codec and validate crash/power-loss behavior and migration | Decision-ready |
-| SG-08 | Parameter registry and state semantics | Immutable descriptor/runtime separation; family inventory; 217-row candidate descriptor manifest; PAR-01…15 and PREG-01…15 planned | Q-T12; resolve composite scope and aliases, complete metadata/eligibility/persistence, reconcile final counts and obtain owner approval | In progress |
+| SG-08 | Parameter registry and state semantics | Immutable descriptor/runtime separation; family inventory; 219-row candidate descriptor manifest; PAR-01…15 and PREG-01…15 planned | Q-T12; resolve composite scope and aliases, complete metadata/eligibility/persistence, reconcile final counts and obtain owner approval | In progress |
 | SG-09 | Controller-only performance boundary | DEC-016/021; live-performance spec; MIDI Learn/controller workflow requirements | Complete Phase 4 UI interaction design; map every essential operation to a controller action and verify usability | Documented |
 | SG-10 | Cross-domain integration and traceability | IF-01…IF-12; API/signal-flow specification; 124-row architecture mapping; 124/124 acceptance/release-gate links | Requirement mapping and acceptance links are complete; remaining work is owner/engineering resolution of cross-domain interface semantics and evidence | In progress |
 | SG-11 | Testability and reproducible evidence | Phase 5 design backlog with lifecycle, audio, MIDI, persistence and parameter fixture families | Approve reference hardware/software matrix and test harness; execute only after explicit authorization | Documented |
@@ -206,7 +206,7 @@ The active architecture work now has complete R1 acceptance-link coverage (124/1
 
 ## 6. Next highest-value work
 
-1. Review and normalize the 217-row candidate manifest: resolve composite scope and semantic aliases, then reconcile final unique, expanded, modulatable and MIDI-mappable counts.
+1. Review and normalize the 219-row candidate manifest using `PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md`; resolve remaining composite scope and semantic aliases, then reconcile final unique, expanded, modulatable and MIDI-mappable counts.
 2. Resolve active Standalone technical gates Q-T01/Q-T03/Q-T04/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 as detailed in the Closure Dossier.
 3. Obtain authorization for the reference-machine spike needed to set Q-T07 and validate Q-T04/Q-T16/Q-T17.
 4. Obtain owner approval for framework/licensing and macOS target decisions before any implementation.
