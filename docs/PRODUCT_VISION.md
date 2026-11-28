@@ -2,6 +2,22 @@
 
 GRANULAR SYNTH is a professional granular synthesizer for macOS, intended as a standalone instrument and audio plug-in.
 
+## Positioning
+
+**Deep granular sound. Immediate creative control.**
+
+The product combines professional granular depth and sound quality with a fast, legible workflow and performance-oriented playability. This is a product direction, not a claim that every workflow or performance target has already been validated.
+
+## Product pillars
+
+- **Depth:** serious granular and sampler sound-design capability.
+- **Sound Quality:** quality-first sound and clean behavior; avoid unsupported claims such as mathematically alias-free output.
+- **Visibility:** real-time visualization that faithfully explains grain activity and its relationship to the source.
+- **Workflow:** a short, discoverable path from source material to a useful, controllable sound.
+- **Playability:** reliable hands-on control, MIDI integration and live-performance workflow.
+
+Use these pillars to evaluate new features and trade-offs. A feature need not maximize every pillar, but material trade-offs should be explicit (DEC-057).
+
 ## Functional benchmark
 The primary benchmark is Tasty Chips GR-MEGA. Study its documented capabilities and workflows, then define an original GRANULAR SYNTH product specification. This is a functional reference, not permission to copy proprietary firmware or source code.
 
@@ -34,6 +50,6 @@ Both studio sound design and live performance are primary — **DEC-015, Approve
 - Framework, supported macOS versions, CPU architectures and measured resource budgets.
 - Exact AU/VST3 component/bus implementation and host validation.
 - Detailed UI/UX and controller-mapping workflows.
-- Legal, naming, distribution, licensing and factory-content decisions.
+- Legal, naming, distribution and licensing decisions; factory-content authorship, count, production schedule and sample rights remain open.
 
 See docs/OPEN_QUESTIONS.md and docs/DECISIONS_LOG.md.
