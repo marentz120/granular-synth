@@ -1,6 +1,6 @@
 # Open Questions
 
-**Version:** 1.1 (cross-host AU and VST3 save/restore failure protocols, 2026-11-28). Product decisions delegated by the owner to ChatGPT as product manager are recorded as Approved in DECISIONS_LOG.md; technical, legal and evidence questions remain open until their relevant gate.
+**Version:** 1.2 (VST3 dirty-state notification and save-trigger evidence, 2026-11-28). Product decisions delegated by the owner to ChatGPT as product manager are recorded as Approved in DECISIONS_LOG.md; technical, legal and evidence questions remain open until their relevant gate.
 
 **Change summary (v0.5 → v0.6):** Q-P02, Q-P07, Q-P08, Q-P11, Q-P15, Q-P16, Q-M01, Q-M05, Q-M06, Q-M11 and Q-M12 were resolved or tiered under the owner's explicit product-management delegation and recorded in DEC-022…DEC-037. Q-P18 is answered by DEC-018; MIDI and audio product behaviors were further settled by DEC-038…DEC-040; DEC-041 approves all 168 release-tier assignments. Six domain specifications, R1 Release Scope Matrix and R1 Acceptance Criteria are included. Architecture, numeric feasibility, remaining evidence and legal questions stay open for their proper gates.
 **Change summary (v0.6 → v0.7):** Added Q-T15 state I/O scheduling, capture-watermark, retention-lease, callback-context, cancellation and aggregate peak-admission evidence gates. No product decision or requirement tier changed.
@@ -8,6 +8,7 @@
 **Change summary (v0.8 → v0.9):** Split AUv3 nullable dictionary semantics from AUv2 OSStatus semantics; documented the ClassInfoFromDocument restore fallback separately from save failure. No product decision or requirement tier changed.
 **Change summary (v0.9 → v1.0):** Added a reproducible Logic/Live/REAPER AU save/restore failure evidence protocol with document-payload oracles, nil/OSStatus separation, restore-fallback validation and host-workflow records. No host prototype, product decision or requirement tier changed.
 **Change summary (v1.0 → v1.1):** Added a VST3 component/controller and IBStream failure-propagation protocol, short-transfer/zero-progress fixtures, controller-generation synchronization evidence and host outcome separation. No host prototype, product decision or requirement tier changed.
+**Change summary (v1.1 → v1.2):** Added optional IComponentHandler2 dirty-state notification evidence, UI-thread/Connected constraints, generation coalescing, save-race handling and host compatibility fixtures. Removed an accidentally duplicated VST3 evidence section; no product decision or requirement tier changed.
 **Owners of answers:** **Owner** = product owner (human, final authority) · **CGPT** = ChatGPT (technical decision authority) · **Research** = Claude (investigation task)
 
 Status values: `OPEN` · `PROPOSED` (recommendation given, awaiting approval) · `RESOLVED-EVIDENCE` (settled by documentary evidence, no owner decision needed) · `ANSWERED` (move to DECISIONS_LOG.md).
@@ -271,14 +272,16 @@ The dedicated **PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md** def
 Q-T15/Q-P09 remain open. DEC-025/DEC-042, AR-06, the 124 R1 requirements and 53/124 acceptance/release-gate links are unchanged. No tresult mapping, error constant, payload limit, host certification or prototype authorization is introduced.
 
 
-## L. Cross-host VST3 state failure propagation evidence — 2026-11-28
 
-The dedicated **PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md** defines the future VST3 component/controller and stream-failure observations for Ableton Live, Bitwig Studio and REAPER.
+## M. VST3 non-parameter dirty-state notification — 2026-11-28
 
-- Record component getState and controller getState results separately; the documented load sequence is component setState, controller setComponentState, then controller setState.
-- Record every IBStream read/write tresult, requested count, actual count and checked int64 position. Positive short progress, zero progress, EOF, stream error and host-visible save result are distinct observations.
-- Verify that a failed/truncated required component stream is never reported as a complete DEC-025 document and that the prior runtime remains active after failed restore preparation.
-- Verify controller synchronization against the same component generation and detect duplicate host parameter writes.
-- Observe realtime/offline callback context and host handling of component/controller failures; Steinberg API annotations do not establish host rollback or save atomicity.
+The dedicated **PHASE3_VST3_DIRTY_STATE_NOTIFICATION_AND_SAVE_TRIGGER_AUDIT.md** defines the optional `IComponentHandler2::setDirty` evidence gate.
 
-Q-T15/Q-P09 remain open. DEC-025/DEC-042, AR-06, the 124 R1 requirements and 53/124 acceptance/release-gate links are unchanged. No tresult mapping, error constant, payload limit, host certification or prototype authorization is introduced.
+- Steinberg documents the extension as optional (released in VST 3.1.0); `setDirty` reports non-parameter state changes and is annotated UI-thread & Connected.
+- `setDirty(true)` tells the host it should save before quitting; it is not a documented immediate-save command or project-commit acknowledgement.
+- Recording and Freeze mutations require a coalesced persisted-state generation notification; parameter edits remain on the normal parameter path.
+- Audio/process threads publish bounded generation metadata only. The connected controller/UI context performs the host callback; offline process-thread callbacks must never call it.
+- A successful `getState` is not proof of project commit. Newer generations racing the captured snapshot remain pending for post-callback reassertion.
+- Ableton Live, Bitwig Studio and REAPER support/behavior are not established by the reviewed host documentation and require a separately authorized prototype.
+
+Q-T15 and Q-P09 remain open. DEC-025/DEC-042/DEC-026, AR-06, the 124 R1 requirements and 53/124 acceptance/release-gate links are unchanged. No host minimum version, dispatcher, retry policy, queue capacity, product behavior or certification is selected.
