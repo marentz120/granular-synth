@@ -25,9 +25,11 @@ Approved product requirements and GRANULAR SYNTH domain specifications control p
 | Direction probability | GS-GRN-008 defines reverse ↔ 50/50 ↔ forward probability. SMP-04 says Sampler Direction behaves as in Granular. | **Shared semantic candidate.** Retain one engine-neutral review key, `engine.direction.probability`; document that runtime application is per grain in Granular and per Sampler playback head/note. No second Sampler row is added. | No row-count change. |
 | Scan rate/position | ARCH-02 says Scan keeps its meaning across engines. GS-GRN-009 defines Granular scan; SMP-05 says Sampler Scan offsets the central spawn position for new notes and respects crop/loop bounds. | **Shared control-surface family, engine-specific execution.** Keep the existing two candidate descriptors as engine-wide review keys (`engine.scan.rate`, `engine.scan.position`). The exact shared value domain, relation to base Source Position and boundary math remain OPEN. | No row-count change; no separate Sampler scan alias row. |
 | Source Position vs Scan Position | GS-GRN-004 names Position; GS-GRN-009 names Scan. Sampler spec distinguishes a selected scan/spawn position from Scan offsetting the central spawn position. | **Keep distinct.** A base/source position and a scan control are not interchangeable merely because both affect spawn location. Their composition and ownership remain OPEN. | No merge. |
-| Layer Pan vs Grain Pan | R1 Product Specification §2 gives each layer independent output/mix controls; GS-GRN-006 defines granular pan in the engine's spatialization family. | **Keep distinct.** Layer output placement and per-grain spatialization are different signal scopes. No evidence supports one descriptor controlling both. | No merge. |
-| Layer Pan vs Layer Performance Position | GS-SEQ-009 requires per-layer position performance controls; it does not define whether this is pan, source position, a macro-like control or another performance axis. | **Unresolved alias candidate.** Keep `layer.spatial.pan` and `performance.layer.position` separate. Phase 4 interaction design or an explicit product clarification must identify the actual target. | No merge; do not count as confirmed unique semantics yet. |
-| Sampler Sample Start/Stop vs Loop Start/End | GS-SMG-006 names four flags. Sampler Specification §2 says Sample Start/Stop and Loop Start/End confine playback heads. | **Distinct asset boundaries.** Crop/sample bounds and loop bounds are separate flags with different playback roles. | Keep four candidate rows. |
+| Candidate Layer Pan vs Grain Pan | GS-GRN-006 / GRN-07 explicitly define per-grain Pan. R1 Product Specification §2.1 requires layer output/mix controls but does not name a separate Layer Pan control. | **Grain Pan is requirement-backed; Layer Pan is not currently evidenced as an R1 requirement.** Row 21 (`grain.pan`) owns GS-GRN-006. Retain row 6 only as an unverified candidate, not a confirmed R1 descriptor or MIDI target. | No merge; exclude Layer Pan from confirmed R1 counts pending owner/product clarification. |
+| Granular Performance Position vs Source Position | GS-SEQ-009 requires per-layer Position performance controls; GS-GRN-004 and GRN-04 define Granular Position as the sample spawn centre on the position slider. | **Strongly supported controller alias:** for Granular, `performance.layer.position` targets the layer-owned `grain.source_position` value; it is not a second stored descriptor. Per-voice modulation results are derived runtime values. Keep Scan Position separate. | No new descriptor for the Granular performance alias; proposed mapping pending Q-T12 review. |
+| Sampler Performance Position vs Scan | Sampler Specification §2 says a note-on starts at the selected scan/spawn position and Scan offsets the central spawn position; it does not define a separate stored base Position control. | **OPEN:** do not alias the controller operation to Scan or create a separate Sampler base-position descriptor until the owner selects the intended behavior. | No row added; owner decision required. |
+| XY Performance Pad vs Source Position | GS-MOD-004 and DEC-032 define the XY pad as a modulation source with normalized axes and saved recall position; GS-MOD-004 replaces the earlier Pos X/Pos Y source terminology. | **Distinct domains.** XY axes are modulation-source state, not the per-layer audio source Position or Scan. | No alias. |
+| Layer Pan vs Position | GS-SEQ-009 names Position, while GS-GRN-006 / GRN-07 names per-grain Pan. No R1 source equates them. | **Not aliases.** The Layer Pan candidate remains unverified; Granular Position maps to the source/spawn-centre parameter. | No merge; Layer Pan stays OPEN. |
 | Live-input Level vs Recording Input Gain | GS-SMG-008 specifies recording input gain ±12 dB; GS-SMG-012 specifies live-input path input level. The current signal-flow sources do not fully settle whether both act at the same gain stage. | **Unresolved alias candidate.** Keep `live_input.level` and `recording.input_gain` separate until the tap/stage is explicitly reconciled. | No merge. |
 | Layer Mute vs Event Mute vs Play/Drone | GS-SEQ-008/011 and R1 Product Specification §4.3 distinguish a latched layer play/drone mode, immediate layer mute and step/event mute. | **Distinct semantics and scopes.** Layer mute is a layer value/action; event mute belongs to sequencer event state; play/drone is a note-latching performance mode. Do not collapse them. | Keep the parameter/command/state boundary explicit. |
 | Sampler Playback Speed/Pitch vs Granular Coarse/Fine Pitch | GS-SMP-001 defines Sampler pitch as playback speed; GS-GRN-010 defines granular coarse/fine grain pitch. | **Distinct descriptors.** Same musical concept does not imply the same stored parameter: Sampler changes playback rate, while Granular exposes grain transposition controls. | Keep Sampler playback speed/pitch separate. |
@@ -41,26 +43,30 @@ The candidate manifest is updated as follows:
 - Renamed `grain.scan.rate` and `grain.scan.position` to `engine.scan.rate` and `engine.scan.position` to reflect ARCH-02's cross-engine Scan control semantics. The names remain candidate keys, not canonical IDs.
 - Kept Granular Spray/Pan Spray separate from the Sampler per-note variants.
 - Kept Source Position separate from Scan Position.
-- Kept all unresolved pan/performance-position and live-input/recording-gain pairs separate and marked them OPEN.
+- Reclassified Granular per-layer Performance Position as a controller alias to the layer-owned source Position candidate, not a second stored descriptor.
+- Reclassified Layer Pan as an unverified candidate because GS-GRN-006 is per-grain Pan and no explicit R1 Layer Pan requirement was found.
+- Kept the Sampler Position target OPEN; no alias to Scan was inferred.
+- Kept live-input Level and recording Input Gain separate pending signal-stage evidence.
 
 ### Candidate-row classification after this pass
 
 | Metric | Result | Interpretation |
 |---|---:|---|
-| Candidate semantic descriptor rows | **219** | 217 prior rows plus two Sampler per-note controls; not a final unique count. |
+| Parameter-descriptor candidate rows | **218** | 219 numbered manifest entries minus one Granular controller alias; includes one unverified Layer Pan candidate and is not a final unique count. |
 | Explicitly modulatable candidate rows | **97** | 95 prior YES plus two continuous Sampler engine controls under GS-MOD-005. |
 | Explicitly non-modulatable candidate rows | **101** | Unchanged. |
-| Modulation eligibility unresolved | **21** | Unchanged. |
-| Explicitly MIDI-mappable candidate rows | **21** | Unchanged; no new Sampler control is promoted to MIDI mapping by inference. |
-| MIDI eligibility unresolved | **197** | 195 prior OPEN plus two new Sampler controls. |
+| Modulation eligibility unresolved | **20** | One prior OPEN entry is now classified N/A because row 191 is a controller alias, not a stored descriptor. |
+| Explicitly MIDI-mappable candidate rows / aliases | **20** | Row 191 remains a controller operation target; this is not a unique MIDI-target count. |
+| MIDI eligibility unresolved | **198** | Row 6 Layer Pan is no longer treated as explicitly MIDI-mappable; no permission is inferred. |
 | Explicitly not MIDI-mappable | **1** | Unchanged. |
 
-These are reproducible candidate-row classifications only. They are not the final unique semantic parameter count, expanded runtime instance count, modulatable destination count or MIDI-mappable count.
+Modulation classifications reconcile as 97 YES / 101 NO / 20 OPEN across 218 descriptor candidates, plus one N/A controller alias. MIDI classifications reconcile as 20 YES / 1 NO / 198 OPEN across all 219 numbered entries; the YES total includes the controller alias. These are candidate-row classifications only, not final unique semantic parameter, expanded runtime instance, modulation destination or unique MIDI-target counts.
 
 ## 4. Remaining Q-T12 blockers
 
-- Resolve the actual target of the per-layer performance Position control versus Layer Pan.
+- Confirm the Sampler target for the per-layer Position performance operation (dedicated base position vs Scan target).
 - Define the relationship and evaluation order between base Source Position and Scan Position.
+- Decide whether Layer Pan is actually an R1 product control; current R1 sources do not require it.
 - Resolve whether live-input Level and recording Input Gain are the same stage or separate stages.
 - Complete composite scope/addressing for layer, voice, envelope type/stage, asset and FX-slot parameters.
 - Complete range, unit, default, enum, normalized mapping, response curve, smoothing/update class and persistence metadata.
@@ -76,6 +82,9 @@ Document-level checks for this pass:
 - Direction and Scan are represented once as cross-engine semantic candidates; no duplicate Sampler rows are added.
 - The four sample/loop flags remain separate.
 - Layer/event mute and play/drone remain distinct.
-- The 219-row total and classification totals reconcile arithmetically.
+- The 219 numbered entries reconcile as 218 descriptor candidates plus one controller alias.
+- Granular Position scope is treated as four layer-owned base values; per-voice modulation results are not counted as stored descriptors.
+- Layer Pan is no longer attributed to GS-GRN-006; the requirement-backed Pan is per-grain.
+- The 97/101/20/N-A modulation and 20/1/198 MIDI candidate classifications reconcile arithmetically.
 
 This is a documentation reconciliation only. No canonical IDs, parameter ABI, MIDI numbers, host automation, implementation, DSP, Plugin Shell, AU/VST3 work, benchmark, hardware test or Phase 5 execution is approved or claimed. Q-T12 and SG-08 remain open.
