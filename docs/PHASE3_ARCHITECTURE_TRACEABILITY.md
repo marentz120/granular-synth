@@ -280,7 +280,7 @@ The active Standalone lifecycle design is specified in [PHASE3_STANDALONE_MIDI_D
 | GS-SEQ-001…005 | One canonical four-layer transport; Internal/MIDI Clock/Link authority selection | IF-08/IF-09 | MIDI-CLK-01…12 |
 | GS-SEQ-008…009/011…012 | Shared transport and controller-reachable performance operations | IF-03/IF-08/IF-09 | MIDI-UX-01 |
 
-This adds **design-level acceptance traceability**, not AC-table coverage or passing test evidence. The corrected 53/124 existing AC/release-gate link count and 71 Phase 5 backlog remain unchanged until formal AC links are approved.
+This lifecycle crosswalk adds Standalone-specific detail to the 124/124 acceptance/release-gate links. It is design-level evidence only; no test is claimed to have passed. Direct AC-table coverage is 121/124, with GS-NFR-002/006/007 retained as separate cross-domain release gates.
 
 
 ## 8. DEC-043 Standalone audio/resource evidence crosswalk
