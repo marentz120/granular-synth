@@ -24,7 +24,7 @@
 | 3 | `layer.mix.output_level` | Layer output level | Layer | 4 instances (DEC-017) | continuous | OPEN | YES | GS-ARC-007; GS-SEQ-009; DEC-016; Exact range, unit and default open. |
 | 4 | `layer.mix.mute` | Layer mute | Layer | 4 instances (DEC-017) | boolean | NO | YES | GS-SEQ-008/011; DEC-016; Parameter vs performance command boundary needs one canonical representation. |
 | 5 | `layer.mix.solo` | Layer solo | Layer | 4 instances (DEC-017) | boolean | NO | OPEN | GS-ARC-007; Solo interaction semantics open. |
-| 6 | `layer.spatial.pan` | Layer pan / position | Layer | 4 instances (DEC-017) | continuous | OPEN | YES | GS-GRN-006; GS-SEQ-009; DEC-016; Potential alias with engine pan; confirm shared meaning before ID allocation. |
+| 6 | `layer.spatial.pan` | Layer output pan (unverified candidate) | Layer | 4 candidate instances; no explicit R1 pan requirement identified | continuous | OPEN | OPEN | R1_PRODUCT_SPECIFICATION.md §2.1 confirms layer output/mix controls but does not name pan; GS-GRN-006 / GRN-07 is per-grain pan and maps to row 21. GS-SEQ-009 requires Position, not Pan. Do not treat this row as requirement-backed or MIDI-mappable without owner/product clarification. |
 | 7 | `layer.spatial.ms_width` | Layer mid-side width | Layer | 4 instances (DEC-017) | continuous | YES | OPEN | GS-GRN-007; Per-layer; range and gain law open. |
 | 8 | `voice.polyphony` | Layer polyphony | Layer | 4 instances (DEC-017) | integer | NO | OPEN | GS-ARC-002; 1–20 voices/layer; default and transition open. |
 | 9 | `voice.glide.time` | Glide time | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous | YES | OPEN | GS-VOI-003; 0–2000 ms; default and curve open. |
@@ -36,7 +36,7 @@
 | 15 | `voice.transpose.cents` | Transpose cents | Layer | 4 instances (DEC-017) | continuous | YES | OPEN | GS-VOI-005; Bounds/default open. |
 | 16 | `grain.rate` | Grain rate | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous | YES | OPEN | GS-GRN-001; 0.1–1000 grains/s per voice. |
 | 17 | `grain.size` | Grain size | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous | YES | OPEN | GS-GRN-002; 0.1–5000 ms. |
-| 18 | `grain.source_position` | Grain source position | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous | YES | YES | GS-GRN-004; DEC-016; At least 14-bit control resolution; base-vs-per-grain scope open. |
+| 18 | `grain.source_position` | Granular source/spawn-centre Position | Layer | 4 layer-owned base values; per-voice modulation outputs are derived runtime values, not separate stored descriptors | continuous | YES | YES | GS-GRN-004; GRN-04; DEC-016; ≥14-bit control resolution. Proposed Layer scope follows the per-layer Position performance control and position slider/spawn-centre evidence; final scope remains subject to Q-T12 review. |
 | 19 | `grain.spray.amount` | Grain position spray amount | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous | YES | OPEN | GS-GRN-005; 0→full sample; 0→full sample; distribution equation/default open; Sampler is a separate per-note control; see the Sampler-specific candidate row and alias audit. |
 | 20 | `grain.spray.polarity` | Grain spray polarity | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | enum | NO | OPEN | GS-GRN-005; Bipolar/+unipolar/−unipolar; sampler reuse/availability requires source confirmation. |
 | 21 | `grain.pan` | Grain pan | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | continuous | YES | OPEN | GS-GRN-006; Potential alias with layer pan; confirm whether independent. |
@@ -209,7 +209,7 @@
 | 188 | `performance.fill.enabled` | Performance Fill enabled | Global/performance | Singleton | boolean | NO | YES | GS-SEQ-011; DEC-016/019; Latched toggle. |
 | 189 | `performance.fill.intensity` | Performance Fill intensity | Global/performance | Singleton | continuous | OPEN | YES | GS-SEQ-011; DEC-016/019; Continuous intensity; range/transform open. |
 | 190 | `performance.layer.play_drone` | Layer play/drone mode | Layer | 4 instances | enum/boolean | NO | YES | GS-SEQ-008/011; DEC-016; Controller-reachable; exact state encoding open. |
-| 191 | `performance.layer.position` | Layer performance position | Layer | 4 instances | continuous | OPEN | YES | GS-SEQ-009; DEC-016; Possible alias to layer pan and/or grain position; preserve separate candidate until semantics reconcile. |
+| 191 | `performance.layer.position` | Per-layer Position performance control (controller alias) | Layer | 4 operation targets; Granular aliases row 18; Sampler target unresolved | control alias / operation target | N/A | YES | GS-SEQ-009; DEC-016; proposed Granular target is layer-owned `grain.source_position`; not a second stored descriptor. Sampler target requires owner clarification. See PHASE3_QT12_PERFORMANCE_POSITION_AND_SPATIAL_SCOPE_AUDIT.md. |
 | 192 | `fx.slot.dry` | FX slot dry amount | Layer/FX slot | 4 layers ×4 slots =16 slot instances | continuous | YES | OPEN | EFFECTS_SPECIFICATION.md §1–4; Common per-slot mix control. |
 | 193 | `fx.slot.wet` | FX slot wet amount | Layer/FX slot | 4 layers ×4 slots =16 slot instances | continuous | YES | OPEN | EFFECTS_SPECIFICATION.md §1–4; Common per-slot mix control. |
 | 194 | `fx.slot.enabled` | FX slot enabled/bypass | Layer/FX slot | 4 layers ×4 slots =16 slot instances | boolean | NO | OPEN | EFFECTS_SPECIFICATION.md §2/7; Persisted slot state; whether parameter descriptor or structural state remains open. |
@@ -243,17 +243,17 @@
 
 | Metric | Current candidate result | Interpretation / limitation |
 |---|---:|---|
-| Candidate semantic descriptor rows | **219** | Count of rows in §2 before alias resolution; not an approved final unique-parameter count. |
-| Explicitly modulatable candidate rows | **97** | Source-policy eligible candidates only; not a verified GS-MOD-005 destination count because aliases, scope and dynamic slot/voice expansion remain open. |
+| Parameter-descriptor candidate rows | **218** | §2 has 219 numbered entries: 218 parameter candidates plus one controller alias (row 191). Includes the unverified Layer Pan candidate; not an approved final unique R1 count. |
+| Explicitly modulatable candidate rows | **97** | Source-policy eligible descriptor candidates only; not a verified GS-MOD-005 destination count because aliases, scope and dynamic slot/voice expansion remain open. |
 | Explicitly non-modulatable candidate rows | **101** | Discrete, mapping/reference or non-destination candidates under current classification. |
-| Modulation eligibility unresolved | **21** | Must not be counted as destinations until descriptor policy is decided. |
-| Explicitly MIDI-mappable candidate rows | **21** | Minimum directly supported parameter subset; excludes command-only operations. |
-| MIDI eligibility unresolved | **197** | Cannot be promoted to MIDI-mappable by inference. |
+| Modulation eligibility unresolved | **20** | Must not be counted as destinations until descriptor policy is decided. |
+| Explicitly MIDI-mappable candidate rows / aliases | **20** | Candidate-row classification only; includes the controller alias row 191 and is not a unique MIDI-target count. |
+| MIDI eligibility unresolved | **198** | Cannot be promoted to MIDI-mappable by inference. |
 | Explicitly not MIDI-mappable | **1** | Current structural/discrete exclusions; some enum controls may still be mappable after explicit review. |
 
 ### Expanded runtime instances — do not collapse into the unique-row count
 
-- Layer-scoped rows expand to four layer instances where stated.
+- Layer-scoped rows expand to four layer instances where stated. The Granular base Position candidate is Layer-scoped (four stored values); per-voice modulation results are derived runtime values, not extra stored descriptors.
 - LFO descriptors: 9 semantic rows × 16 LFO instances = **144** descriptor instances.
 - Envelope descriptors: 64 semantic rows per voice × 4–80 active voices across the four layers = **256–5,120** possible runtime instances, using the approved 1–20 voices/layer bound. This is a cardinality envelope, not a resource or CPU claim.
 - Matrix row fields: 6 semantic field definitions × at least 50 rows × matrix-count. The number/ownership of matrices is not settled; do not multiply by four until the product state model confirms it.
@@ -268,6 +268,7 @@
 | `grain.density` — Grain density = rate × size | Excluded from ordinary parameter descriptor rows: Derived/read-only; GS-GRN-003 |
 | `voice.sustain_runtime` — MIDI sustain/hold response | Excluded from ordinary parameter descriptor rows: Protocol/runtime state; GS-VOI-002 |
 | `sample.import.normalize` — Normalize-on-import | Excluded from ordinary parameter descriptor rows: Import operation option; GS-SMG-004 |
+| `performance.layer.position` — Per-layer Position performance operation | Controller alias, not a second stored descriptor for Granular; Sampler target remains unresolved; GS-SEQ-009 / GS-GRN-004 |
 | `sample.edit.crop` — Crop mode/target and crop commit | Excluded from ordinary parameter descriptor rows: Structural edit command/state; GS-SMG-004/007 |
 | `sample.view.zoom_scroll` — Waveform zoom/scroll | Excluded from ordinary parameter descriptor rows: UI-only view state; GS-SMG-005 |
 | `sample.asset.normalize` — Normalize sample asset | Excluded from ordinary parameter descriptor rows: Asset edit operation; GS-SMG-004 |
