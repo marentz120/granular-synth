@@ -253,3 +253,21 @@ No callback dispatcher, queue capacity, clear policy, host minimum version or pu
 - If a host does not persist committed recording/Freeze mutations under DEC-025/DEC-042, record a compatibility blocker; do not weaken the approved product requirements.
 
 See PHASE3_AU_NON_PARAMETER_DIRTY_STATE_NOTIFICATION_FEASIBILITY_AUDIT.md. No AU host is certified and no notification workaround is selected.
+
+
+## 7. Standalone MIDI device and transport lifecycle — IF-08 / IF-09 refinement
+
+Active Standalone lifecycle details are specified in [PHASE3_STANDALONE_MIDI_DEVICE_AND_TRANSPORT_LIFECYCLE_AUDIT.md](PHASE3_STANDALONE_MIDI_DEVICE_AND_TRANSPORT_LIFECYCLE_AUDIT.md).
+
+The following refinements apply to IF-08 and IF-09 for the Standalone adapter:
+- MIDI endpoint identity, selection, connection and reconnect are generation-tagged; stale packets from an old connection generation are rejected.
+- Device identity is distinct from display name. A missing saved endpoint is reported unavailable; no alternate controller or clock endpoint is silently substituted.
+- MIDI ingress copies platform events into bounded engine-owned storage. Endpoint callbacks do not retain platform packet pointers, block, call UI or perform file I/O.
+- Parser state for 14-bit CC, NRPN and MPE is endpoint-generation scoped; incomplete parser state is cleared on disconnect.
+- A lost endpoint cannot leave active notes stuck indefinitely; cleanup is bounded and visible.
+- Standalone transport selects exactly one authority among Internal BPM, external MIDI Clock and Ableton Link. All four layers and the central sequencer consume one canonical transport generation.
+- MIDI Clock follows DEC-039 exactly: Start resets, Continue resumes, Stop halts at current position, timeout after two expected beat intervals stops progression at current position, SPP is ignored, and pulse return alone does not restart transport.
+- No automatic source fallback or phase handoff policy is inferred. Switch-while-running behavior remains an explicit UX/owner gate.
+- Numeric event capacity, MIDI clock estimator/lock/jitter thresholds, tempo range and NRPN timeout remain unapproved engineering gates.
+
+These rules are Standalone-only. AU/VST3 host MIDI event and host transport adapter details remain deferred under DEC-043.
