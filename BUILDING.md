@@ -24,7 +24,7 @@ For an optimized build, use `Release` instead of `Debug`.
 
 - `gs_core` is an interface target for the framework-independent core.
 - C++20 is required through CMake compile features.
-- The headless CTest targets verify the compiler language mode, standard-library view semantics, and initial core value-type invariants (four-layer index bounds, sample-offset bounds, generation equality and finite-positive sample-rate representation).
+- The headless CTest targets verify the compiler language mode, standard-library view semantics, initial core value-type invariants (four-layer index bounds, sample-offset bounds, generation equality and finite-positive sample-rate representation), and borrowed mono/stereo/inactive audio bus views including zero-frame callback cases.
 - No third-party runtime or test framework dependency is introduced.
 - No audio callback, DSP, device, MIDI, persistence, UI or plugin behavior is implemented by this foundation.
 

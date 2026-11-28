@@ -44,4 +44,10 @@ if(BUILD_TESTING AND GS_BUILD_TESTS)
     )
     target_link_libraries(gs_core_types_tests PRIVATE GranularSynth::Core)
     add_test(NAME gs.core_types COMMAND gs_core_types_tests)
+
+    add_executable(gs_audio_bus_view_tests
+        tests/audio_bus_view_tests.cpp
+    )
+    target_link_libraries(gs_audio_bus_view_tests PRIVATE GranularSynth::Core)
+    add_test(NAME gs.audio_bus_views COMMAND gs_audio_bus_view_tests)
 endif()

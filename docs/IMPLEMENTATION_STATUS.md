@@ -2,7 +2,7 @@
 
 **Updated:** 2026-11-28  
 **Owner authorization:** Explicitly granted for implementation, builds, tests and hardware measurements.  
-**Active branches:** `implementation/standalone-core-foundation` (PR #14) and `implementation/core-domain-types` (stacked PR #15)  
+**Active branches:** `implementation/standalone-core-foundation` (PR #14), `implementation/core-domain-types` (PR #15), and `implementation/audio-buffer-views` (PR #16)  
 **Execution scope:** macOS Standalone first (DEC-043); framework-independent core only until Q-T01/Q-T03 are resolved.
 
 ## Current milestone
@@ -31,13 +31,21 @@ Added:
 
 No event-ordering policy, parameter IDs, DSP, process context, numeric resource limits or device behavior was introduced.
 
+### Milestone B — Borrowed audio bus views
+
+**State:** Implemented and locally verified; framework-neutral value/view layer only.
+
+Added `BasicAudioBusView<float/const float>` for explicit inactive, mono and stereo views. Creation validates channel count and exact frame extents, including zero-frame callbacks. The view is non-owning and documents that backing storage is borrowed for the process call only. Tests cover valid/invalid layouts, extent mismatch, inactive buses, read-only views and zero-frame stereo.
+
+
+
 ### Executed verification
 
 | Environment | Configuration | Result |
 |---|---|---|
-| GNU 14.2.0, CMake 3.31.6, Linux container | Debug configure/build + CTest | PASS — 2/2 |
-| GNU 14.2.0, CMake 3.31.6, Linux container | Release configure/build + CTest | PASS — 2/2 |
-| Clang 17.0.0, CMake 3.31.6, Linux container | Debug configure/build + CTest | PASS — 2/2 |
+| GNU 14.2.0, CMake 3.31.6, Linux container | Debug configure/build + CTest | PASS — 3/3 |
+| GNU 14.2.0, CMake 3.31.6, Linux container | Release configure/build + CTest | PASS — 3/3 |
+| Clang 17.0.0, CMake 3.31.6, Linux container | Debug configure/build + CTest | PASS — 3/3 |
 
 The source files were read back from GitHub and reproduced in the local test workspace before executing these commands. This is local compiler evidence, not a macOS runner result.
 
@@ -72,7 +80,7 @@ Next: extend the framework-independent domain layer with immutable process/buffe
 
 - Milestone A source/build foundation: implemented; macOS CI proof pending.
 - Milestone B core domain types: initial increment implemented and tested.
-- Local verification: 3 CMake build/test configurations passed (2/2 each).
+- Local verification: 3 CMake build/test configurations passed (3/3 each).
 - macOS CI: pending.
 - Product implementation: initial foundation only; no audio product behavior yet.
 - Phase 3 / R1 release readiness: not closed.
