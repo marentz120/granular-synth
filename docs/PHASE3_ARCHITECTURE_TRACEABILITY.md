@@ -362,3 +362,16 @@ The broad GS-MID area mapping is refined by the producer-topology contract in `T
 | GS-NFR-001/005 | Callback work remains bounded and non-blocking; queue saturation is observable and generation-safe | MIDI-DEV-10…13 plus RT instrumentation planned in the Threading specification |
 
 This refinement adds no R1 requirement, no numeric queue capacity, no platform API choice and no cross-source musical precedence. It does not claim that any fixture has been executed or that SG-06 is closed.
+
+## 13. Standalone MIDI ingress memory-admission traceability — DEC-043
+
+The queue-topology refinement in §12 is now paired with a physical-memory reservation contract. The normalized event queue is a fixed allocation per proven producer stream; reconnect/topology replacement may temporarily retain more than one generation's storage.
+
+| Requirement linkage | Architecture responsibility | Planned validation |
+|---|---|---|
+| GS-MID-001…003 | Bound producer-stream count and per-stream queue slots/stride; reserve the complete queue set before callback activation; generation-safe non-RT retirement | MIDI-MEM-01…04; ledger reconciliation, admission rejection, transition peak and checked arithmetic |
+| GS-MID-006 | Account separately allocated reserved Panic/All Sound Off recovery storage exactly once; preserve bounded recovery when ordinary ingress saturates | MIDI-MEM-01/02 plus MIDI-DEV-12 |
+| GS-NFR-001/005 | No callback-time allocation/growth/free; no blocking; fixed queue storage remains valid until producer quiescence and consumer retirement | MIDI-MEM-02…04 plus MIDI-DEV-10…13 and RT instrumentation fixtures |
+| GS-SEQ-001…012 | Queue memory admission does not change normalized event ordering, one transport authority or the approved sequencer behavior | Existing MIDI-CLK-01…12 and cross-source ordering fixtures |
+
+This adds no product requirement, endpoint-count policy, queue capacity, event ABI or platform API. The aggregate queue memory remains symbolically bounded until a finite producer-stream maximum and concrete event-slot layout are evidenced. No fixture has been executed and SG-06 remains open.
