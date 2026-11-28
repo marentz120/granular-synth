@@ -2,7 +2,7 @@
 
 **Version:** 0.8 — Standalone R1 deferral reconciliation added  
 **Status:** Recommendations for owner review. None of the proposed technical decisions below is approved by this document.  
-**Authority:** `OPEN_QUESTIONS.md` v1.2, `DSP_ARCHITECTURE.md` v0.6 candidate, and the Phase 3 supporting specifications.
+**Authority:** `OPEN_QUESTIONS.md` v1.4, `DSP_ARCHITECTURE.md` v0.6 candidate, and the Phase 3 supporting specifications.
 
 ## 1. Recommended decisions
 
