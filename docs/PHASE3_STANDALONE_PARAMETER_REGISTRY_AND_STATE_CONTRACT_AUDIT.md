@@ -117,6 +117,8 @@ These fixtures are design only; they are not executed tests or formal AC pass re
 
 ## 8. Decision boundary and open gates
 
+The R1 source-family reconciliation is maintained in [PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md](PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md). That inventory is a working family-level audit, not the final one-row-per-unique-parameter registry; exact unique/expanded/destination/MIDI-eligible counts remain open. Its PREG-01…15 design fixtures are indexed in `PHASE5_TEST_DESIGN_BACKLOG.md` §22.
+
 | Topic | Recommendation | Current status |
 |---|---|---|
 | Canonical string IDs | Use proposed stable grammar for the Standalone domain | Owner review required under Q-T12 |
