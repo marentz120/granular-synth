@@ -1,6 +1,6 @@
 # Phase 3 Q-T12 — Sampler and Cross-Engine Alias Reconciliation
 
-**Version:** 0.1 — source-based candidate reconciliation (2026-11-28)  
+**Version:** 0.2 — Performance Position and spatial-scope reconciliation (2026-11-28)  
 **Status:** Proposed inventory correction; not an approved registry, canonical ID grammar or final count.  
 **Scope:** R1 Standalone parameter semantics under DEC-043. No AU/VST3 host exposure is defined here.  
 **Authority:** DEC-017/018/021/043; GS-GRN-004…010; GS-SMP-001; GS-SMG-006/007/008/012; GS-SEQ-008/009/011; GS-MOD-005; `R1_PRODUCT_SPECIFICATION.md`; `SAMPLER_SPECIFICATION.md`; `GRANULAR_SYNTH_REQUIREMENTS.md`; `GR_MEGA_FEATURE_MAP.md` (functional reference evidence only).
