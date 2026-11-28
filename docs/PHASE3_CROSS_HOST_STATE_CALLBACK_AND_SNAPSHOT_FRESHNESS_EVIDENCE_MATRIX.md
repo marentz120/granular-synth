@@ -30,15 +30,14 @@ See [PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md](PHASE3_VST3_STA
 The observation must capture component getState/setState, controller getState/setComponentState/setState, every IBStream result/count/position, host-visible Save/Restore result, project dirty/on-disk state and reopened required-chunk hashes. No row is host-certified; no prototype is authorized by this matrix.
 
 
-## 13. VST3 state failure propagation — host-observation boundary
 
-See [PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md](PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md) for the controlled fixture and acceptance oracles.
+## 14. VST3 non-parameter dirty-state notification — 2026-11-28
 
-| Host / format | Documentary state evidence | Component/controller failure behavior | Evidence class now |
+| Host | IComponentHandler2 support | Dirty indication after recording/Freeze | Save before quit / reopen |
 |---|---|---|---|
-| Ableton Live / VST3 | Opaque per-instance plug-in state block documented | tresult handling, partial stream, rollback and required-audio round-trip unknown | API + host documentation |
-| Bitwig Studio / VST3 | Project-associated plugin-states storage; hosting modes documented | Component/controller failure and stream buffering behavior unknown | API + host documentation |
-| REAPER / VST3 | General project/FX state and VST3 workflows documented | tresult handling, partial stream, rollback and required-audio round-trip unknown | API + host documentation |
-| Logic Pro / VST3 | Not an R1 VST3 target in the reviewed format scope | N/A; evaluate Logic under AU | N/A |
+| Ableton Live | Unknown from reviewed public documentation | Not observed | Not observed |
+| Bitwig Studio | Unknown from reviewed public documentation | Not observed | Not observed |
+| REAPER | Unknown from reviewed public documentation | Not observed | Not observed |
+| Logic Pro | N/A for VST3; evaluate under AU | N/A | N/A |
 
-The observation must capture component getState/setState, controller getState/setComponentState/setState, every IBStream result/count/position, host-visible Save/Restore result, project dirty/on-disk state and reopened required-chunk hashes. No row is host-certified; no prototype is authorized by this matrix.
+Steinberg documents `IComponentHandler2` as optional and `setDirty` as UI-thread & Connected. The host should save before quitting when the plug-in marks itself dirty, but this does not prove immediate save, project commit or support in any particular host. See **PHASE3_VST3_DIRTY_STATE_NOTIFICATION_AND_SAVE_TRIGGER_AUDIT.md**. No host observation or certification is added.
