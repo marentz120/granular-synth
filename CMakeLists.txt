@@ -38,4 +38,10 @@ if(BUILD_TESTING AND GS_BUILD_TESTS)
     )
     target_link_libraries(gs_build_smoke_tests PRIVATE GranularSynth::Core)
     add_test(NAME gs.build_smoke COMMAND gs_build_smoke_tests)
+
+    add_executable(gs_core_types_tests
+        tests/core_types_tests.cpp
+    )
+    target_link_libraries(gs_core_types_tests PRIVATE GranularSynth::Core)
+    add_test(NAME gs.core_types COMMAND gs_core_types_tests)
 endif()
