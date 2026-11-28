@@ -300,3 +300,17 @@ For active macOS Standalone execution, use [PHASE3_STANDALONE_PROJECT_PERSISTENC
 - DEC-025 and DEC-042 remain unchanged: required unsaved recording and Freeze snapshot payloads must be present and verified as one coherent document transaction.
 - No exact byte-level container, codec, maximum project size, autosave cadence, filesystem durability guarantee or implementation is approved by this cross-reference.
 
+
+
+## 12. Standalone audio-rate and decoder refinement
+
+The active Standalone technical contract is detailed in [PHASE3_STANDALONE_AUDIO_RATE_DECODE_AND_RESOURCE_ADMISSION_AUDIT.md](PHASE3_STANDALONE_AUDIO_RATE_DECODE_AND_RESOURCE_ADMISSION_AUDIT.md).
+
+- Keep immutable decoded sample assets at native source rate; compensate the playback phase increment using sourceRate / actual negotiated renderRate × pitch/scan ratio.
+- Do not resample whole imported assets unconditionally. Any optional import/export SRC is off-thread; no SRC or file decoding is allowed in the callback.
+- AudioToolbox random-access / Extended Audio File Services is the primary macOS WAV/AIFF/FLAC decoder candidate. Required format and bit-depth support must be proven by fixtures on the approved macOS/CPU matrix; a portable fallback is added only for a demonstrated required-format gap.
+- The proposed 44.1/48/88.2/96/176.4/192 kHz rates and 16–4096-frame capacities are validation targets, not a promise that all devices support every combination.
+- Six-minute stereo 48 kHz float32 raw payload is 138.24 MB decimal per layer. This arithmetic does not establish the process memory budget.
+- Numeric grain-slot count, per-layer floor and deterministic reject/steal policy remain open under Q-T07 pending authorized reference-machine evidence.
+
+Q-T04/Q-T16/Q-T17 remain conditional until the relevant tests pass. This section does not approve a decoder bit-depth promise, device compatibility claim or memory cap.
