@@ -1,6 +1,6 @@
 # Phase 3 Standalone MIDI Device, Clock and Transport Lifecycle Audit
 
-**Version:** 0.2 — bounded multi-source MIDI ingress topology clarified (2026-11-29)  
+**Version:** 0.3 — producer queue memory admission clarified (2026-11-29)  
 **Status:** Architecture proposal and acceptance design only. No MIDI API, framework, device policy, timing tolerance, numeric capacity or implementation is approved. No hardware test executed.  
 **Authority:** DEC-016/019/021/033/034/038/039/043; GS-MID-001…003/005…008; GS-SEQ-001…005/008…012; companion MIDI, Live Performance, Threading/Ownership, Interface Contracts and Standalone lifecycle specifications.
 
@@ -310,3 +310,24 @@ No numeric event capacity, endpoint-count limit, jitter tolerance, MIDI tempo ra
 This audit supplies the Standalone MIDI endpoint lifecycle, transport authority boundary, DEC-039 clock-loss behavior and controller-only acceptance inventory. It does not close Phase 3. The remaining source-switch UX and measured clock/event limits are explicit gates; implementation and hardware validation remain unauthorized.
 
 AU/VST3 host MIDI and host transport work remains deferred under DEC-043 and is not a blocker for this Standalone audit.
+
+#### 5.3.2 Queue storage, global admission and generation retirement
+
+The fixed queue topology also consumes process memory and must participate in the same physical-memory ledger as samples, recording, Freeze, state I/O and render resources. See [PHASE3_MEMORY_ADMISSION_AND_RENDER_CAPACITY_AUDIT.md](PHASE3_MEMORY_ADMISSION_AND_RENDER_CAPACITY_AUDIT.md) §14.
+
+For each proven producer stream, reserve fixed event slots and queue-control metadata before enabling its callback. The event-slot stride must include the complete normalized event envelope and alignment; callback-owned packet pointers or unbounded variable payloads are prohibited. If variable payload support is ever required, it needs a separate bounded preallocated pool and ledger entry.
+
+The symbolic queue-set accounting is:
+
+`M_queue_set = Σ_p (K_p × S_p + Q_p)`
+
+where `K_p` is the fixed slot count, `S_p` the aligned complete event-slot stride, and `Q_p` the separately owned queue-control/generation/overflow metadata. Add separately allocated Panic recovery storage, coalescing mailboxes and parser state only when they are not already included in those counted blocks. The detailed terms and no-double-count rules are in memory audit §14.
+
+Admission rules:
+- The complete candidate queue set is reserved off callback before producer activation; partial topology publication is prohibited.
+- Admission failure leaves the candidate stream unavailable and visible; existing active streams remain intact. No alternate endpoint is silently selected.
+- If reconnect or topology replacement retains old and new allocations concurrently, the global ledger reserves both plus any retiring set until callbacks are quiescent and the audio consumer has relinquished the old records.
+- Queue storage is released only off RT after producer quiescence and consumer retirement. No callback allocates, grows, resizes or frees queue storage.
+- A finite aggregate reservation requires a finite producer-stream bound. Endpoint count, endpoint merge policy and API concurrency guarantees remain OPEN; no `P_max`, queue capacity or byte stride is invented.
+
+Planned memory-admission fixtures (not executed): MIDI-MEM-01 ledger reconciliation/no double-counting; MIDI-MEM-02 admission rejection before callback activation; MIDI-MEM-03 active/candidate/retiring generation overlap; MIDI-MEM-04 checked arithmetic and narrowing rejection. These extend the existing 27 MIDI/device/transport fixtures to 31 planned fixtures.
