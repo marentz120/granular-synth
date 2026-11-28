@@ -1,7 +1,13 @@
 # Development Roadmap
 
 **Status:** Proposal; gated by research and owner approval. No phase is automatically authorized by this roadmap. Do not build all features in parallel or skip real-time validation.
-**Version:** 1.6 (Standalone closure dossier and final blocker classification, 2026-11-28)
+**Version:** 1.7 (R1 scope deferrals and Standalone state-container reconciliation, 2026-11-28)
+
+## Change summary (v1.6 → v1.7)
+
+- Explicitly deferred Q-T08 worker activation until post-R1 profiling and Q-T10/Q-T11 with Spectral L3; neither is an active R1 Standalone blocker.
+- Reconciled Q-T15 around the Standalone single-file project container (versioned header, UTF-8 manifest, binary chunks, completion footer); JSON remains a candidate manifest encoding, not an approved format.
+- Preserved the 124/124 acceptance-link closure and distinguished documented SG-00/SG-10 criteria from owner approvals, implementation and verification.
 
 ## Change summary (v1.5 → v1.6)
 
