@@ -118,7 +118,7 @@ These fixtures are design only; they are not executed tests or formal AC pass re
 
 ## 8. Decision boundary and open gates
 
-The R1 source-family reconciliation is maintained in [PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md](PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md). A first reviewable one-row-per-candidate-semantic-control manifest now exists in [PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md](PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md): 217 candidate rows, 95 explicit modulation-eligible rows, 21 explicit MIDI-mappable rows, with unresolved classifications and alias/scope questions retained. These are candidate counts, not approved final unique/expanded/destination/MIDI counts. PREG-01…15 remain design fixtures indexed in `PHASE5_TEST_DESIGN_BACKLOG.md` §22.
+The R1 source-family reconciliation is maintained in [PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md](PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md). A first reviewable one-row-per-candidate-semantic-control manifest now exists in [PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md](PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md): 219 candidate rows, 97 explicit modulation-eligible rows, 21 explicit MIDI-mappable rows, with unresolved classifications and alias/scope questions retained. Sampler per-note Spray/Pan Spray and shared Direction/Scan semantics are reconciled in `PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md`. These are candidate counts, not approved final unique/expanded/destination/MIDI counts. PREG-01…15 remain design fixtures indexed in `PHASE5_TEST_DESIGN_BACKLOG.md` §22.
 
 | Topic | Recommendation | Current status |
 |---|---|---|
