@@ -96,3 +96,18 @@ Detailed fixture definitions and expected contracts are in [PHASE3_STANDALONE_AU
 | SA-GRN-01…08 | Maximum-valid grain demand, four-layer fairness, full-pool overload, deterministic replay, retirement saturation | Fixed pool remains bounded; deterministic policy and tie-breaking; no RT allocation/lock/destruction | Q-T07 / GS-NFR-001/003/005 |
 
 The 26 fixture IDs are planning identifiers only. No reference-machine benchmark, hardware device test or Phase 5 execution is authorized by this addition.
+
+
+## 20. Standalone parameter registry and state identity fixtures
+
+Detailed contracts are in [PHASE3_STANDALONE_PARAMETER_REGISTRY_AND_STATE_CONTRACT_AUDIT.md](PHASE3_STANDALONE_PARAMETER_REGISTRY_AND_STATE_CONTRACT_AUDIT.md). These are planning fixtures only; no implementation or test pass is claimed.
+
+| Fixture family | Coverage | Required observable/assertion | Gate |
+|---|---|---|---|
+| PAR-01…04 | Inventory completeness, duplicate IDs, grammar and reorder/insert stability | Registry rejects invalid/duplicate IDs; descriptor ordering never changes identity | Q-T12 |
+| PAR-05…08 | Display-name changes, units/ranges/defaults, normalized conversion, invalid values | Semantic IDs remain stable; conversions are finite and deterministic | Q-T12 / GS-NFR-006 |
+| PAR-09…10 | Project/preset save-reopen, unknown/deprecated ID migration | Known values survive; unknown values report compatibility and never retarget | DEC-025 / Q-T15 |
+| PAR-11…12 | MIDI Learn eligibility and parameter event ordering under load | Only midiMappable parameters selectable; bounded deterministic event publication | DEC-021 / Q-T12 |
+| PAR-13…15 | Audio-thread instrumentation, undo/redo, structural command separation | No string lookup/allocation/lock/logging in render; structural actions are not continuous parameters | GS-NFR-001 / IF-02/03 |
+
+Numeric AU/VST3 host IDs, host parameter gestures and host automation validation remain deferred under DEC-043. These 15 fixture IDs are not executed tests or formal AC pass records.
