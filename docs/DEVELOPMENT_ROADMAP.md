@@ -1,7 +1,12 @@
 # Development Roadmap
 
 **Status:** Proposal; gated by research and owner approval. No phase is automatically authorized by this roadmap. Do not build all features in parallel or skip real-time validation.
-**Version:** 1.5 (R1 acceptance-link closure and Standalone gate reconciliation, 2026-11-28)
+**Version:** 1.6 (Standalone closure dossier and final blocker classification, 2026-11-28)
+
+## Change summary (v1.5 → v1.6)
+
+- Added the Standalone Closure Dossier: consolidated Q-T01…Q-T17 recommendations, owner/legal gates, parameter-registry manifest requirements and objective design-complete/verified exit rules.
+- Classified documentation coverage as complete (124/124 R1 acceptance/release-gate links) while preserving technical decisions, owner approvals, implementation and verification as separate open states.
 
 ## Change summary (v1.4 → v1.5)
 
