@@ -1,6 +1,6 @@
 # Phase 3 Architecture Decision Register
 
-**Version:** 0.6 — VST3 dirty-state notification evidence gate added  
+**Version:** 0.7 — R1 parameter-family inventory audit added  
 **Status:** Recommendations for owner review. None of the proposed technical decisions below is approved by this document.  
 **Authority:** `OPEN_QUESTIONS.md` v1.2, `DSP_ARCHITECTURE.md` v0.6 candidate, and the Phase 3 supporting specifications.
 
@@ -217,3 +217,20 @@ See [PHASE3_STANDALONE_PARAMETER_REGISTRY_AND_STATE_CONTRACT_AUDIT.md](PHASE3_ST
 | Host numeric IDs | No AU/VST3 numeric allocation in the active Standalone phase | Deferred by DEC-043 until plugin work resumes |
 
 The 15 PAR fixtures are planned only. Q-T12 remains PROPOSED; no final grammar, full inventory, numeric host ID, implementation or test pass is approved.
+
+
+## 8. DEC-043 R1 parameter inventory refinement (2026-11-28)
+
+See [PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md](PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md).
+
+| Q-T12 concern | Working disposition | Remaining gate |
+|---|---|---|
+| R1 semantic parameter families | Reconciled against the approved R1 requirements and current domain specifications | Generate one descriptor row per unique semantic parameter and prove no R1 omissions |
+| Repeated cardinality | Record four layers, four LFOs per layer, ten macros per patch, four envelopes per voice and four FX slots per layer separately from unique IDs | Deterministic expansion and count reconciliation |
+| Metadata | Preserve only source-backed ranges/enums; unknown range/default/unit/curve/smoothing stays OPEN | Product/engineering decisions for each missing field |
+| Modulation destinations | Derive from explicit descriptor eligibility; exclude derived, structural, protocol and deferred features | Reconcile GS-MOD-005 and the conditional 149-destination benchmark target |
+| MIDI Learn eligibility | Explicitly map essential controller-only performance controls and eligible parameter targets | Reconcile DEC-016/021 and GS-MID-003/008 |
+| Persistence | Assign each stored value to Patch/Multi/Pattern/Project or runtime/device state | Complete per-field mapping against DEC-022/025/042 |
+| Host IDs | Continue to defer numeric AU/VST3 IDs and host automation under DEC-043 | Revisit only after Standalone readiness gate |
+
+The family inventory and PREG-01…15 fixtures are design artifacts. They do not close Q-T12, prove a final parameter count, approve the grammar or authorize implementation.
