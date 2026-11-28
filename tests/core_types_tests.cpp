@@ -1,6 +1,5 @@
 #include "granular/core/types.hpp"
 
-#include <cmath>
 #include <cstddef>
 #include <iostream>
 #include <limits>
