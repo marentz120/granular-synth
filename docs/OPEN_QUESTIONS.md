@@ -104,7 +104,7 @@ These answers establish the product baseline; they do **not** close Phase 2, app
 | Q-T09 | RT-safety tooling | Allocation interposer only · + RTSan (Clang) | Both in CI | Toolchain constraints | PROPOSED |
 | Q-T10 | Spectral latency reporting | Always report · report only when live input is processed · never | Defer with Spectral L3; R1 Granular/Sampler add zero algorithmic latency | R1 excludes Spectral; reopen only when Spectral L3 architecture is activated | DEFERRED — L3, not an active R1/Standalone blocker |
 | Q-T11 | PV analysis window & overlap | Hann 4× · Hann 8× · per-FFT-size | Defer final choice with Spectral L3; Hann 4× remains research baseline only | Spectral quality/latency/CPU comparison belongs to L3 | DEFERRED — L3, not an active R1/Standalone blocker |
-| Q-T12 | Parameter ID scheme and host exposure | Expose all (~1,000+) · curated subset | Expose all, stable string IDs, grouped per layer, macros first | Long automation lists vs. no "missing parameter" complaints. **Irreversible after first release.** | PROPOSED |
+| Q-T12 | Parameter ID scheme and host exposure | Expose all · curated subset | Stable semantic string IDs; expose only explicitly eligible controls after full inventory and review | Long automation lists vs. discoverability; irreversible public host IDs after first release | PROPOSED — candidate manifest v0.1 generated; grammar/eligibility/host exposure open |
 | Q-T13 | Control-rate size for modulation | 8 / 16 / 32 / 64 samples | 16 (≤ 0.36 ms @ 44.1 kHz) | CPU vs modulation resolution; audio-class targets are interpolated anyway | PROPOSED |
 | Q-T14 | Interpolation default for granular | Linear (benchmark) · cubic Hermite · sinc | Cubic Hermite default, selectable | ~2× cost vs benchmark | PROPOSED |
 | Q-T15 | Standalone project container and migration | Single-file container with versioned header, UTF-8 manifest, binary chunks and completion footer | One self-contained R1 project file; JSON is a candidate manifest encoding only, not approved. Embed unsaved recordings and Freeze snapshots per DEC-025/042; external library assets remain references with relink/collect. Exact framing, manifest encoding, chunk codec, compression, extension, migration and user-preset scope remain open. | Self-validation and recoverability vs. payload size, compatibility and implementation complexity | PROPOSED |
@@ -146,17 +146,19 @@ The active Standalone parameter registry and state contract is documented in `PH
 - Keep runtime values separate from immutable descriptors; audio/render owns live parameter state and receives bounded typed commands. Resolve strings to compact immutable registry keys off the audio thread.
 - Structural actions are commands, not continuous parameters.
 - Numeric AU/VST3 host IDs, host parameter trees and host automation gestures are deferred under DEC-043. Existing numeric ranges in `PARAMETER_ID_SPECIFICATION.md` remain future-format proposals, not Standalone commitments.
-- Q-T12 remains PROPOSED pending review of the final grammar, generated complete R1 inventory, descriptor semantics and migration policy. The 15 PAR fixtures are design only; no registry implementation or tests have been performed.
+- Q-T12 remains PROPOSED. A candidate inventory now exists, but the final grammar, alias resolution, descriptor semantics, migration policy and owner review remain open. The 15 PAR fixtures are design only; no registry implementation or tests have been performed.
 
 ### Q-T12 inventory completeness refinement (2026-11-28)
 
-The working source reconciliation is now maintained in `PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md` and indexed in the Phase 3 traceability and Phase 5 design backlog.
+The working source reconciliation is maintained in `PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md`; the first one-row-per-candidate-semantic-control manifest is `PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md` and is indexed in the Phase 3 traceability and Phase 5 design backlog.
 
 - It enumerates R1 parameter families across all approved domains and distinguishes stored values from derived displays, MIDI/transport protocol state, UI view state and structural commands.
 - It records only source-backed ranges/enums/cardinalities. Unknown units, ranges, defaults, normalized mappings, curves, smoothing classes and eligibility flags remain explicitly OPEN.
 - Exact metrics remain separate: unique semantic parameter count, expanded per-layer/per-voice instance count, modulation destination count and MIDI-mappable count.
 - The 149 benchmark destination figure is a capability target where corresponding R1 parameters exist, not evidence that 149 unique R1 destinations have been enumerated or implemented.
-- PREG-01…15 are design fixtures only. Q-T12 remains PROPOSED pending the final one-row-per-unique-parameter manifest and owner review. No implementation or tests are claimed.
+- Candidate manifest v0.1 contains 217 rows: 95 explicit modulation-eligible, 101 explicit non-destination and 21 unresolved; MIDI eligibility is 21 explicit YES, 1 explicit NO and 195 OPEN. These are candidate-row classifications, not approved final unique/expanded/destination/MIDI counts.
+- The manifest preserves composite-scope, alias, state-vs-parameter and MIDI command-map questions instead of silently deciding them. Q-T12 remains PROPOSED pending resolution and owner review.
+- PREG-01…15 are design fixtures only. No registry implementation or tests are claimed.
 
 ## C. Manual ambiguities & inconsistencies (resolve by A/B test, Tasty Chips release notes, or owner ruling)
 
