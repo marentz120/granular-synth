@@ -290,7 +290,7 @@ This audit does not claim:
 - that every parameter's range, default, curve or smoothing class is known;
 - that the proposed canonical grammar is approved;
 - that any parameter registry is implemented or tested;
-- that MIDI Learn or controller mappings are implemented;
+- that MIDI Learn or controller mappings are implemented; the operation-to-target proposal is documented separately in [PHASE3_STANDALONE_CONTROLLER_ACTION_MAPPING_AUDIT.md](PHASE3_STANDALONE_CONTROLLER_ACTION_MAPPING_AUDIT.md);
 - that AU/VST3 host IDs or automation are active.
 
 **Recommended disposition:** accept this as the working R1 parameter-family reconciliation baseline, then complete one descriptor row per unique semantic parameter before Q-T12 approval. Keep implementation and plugin-host exposure gated.
