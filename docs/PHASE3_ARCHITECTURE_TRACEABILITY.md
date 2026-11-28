@@ -309,3 +309,18 @@ The Standalone-only engineering contract and fixture plan is maintained in [PHAS
 | DEC-025/028/042, GS-SMG-007…021 | Sample/record/Freeze/state reservation and retained immutable generations | SA-AUD-12…14; SA-GRN-05/06/08 | Fixture design only; no memory/process budget |
 
 The 26 new fixture IDs are listed in PHASE5_TEST_DESIGN_BACKLOG.md §19. AU/VST3-specific host tests remain deferred under DEC-043; this crosswalk is for the active macOS Standalone path.
+
+
+## 9. DEC-043 Standalone parameter-domain evidence crosswalk
+
+The Standalone parameter-domain contract and fixture plan is maintained in [PHASE3_STANDALONE_PARAMETER_REGISTRY_AND_STATE_CONTRACT_AUDIT.md](PHASE3_STANDALONE_PARAMETER_REGISTRY_AND_STATE_CONTRACT_AUDIT.md). This crosswalk supplements the 124-row requirement map; planned fixtures are not implementation or pass evidence.
+
+| Requirement / decision | Standalone boundary | Audit / planned fixtures | Status |
+|---|---|---|---|
+| GS-PLT-004, GS-MOD-003…009, Q-T12 | Immutable canonical string-ID registry and typed descriptors shared by UI/DSP/modulation/state | PAR-01…08 | Proposed; full inventory/grammar review pending |
+| DEC-021, GS-MID-003/008 | MIDI Learn resolves eligible targets to canonical string IDs off RT | PAR-11…12 | Proposed; no mapping implementation |
+| GS-PRS-001…009, DEC-025, Q-T15 | Project/preset persistence stores semantic IDs/plain values with explicit migrations | PAR-09…10, PAR-14 | Proposed; no round-trip test |
+| GS-NFR-001, IF-02/03 | Resolve IDs before render; bounded typed updates; audio owns live values | PAR-12…13, PAR-15 | Contract proposed; no RT instrumentation |
+| DEC-043 | Numeric AU/VST3 host IDs and host automation remain deferred | Not in active Standalone fixtures | Deferred; DEC-004/026 unchanged |
+
+The 15 PAR fixture IDs are listed in PHASE5_TEST_DESIGN_BACKLOG.md §20.
