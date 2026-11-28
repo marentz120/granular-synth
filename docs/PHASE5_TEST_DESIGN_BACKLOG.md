@@ -64,3 +64,20 @@ The protocol is defined in [PHASE3_VST3_DIRTY_STATE_NOTIFICATION_AND_SAVE_TRIGGE
 | VST3-DS-11 | Revert to proven clean baseline | Any setDirty(false) behavior observed without treating getState as commit acknowledgement | Q-P09 |
 
 These fixtures are not host pass results, certification or benchmark authorization.
+
+
+## 19. Standalone MIDI device and transport fixtures — DEC-043
+
+Detailed scenarios are specified in [PHASE3_STANDALONE_MIDI_DEVICE_AND_TRANSPORT_LIFECYCLE_AUDIT.md](PHASE3_STANDALONE_MIDI_DEVICE_AND_TRANSPORT_LIFECYCLE_AUDIT.md). These are planned Phase 5 fixtures, not executed tests or formal AC IDs.
+
+| Fixture range | Requirement linkage | Primary assertion | Evidence still needed |
+|---|---|---|---|
+| MIDI-DEV-01…04 | GS-MID-001/008, GS-NFR-001 | Endpoint identity, disconnect/reconnect generation, stale-event rejection and no silent substitution | macOS endpoint behavior and reconnect lifecycle |
+| MIDI-DEV-05…06 | GS-MID-003/006, GS-NFR-001 | Incomplete parser state discarded; bounded event overload and panic recovery | NRPN/14-bit parser rules and measured queue capacity |
+| MIDI-DEV-07…08 | GS-MID-001/002, GS-VOI-* | Shared-channel fan-out and MPE note/expression identity | MPE endpoint compatibility matrix |
+| MIDI-DEV-09 | GS-MID-005, DEC-033 | Unmapped Program Change ignored | Performance-bank mapping test data |
+| MIDI-CLK-01…08 | GS-MID-007, DEC-039 | Start/Continue/Stop, exact two-beat timeout, SPP ignored, no free-run or implicit restart | Clock estimator, jitter/lock thresholds and MIDI hardware traces |
+| MIDI-CLK-09…12 | GS-SEQ-005, GS-SEQ-001 | One active authority; no dual clock; generation-safe source handoff | Internal/MIDI Clock/Link integration and switch-while-running UX decision |
+| MIDI-UX-01…02 | GS-MID-008, DEC-016/021 | Essential performance operations controller-only; disconnect does not erase mappings/state | Phase 4 workflow and generic-controller acceptance matrix |
+
+No numeric pass thresholds, queue capacity, tempo range, jitter tolerance, NRPN timeout or source-switch phase policy is assigned. Existing 71 unlinked R1 requirements remain tracked; this fixture catalogue does not silently mark them formally covered.
