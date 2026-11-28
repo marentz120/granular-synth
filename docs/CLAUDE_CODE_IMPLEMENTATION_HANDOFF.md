@@ -1,7 +1,7 @@
 # Claude Code Implementation Handoff
 
-**Version:** 0.2 — implementation preparation package  
-**Status:** Ready for owner review; this document is not authorization to begin production implementation.  
+**Version:** 0.3 — owner-authorized Milestone A bootstrap  
+**Status:** Owner authorized incremental implementation on 2026-11-28. This handoff remains conditional on unresolved framework, target, parameter and numeric resource gates.  
 **Audience:** Claude Code (implementation agent), project owner and architecture reviewer.  
 **Authority:** Approved product decisions in `docs/DECISIONS_LOG.md`, Phase 2 product specification and requirements; Phase 3 documents are architecture proposals unless explicitly marked approved.
 
@@ -66,11 +66,11 @@ Q-T07 numeric grain budget and numeric CPU/memory capacities remain measurement 
 
 ## 5. Proposed implementation sequence (conditional)
 
-The sequence below is a planning proposal. Start only after the owner authorizes the milestone and its gates.
+The sequence below is a gated implementation plan. The owner authorized implementation/build/test/hardware-measurement work on 2026-11-28. Milestone A is active on `implementation/standalone-core-foundation`. Later increments may proceed only within approved R1 scope and must not infer closure of unresolved architecture decisions.
 
 ### Milestone A — Build and test foundation
-- Pin the selected compiler, C++ standard, framework/SDK versions, macOS deployment target and Universal 2 architecture.
-- Create reproducible Debug/Release builds and CI for supported architectures.
+- Establish the C++20 language baseline and a macOS CI runner. Exact compiler/SDK versions, framework, macOS deployment target and Universal 2 architecture remain gated; do not claim those are pinned or approved.
+- Create Debug/Release build and CI smoke paths on the initial macOS runner; supported architectures remain unapproved until Q-T03 is resolved.
 - Create a headless test target independent of DAW hosts.
 - Add formatting/static-analysis configuration and baseline test runner.
 - Add RT-safety instrumentation hooks, initially as test infrastructure; do not claim complete RT proof.
@@ -176,3 +176,8 @@ Use only after the project owner explicitly authorizes a specific milestone:
 - [ ] Phase 5 acceptance plan addresses all 124 R1 requirements.
 - [ ] Owner authorizes a named first coding milestone.
 - [ ] Claude returns readiness report before editing.
+
+
+## 11. Owner authorization update — 2026-11-28
+
+The owner explicitly authorized implementation, builds, tests and hardware measurements. The active increment is Milestone A only: framework-independent C++20 build/test foundation and macOS CI. This does not approve JUCE, AppKit/SwiftUI, a minimum macOS version, Universal 2, public parameter IDs, numeric resource budgets or AU/VST3 work. Those remain governed by their existing decision gates and DEC-043.
