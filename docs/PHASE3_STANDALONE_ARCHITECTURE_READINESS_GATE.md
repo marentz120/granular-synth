@@ -1,6 +1,6 @@
 # Phase 3 Standalone Architecture Readiness Gate
 
-**Version:** 0.3 — closure dossier and complete acceptance-link reconciliation (2026-11-28)  
+**Version:** 0.4 — SG-10 traceability reconciliation and R1 scope dispositions (2026-11-28)  
 **Status:** Proposed objective gate model; not an approval to implement or test.  
 **Active scope:** macOS Standalone R1 only. AU/VST3 implementation and host-specific research remain deferred until the owner-approved Standalone readiness gate.  
 **Authority:** DEC-043; approved R1 requirements and product decisions; IF-01…IF-12; the active Standalone architecture audits.
@@ -37,7 +37,7 @@ A gate is **closed** only when its required state is explicitly achieved. “Doc
 | SG-07 | Project persistence and recovery | DEC-025/042 payload boundary; coherent snapshots, generations, atomic/recoverable commit proposal; failure matrix | Q-T15; choose exact container encoding/chunk codec and validate crash/power-loss behavior and migration | Decision-ready |
 | SG-08 | Parameter registry and state semantics | Immutable descriptor/runtime separation; family inventory; PAR-01…15 and PREG-01…15 planned | Q-T12; complete one descriptor row per unique R1 parameter, eligibility map, metadata and owner approval | In progress |
 | SG-09 | Controller-only performance boundary | DEC-016/021; live-performance spec; MIDI Learn/controller workflow requirements | Complete Phase 4 UI interaction design; map every essential operation to a controller action and verify usability | Documented |
-| SG-10 | Cross-domain integration and traceability | IF-01…IF-12; API/signal-flow specification; 124-row architecture mapping | Convert 71 remaining R1 rows to direct acceptance/release-gate links or justified cross-cutting rationale; reconcile conflicting/open interfaces | In progress |
+| SG-10 | Cross-domain integration and traceability | IF-01…IF-12; API/signal-flow specification; 124-row architecture mapping; 124/124 acceptance/release-gate links | Requirement mapping and acceptance links are complete; remaining work is owner/engineering resolution of cross-domain interface semantics and evidence | In progress |
 | SG-11 | Testability and reproducible evidence | Phase 5 design backlog with lifecycle, audio, MIDI, persistence and parameter fixture families | Approve reference hardware/software matrix and test harness; execute only after explicit authorization | Documented |
 
 ## 3. Detailed closure criteria
@@ -191,7 +191,7 @@ The active architecture work now has complete R1 acceptance-link coverage (124/1
 | Architecture contracts | Broadly documented; several remain proposals |
 | Technical decision closure | Q-T01/Q-T03/Q-T04/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 remain open/proposed to varying degrees |
 | Parameter inventory | Family-level reconciliation exists; final descriptor manifest incomplete |
-| Acceptance traceability | 100% linked — 124/124 acceptance/release-gate links (121 direct AC rows + 3 release-gate-only NFRs); zero unlinked. Criteria are not executed test evidence. |
+| Acceptance traceability | 100% linked — 124/124 acceptance/release-gate links (121 direct AC rows + 3 release-gate-only NFRs); zero unlinked. All 124 architecture rows also have a primary module owner, IF mapping and planned validation family. Criteria are not executed test evidence. |
 | Implementation | No production source/build system claimed in this workstream |
 | Verification | Fixture designs exist; no new code tests, benchmarks or hardware tests executed |
 | Owner approval | Required for framework, target, registry grammar and transition to implementation |
@@ -207,9 +207,9 @@ The active architecture work now has complete R1 acceptance-link coverage (124/1
 ## 6. Next highest-value work
 
 1. Complete the one-row-per-unique-parameter R1 descriptor manifest and reconcile unique, expanded, modulatable and MIDI-mappable counts.
-2. Close the remaining technical/owner gates in the Standalone Closure Dossier; no R1 requirement acceptance-link gap remains.
+2. Resolve active Standalone technical gates Q-T01/Q-T03/Q-T04/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 as detailed in the Closure Dossier.
 3. Obtain authorization for the reference-machine spike needed to set Q-T07 and validate Q-T04/Q-T16/Q-T17.
 4. Obtain owner approval for framework/licensing and macOS target decisions before any implementation.
-5. Keep implementation, benchmarks, hardware tests and Phase 5 execution blocked until explicitly authorized.
+5. Keep implementation, benchmarks, hardware tests and Phase 5 execution blocked until explicitly authorized. Q-T08 worker activation and Q-T10/Q-T11 Spectral decisions are deferred outside active R1.
 
 **Recommended disposition:** use this gate matrix as the controlling Phase 3 Standalone exit checklist. It consolidates existing architecture work; it does not declare any technical gate closed, authorize implementation or claim test completion.
