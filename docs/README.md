@@ -1,5 +1,8 @@
 # Project documentation index
 
+> **Current execution priority (owner decision, 2026-11-28): macOS Standalone only. AU/VST3 implementation and host research are deferred until the Standalone readiness gate. Existing plugin-format documents are retained as historical reference, not active work queues. See [PHASE3_STANDALONE_FIRST_EXECUTION_SCOPE.md](PHASE3_STANDALONE_FIRST_EXECUTION_SCOPE.md). DEC-004/DEC-026 product-format scope is not silently superseded.
+
+
 Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/README.md").
 
 | Document | Purpose | Status |
