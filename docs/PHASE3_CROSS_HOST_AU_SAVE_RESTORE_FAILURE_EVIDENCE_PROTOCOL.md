@@ -56,7 +56,7 @@ This run adds API and host-documentation evidence only. There are no Observed ho
 | Host / format | Publicly documented persistence fact | Save failure behavior | Restore fallback behavior | Current status |
 |---|---|---|---|---|
 | Logic Pro / AU | Plug-in settings are stored with the project and recalled on reopen; user settings can also be saved separately | Not documented for AUv3 nil or AUv2 non-success OSStatus | Not established for DEC-025 payloads | API + host documentation only |
-| Ableton Live / AU | Live supports AU; plug-in parameters/configuration and presets have documented workflows; per-instance plug-in settings are saved with the Set | Not documented for AUv3 nil, AUv2 OSStatus or incomplete opaque audio payload | Not established for required document chunks | API + host documentation only |
+| Ableton Live / AU | Live supports AU; the manual documents per-instance parameter-panel assignments saved with the Set and a separate AU preset workflow; this does not prove arbitrary opaque plug-in state payload round-trip | Not documented for AUv3 nil, AUv2 OSStatus or incomplete opaque audio payload | Not established for required document chunks | API + host documentation only |
 | REAPER / AU | The user guide documents FX workflows and project persistence generally; reviewed VST compatibility controls are not proof of AU failure semantics | Not documented for AU getter failure or required binary payload truncation | Not established for required document chunks | API + host documentation only |
 | Bitwig / VST3 | Not an AU target in this protocol; project plugin-state storage is documented separately | Out of scope here | Out of scope here | VST3 follow-up protocol |
 
