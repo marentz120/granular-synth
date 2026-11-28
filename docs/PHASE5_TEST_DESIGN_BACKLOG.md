@@ -44,25 +44,23 @@ The protocol and evidence record are defined in [PHASE3_VST3_STATE_FAILURE_PROPA
 Host prototypes remain separately gated. No test execution, benchmark, error-code mapping or payload threshold is introduced.
 
 
-## 17. Cross-host VST3 state failure fixtures
 
-The protocol and evidence record are defined in [PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md](PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md). The following are planned fixtures only; they are not formal AC IDs or executed tests.
+## 18. VST3 non-parameter dirty-state notification fixtures
+
+The protocol is defined in [PHASE3_VST3_DIRTY_STATE_NOTIFICATION_AND_SAVE_TRIGGER_AUDIT.md](PHASE3_VST3_DIRTY_STATE_NOTIFICATION_AND_SAVE_TRIGGER_AUDIT.md). Planned fixtures only; no formal AC IDs or test executions are created.
 
 | Fixture family | Stimulus | Required observable/assertion | Gate |
 |---|---|---|---|
-| VST3-SR-01 | Component getState success | Complete component container and required recording/Freeze chunks emitted | DEC-025/042 |
-| VST3-SR-02 | Component getState write error after prefix | Non-success callback result; partial container never reported complete | Q-T15 |
-| VST3-SR-03 | Controller getState failure after component success | Component/controller results and host save outcome recorded separately | Q-P09 |
-| VST3-SR-04 | Truncated/corrupt component setState input | Candidate rejected; previous runtime preserved | DEC-025 |
-| VST3-SR-05 | Positive short reads | Exact declared bytes reconstructed without omission/duplication | Q-T15 |
-| VST3-SR-06 | Zero-progress read before declared end | Bounded termination; no spin; restore rejected | Q-T15 |
-| VST3-SR-07 | Positive short writes | Exact bytes emitted over bounded calls | Q-T15 |
-| VST3-SR-08 | Zero-progress or failing write | Non-success; partial output not reported complete | Q-T15 |
-| VST3-SR-09 | Seek/tell failure, wrong position or int64 overflow | Stream operation rejected without offset alias | Q-T15 |
-| VST3-SR-10 | Controller setComponentState/setState failure | Separate outcomes; no duplicate parameter echo or component mutation | Q-P09 |
-| VST3-SR-11 | Component/controller generation mismatch | Controller cannot mirror a different component generation | Q-T15 |
-| VST3-SR-12 | Offline state callback shares process thread | No lock/wait/unbounded work; context recorded | GS-NFR-001 |
-| VST3-SR-13 | Memory admission rejects candidate | Previous runtime and required payloads remain authoritative | GS-NFR-001 |
-| VST3-SR-14 | Save/reopen in Live, Bitwig and REAPER | Host result and exact required-payload round-trip captured | Q-P09 |
+| VST3-DS-01 | First committed recording frame | Persisted generation advances and optional host notification is issued on UI thread | DEC-025 / Q-P09 |
+| VST3-DS-02 | Sustained recording | Dirty notifications coalesce; no host call from render | GS-NFR-001 |
+| VST3-DS-03 | Freeze commit | Persisted generation includes original DEC-042 snapshot identity/range | DEC-042 |
+| VST3-DS-04 | Parameter-only edit | Normal parameter path; no duplicate setDirty dependency | DEC-026 |
+| VST3-DS-05 | Optional IComponentHandler2 absent | Unsupported capability recorded; local dirty generation retained | Q-P09 |
+| VST3-DS-06 | setDirty non-success tresult | Raw result recorded; no false clean state or unbounded retry | Q-P09 |
+| VST3-DS-07 | getState captures N while state advances to N+1 | N+1 remains pending and is reasserted after callback | Q-T15 / DEC-025 |
+| VST3-DS-08 | Controller disconnect/reconnect | No call while disconnected; pending generation survives | GS-NFR-001 |
+| VST3-DS-09 | Offline process-thread callback | No setDirty call from process context; UI dispatch feasibility recorded | Q-P09 |
+| VST3-DS-10 | Save/Save As/autosave/quit/reopen | Host dirty indication, save callback, on-disk result and exact payload reopen recorded separately | Q-P09 / DEC-025 |
+| VST3-DS-11 | Revert to proven clean baseline | Any setDirty(false) behavior observed without treating getState as commit acknowledgement | Q-P09 |
 
-Host prototypes remain separately gated. No test execution, benchmark, error-code mapping or payload threshold is introduced.
+These fixtures are not host pass results, certification or benchmark authorization.
