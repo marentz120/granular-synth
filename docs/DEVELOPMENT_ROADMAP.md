@@ -1,7 +1,13 @@
 # Development Roadmap
 
 **Status:** Proposal; gated by research and owner approval. No phase is automatically authorized by this roadmap. Do not build all features in parallel or skip real-time validation.
-**Version:** 1.2 (Standalone parameter registry and state contract audit, 2026-11-28)
+**Version:** 1.3 (R1 parameter-family inventory and Q-T12 completeness audit, 2026-11-28)
+
+## Change summary (v1.2 → v1.3)
+
+- Added a source-traceable R1 parameter-family inventory across granular, sampler, chord/scale, voice/envelopes/filters, recording/Freeze, modulation/macros, sequencer/performance and all seven R1 effect types.
+- Separated stored parameters from derived displays, MIDI/transport protocol state, UI view state and structural commands; documented known ranges/cardinalities without inventing missing defaults, curves or smoothing values.
+- Added explicit count-reconciliation rules and PREG-01…15 validation design. Q-T12 remains proposed; this is not the final generated registry or implementation evidence.
 
 ## Change summary (v0.7 → v0.8)
 
