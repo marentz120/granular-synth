@@ -154,3 +154,20 @@ The controlled procedure is specified in **PHASE3_VST3_STATE_FAILURE_PROPAGATION
 | Callback context | Realtime and offline callback thread/process overlap observed | OPEN — Q-T15/Q-P09 |
 
 This is an evidence gate only. It does not choose a tresult mapping, promise host rollback, approve a host prototype or weaken DEC-025/DEC-042.
+
+
+## 11. Cross-host VST3 state failure evidence gate
+
+The controlled procedure is specified in **PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md**.
+
+| Gate | Required evidence | Status |
+|---|---|---|
+| Component save | getState result, exact stream bytes and required chunk inventory | OPEN — Q-T15 |
+| Controller save | getState result and host outcome separated from component result | OPEN — Q-P09 |
+| Stream progress | Partial read/write, zero progress, EOF, seek/tell failure and checked offsets | OPEN — Q-T15 |
+| Component restore | Corrupt/truncated state rejected; old runtime preserved | OPEN — DEC-025 |
+| Controller mirror | setComponentState/setState use the same component generation without duplicate parameter writes | OPEN — Q-T15/Q-P09 |
+| Host behavior | Live, Bitwig and REAPER host-visible failure, project dirty state, rollback and reopen outcome | OPEN — Q-P09 |
+| Callback context | Realtime and offline callback thread/process overlap observed | OPEN — Q-T15/Q-P09 |
+
+This is an evidence gate only. It does not choose a tresult mapping, promise host rollback, approve a host prototype or weaken DEC-025/DEC-042.
