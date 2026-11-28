@@ -469,3 +469,19 @@ This closes documentation-level acceptance traceability only. The new criteria a
 ## Standalone closeout dossier — 2026-11-28
 
 The [PHASE3_STANDALONE_CLOSURE_DOSSIER.md](PHASE3_STANDALONE_CLOSURE_DOSSIER.md) consolidates the final Q-T01…Q-T17 recommendations, owner/legal gates, Q-T12 registry completion criteria and objective closure rules. R1 acceptance-link documentation is complete at 124/124; unresolved technical/owner evidence and the absence of implementation/verification still prevent a truthful 100% Phase 3 verified claim.
+
+
+## AC-AUD-028 interface-contract consistency correction — 2026-11-28
+
+A targeted cross-document review found one unqualified statement in `PHASE3_INTERFACE_CONTRACTS.md` IF-07: its timing/failure cell stated that all prepared layers switch while failed layers remain unchanged, without marking that successful-subset behavior as owner-gated. This conflicted with the explicit AC-AUD-028 status in the Freeze, Threading, API/Signal-Flow, Sample/State and readiness-gate documents.
+
+Corrected IF-07 (now v0.7) to preserve the approved invariants—one global transaction, one safe-point publication, no switch when transaction publication fails, and visible per-layer outcomes—while stating both mixed-preparation alternatives conditionally:
+
+- If the owner approves successful-subset semantics, all ready layers switch together and failed layers remain unchanged.
+- If the owner approves all-or-nothing semantics, no layer switches unless all four are ready.
+
+Neither alternative is selected by this correction. AC-AUD-028 remains an owner decision; no Freeze product behavior, requirement, acceptance criterion, memory limit or implementation policy was changed. DEC-042 remains approved and unchanged.
+
+Cross-check retained the matching owner-gate language in `THREADING_AND_OWNERSHIP_SPECIFICATION.md` §4.1, `PHASE3_API_AND_SIGNAL_FLOW_SPECIFICATION.md` Freeze contract, `SAMPLE_AND_STATE_LIFECYCLE_SPECIFICATION.md`, `FREEZE_BEHAVIOR_SPECIFICATION.md` §8 and `PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md` SG-05/SG-10. The remaining SG-10 conflict criterion is not marked complete because AC-AUD-028 still requires owner resolution.
+
+No code, DSP, Plugin Shell, host prototype, benchmark, hardware test or Phase 5 test execution was performed.
