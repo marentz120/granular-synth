@@ -1,6 +1,6 @@
 # Phase 3 Architecture Decision Register
 
-**Version:** 0.4 — state callback and snapshot freshness evidence gates refined  
+**Version:** 0.5 — cross-host AU save/restore evidence protocol added  
 **Status:** Recommendations for owner review. None of the proposed technical decisions below is approved by this document.  
 **Authority:** `OPEN_QUESTIONS.md` v0.8, `DSP_ARCHITECTURE.md` v0.6 candidate, and the Phase 3 supporting specifications.
 
@@ -120,3 +120,20 @@ The AU failure gate is explicitly split into three observations:
 3. ClassInfoFromDocument error/not-implemented behavior and the documented **restore** fallback to ClassInfo.
 
 The restore fallback must not silently satisfy DEC-025 if the preset state lacks required document audio chunks. No error constant, save-failure policy, preset payload expansion or host behavior is approved here. See **PHASE3_AU_STATE_FAILURE_SIGNALLING_AND_DEC025_COMPATIBILITY_AUDIT.md**.
+
+
+## 10. Cross-host AU save/restore failure evidence gate
+
+The controlled procedure is specified in **PHASE3_CROSS_HOST_AU_SAVE_RESTORE_FAILURE_EVIDENCE_PROTOCOL.md**.
+
+| Gate | Required evidence | Status |
+|---|---|---|
+| Logic Pro / AU | Successful document round-trip plus nil/OSStatus failure outcome and reopen verification | OPEN — Q-P09 |
+| Ableton Live / AU | Same fixture; distinguish per-instance Set persistence from AU getter failure handling | OPEN — Q-P09 |
+| REAPER / AU | Same fixture; verify actual AU path rather than extrapolating from VST compatibility settings | OPEN — Q-P09 |
+| Required payload integrity | All unsaved recording chunks and persisted Freeze payload identities/bytes survive | OPEN — DEC-025/042 |
+| Save failure truthfulness | Host-visible success/failure and on-disk state are captured independently from getter result | OPEN — Q-T15/Q-P09 |
+| Restore fallback completeness | ClassInfo fallback is accepted only when document kind and required-chunk manifest pass | OPEN — DEC-025 |
+| CF ownership | Owned CF state references are released; nested payload copies are observed, not assumed | OPEN — GS-NFR-008 |
+
+This section defines evidence requirements only. It does not authorize a host prototype, select an AU error constant, choose a payload limit or weaken DEC-025. No owner decision is made.
