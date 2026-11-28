@@ -1,6 +1,6 @@
 # GRANULAR SYNTH — UI/UX Specification
 
-**Version:** 0.2  
+**Version:** 0.3  
 **Status:** Phase 4 discovery draft — owner review required  
 **Authority:** Approved product behavior remains in `R1_PRODUCT_SPECIFICATION.md`, `LIVE_PERFORMANCE_SPECIFICATION.md` and `DECISIONS_LOG.md`. This document specifies presentation and interaction proposals only. It does not change DSP, product scope, architecture, or acceptance thresholds.
 
@@ -44,12 +44,20 @@ Layer selection is global and persists while changing workspaces. Workspace navi
 
 Persistent elements:
 - Waveform for the selected source.
+- Live grain visualization communicates grain position and duration relative to the source, with useful layer/voice context.
 - Draggable source/selection region with visible boundaries.
 - Sample/source identity and relevant source status.
 - Five primary parameters: Size, Density, Position, Pitch and Spread.
 - Fixed 16-step sequencer strip.
 
 Freeze, Reverse, recording, grain shape/window, and other advanced controls are available through contextual/secondary controls. They must not displace the five primary controls. Freeze follows DEC-042; UI must communicate preparation/failure visibly and must not imply Freeze is an engine pause.
+
+Visualization behavior:
+- Keep grain activity truthful and legible at both sparse and dense settings.
+- Aggregation/level-of-detail is allowed under load; the display is not required to allocate one UI object per active grain.
+- The UI must not block or degrade the audio engine to preserve visual detail.
+- 30 FPS is a candidate target for later measurement, not an approved hard minimum or release guarantee.
+- Snapshot transport and rendering implementation remain Phase 3 architecture decisions.
 
 Touch proposals:
 - Drag selection handles to adjust source region.
@@ -109,7 +117,13 @@ Provide four-layer overview and access to layer level/pan, Mute/Solo, master out
 
 Performance-critical actions (transport, Freeze, Fill, Mute, Pattern recall, Panic and other essential operations in LIVE_PERFORMANCE_SPECIFICATION.md) must remain reachable without deep navigation. A compact performance-access area may be persistent; exact placement remains a Phase 4 review item.
 
-## 10. Four multifunction encoders
+## 10. Fast First Sound and Performance View
+
+**Fast First Sound (GS-UI-008):** dropping a supported sample onto an empty layer should lead to an audible, controllable starting point without a menu visit. The exact default patch values and the meaning of a “musical” result must be validated in a usability study; do not infer success when loading fails or the source is unsupported.
+
+**Performance View (GS-UI-009):** provide a focused live-performance workspace with prominent grain visualization, active-layer feedback and essential performance controls. It operates on the same patch, engine and state as the other workspaces; it is not a separate engine or state model. A resizable/full-screen layout is the product target. Detachable-window behavior and plugin host constraints remain implementation/host-specific and are not guaranteed here.
+
+## 11. Four multifunction encoders
 
 Owner-confirmed behavior:
 - Rotation changes the focused parameter.
@@ -119,6 +133,8 @@ Proposed contract:
 - Each encoder has persistent label/value display.
 - Touching a control focuses it and assigns it to an appropriate encoder.
 - Encoder rotation and touchscreen editing update one shared parameter value.
+- Controller mappings expose Absolute and Pickup/Soft-Takeover modes; Relative mode is available for supported endless-encoder protocols. Exact relative encodings and device compatibility remain technical validation items.
+- The UI shows pickup state and the current software value. A physical-position marker is shown only when the controller protocol provides sufficient position data; no R1 hardware MIDI feedback is implied.
 - Press advances within a deterministic, visible focus order.
 - Layer changes update contextual assignments without changing unrelated parameter values.
 - Long press is reserved for secondary actions; no essential operation may require it.
@@ -126,7 +142,7 @@ Proposed contract:
 
 The proposed four-encoder workspaces and R1 A–H engine banks are specified in `PHASE4_ENCODER_SEQUENCER_PERFORMANCE_UX.md`. Consolidated screen layouts for all six workspaces, the persistent action row, fixed sequencer strip, Library, Performance Bank/Set and MIDI mapping overlays are specified in `PHASE4_CONSOLIDATED_SCREEN_LAYOUTS.md`. Essential live operations must also be independently mappable to generic MIDI controllers.
 
-## 11. Accessibility and performance safety
+## 12. Accessibility and performance safety
 
 - Touch targets must be usable on a performance desk; exact dimensions await display selection.
 - High-risk actions (delete, clear, replace source, discard unsaved Pattern) require confirmation or undo/recovery.
@@ -137,7 +153,7 @@ The proposed four-encoder workspaces and R1 A–H engine banks are specified in 
 - Do not communicate state through color alone.
 - UI animation must not obscure timing-critical status.
 
-## 12. State and persistence
+## 13. State and persistence
 
 - Workspace navigation does not change the active Pattern.
 - Preset changes do not replace the active Pattern.
@@ -145,18 +161,18 @@ The proposed four-encoder workspaces and R1 A–H engine banks are specified in 
 - Distinguish UI state (workspace, focus, zoom) from saved sound state.
 - Persistence of view/focus state is a proposal requiring a product decision if it affects preset recall or host state.
 
-## 13. Open design questions
+## 14. Open design questions
 
 1. Owner review of the proposed A–H engine banks and workspace encoder defaults.
 2. Owner review of the consolidated global frame and persistent performance-action placement.
 3. Exact screen dimensions, resolution, aspect ratio and viewing distance when display hardware is selected.
 4. Detailed MIDI Learn editor and mapping conflict UX (see `MIDI_MAPPING_UX_SPECIFICATION.md` and `PHASE4_CONSOLIDATED_SCREEN_LAYOUTS.md`).
 
-## 14. Non-goals and constraints
+## 15. Non-goals and constraints
 
 This document does not approve a framework, public parameter IDs, DSP behavior, audio routing, host buses, memory budgets or CPU limits. It does not replace R1 requirements or Phase 5 acceptance criteria and does not authorize implementation.
 
-## 15. Review checklist
+## 16. Review checklist
 
 - [ ] Confirm owner-approved UI choices are represented accurately.
 - [ ] Validate every essential live action against LIVE_PERFORMANCE_SPECIFICATION.md.

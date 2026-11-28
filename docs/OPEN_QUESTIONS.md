@@ -1,6 +1,6 @@
 # Open Questions
 
-**Version:** 2.0 (Voice Sync active-mode transition semantics resolved, 2026-11-28). Product decisions delegated by the owner to ChatGPT as product manager are recorded as Approved in DECISIONS_LOG.md; technical, legal and evidence questions remain open until their relevant gate.
+**Version:** 2.1 (CR-001 positioning, factory-content coverage and UX product decisions recorded, 2026-11-28). Product decisions delegated by the owner to ChatGPT as product manager are recorded as Approved in DECISIONS_LOG.md; technical, legal and evidence questions remain open until their relevant gate.
 
 **Change summary (v1.9 → v2.0):** Voice Sync active-mode transition behavior is answered by DEC-055: changes affect future spawns at the next valid scheduler boundary; ON aligns active schedulers to the layer phase, OFF detaches each at its current phase; existing grains/envelopes are untouched. Host/transport clock arbitration and benchmark label equivalence remain unverified.
 
@@ -99,7 +99,7 @@ These answers establish the product baseline; they do **not** close Phase 2, app
 | Q-P11 | R1 effect set | Proposal: Delay, PP Delay, Reverb, Chorus, EQ3, Saturator, Compressor | Seven-effect set approved for R1; advanced set remains L2 | Phase 2 | **ANSWERED — DEC-023** |
 | Q-P12 | Dedicated hardware-controller support (a *specific* controller template/target)? | Generic controller operation is required by DEC-016/021; a named template is optional | Generic class-compliant MIDI controller, MIDI Learn + manual CC/channel/Note mapping; no named template or feedback in R1 | Phase 4 | **ANSWERED — DEC-021** |
 | Q-P13 | GR-MEGA unit access for A/B | Needed only to verify residual benchmark ambiguities; product scope does not depend on parity | If physical access becomes available, use it for optional follow-up verification; not a Phase 2/R1 blocker | Post-Phase 2 research | DEFERRED — access not confirmed |
-| Q-P14 | Factory content | Who produces samples/presets; licensing of samples | Decide before Phase 8 | Phase 8 | OPEN |
+| Q-P14 | Factory content | Product coverage answered by DEC-058: five required R1 categories. Who authors/curates the content, exact preset count, production schedule, provenance and licensing of samples remain open. | Close content ownership, quantity, resource plan and rights before Phase 8 | Phase 8 | **PARTIALLY ANSWERED — DEC-058** |
 | Q-P15 | Fidelity policy | Where the benchmark has a *limitation* (linear interpolation in granular, window crackle, 128-grain bunching, crackling auto-slice, 8192-FFT mono), do we replicate or improve? | Improve by default; preserve artifacts only when deliberately selectable and musically useful | Phase 2 | **ANSWERED — DEC-027** |
 | Q-P16 | Granular sample-length ceiling | Benchmark: 5m49s efficient limit | R1 product target: at least 6 minutes stereo per layer at 48 kHz; feasibility and memory profile validated in Phase 3/5 | Phase 2 | **ANSWERED — DEC-028** |
 | Q-P17 | Document naming | Earlier chat drafts used `GR_MEGA_FEATURE_MAP.md` / `DSP_ARCHITECTURE.md`; the repository uses `GR_MEGA_FEATURE_MAP.md` / `DSP_ARCHITECTURE.md` | Repository names are canonical; drafts merged into them | Admin | RESOLVED-EVIDENCE |
@@ -213,7 +213,15 @@ These answers establish the product baseline; they do **not** close Phase 2, app
 | Q-L06 | Reference implementations of published algorithms (e.g. RTPGHI in GPL toolboxes) | Implement from papers, not from GPL code, unless licence-compatible. | OPEN |
 | Q-L07 | Manual-derived documentation | Our docs paraphrase the manual with page references for internal use; do not redistribute manual text or screenshots. | PROPOSED |
 
-## G. Phase 3 MPE reset and state-restore gate
+## H. CR-001 product decisions and remaining factory-content work
+
+- **Answered — DEC-057:** product positioning and five pillars are recorded in `PRODUCT_VISION.md`.
+- **Answered — DEC-058 (bounded):** R1 factory-content category coverage is fixed. Q-P14 remains partially open for authoring, quantity, schedule, provenance and licensing.
+- **Answered — DEC-059:** grain visualization, Fast First Sound and Performance View product outcomes are recorded; rendering architecture and usability thresholds remain Phase 3/5 validation work.
+- **Answered — DEC-060:** per-mapping Absolute/Pickup/Relative product behavior is set; relative protocol compatibility and parameter exposure remain technical gates.
+- **Still open:** Q-T12 parameter exposure/IDs, Q-T14 Granular interpolation mode/default, Q-T07 performance budget and Q-P10 reference machine. No market-research proposal closes these gates.
+
+## I. Phase 3 MPE reset and state-restore gate
 
 | ID | Question | Dependency / evidence | Status |
 |---|---|---|---|

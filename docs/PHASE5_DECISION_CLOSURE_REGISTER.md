@@ -106,7 +106,7 @@ These items are documented proposals, not approved UI behavior:
 |---|---|---|
 | Q-P03 | Phase 6 distribution | Decide internal/commercial distribution, installer and copy-protection policy |
 | Q-P01 | Phase 8 identity | Final product name and visual identity |
-| Q-P14 | Phase 8 content | Factory preset/content scope and licensing |
+| Q-P14 | Phase 8 content | **Partially answered — DEC-058:** R1 coverage categories are fixed (GS-CNT-001); authorship, preset count, production schedule, sample provenance and licensing remain open |
 | Q-L01…Q-L07 | Before relevant feature/distribution | Resolve import/IP, trademark, framework and third-party licensing questions with appropriate legal review |
 | Q-P13 | Deferred benchmark research | Physical GR-MEGA access is not an R1 requirement |
 | Q-I15 | Separate research task | Firmware roadmap research; not an R1 acceptance blocker |

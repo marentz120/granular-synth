@@ -142,7 +142,7 @@ Requirement IDs: `GS-<AREA>-<NNN>`. "Source" refers to feature-map IDs.
 | GS-GRN-017 | Grain stealing with threshold 0 (off) … max; click-free. | R1 | SCH-08 |
 | GS-GRN-018 | Grain-count normalization ("compression") ON/OFF. | R1 | SIG-09 |
 | GS-GRN-019 | Sub-sample-accurate grain onset timing. | R1 | SCH-P1 [PROP] |
-| GS-GRN-020 | Interpolation quality selectable per layer: at least Linear and a higher-quality mode (cubic Hermite minimum) usable in granular at full polyphony on reference hardware. | R1 | SCH-09 → SCH-P2 [PROP] |
+| GS-GRN-020 | Interpolation quality selectable per layer: at least Linear and a higher-quality mode (cubic Hermite minimum) usable in granular at full polyphony on reference hardware. New patches shall default to the highest-quality Granular interpolation mode validated for the supported reference configuration; the exact mode, algorithm and performance contract remain subject to Q-T14 and benchmark validation. | R1 | SCH-09 → SCH-P2 [PROP]; CR-001 quality-first default (DEC-057/technical gate Q-T14) |
 | GS-GRN-021 | Grain probability (per-grain spawn skip). | L2 | GRN-15, RN-01 |
 | GS-GRN-022 | Granular filter (spectral-content-guided spawning using LPF/HPF as selector) with on-waveform highlighting. | L2 | SCH-10 |
 | GS-GRN-023 | Anti-aliased upward transposition (band-limited source / mip-maps). | L2 | SCH-P2 [PROP] |
@@ -281,7 +281,7 @@ Requirement IDs: `GS-<AREA>-<NNN>`. "Source" refers to feature-map IDs.
 |---|---|---|---|
 | GS-MID-001 | Per-layer MIDI channel (standalone and plugin). | R1 | MID-02 |
 | GS-MID-002 | MPE (per-note pitch, pressure, timbre; PB range 48). | R1 | MID-03; architecture-level, hard to retrofit |
-| GS-MID-003 | MIDI learn for any automatable parameter; 14-bit CC and NRPN input; soft-takeover (pickup) option. | R1 | MID-04, MID-18 |
+| GS-MID-003 | MIDI Learn/manual mapping for eligible automatable parameters; 14-bit CC and NRPN input; each mapping supports Absolute or Pickup/Soft-Takeover behavior, plus Relative mode for supported endless-encoder protocols. Pickup prevents unintended parameter jumps on preset/layer changes. Exact relative encodings and the canonical host-parameter exposure/eligibility model remain technical gates (Q-T12). | R1 | MID-04, MID-18; DEC-060; CR-001 |
 | GS-MID-004 | Default CC map documented; benchmark CC map compatibility (same CC numbers for common parameters). | L2 | MID-05; Q-L02 |
 | GS-MID-005 | Program change → preset recall (standalone; plugin where host allows). | R1 | MID-06 |
 | GS-MID-006 | Channel-mode messages: all notes off, all sound off (incl. FX tails), reset controllers. | R1 | MID-12 |
@@ -316,17 +316,25 @@ Requirement IDs: `GS-<AREA>-<NNN>`. "Source" refers to feature-map IDs.
 | GS-PRS-009 | Comments per patch. | R1 | PRS-08 |
 | GS-PRS-010 | Import GR-1 / GR-MEGA patches. | OPT — blocked by Q-L01 | PRS-11 |
 
-### 3.16 UI / UX (UI) — high-level only; detailed in Phase 4
+### 3.16 Factory content (CNT)
+
+| ID | Requirement | Approved tier | Source / notes |
+|---|---|---|---|
+| GS-CNT-001 | R1 factory content shall provide tagged, usable coverage of pads/textures; rhythmic/tempo-synced granular use; tonal/playable sounds; sample manipulation/transformation using R1-supported Granular/Sampler workflows; and live-input/performance. Granular Slice is not implied. Exact preset count, authorship, production schedule and sample rights remain open. | R1 | DEC-058; Q-P14 (partially answered); CR-001 |
+
+### 3.17 UI / UX (UI) — high-level only; detailed in Phase 4
 
 | ID | Requirement | Proposed tier | Source / notes |
 |---|---|---|---|
-| GS-UI-001 | Main view centred on the sample waveform with live grain visualisation (benchmark philosophy: "focus on the central screen"). | R1 | p.12; EDT-13 |
+| GS-UI-001 | Main view centred on the sample waveform with live grain visualisation that communicates grain position and duration relative to the source, with useful layer/voice context. The display remains truthful and legible at low and high density; visual detail may be aggregated under load without compromising audio continuity. | R1 | p.12; EDT-13; DEC-059; CR-001 |
 | GS-UI-002 | Eight-knob engine section whose functions remap per engine, consistent with the benchmark table, so hardware MIDI controllers map 1:1. | R1 | ARCH-02, GRN-16 |
 | GS-UI-003 | Window-shape display with density equation. | R1 | WIN-07 |
-| GS-UI-004 | Resizable, HiDPI, keyboard-navigable UI; tooltips; value readout on hover. | R1 | PRF-03 [PROP] |
+| GS-UI-004 | Resizable, HiDPI, keyboard-navigable UI; tooltips explain control purpose and relevant range/units; current value is available without relying solely on hover. | R1 | PRF-03 [PROP]; CR-001 accessibility/tooltips |
 | GS-UI-005 | CPU meter by category (voices / FX / housekeeping). | R1 | PRF-07 |
 | GS-UI-006 | Plugin UI and standalone UI are the same component. | R1 | GS-PLT-004 |
 | GS-UI-007 | The UI shall provide a MIDI Learn / mapping system — global and per-preset mappings, conflict detection and recovery — sufficient to satisfy GS-MID-008. Controller feedback (motorized faders, LED rings/displays) is explicitly **not** an R1 requirement; it is deferred beyond R1. | R1 | DEC-016; scope narrowed by **DEC-021** (2026-11-27): no R1 MIDI feedback or named-controller template. Mapping architecture and conflict handling detailed in docs/LIVE_PERFORMANCE_SPECIFICATION.md; its acceptance criteria (§9 there) are **proposed**, not approved — final criteria are a Phase 5 deliverable per §8 below. Does not decide parameter-exposure scope (Q-T12, still OPEN). Q-P12 is **ANSWERED** by DEC-021: generic MIDI Learn/manual mapping is the R1 baseline, and no named-controller template or specific-controller auto-mapping is required in R1. |
+| GS-UI-008 | Fast-first-sound workflow: dropping a supported sample onto an empty layer produces an immediately audible, controllable starting point without requiring a menu visit. Empty, unsupported and failed-load states must remain clear and recoverable. | R1 | DEC-059; CR-001 AT-MR-04 (usability validation required) |
+| GS-UI-009 | Performance View provides a focused live-performance workspace for essential performance controls and prominent grain visualization while operating on the same patch, engine and state as the other workspaces. | R1 | DEC-059; CR-001 |
 
 ---
 
@@ -347,6 +355,7 @@ Requirement IDs: `GS-<AREA>-<NNN>`. "Source" refers to feature-map IDs.
 | GS-NFR-011 | (refines QA-002, QA-004) **Automated DSP tests** for every DSP component (see TESTING_STRATEGY.md). | R1 |
 | GS-NFR-012 | **Crash resilience:** corrupted preset or missing sample never crashes the host; user is told what is missing. | R1 |
 | GS-NFR-013 | **macOS minimum version** per Q-T03; notarized, hardened-runtime signed builds. | R1 |
+| GS-NFR-014 | Each release shall publish reproducible, measured performance information, including test hardware/OS, sample rate, buffer size, representative workload and configuration, measurement method and observed results/limits. Comparisons with GR-MEGA are made only where workloads and measurement definitions are demonstrably comparable; no unmeasured grain-count or polyphony claim is permitted. | R1 | CR-001; Q-P10/Q-T07 measurement prerequisites |
 
 ---
 
@@ -374,7 +383,7 @@ The table in §6.2 is derived mechanically from the requirement rows in §3 and 
 3. **Deferred subfeatures do not change the row's primary tier.** Where an R1 requirement mentions a later capability, the requirement text labels that subfeature as deferred; the tier cell remains the single approved primary tier. No row is counted in two buckets, so **every area's buckets sum to that area's row count, and the area rows sum to the grand total.**
 4. **Zero is written `0`**, not `—`, so each row and column can be added up directly.
 
-**Reconciliation:** 124 + 27 + 9 + 8 + 0 = **168**, and the 17 area row-counts (6+10+23+7+6+7+2+6+10+21+12+12+8+8+10+7+13) also total **168**. The two agree, and both match the number of `GS-*` rows actually present in §3/§4.
+**Reconciliation:** 128 + 27 + 9 + 8 + 0 = **172**, and the 18 area row-counts (6+10+23+7+1+6+7+2+6+10+21+12+12+8+8+10+9+14) also total **172**. The two agree, and both match the number of `GS-*` rows actually present in §3/§4.
 
 ### 6.2 Requirement counts
 
@@ -395,15 +404,16 @@ The table in §6.2 is derived mechanically from the requirement rows in §3 and 
 | MIDI (MID) | 7 | 1 | 0 | 0 | 0 | 8 |
 | Effects (FX) | 4 | 2 | 1 | 1 | 0 | 8 |
 | Presets/state (PRS) | 9 | 0 | 0 | 1 | 0 | 10 |
-| UI (UI) | 7 | 0 | 0 | 0 | 0 | 7 |
-| Non-functional (NFR) | 13 | 0 | 0 | 0 | 0 | 13 |
-| **Total** | **124** | **27** | **9** | **8** | **0** | **168** |
+| UI (UI) | 9 | 0 | 0 | 0 | 0 | 9 |
+| Content (CNT) | 1 | 0 | 0 | 0 | 0 | 1 |
+| Non-functional (NFR) | 14 | 0 | 0 | 0 | 0 | 14 |
+| **Total** | **128** | **27** | **9** | **8** | **0** | **172** |
 
 ### 6.3 Footnotes to the counts
 
 - **R1 rows with explicitly deferred subfeatures (3):** `GS-ARC-005` (Granular + Sampler in R1; Slice/Tape/Spectral later), `GS-SMG-005` (waveform in R1; spectrogram L2), `GS-MOD-004` (listed R1 sources; CV and Draw X/Y are not R1). Each row has one primary tier of R1.
 - **"Other" (0):** every requirement row now has an approved tier; `GS-SEQ-010` is L2 by DEC-029/DEC-041.
-- **Rows whose tier cell is explicitly marked Approved (2):** `GS-MID-008`, `GS-UI-007` (DEC-016, narrowed by DEC-021). DEC-041 approves the tier classification for all 168 rows; numeric technical values tied to Q-Txx remain proposals until their architecture/validation gates.
+- **Rows whose tier cell is explicitly marked Approved (2):** `GS-MID-008`, `GS-UI-007` (DEC-016, narrowed by DEC-021). DEC-041 approves the tier classification for the original 168 rows; DEC-058/CR-001 adds four R1 requirements, bringing the current inventory to 172; numeric technical values tied to Q-Txx remain proposals until their architecture/validation gates.
 - **Phase 2 reconciliation (v1.0):** all 168 requirement rows have exactly one approved primary tier; `GS-SEQ-010` is L2 (DEC-029). Totals reconcile to 124 R1 + 27 L2 + 9 L3 + 8 OPT + 0 Other = 168. Later subfeatures described in an R1 row are explicitly excluded from R1 and do not create a second tier.
 
 ## 7. Dependencies between requirement areas
