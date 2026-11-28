@@ -1,6 +1,6 @@
 # Phase 3 Memory Admission and Render Capacity Audit
 
-**Version:** 0.2 — host state materialization and process-boundary accounting refinement  
+**Version:** 0.3 — VST3 dirty-notification metadata accounting  
 **Status:** Proposed engineering contract; no numeric process-memory budget, host topology, framework, or implementation is approved.  
 **Baseline:** DEC-017/020/025/026/028/040; GS-ARC-006/007; AU/VST3 adapter contract; Q-T03/Q-T05/Q-T07/Q-T17.  
 **Scope:** Documentation-only audit. No code, host prototype, benchmark, or runtime measurement was performed.
@@ -250,3 +250,16 @@ The VST3 failure protocol requires memory accounting to distinguish:
 A short write does not release source retention: the serializer retains its immutable snapshot/leases until the complete required component stream has been emitted or the operation has failed and all readers are quiescent. A failed partial write is not a completed save. A short read or corrupt required chunk cannot be admitted as a restore candidate.
 
 The aggregate admission model remains M_peak = M_old + M_snapshot + M_candidate + M_host_or_stream_staging + M_decode_or_codec + M_retirement. No host copy multiplier, maximum payload, transfer slice or numeric budget is assigned. See PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md.
+
+
+## 13. VST3 dirty-notification metadata — 2026-11-28
+
+The VST3 dirty-state path transports generation metadata, not audio payload:
+
+- Count any bounded mailbox/queue slots and fixed-size generation records in the non-RT control-memory ledger.
+- Do not count the same scalar record twice when ownership transfers between producer mailbox and controller drain; count any actual copy separately.
+- No audio-buffer copy, container staging or codec workspace is implied by `IComponentHandler2::setDirty`.
+- The interface/queue remains optional and host-dependent. Capacity, primitive, dispatcher and retry policy remain open; no numeric memory budget is inferred.
+- Audio Thread publication must use pre-existing bounded storage and cannot allocate or wait.
+
+See **PHASE3_VST3_DIRTY_STATE_NOTIFICATION_AND_SAVE_TRIGGER_AUDIT.md**. This section does not alter the state-I/O peak payload model.
