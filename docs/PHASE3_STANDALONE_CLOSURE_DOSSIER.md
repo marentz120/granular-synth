@@ -1,0 +1,95 @@
+# Phase 3 Standalone Closure Dossier
+
+**Version:** 0.1 — consolidated decision and evidence closure plan (2026-11-28)  
+**Status:** Review-ready dossier; not a technical approval, implementation authorization or test report.  
+**Execution boundary:** DEC-043 — macOS Standalone only. AU/VST3 engineering and host research remain deferred until the owner-approved Standalone readiness gate. DEC-004/DEC-026 product format scope remains approved and unchanged.
+
+## 1. Closure statement
+
+The documentation-level R1 requirement-to-acceptance traceability gap is closed: all 124 R1 requirement IDs have an explicit acceptance/release-gate link (121 direct AC-table rows and three release-gate-only NFRs). The 71 previously unlinked requirements now have direct product-level criteria in R1_ACCEPTANCE_CRITERIA.md §9.
+
+This does **not** close Phase 3 engineering readiness. The remaining blockers are concrete and finite: technical decisions that require owner/legal approval or reference-machine evidence, the complete parameter descriptor manifest, and the absence of implementation and verification artifacts. This dossier identifies the exact decision and evidence needed for each.
+
+## 2. Technical decision register — Standalone disposition
+
+| ID | Working recommendation | What can be decided from current evidence | What still blocks closure |
+|---|---|---|---|
+| Q-T01 | C++20 + JUCE 8 is the leading Standalone shell candidate; keep the engine/domain core framework-free. Native AppKit/SwiftUI + C++ is fallback. | Decision brief and trade-offs are documented. | Owner/legal entity must confirm Q-P03 distribution intent and Q-L04 licence tier; then owner authorizes a minimal shell/device-lifecycle spike. No framework approval is implied. |
+| Q-T02 | Framework-independent C++ domain/DSP core; no JUCE/AppKit types in core public headers. | Recommended boundary is explicit and consistent with IF contracts. | Confirm through architecture review and later headless build/API test. |
+| Q-T03 | Universal 2 (arm64 + x86_64) remains the R1 binary target; macOS 12+ is provisional only. | Architecture target and deployment uncertainty are documented. | Owner approval of minimum OS plus clean-install/device tests on minimum supported Intel and Apple Silicon targets. |
+| Q-T04 | Preserve immutable source-rate assets; compensate playback increment using sourceRate / actualRenderRate × pitch/scan; no SRC/decode on render callback. | Algorithmic contract and fixture matrix are documented. | Granular/Sampler quality, reverse/loop, rate-switch and aliasing verification on approved target. |
+| Q-T05 | Resident RAM for R1 granular and regular sampler assets; defer long-file disk streaming to later scope unless R1 requirements force it. | Direction documented; six-minute stereo per-layer payload arithmetic calculated. | Measured aggregate memory budget including four layers, Freeze, recording, replacement and save staging. |
+| Q-T06 | Versioned window table bank; each active grain retains an immutable window/table version snapshot. | Lifetime/transition direction documented. | Define table-generation policy and verify fast modulation, retirement and click-free behavior. |
+| Q-T07 | Fixed preallocated global grain-slot pool; deterministic per-layer admission; no adaptive CPU-feedback scheduler in initial R1. | Architecture direction and overload failure model documented. | Reference-machine stress evidence must determine pool count, layer floor, max voices, valid parameter combinations and steal/reject policy. |
+| Q-T08 | Single render thread for initial R1; retain a future worker-partition seam but do not activate workers without profiling. | Simpler deterministic architecture is documented. | Worst-case four-layer CPU profile and evidence that one thread meets approved performance targets. |
+| Q-T09 | Allocation/lock/blocking/I/O/logging guards in debug and CI; evaluate Clang RTSan only where supported by the pinned toolchain. | Tooling direction documented. | Toolchain pin and successful instrumentation proof after implementation exists. |
+| Q-T10 | Spectral latency reporting is deferred with the Spectral L3 engine; R1 Granular/Sampler add zero algorithmic latency. | R1 scope excludes Spectral; separate algorithmic vs device latency is documented. | Reopen only when Spectral L3 architecture is active. |
+| Q-T11 | Phase-vocoder window/overlap is deferred with Spectral L3; Hann 4× may remain a research baseline, not an R1 decision. | R1 scope excludes Spectral. | Reopen only when Spectral L3 architecture is active. |
+| Q-T12 | One immutable canonical string-ID registry; semantic IDs shared by UI/DSP/modulation/MIDI Learn/state/undo; resolve strings off render thread; structural actions are commands. | Family inventory and descriptor/state contract are documented; 15 PAR and 15 PREG fixtures are designed. | Complete one row per unique semantic parameter; reconcile unique, expanded, modulatable and MIDI-mappable counts; finish metadata/eligibility and persistence mapping; owner reviews grammar before implementation. |
+| Q-T13 | 16-sample control-rate sub-block is the working candidate; audio-rate destinations interpolate between control updates. | Candidate and trade-off are recorded. | Modulation aliasing/zipper/CPU tests across fast sources and target rates. |
+| Q-T14 | Granular default cubic Hermite with Linear selectable; Sampler retains required polyphase/windowed-sinc high-quality option. | Candidate is documented. | Frequency response, aliasing, transient, reverse and full-polyphony CPU comparison. |
+| Q-T15 | Versioned project manifest plus binary audio chunks; coherent snapshot generations; embedded unsaved recordings and Freeze payloads; external library samples relink/collect. | Persistence ownership, snapshot and commit model are documented. | Final container schema/codec/extension, migration contract, crash/power-loss durability and aggregate memory admission evidence. |
+| Q-T16 | AudioToolbox random-access/Extended Audio File Services primary decoder; no fallback unless approved fixtures fail. | Platform API candidate and format caveats documented. | Verify all required WAV/AIFF/FLAC bit-depth/container variants and malformed-file cases on minimum macOS + Intel/Apple Silicon. |
+| Q-T17 | Validate 44.1/48/88.2/96/176.4/192 kHz and 16–4096-frame capacities as test targets; use actual negotiated rate and prepared maximum. | Runtime capacity invariant and validation matrix documented. | Owner approves support promise; test real devices and variable block sizes. |
+
+## 3. Product and owner gates outside technical recommendation authority
+
+| Gate | Current status | Required closure action |
+|---|---|---|
+| Q-P03 / Q-L04 | OPEN — commercial/distribution intent and JUCE licence entity/cap are not settled | Owner confirms intended commercial model/legal entity; legal/licence review follows. Do not assume licence eligibility. |
+| Q-P09 | OPEN — Logic, Live, Bitwig and REAPER target certification list | Keep host certification outside active Standalone work; owner confirms final list before Phase 7. |
+| Q-P10 | OPEN — M1 base Apple Silicon minimum performance target and latest M-series test target recorded as candidate | Owner confirms reference hardware; publish exact RAM/CPU/OS/device configuration for measurement. |
+| Q-P01 / Q-P14 | OPEN — final brand identity and factory-content ownership/licensing | Before distribution/content production; not a Standalone architecture blocker. |
+| Q-L01…Q-L07 | Legal/IP questions | Legal review before public naming, distribution and content release; no technical inference can close these. |
+
+## 4. Parameter registry completion checklist
+
+The family-level inventory is not the final registry. To close Q-T12, produce a generated/reviewable descriptor manifest with one row per unique semantic parameter and fields:
+
+- Canonical string ID and approved grammar.
+- Requirement IDs and source specification.
+- Scope and deterministic instance expansion (global/layer/voice/pattern/project).
+- Type (continuous, boolean, enum, command exclusion).
+- Unit, range/enum values, default, normalized mapping and response curve.
+- Smoothing/update class and render-thread publication semantics.
+- Modulatable and MIDI-mappable flags with explicit rationale.
+- Persistence owner and migration/deprecation behavior.
+- Acceptance fixture IDs.
+
+Report four separate metrics: unique semantic parameter count, expanded runtime instance count, modulation destination count and MIDI-mappable count. Never use the benchmark 149 destination figure as a proxy for any of these counts. Never infer missing ranges/defaults from UI intuition.
+
+## 5. Acceptance and verification closure
+
+| Evidence family | Document status | Required execution evidence |
+|---|---|---|
+| Product acceptance links | Complete: 124/124 linked | No additional requirement-link work needed |
+| Phase 5 fixtures | Design exists across lifecycle, audio, MIDI, persistence, parameter and integration domains | Implement harness and execute with deterministic seeds/oracles |
+| Real-time safety | Contract and proposed instrumentation documented | Instrumented build proves no allocation, lock, I/O, logging, blocking or unbounded render work |
+| DSP/audio quality | Required behavior and test families documented | Golden renders, aliasing/interpolation, click, timing and CPU measurements |
+| Device/MIDI lifecycle | State machines and fixture design documented | Real hardware hotplug, permission, sleep/wake, clock and controller tests |
+| Persistence/recovery | Container/snapshot proposal and failure matrix documented | Crash/power-loss/reopen/migration/relink/Freeze/recording round-trip evidence |
+| Resource admission | Memory ledger and exact raw sample payload arithmetic documented | Reference-machine worst-case four-layer stress evidence and measured limits |
+| Packaging | Deployment/signing/notarization requirements identified | Clean-machine signed/notarized installer proof after implementation |
+
+## 6. Exit decision rules
+
+Phase 3 Standalone architecture may be declared **design-complete** only when:
+1. Q-T01…Q-T17 active Standalone decisions are either approved, explicitly deferred with rationale, or have a named evidence owner and closure criterion.
+2. The Q-T12 manifest is complete and approved.
+3. Every R1 requirement has an architecture owner, interface, acceptance link and validation family (124/124 acceptance links now exist).
+4. All cross-domain interfaces have coherent ownership, timing, failure and lifecycle semantics.
+5. Open risks are recorded with measurable closure evidence and no contradictory source documents remain.
+
+Phase 3/implementation transition may be declared **authorized** only when the owner approves the implementation gate and required legal/framework/deployment decisions are resolved.
+
+Phase 3/architecture may be declared **verified** only after the authorized implementation and test evidence exists. Documentation alone cannot satisfy this state.
+
+## 7. Current closeout classification
+
+- **Closed — documentation coverage:** 124/124 R1 requirements have explicit acceptance/release-gate links; 121 direct AC rows plus three separate NFR release gates; zero unlinked.
+- **Closed — architecture organization:** Standalone lifecycle, device, audio-rate/decode, resource, MIDI/transport, persistence, parameter-domain and readiness gates have indexed source documents and crosswalks.
+- **Open — technical design/owner evidence:** Q-T01/Q-T03/Q-T04/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 as specified above; Q-P03/Q-P09/Q-P10 and legal questions remain with owner.
+- **Not started/authorized:** production implementation, build system, CI, device tests, benchmarks and Phase 5 test execution are not claimed by this workstream.
+- **Deferred:** AU/VST3 engineering and host research under DEC-043; product formats remain approved under DEC-004/026.
+
+**Recommended disposition:** use this dossier as the final review packet for the Standalone architecture gate. It closes documentation ambiguity and makes every remaining blocker actionable. It does not manufacture owner approvals or measurement results.
