@@ -2,7 +2,7 @@
 
 **Updated:** 2026-11-28  
 **Owner authorization:** Explicitly granted for implementation, builds, tests and hardware measurements.  
-**Active branch:** `implementation/standalone-core-foundation`  
+**Active branches:** `implementation/standalone-core-foundation` (PR #14) and `implementation/core-domain-types` (stacked PR #15)  
 **Execution scope:** macOS Standalone first (DEC-043); framework-independent core only until Q-T01/Q-T03 are resolved.
 
 ## Current milestone
@@ -19,16 +19,27 @@ Delivered:
 - Build instructions and dependency-free baseline (no third-party runtime or test framework).
 - Owner authorization recorded in `CLAUDE.md` and the implementation handoff.
 
+### Milestone B — Core domain value types
+
+**State:** Initial value types implemented and locally verified; API remains internal/provisional.
+
+Added:
+- `FrameCount`, `SampleOffset` and `Generation` value types.
+- `LayerIndex` factory constrained to the four approved R1 layers.
+- `SampleRate` finite-positive representation validation only; no supported-rate range is implied.
+- Boundary tests for layer indices, zero/last/out-of-range sample offsets, generation equality and invalid sample-rate representations.
+
+No event-ordering policy, parameter IDs, DSP, process context, numeric resource limits or device behavior was introduced.
+
 ### Executed verification
 
 | Environment | Configuration | Result |
 |---|---|---|
-| GNU 14.2.0, CMake 3.31.6, Linux container | Debug configure/build + CTest | PASS — 1/1 |
-| GNU 14.2.0, CMake 3.31.6, Linux container | Release configure/build + CTest | PASS — 1/1 |
-| Clang 17.0.0, CMake 3.31.6, Linux container | Debug configure/build + CTest | PASS — 1/1 |
-| Clang 17.0.0, direct C++20 compile | Warning flags + smoke executable | PASS |
+| GNU 14.2.0, CMake 3.31.6, Linux container | Debug configure/build + CTest | PASS — 2/2 |
+| GNU 14.2.0, CMake 3.31.6, Linux container | Release configure/build + CTest | PASS — 2/2 |
+| Clang 17.0.0, CMake 3.31.6, Linux container | Debug configure/build + CTest | PASS — 2/2 |
 
-The source was read back from the implementation branch and reproduced in the local test workspace before executing these commands. This is local compiler evidence, not a macOS runner result.
+The source files were read back from GitHub and reproduced in the local test workspace before executing these commands. This is local compiler evidence, not a macOS runner result.
 
 ### CI status
 
@@ -55,12 +66,13 @@ The macOS 14 Debug/Release GitHub Actions workflow is committed. The automatical
 
 ## Next implementation increment
 
-Milestone B begins with framework-independent core value types and validation tests only. It will not introduce parameter IDs, event-ordering policy, resource limits, a JUCE dependency or device APIs before their respective gates are closed.
+Next: extend the framework-independent domain layer with immutable process/buffer views only after API/ownership review. Event ordering (AR-01), voice/grain overload (AR-02), parameter registry (Q-T12), framework (Q-T01) and target OS/architectures (Q-T03) remain gated.
 
 ## Progress accounting
 
-- Milestone A source/build foundation: implemented.
-- Local verification: 3 CMake build/test configurations passed, plus one direct Clang smoke compile.
+- Milestone A source/build foundation: implemented; macOS CI proof pending.
+- Milestone B core domain types: initial increment implemented and tested.
+- Local verification: 3 CMake build/test configurations passed (2/2 each).
 - macOS CI: pending.
 - Product implementation: initial foundation only; no audio product behavior yet.
 - Phase 3 / R1 release readiness: not closed.
