@@ -98,7 +98,16 @@ Approved rule (DEC-042): Freeze does not stop an independently armed recorder. R
 - State save/restore preserves the approved Freeze state and snapshot policy.
 - Controller-only Freeze/Thaw operation works in Standalone.
 
-## 8. Approval and implementation boundary
+## 8. Remaining transaction detail — AC-AUD-028
+
+DEC-042 approves the Source Snapshot product semantics and requires a safe, visible failure outcome. It does not fully specify the transaction result when a global Freeze preparation succeeds for some layers and fails for others. The two candidate policies remain:
+
+- **Successful subset:** every ready layer switches at the same logical boundary; failed layers remain on their prior source; status reports partial success.
+- **All-or-nothing:** if any layer cannot prepare, no layer switches and the global request fails as one transaction.
+
+AC-AUD-028 records the successful-subset behavior as a proposal pending owner review. Neither policy is approved by this document. No implementation may infer one from the phrase “global Freeze applies to all four layers”; obtain explicit owner approval before implementation.
+
+## 9. Approval and implementation boundary
 
 The owner approved Option A as written on 2026-11-27. The approval includes the source-region rule, static-sample behavior, independent recording behavior, memory-failure handling, controller mapping, state persistence and panic behavior described above. Recorded in **DEC-042**.
 
