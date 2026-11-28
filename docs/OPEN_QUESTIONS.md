@@ -1,6 +1,6 @@
 # Open Questions
 
-**Version:** 1.2 (VST3 dirty-state notification and save-trigger evidence, 2026-11-28). Product decisions delegated by the owner to ChatGPT as product manager are recorded as Approved in DECISIONS_LOG.md; technical, legal and evidence questions remain open until their relevant gate.
+**Version:** 1.3 (R1 parameter-family inventory and Q-T12 completeness audit, 2026-11-28). Product decisions delegated by the owner to ChatGPT as product manager are recorded as Approved in DECISIONS_LOG.md; technical, legal and evidence questions remain open until their relevant gate.
 
 **Change summary (v0.5 → v0.6):** Q-P02, Q-P07, Q-P08, Q-P11, Q-P15, Q-P16, Q-M01, Q-M05, Q-M06, Q-M11 and Q-M12 were resolved or tiered under the owner's explicit product-management delegation and recorded in DEC-022…DEC-037. Q-P18 is answered by DEC-018; MIDI and audio product behaviors were further settled by DEC-038…DEC-040; DEC-041 approves all 168 release-tier assignments. Six domain specifications, R1 Release Scope Matrix and R1 Acceptance Criteria are included. Architecture, numeric feasibility, remaining evidence and legal questions stay open for their proper gates.
 **Change summary (v0.6 → v0.7):** Added Q-T15 state I/O scheduling, capture-watermark, retention-lease, callback-context, cancellation and aggregate peak-admission evidence gates. No product decision or requirement tier changed.
@@ -146,6 +146,16 @@ The active Standalone parameter registry and state contract is documented in `PH
 - Structural actions are commands, not continuous parameters.
 - Numeric AU/VST3 host IDs, host parameter trees and host automation gestures are deferred under DEC-043. Existing numeric ranges in `PARAMETER_ID_SPECIFICATION.md` remain future-format proposals, not Standalone commitments.
 - Q-T12 remains PROPOSED pending review of the final grammar, generated complete R1 inventory, descriptor semantics and migration policy. The 15 PAR fixtures are design only; no registry implementation or tests have been performed.
+
+### Q-T12 inventory completeness refinement (2026-11-28)
+
+The working source reconciliation is now maintained in `PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md` and indexed in the Phase 3 traceability and Phase 5 design backlog.
+
+- It enumerates R1 parameter families across all approved domains and distinguishes stored values from derived displays, MIDI/transport protocol state, UI view state and structural commands.
+- It records only source-backed ranges/enums/cardinalities. Unknown units, ranges, defaults, normalized mappings, curves, smoothing classes and eligibility flags remain explicitly OPEN.
+- Exact metrics remain separate: unique semantic parameter count, expanded per-layer/per-voice instance count, modulation destination count and MIDI-mappable count.
+- The 149 benchmark destination figure is a capability target where corresponding R1 parameters exist, not evidence that 149 unique R1 destinations have been enumerated or implemented.
+- PREG-01…15 are design fixtures only. Q-T12 remains PROPOSED pending the final one-row-per-unique-parameter manifest and owner review. No implementation or tests are claimed.
 
 ## C. Manual ambiguities & inconsistencies (resolve by A/B test, Tasty Chips release notes, or owner ruling)
 
