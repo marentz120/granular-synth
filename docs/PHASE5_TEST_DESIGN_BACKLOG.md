@@ -111,3 +111,17 @@ Detailed contracts are in [PHASE3_STANDALONE_PARAMETER_REGISTRY_AND_STATE_CONTRA
 | PAR-13…15 | Audio-thread instrumentation, undo/redo, structural command separation | No string lookup/allocation/lock/logging in render; structural actions are not continuous parameters | GS-NFR-001 / IF-02/03 |
 
 Numeric AU/VST3 host IDs, host parameter gestures and host automation validation remain deferred under DEC-043. These 15 fixture IDs are not executed tests or formal AC pass records.
+
+
+## 22. R1 parameter-family inventory and Q-T12 completeness fixtures
+
+Detailed source reconciliation is in [PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md](PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md). These are planning fixtures only; no registry generation, implementation or test pass is claimed.
+
+| Fixture | Coverage | Required observable/assertion | Gate |
+|---|---|---|---|
+| PREG-01…04 | Requirement coverage, semantic-vs-instance identity, cardinality expansion, R1/deferred filtering | Every R1 stored parameter is represented once; repeated instances expand deterministically; deferred/host-only fields are excluded | Q-T12 / DEC-043 |
+| PREG-05…08 | Descriptor metadata, derived values, structural commands, modulation destinations | Missing metadata is explicitly OPEN; derived/structural values are excluded; eligible destination set reconciles with GS-MOD-005 | Q-T12 / GS-MOD-005 / IF-03 |
+| PREG-09…12 | MIDI eligibility, requirement links, source-preserved ranges/defaults, instance identity | Controller-only essential controls are mapped; every row has source IDs; generated inventory is stable and does not duplicate semantic identity | DEC-016/021 / Q-T12 |
+| PREG-13…15 | Persistence scope, invalid/deprecated values, deterministic generation | Patch/Multi/Pattern/Project ownership is explicit; invalid values never silently retarget; inventory diff is reproducible | DEC-022/025 / Q-T12 |
+
+The inventory is a working family-level reconciliation, not a final one-row-per-parameter descriptor manifest. The exact unique count, expanded instance count, modulation destination count and MIDI-mappable count remain separate open metrics. PREG fixtures are not executed tests or acceptance passes.
