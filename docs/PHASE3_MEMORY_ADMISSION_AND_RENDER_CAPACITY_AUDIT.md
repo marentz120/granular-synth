@@ -235,3 +235,18 @@ The callback evidence matrix adds two memory-accounting constraints:
 - State save/restore admission continues to include old runtime, snapshot retention/copy, AU materialization or VST3 staging, decode/codec workspace and pending retirement. Unknown host-owned buffers remain an evidence gap, not an invented byte estimate.
 
 No memory measurement, process-memory budget, copy count, payload limit or benchmark was produced. See the callback/freshness evidence matrix and Q-T15/Q-P09 gates.
+
+
+## VST3 state-stream staging and failure accounting — 2026-11-28
+
+The VST3 failure protocol requires memory accounting to distinguish:
+
+- Immutable component snapshot and retained recording/Freeze ranges.
+- Prebuilt container/manifest and any bounded transfer staging owned by the plug-in.
+- Host-owned IBStream buffering or process/IPC copies, which remain unknown until an authorized prototype.
+- Restore candidate, decoded chunks, integrity workspace and old-runtime retirement.
+- Separate controller-state staging, which must not duplicate the component audio payload.
+
+A short write does not release source retention: the serializer retains its immutable snapshot/leases until the complete required component stream has been emitted or the operation has failed and all readers are quiescent. A failed partial write is not a completed save. A short read or corrupt required chunk cannot be admitted as a restore candidate.
+
+The aggregate admission model remains M_peak = M_old + M_snapshot + M_candidate + M_host_or_stream_staging + M_decode_or_codec + M_retirement. No host copy multiplier, maximum payload, transfer slice or numeric budget is assigned. See PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md.
