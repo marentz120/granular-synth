@@ -44,7 +44,7 @@ This does **not** close Phase 3 engineering readiness. The remaining blockers ar
 
 ## 4. Parameter registry completion checklist
 
-The family-level inventory has now been expanded into a 217-row candidate descriptor manifest at `PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md`. It is not yet the final registry: candidate keys are not canonical IDs, potential aliases remain separate, and composite scope is unresolved. To close Q-T12, reconcile and approve that manifest with:
+The family-level inventory now has a 219-entry candidate manifest at `PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md`: 218 parameter-descriptor candidates plus one controller/performance alias. It is not the final registry: candidate keys are not canonical IDs and composite scope/metadata remain incomplete. Granular per-layer Performance Position is proposed as an alias to the layer-owned source Position descriptor; Layer Pan remains unverified; Sampler's Position target is owner-gated. See `PHASE3_QT12_PERFORMANCE_POSITION_AND_SPATIAL_SCOPE_AUDIT.md`. To close Q-T12, reconcile and approve the manifest with:
 
 - Canonical string ID and approved grammar, including a representation for composite layer/voice/envelope-stage scope.
 - Requirement IDs and source specification.
