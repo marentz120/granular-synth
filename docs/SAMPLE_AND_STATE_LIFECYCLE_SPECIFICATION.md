@@ -144,7 +144,7 @@ Use a versioned manifest plus binary audio payload chunks:
 - external references: stable asset ID, content hash, original path/URI and relink metadata;
 - migration metadata: source schema version and explicit migration steps.
 
-The precise container encoding (JSON manifest plus binary chunks is the candidate) must be chosen after host API and size constraints are verified. Avoid base64-encoding large audio payloads into JSON.
+The Standalone project-file candidate is a single self-contained container with a versioned header, UTF-8 manifest, binary chunks and a completion footer. JSON is one candidate manifest encoding, not an approved format. The exact byte layout, codec, extension and limits remain open under Q-T15; AU/VST3 host transport is deferred under DEC-043. Avoid base64-encoding large audio payloads into JSON.
 
 ### 7.3 Save/restore behavior
 
@@ -171,7 +171,7 @@ The maximum embedded state size, compression policy, chunking strategy, capture 
 
 ### 7.4 Container framing and host transport
 
-The canonical state payload is framework-independent. AU and VST3 adapters transport the same logical state through different host APIs; neither host API defines the product's internal container format.
+The canonical state payload is framework-independent. The active Standalone target stores it in the application-owned project container; future AU/VST3 adapters may transport the same logical state through host APIs after DEC-043 is reopened. Neither host API defines the product's internal container format.
 
 - AU exposes persistable dictionary snapshots through fullState (user-preset context) and fullStateForDocument (document context). The adapter must not persist transient stream formats. A property-list-compatible binary payload representation and the maximum payload size must be verified in each target host; the dictionary API does not prove arbitrary-size streaming.
 - VST3 component state carries the engine/document payload. Controller state is separate and should contain only controller/UI-specific state not already represented in component state. Restore ordering remains component setState, controller setComponentState, then controller setState.
@@ -225,7 +225,7 @@ Numeric capture duration, memory budget, copy strategy, crossfade duration and s
 | R1 resident memory/admission budget | Open — Phase 3/5 measurement; include simultaneous source, snapshot, recording and retention headroom |
 | Rolling-source snapshot retention | Proposed bounded lease/segment rotation; exact mechanism and spare capacity require architecture review and Phase 5 stress validation |
 | Decoder and malformed-file policy | Q-T16 — validate AudioToolbox coverage |
-| State container format and migration | Q-T15 — JSON manifest + binary chunks proposed |
+| State container format and migration | Q-T15 — single-file versioned header + UTF-8 manifest + binary chunks + completion footer proposed; JSON manifest encoding remains a candidate |
 | Maximum embedded recording size | Open — host API prototype and test |
 | Host state callback threading/size constraints | Open — AU/VST3 prototype |
 | Exact per-layer/master record tap | Proposed: post-FX/pre-layer-fader for stems; final master pre-host-output for master capture — owner/host validation pending |
