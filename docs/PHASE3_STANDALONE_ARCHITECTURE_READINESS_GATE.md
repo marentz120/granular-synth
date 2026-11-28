@@ -1,6 +1,6 @@
 # Phase 3 Standalone Architecture Readiness Gate
 
-**Version:** 0.6 — SG-06 MIDI producer-topology refinement (2026-11-29)  
+**Version:** 0.7 — SG-06 MIDI queue-memory admission refinement (2026-11-29)  
 **Status:** Proposed objective gate model; not an approval to implement or test.  
 **Active scope:** macOS Standalone R1 only. AU/VST3 implementation and host-specific research remain deferred until the owner-approved Standalone readiness gate.  
 **Authority:** DEC-043; approved R1 requirements and product decisions; IF-01…IF-12; the active Standalone architecture audits.
@@ -33,7 +33,7 @@ A gate is **closed** only when its required state is explicitly achieved. “Doc
 | SG-03 | Render and audio-rate contract | Prepared maximum capacity B; actual frame count N; source-rate playback; latency distinction | Q-T04/Q-T17; approve supported device matrix and prove no over-capacity access | Decision-ready |
 | SG-04 | Decode and sample lifecycle | AudioToolbox primary candidate; WAV/AIFF/FLAC fixture plan; immutable sample lifecycle | Q-T16; prove real format/bit-depth compatibility on approved macOS targets; fallback decision | Decision-ready |
 | SG-05 | Grain and memory admission | Fixed preallocated pool direction; deterministic overload design; memory ledger; 26 planned fixtures | Q-T07; resolve max valid voice/grain demand, pool size, fairness/reclamation and measured memory/CPU evidence; owner must settle mixed global-Freeze preparation behavior (AC-AUD-028) | Decision-ready |
-| SG-06 | MIDI devices and transport | Endpoint identity/generation, bounded ingress, single clock authority, DEC-039 timeout semantics; 23 planned fixtures | Choose CoreMIDI/device API and source-switch policy; set measured burst/clock limits; hardware evidence | Documented |
+| SG-06 | MIDI devices and transport | Endpoint identity/generation, bounded ingress and queue-memory admission, single clock authority, DEC-039 timeout semantics; 31 planned fixtures | Choose CoreMIDI/device API and source-switch policy; set measured burst/clock limits; hardware evidence | Documented |
 | SG-07 | Project persistence and recovery | DEC-025/042 payload boundary; coherent snapshots, generations, atomic/recoverable commit proposal; failure matrix | Q-T15; choose exact container encoding/chunk codec and validate crash/power-loss behavior and migration | Decision-ready |
 | SG-08 | Parameter registry and state semantics | Immutable descriptor/runtime separation; family inventory; 219-entry candidate inventory (218 parameter candidates + 1 controller alias); PAR-01…15 and PREG-01…15 planned | Q-T12; resolve composite scope and aliases, complete metadata/eligibility/persistence, reconcile final counts and obtain owner approval | In progress |
 | SG-09 | Controller-only performance boundary | DEC-016/021; live-performance spec; MIDI Learn/controller workflow requirements | Complete Phase 4 UI interaction design; map every essential operation to a controller action and verify usability | Documented |
@@ -117,12 +117,13 @@ Close when:
 - [ ] MIDI ingress is bounded; parser state and overload recovery are deterministic.
 - [ ] Every SPSC ingress has a proven single producer; independent callback streams are isolated, and same-endpoint concurrent callbacks use a reviewed bounded multi-producer/serialization design.
 - [ ] Per-source queue saturation, stale-generation rejection and bounded merge are covered without callback blocking or arrival-race ordering.
+- [ ] Fixed queue slots, event-record stride, per-stream metadata and any separate recovery/mailbox/parser storage are reserved in the global ledger before producer activation; reconnect overlap and non-RT retirement are accounted without double-counting.
 - [ ] Note-on/off, sustain, MPE identity, 14-bit CC, NRPN and channel-mode cleanup are covered.
 - [ ] Internal BPM, MIDI Clock and Link have one selected authority and explicit transition behavior.
 - [ ] DEC-039 Start/Continue/Stop/clock-loss/SPP behavior is preserved.
 - [ ] Clock estimator, burst limits and source-switch policy are explicitly decided and tested.
 
-Evidence: Standalone MIDI/device/transport audit §§3–12 (including MIDI-DEV-10…13); Threading/Ownership §§3.1.1, 6.1 and 8; IF-09; Phase 5 MIDI fixture family.
+Evidence: Standalone MIDI/device/transport audit §§3–12 (MIDI-DEV-01…13 and MIDI-MEM-01…04); memory admission audit §14; Threading/Ownership §§3.1.1–3.1.2, 6.1 and 8; IF-09/§7.1; Phase 5 MIDI fixture family.
 
 ### SG-07 — Project persistence and recovery
 
