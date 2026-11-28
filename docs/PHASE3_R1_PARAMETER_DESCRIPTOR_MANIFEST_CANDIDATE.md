@@ -283,7 +283,7 @@
 | `fx.slot.order_type` — FX slot order and effect-type selection | Excluded from ordinary parameter descriptor rows: Structural chain state/commands; GS-ARC-007 |
 | `transport.protocol` — Playing/stopped, MIDI Clock, Link, DAW transport | Excluded from ordinary parameter descriptor rows: Transport protocol/runtime state; DEC-019/039 |
 
-Controller-only actions that must be covered by the separate command/mapping contract include panic/all-notes-off, chord capture/hold, Freeze/thaw, sequencer transport and pattern navigation, event/step editing, pattern draft/save/undo/redo, and MIDI Learn entry/exit. These are not made continuous parameter descriptors by the controller-only requirement (DEC-016/021; GS-MID-008; GS-CHD-004; GS-SEQ-001…012; GS-SMG-021; DEC-042).
+Controller-only actions that must be covered by a separate command/mapping contract include panic/all-notes-off, chord capture/hold, Freeze/thaw, sequencer transport and pattern navigation, event/step editing, pattern draft/save/undo/redo, and MIDI Learn entry/exit. These are not made continuous parameter descriptors by the controller-only requirement (DEC-016/021; GS-MID-008; GS-CHD-004; GS-SEQ-001…012; GS-SMG-021; DEC-042). The operation-to-target matrix and bounded dispatch proposal are now documented in [PHASE3_STANDALONE_CONTROLLER_ACTION_MAPPING_AUDIT.md](PHASE3_STANDALONE_CONTROLLER_ACTION_MAPPING_AUDIT.md); action keys remain non-canonical review keys.
 
 ## 5. Unresolved reconciliation items
 
