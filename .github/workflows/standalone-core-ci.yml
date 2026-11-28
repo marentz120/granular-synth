@@ -12,12 +12,9 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: standalone-core-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   macos-core:
+    timeout-minutes: 15
     name: macOS 14 / ${{ matrix.build_type }}
     runs-on: macos-14
     strategy:
