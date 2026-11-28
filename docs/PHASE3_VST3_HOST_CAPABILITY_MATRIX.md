@@ -1,6 +1,6 @@
 # Phase 3 VST3 Host Capability Matrix
 
-**Version:** 0.1 — official host-documentation cross-check, 2026-11-28  
+**Version:** 0.2 — dirty-state notification evidence added, 2026-11-28  
 **Status:** Evidence inventory only. No host is certified for GRANULAR SYNTH. No host prototype, SDK implementation, or compatibility promise is approved.  
 **Authority:** DEC-020 (live input), DEC-026 (AU + VST3 R1 formats), DEC-034 (same-channel layer fan-out), DEC-038 (MPE per-note pitch range), GS-ARC-006/007 (master + four layer outputs and live input), Q-P06 and Q-P09.  
 **Scope:** VST3 only. Logic Pro is retained in the comparison for clarity but is not a VST3 target; its documented third-party plug-in path is Audio Units.
@@ -163,3 +163,17 @@ The dedicated [PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md](PHASE
 | Logic Pro | Not a VST3 target in the reviewed R1 host scope | Evaluate Logic under AU |
 
 These are documentary evidence classifications, not observed-host results. No VST3 host is certified and no prototype is authorized by this matrix.
+
+
+## 11. VST3 non-parameter dirty-state notification — 2026-11-28
+
+Steinberg defines optional `IComponentHandler2::setDirty` support. The reviewed host manuals do not establish implementation or behavior for the exact target builds.
+
+| Host | Reviewed public evidence | IComponentHandler2 / setDirty | Evidence status |
+|---|---|---|---|
+| Ableton Live | Per-instance plug-in state is stored in a Live Set binary block | Not established by reviewed host documentation | Unknown; prototype required |
+| Bitwig Studio | Project-associated VST plug-in state and hosting modes are documented | Not established by reviewed host documentation | Unknown; prototype required |
+| REAPER | General VST3 project/FX state workflows are documented | Not established by reviewed host documentation | Unknown; prototype required |
+| Logic Pro | AU is the reviewed R1 format | N/A in VST3 matrix | Evaluate under AU |
+
+“Not established” is not a claim that the host lacks the interface. Record optional-interface presence, setDirty tresult, project dirty indication, save invocation, on-disk result and exact reopen payload on a pinned build. No host is certified.
