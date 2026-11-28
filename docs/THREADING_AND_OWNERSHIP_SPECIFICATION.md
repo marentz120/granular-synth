@@ -1,6 +1,6 @@
 # Threading and Ownership Specification
 
-**Version:** 0.8 — Standalone multi-source MIDI producer topology clarified (2026-11-29)  
+**Version:** 0.9 — MIDI ingress storage admission and retirement clarified (2026-11-29)  
 **Status:** Proposed; requires architecture approval. No implementation is authorized.  
 **Authority:** REQ-AUD-001…003, GS-NFR-001/005/006, DEC-020/025, Q-T08/Q-T09.
 
@@ -56,6 +56,21 @@ The logical label `MIDI/device → audio` does not prove that there is one produ
 - Track overflow per producer stream. Saturation of one source must not corrupt another source's queue or block either callback. Note/event loss remains observable and follows the existing bounded recovery contract; the reserved Panic/All Sound Off path must not be starved.
 
 This is a queue-safety contract, not a decision to accept multiple controllers, select a platform MIDI API, set endpoint/queue capacities or choose cross-source same-offset precedence.
+
+### 3.1.2 MIDI ingress storage and reservation lifecycle
+
+The producer-stream topology in §3.1.1 has a corresponding fixed-memory admission obligation. Queue boundedness is not established merely by choosing SPSC/MPSC; the number of simultaneously admitted producer streams, each queue's slot capacity and the complete slot stride must all have finite, accounted values.
+
+- Define one fixed queue reservation per proven producer stream. The reservation includes every event slot plus queue indices/sequences, generation metadata and overflow counters owned by that queue.
+- The event slot stride is the aligned size of the complete normalized event record. It includes all fields needed after the callback returns; no platform packet pointer or borrowed variable-length payload may escape.
+- If a future event type requires variable-length data, use a separately bounded preallocated payload pool with its own admission and retirement accounting. Never let one event make the queue's memory requirement unbounded.
+- Count a reserved Panic/All Sound Off slot exactly once: either as part of the queue's declared slot capacity or as a separate reserved allocation. Count any continuous-control coalescing mailbox and endpoint parser state only if separately allocated.
+- Before registering/enabling a producer callback, the non-RT resource coordinator must reserve and initialize the complete candidate queue set. If reservation fails, do not partially activate the stream; keep the candidate unavailable and report the failure.
+- Reconnect/topology replacement is generation-safe. If old and new queue sets coexist, both are included in peak memory until the old producer is quiescent and the audio consumer can no longer access the old records. Retire/free queue storage only off RT.
+- All byte calculations use checked wide arithmetic before conversion to `size_t`. Queue capacities never grow in MIDI or audio callbacks.
+- The number of producer streams is not necessarily the number of endpoints. A finite total reservation requires a documented endpoint/producer limit and API concurrency evidence. Neither is selected by this specification; keep the total numeric bound OPEN.
+
+See `PHASE3_MEMORY_ADMISSION_AND_RENDER_CAPACITY_AUDIT.md` §14 for the symbolic ledger equations and MIDI-MEM-01…04 fixtures. This is a storage/ownership contract, not a platform API or multi-endpoint product decision.
 
 ### 3.2 Overflow policy
 
