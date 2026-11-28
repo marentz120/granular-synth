@@ -1,11 +1,11 @@
 # Open Questions
 
-**Version:** 0.9 (AUv3/AUv2 state failure-surface refinement, 2026-11-28). Product decisions delegated by the owner to ChatGPT as product manager are recorded as Approved in DECISIONS_LOG.md; technical, legal and evidence questions remain open until their relevant gate.
+**Version:** 1.0 (cross-host AU save/restore failure protocol, 2026-11-28). Product decisions delegated by the owner to ChatGPT as product manager are recorded as Approved in DECISIONS_LOG.md; technical, legal and evidence questions remain open until their relevant gate.
 
 **Change summary (v0.5 → v0.6):** Q-P02, Q-P07, Q-P08, Q-P11, Q-P15, Q-P16, Q-M01, Q-M05, Q-M06, Q-M11 and Q-M12 were resolved or tiered under the owner's explicit product-management delegation and recorded in DEC-022…DEC-037. Q-P18 is answered by DEC-018; MIDI and audio product behaviors were further settled by DEC-038…DEC-040; DEC-041 approves all 168 release-tier assignments. Six domain specifications, R1 Release Scope Matrix and R1 Acceptance Criteria are included. Architecture, numeric feasibility, remaining evidence and legal questions stay open for their proper gates.
 **Change summary (v0.6 → v0.7):** Added Q-T15 state I/O scheduling, capture-watermark, retention-lease, callback-context, cancellation and aggregate peak-admission evidence gates. No product decision or requirement tier changed.
 **Change summary (v0.7 → v0.8):** Added cross-host state-callback thread, AU failure-signalling, VST3 offline-context and coherent multi-source snapshot-freshness evidence gates. No product decision or requirement tier changed.
-**Change summary (v0.8 → v0.9):** Split AUv3 nullable dictionary semantics from AUv2 OSStatus semantics; documented the ClassInfoFromDocument restore fallback separately from save failure. No product decision or requirement tier changed.
+**Change summary (v0.8 → v0.9):** Split AUv3 nullable dictionary semantics from AUv2 OSStatus semantics; documented the ClassInfoFromDocument restore fallback separately from save failure. No product decision or requirement tier changed.\n**Change summary (v0.9 → v1.0):** Added a reproducible Logic/Live/REAPER AU save/restore failure evidence protocol with document-payload oracles, nil/OSStatus separation, restore-fallback validation and host-workflow records. No host prototype, product decision or requirement tier changed.
 **Owners of answers:** **Owner** = product owner (human, final authority) · **CGPT** = ChatGPT (technical decision authority) · **Research** = Claude (investigation task)
 
 Status values: `OPEN` · `PROPOSED` (recommendation given, awaiting approval) · `RESOLVED-EVIDENCE` (settled by documentary evidence, no owner decision needed) · `ANSWERED` (move to DECISIONS_LOG.md).
@@ -240,3 +240,17 @@ The dedicated **PHASE3_AU_STATE_FAILURE_SIGNALLING_AND_DEC025_COMPATIBILITY_AUDI
 - Logic, Live and REAPER save/restore outcomes remain unobserved. Q-T15/Q-P09 stay open; no error code, payload-scope change or host certification is selected.
 
 No product decision or requirement tier changes. See the dedicated audit for Phase 5 fixtures and source register.
+
+
+## K. Cross-host AU save/restore failure evidence protocol — 2026-11-28
+
+The new **PHASE3_CROSS_HOST_AU_SAVE_RESTORE_FAILURE_EVIDENCE_PROTOCOL.md** converts the current API and public-host-documentation findings into a future reproducible observation protocol for Logic Pro, Ableton Live and REAPER AU.
+
+- Documentary evidence is not treated as observed failure behavior. Logic documents project setting recall; Ableton documents AU support and per-instance Set persistence; the reviewed REAPER guide does not establish AU getter-failure semantics.
+- AUv3 nil, AUv2 non-success OSStatus, document restore fallback, host-visible Save result, project dirty/on-disk state and reopened payload are recorded as separate facts.
+- A successful DEC-025 document state must include all required unsaved recording chunks and the approved DEC-042 Freeze payloads with original Source Snapshot identity/range.
+- A ClassInfo preset fallback is not a complete document restore unless its container kind and required-chunk manifest satisfy DEC-025.
+- Save, Save As, autosave/recovery, project duplication, reopen and user-preset workflows are independent evidence cases.
+- No maximum payload, callback deadline, error constant, checksum algorithm, host certification or host behavior is inferred.
+
+Q-T15 and Q-P09 remain open. AR-06 remains an owner decision. DEC-025/DEC-042, the 124 R1 requirements and 53/124 acceptance/release-gate links are unchanged. No host prototype or benchmark is authorized by this protocol.
