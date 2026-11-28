@@ -185,3 +185,19 @@ The active technical recommendation for Q-T01/Q-T03 is now scoped to the macOS S
 | Q-T03 | Retain Universal 2 (arm64 + x86_64) as the current R1 target requirement/candidate; macOS 12+ remains provisional only. | Pin Xcode/SDK/framework/API set and pass clean-install/audio-device matrix on minimum Intel and Apple Silicon configurations. No deployment minimum is approved. |
 
 **Execution consequence:** AU/VST3 component, bus, host, host-persistence and plugin-validation work is deferred under DEC-043. Existing plugin-specific rows above remain historical future-format recommendations and must not be treated as active Standalone blockers. This refinement does not supersede DEC-004/DEC-026.
+
+
+## 6. DEC-043 Standalone audio and resource refinement (2026-11-28)
+
+The active R1 technical contracts for Q-T04/Q-T07/Q-T16/Q-T17 are detailed in [PHASE3_STANDALONE_AUDIO_RATE_DECODE_AND_RESOURCE_ADMISSION_AUDIT.md](PHASE3_STANDALONE_AUDIO_RATE_DECODE_AND_RESOURCE_ADMISSION_AUDIT.md).
+
+| ID | Active Standalone recommendation | Gate / status |
+|---|---|---|
+| Q-T04 | Preserve immutable decoded assets at native source rate; calculate source-frame increment from sourceRate / actual negotiated renderRate × pitch/scan ratio. No unconditional full-file SRC on import and no SRC in the callback. | Conditional recommendation; DSP tests required for duration, pitch, reverse, loops, aliasing and device-rate changes. |
+| Q-T07 | Fixed preallocated global grain-slot pool; deterministic per-layer admission and explicit bounded overload policy. Evaluate per-layer guaranteed floors plus shared remainder. | Numeric pool/floors and reject/steal behavior remain OPEN until voice demand is reconciled and authorized reference-machine stress evidence exists. |
+| Q-T16 | AudioToolbox random-access / Extended Audio File Services as the primary macOS WAV/AIFF/FLAC decoder. Portable fallback only if required fixtures fail. | Conditional on format/bit-depth/corruption parity tests on minimum macOS and Intel + Apple Silicon. |
+| Q-T17 | Use actual device-negotiated sample rate/channel layout and prepared maximum. Retain 44.1–192 kHz and 16–4096 frames as validation targets, not universal device guarantees. | Conditional on Standalone device enumeration/reconfiguration and latency tests. Separate zero algorithmic latency from physical I/O latency. |
+
+**Resource arithmetic:** six-minute stereo 48 kHz float32 raw audio is 138.24 MB decimal per layer; four full-length independent sources are 552.96 MB decimal. This is payload arithmetic, not a process-memory budget. The 1,000 grains/s × 5,000 ms requirement range implies up to 5,000 overlapping grains per voice before polyphony and layer concurrency; therefore a numeric global grain cap cannot be selected until maximum voices and valid parameter combinations are resolved.
+
+**Execution scope:** these recommendations apply to the Standalone device/audio path only. Plugin host-rate/bus behavior and host validation remain deferred by DEC-043. No tests, benchmarks or code were run.
