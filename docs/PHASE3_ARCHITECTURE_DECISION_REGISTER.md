@@ -1,6 +1,6 @@
 # Phase 3 Architecture Decision Register
 
-**Version:** 0.7 — R1 parameter-family inventory audit added  
+**Version:** 0.8 — Standalone R1 deferral reconciliation added  
 **Status:** Recommendations for owner review. None of the proposed technical decisions below is approved by this document.  
 **Authority:** `OPEN_QUESTIONS.md` v1.2, `DSP_ARCHITECTURE.md` v0.6 candidate, and the Phase 3 supporting specifications.
 
@@ -234,3 +234,17 @@ See [PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md](PHASE3
 | Host IDs | Continue to defer numeric AU/VST3 IDs and host automation under DEC-043 | Revisit only after Standalone readiness gate |
 
 The family inventory and PREG-01…15 fixtures are design artifacts. They do not close Q-T12, prove a final parameter count, approve the grammar or authorize implementation.
+
+
+## 9. R1 disposition reconciliation — 2026-11-28
+
+The following decisions are now explicitly outside the active R1 Standalone exit gate, preventing L3 or post-R1 optimization work from being treated as a current blocker:
+
+| Decision | R1 disposition | Reopen condition |
+|---|---|---|
+| Q-T08 multithreaded render workers | Defer worker activation; initial R1 remains single-render-thread with a future partition seam only. | Reopen only if approved reference-machine profiling shows single-thread R1 cannot meet approved performance targets. |
+| Q-T10 Spectral latency reporting | Defer with Spectral L3. R1 Granular/Sampler algorithmic latency contract remains zero added algorithmic latency. | Reopen when Spectral L3 architecture is activated. |
+| Q-T11 phase-vocoder window/overlap | Defer final decision with Spectral L3; Hann 4× is research baseline only, not an R1 commitment. | Reopen when Spectral L3 architecture is activated. |
+| Q-T05 long-file streaming | R1 working direction is resident immutable buffers; long-file Sampler streaming remains L2. Aggregate RAM feasibility remains a Q-T07/Q-T15 measurement gate, not a reason to invent a memory cap. | Reopen only if the approved R1 reference-machine workload fails its memory admission target. |
+
+These are scope dispositions, not claims that implementation or performance verification has occurred. Q-T01/Q-T03/Q-T04/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 remain active Standalone technical gates as listed in the Closure Dossier.
