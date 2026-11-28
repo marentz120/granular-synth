@@ -294,3 +294,18 @@ The active Standalone lifecycle design is specified in [PHASE3_STANDALONE_MIDI_D
 | GS-SEQ-008…009/011…012 | Shared transport and controller-reachable performance operations | IF-03/IF-08/IF-09 | MIDI-UX-01 |
 
 This adds **design-level acceptance traceability**, not AC-table coverage or passing test evidence. The corrected 53/124 existing AC/release-gate link count and 71 Phase 5 backlog remain unchanged until formal AC links are approved.
+
+
+## 8. DEC-043 Standalone audio/resource evidence crosswalk
+
+The Standalone-only engineering contract and fixture plan is maintained in [PHASE3_STANDALONE_AUDIO_RATE_DECODE_AND_RESOURCE_ADMISSION_AUDIT.md](PHASE3_STANDALONE_AUDIO_RATE_DECODE_AND_RESOURCE_ADMISSION_AUDIT.md). The mapping below supplements the 124-row domain/module map; it does not turn a planned fixture into a passed acceptance test.
+
+| Requirement / decision | Standalone boundary | Audit / planned fixture family | Status |
+|---|---|---|---|
+| Q-T04, GS-NFR-010, GS-GRN-001…020, GS-SMP-001…004 | sample/ immutable native-rate assets → engine/grain / engine/sampler | SA-AUD-01…06: rate compensation, pitch/scan, reverse, loops, device-rate changes | Contract proposed; DSP tests not run |
+| Q-T16, GS-SMG-001…006 | AudioToolbox file adapter → canonical float32 immutable sample → IF-05 | SA-AUD-09…11: WAV/AIFF/FLAC, format/bit-depth/corruption and platform parity | Decoder candidate; no implementation or compatibility claim |
+| Q-T17, GS-PLT-003, GS-NFR-004 | Standalone audio-device adapter → prepared render generation / IF-01 | SA-AUD-06…08: actual negotiated rate, variable blocks, device reconfiguration and latency distinction | Validation target only |
+| Q-T07, GS-ARC-001…008, GS-GRN-001…020, GS-NFR-001/003/005/008 | Preallocated global grain pool, per-layer admission, memory ledger and non-RT retirement | SA-AUD-12…14 and SA-GRN-01…08 | Numeric cap and overload policy open; no benchmark |
+| DEC-025/028/042, GS-SMG-007…021 | Sample/record/Freeze/state reservation and retained immutable generations | SA-AUD-12…14; SA-GRN-05/06/08 | Fixture design only; no memory/process budget |
+
+The 26 new fixture IDs are listed in PHASE5_TEST_DESIGN_BACKLOG.md §19. AU/VST3-specific host tests remain deferred under DEC-043; this crosswalk is for the active macOS Standalone path.
