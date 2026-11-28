@@ -7,7 +7,7 @@ The reproducible host-observation procedure is now specified in [PHASE3_CROSS_HO
 Documentary evidence is deliberately separated from observed host behavior:
 
 - Logic Pro documents that plug-in settings are stored with the project and recalled on reopen. This does not establish AU getter-failure handling or large DEC-025 payload round-trip.
-- Ableton Live documents AU support and per-instance plug-in configuration saved with the Set. This does not establish nil/OSStatus failure propagation or complete embedded recording/Freeze payload acceptance.
+- Ableton Live documents AU support and per-instance parameter-panel assignments saved with the Set, plus a separate AU preset workflow. This does not establish arbitrary opaque AU state payload round-trip, nil/OSStatus failure propagation or complete embedded recording/Freeze payload acceptance.
 - The reviewed REAPER User Guide documents FX workflows and VST compatibility options; it does not establish AU state-getter failure behavior or DEC-025 binary payload semantics.
 - No host has an Observed-host evidence result in this audit.
 
