@@ -271,3 +271,11 @@ The following refinements apply to IF-08 and IF-09 for the Standalone adapter:
 - Numeric event capacity, MIDI clock estimator/lock/jitter thresholds, tempo range and NRPN timeout remain unapproved engineering gates.
 
 These rules are Standalone-only. AU/VST3 host MIDI event and host transport adapter details remain deferred under DEC-043.
+
+### 7.1 IF-09 fixed-storage admission and retirement — DEC-043 Standalone
+
+IF-09's bounded-queue requirement includes a finite physical-memory reservation, not just a logical maximum event count. For every proven producer stream, reserve `K_p` fixed slots of aligned complete-event stride `S_p`, plus its separately owned queue metadata `Q_p`. The aggregate is `Σ(K_p × S_p + Q_p)`; separate recovery slots, coalescing mailboxes and parser state are added only when they are distinct allocations. The symbolic ledger, overlap and no-double-count rules are defined in [PHASE3_MEMORY_ADMISSION_AND_RENDER_CAPACITY_AUDIT.md](PHASE3_MEMORY_ADMISSION_AND_RENDER_CAPACITY_AUDIT.md) §14.
+
+The non-RT coordinator admits and prepares the entire candidate queue set before enabling callbacks. On failure, the candidate stream remains unavailable and the failure is visible; existing active streams are not partially replaced. During reconnect/topology replacement, distinct old, candidate and retiring queue sets remain reserved until old producers are quiescent and the audio consumer has relinquished old records. Destruction is non-RT. No queue allocation, growth, resize, lock wait or free occurs in MIDI/device or render callbacks.
+
+The finite total remains OPEN until endpoint policy and selected API evidence bound the number of concurrently active producer streams. This contract does not choose an endpoint limit, platform API, MPSC primitive or queue capacity. MIDI-MEM-01…04 provide the planned admission and lifecycle evidence; they are not executed tests.
