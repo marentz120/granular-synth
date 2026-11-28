@@ -150,7 +150,7 @@ The active Standalone parameter registry and state contract is documented in `PH
 
 ### Q-T12 inventory completeness refinement (2026-11-28)
 
-The working source reconciliation is maintained in `PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md`; the one-row-per-candidate-semantic-control manifest is `PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md`. Sampler and cross-engine alias decisions are tracked in `PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md`.
+The working source reconciliation is maintained in `PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md`; the candidate inventory is `PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md` (218 descriptor candidates plus one controller alias). Sampler/cross-engine alias decisions are tracked in `PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md`, with Position/Pan scope in `PHASE3_QT12_PERFORMANCE_POSITION_AND_SPATIAL_SCOPE_AUDIT.md`.
 
 - It enumerates R1 parameter families across all approved domains and distinguishes stored values from derived displays, MIDI/transport protocol state, UI view state and structural commands.
 - It records only source-backed ranges/enums/cardinalities. Unknown units, ranges, defaults, normalized mappings, curves, smoothing classes and eligibility flags remain explicitly OPEN.
