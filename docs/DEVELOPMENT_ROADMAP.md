@@ -1,7 +1,7 @@
 # Development Roadmap
 
 **Status:** Proposal; gated by research and owner approval. No phase is automatically authorized by this roadmap. Do not build all features in parallel or skip real-time validation.
-**Version:** 1.0 (Standalone framework and macOS target decision brief, 2026-11-28)
+**Version:** 1.1 (Standalone audio-rate, decode and resource admission audit, 2026-11-28)
 
 ## Change summary (v0.7 → v0.8)\n\n- Added the Standalone project persistence and recovery audit: a recommended single-file project-container direction, coherent recording/Freeze snapshots, generation-aware save commits, autosave/recovery, migration, asset relink/collect and failure fixtures. No exact byte format, codec, numeric limit or filesystem durability guarantee is approved.\n- Added the Standalone MIDI device/transport lifecycle audit: endpoint identity and reconnect generations, bounded MIDI ingress, one clock authority across Internal/MIDI Clock/Link, DEC-039 timeout semantics and controller-only acceptance fixtures. No MIDI API, clock thresholds or source-switch UX is approved.\n- Clarified that Standalone persistence is the active DEC-043 path; AU/VST3 state-stream and host-save work remains deferred.\n\n## Change summary (v0.2 → v0.3)
 
@@ -21,6 +21,8 @@
 ---
 
 **Change summary (v0.9 → v1.0):** Added a DEC-043-aligned Standalone framework/macOS target decision brief. JUCE 8 remains the leading candidate, not an approved framework; the engine/core boundary, Universal 2 candidate, provisional macOS 12+ target, licence gate and minimal Standalone build-spike criteria are explicit. No implementation or platform target was approved.
+
+**Change summary (v1.0 → v1.1):** Added the Standalone audio-rate/decode/resource admission audit. It defines native-source-rate playback math, AudioToolbox-first WAV/AIFF/FLAC decode validation, negotiated device rate/buffer targets, deterministic global grain admission, exact six-minute sample payload arithmetic and 26 planned Standalone fixtures. No numeric grain/memory cap, device compatibility promise, decoder bit-depth promise, implementation or test pass is approved.
 
 ## Phase overview and dependencies
 
