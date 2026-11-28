@@ -1,6 +1,6 @@
 # Phase 3 Standalone Closure Dossier
 
-**Version:** 0.1 — consolidated decision and evidence closure plan (2026-11-28)  
+**Version:** 0.2 — Q-T15 Standalone container reconciliation (2026-11-28)  
 **Status:** Review-ready dossier; not a technical approval, implementation authorization or test report.  
 **Execution boundary:** DEC-043 — macOS Standalone only. AU/VST3 engineering and host research remain deferred until the owner-approved Standalone readiness gate. DEC-004/DEC-026 product format scope remains approved and unchanged.
 
