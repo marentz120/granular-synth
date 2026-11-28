@@ -435,3 +435,10 @@ Product consistency check: DEC-017/019/020/026/031/034/038/039 remain unchanged.
 The Phase 5 backlog now contains cross-format test families for AU/VST3 event-time conversion, automation curve equivalence, MPE identity, transport validity/cycle jumps, parameter flush, same-offset batches and variable-block partition parity. These are test-design proposals only; no new AC IDs, numeric thresholds or test results were created.
 
 No host prototype, code, DSP, Plugin Shell, benchmark, product-scope change or merge was performed. API documentation establishes representational capability, not host parity.
+
+
+## Standalone-first Phase 3 readiness-gate consolidation — 2026-11-28
+
+The controlling Standalone exit model is now maintained in [PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md](PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md), with SG-00…SG-11 closure criteria. It consolidates the app/device, audio/decode/resource, MIDI/transport, persistence/recovery, parameter-registry, controller-only, integration/traceability and testability evidence.
+
+The gate model distinguishes **Documented → Decision-ready → Approved → Implemented → Verified**. The current audits provide broad documented/decision-ready coverage but do not establish implementation or verification. Q-T01/Q-T03/Q-T04/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 and the 71/124 acceptance-traceability baseline remain material open gates. No implementation, benchmark, hardware test, Phase 5 execution, plugin work or merge is authorized by this consolidation.
