@@ -128,3 +128,17 @@ The exact total parameter count must be generated from the R1 registry; the earl
 | Macro/performance priority | Expose ten macros and performance controls in discoverable groups | Owner |
 
 **Status:** This is a proposal for Q-T12. Do not publish these IDs in a plugin build until the owner approves the scheme and the complete R1 registry has been generated and reviewed.
+
+
+## 10. DEC-043 Standalone-first execution boundary
+
+The active Standalone parameter-domain contract is refined by [PHASE3_STANDALONE_PARAMETER_REGISTRY_AND_STATE_CONTRACT_AUDIT.md](PHASE3_STANDALONE_PARAMETER_REGISTRY_AND_STATE_CONTRACT_AUDIT.md).
+
+For the current macOS Standalone phase:
+- Canonical string IDs are the shared semantic identity for UI, DSP, modulation, MIDI Learn/manual mapping, presets/projects, undo/redo and tests.
+- The registry is immutable after startup; runtime parameter values are separately owned by the audio/render domain and updated through bounded commands.
+- Structural actions (sample/device/engine/project operations) are commands, not continuous parameters.
+- Do not allocate numeric AU/VST3 host IDs, publish host parameter trees or implement host automation gestures while DEC-043 keeps plugin work deferred.
+- Keep the proposed numeric ranges and host exposure rules in this document as historical future-format proposals only; they are not active Standalone decisions.
+
+The canonical string-ID grammar, complete R1 inventory, descriptor fields and migration policy still require Q-T12 review. No final ID grammar, host ID or implementation is approved by this clarification.
