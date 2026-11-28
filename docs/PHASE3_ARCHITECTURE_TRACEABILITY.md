@@ -308,7 +308,7 @@ The Standalone-only engineering contract and fixture plan is maintained in [PHAS
 | Q-T07, GS-ARC-001…008, GS-GRN-001…020, GS-NFR-001/003/005/008 | Preallocated global grain pool, per-layer admission, memory ledger and non-RT retirement | SA-AUD-12…16 and SA-GRN-01…10 | Numeric cap and overload policy open; no benchmark |
 | DEC-025/028/042, GS-SMG-007…021 | Sample/record/Freeze/state reservation and retained immutable generations | SA-AUD-12…14; SA-GRN-05/06/08 | Fixture design only; no memory/process budget |
 
-The 26 new fixture IDs are listed in PHASE5_TEST_DESIGN_BACKLOG.md §19. AU/VST3-specific host tests remain deferred under DEC-043; this crosswalk is for the active macOS Standalone path.
+The 26 new fixture IDs are listed in PHASE5_TEST_DESIGN_BACKLOG.md §21. AU/VST3-specific host tests remain deferred under DEC-043; this crosswalk is for the active macOS Standalone path.
 
 
 ## 9. DEC-043 Standalone parameter-domain evidence crosswalk
