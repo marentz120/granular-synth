@@ -211,3 +211,8 @@ This document does not:
 - Include FX; DEC-056 assigns FX contract closure to M14.
 
 **Recommended next task:** use this semantic baseline to prepare a row-level descriptor disposition table for the unresolved Granular/Sampler/Shared Voice candidates, then submit the remaining product-level ambiguities for owner review. Keep Q-T12 and all engineering-only fields gated.
+
+
+## Companion artifact
+
+`R1_DESCRIPTOR_DISPOSITION_MATRIX.md` provides the row-level disposition for each current R1 Granular, Sampler and Shared Voice candidate, including provisional type/scope, separate modulation/MIDI Learn/host-automation treatment, and explicit blockers. It is a candidate review matrix, not the Q-T12 registry or approval to expose parameters.
