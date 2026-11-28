@@ -6,6 +6,7 @@
 ## Change summary (v1.3 → v1.4)
 
 - Added the Standalone Architecture Readiness Gate with SG-00…SG-11 objective closure criteria, evidence-state definitions, current blockers and stop/go policy.
+- Reconciled stale Phase 2 Sampler and Audio/I/O wording with approved DEC-030 Loop Release and DEC-042 Source Snapshot Freeze behavior; no product scope/tier changed. AC-AUD-028 remains an owner-gated global-Freeze transaction detail.
 - Consolidated lifecycle, device/audio, decode/resource, MIDI/transport, persistence, parameter registry, controller-only, traceability and testability obligations into one owner-reviewable Phase 3 exit checklist.
 - Explicitly separated documented, decision-ready, approved, implemented and verified states; no gate is declared closed by the presence of a design document or planned fixture.
 
