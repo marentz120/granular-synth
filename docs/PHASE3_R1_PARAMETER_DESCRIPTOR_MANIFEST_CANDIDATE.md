@@ -83,8 +83,8 @@
 | 62 | `chord.mode` | Chord mode | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | enum | NO | OPEN | GS-CHD-001; Mode set/default open. |
 | 63 | `chord.slot.fine_tune` | Chord-slot fine tune | Layer/patch slot | Up to 12 slots per chord | continuous | OPEN | OPEN | GS-CHD-001; Slot schema and range/default open; Slot schema and range/default open; chord note payload itself is structured state. |
 | 64 | `arp.mode` | Arpeggiator mode | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | enum | NO | OPEN | GS-CHD-003; Ten modes enumerated in family inventory. |
-| 65 | `scale.selection` | Scale selection | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | enum/reference | Layer/voice | NO | OPEN; GS-CHD-005 |
-| 66 | `scale.quantization_target_mode` | Scale quantization target mode | Layer/voice | 4 layers × 1–20 voices/layer (GS-ARC-002) | enum | Layer/voice | NO | OPEN; GS-CHD-005 |
+| 65 | `scale.selection` | Scale selection | Layer/voice | 4 layers ×1–20 voices/layer | enum/reference | NO | OPEN | GS-CHD-005; preset/user scale registry, root and tuning representation open. |
+| 66 | `scale.quantization_target_mode` | Scale quantization target mode | Layer/voice | 4 layers ×1–20 voices/layer | enum | NO | OPEN | GS-CHD-005; per-voice/per-grain/sub-osc target modes. |
 | 67 | `env.pitch.attack` | pitch envelope attack | Layer/voice/envelope/stage | 4 envelope types ×4 stages per voice; voice count 1–20/layer | continuous | YES | OPEN | GS-VOI-006; 0.1 ms–45 s; default, curve and smoothing OPEN. |
 | 68 | `env.pitch.attack.curve` | pitch envelope attack curve | Layer/voice/envelope/stage | 4×4 per voice; voice count 1–20/layer | enum | NO | OPEN | GS-VOI-006; Curve equations and values OPEN. |
 | 69 | `env.pitch.attack.bipolar_amount` | pitch envelope attack bipolar amount | Layer/voice/envelope/stage | 4×4 per voice; voice count 1–20/layer | continuous | YES | OPEN | GS-VOI-006; Range/default OPEN. |
@@ -242,12 +242,12 @@
 | Metric | Current candidate result | Interpretation / limitation |
 |---|---:|---|
 | Candidate semantic descriptor rows | **217** | Count of rows in §2 before alias resolution; not an approved final unique-parameter count. |
-| Explicitly modulatable candidate rows | **103** | Source-policy eligible candidates only; not a verified GS-MOD-005 destination count because aliases, scope and dynamic slot/voice expansion remain open. |
+| Explicitly modulatable candidate rows | **95** | Source-policy eligible candidates only; not a verified GS-MOD-005 destination count because aliases, scope and dynamic slot/voice expansion remain open. |
 | Explicitly non-modulatable candidate rows | **98** | Discrete, mapping/reference or non-destination candidates under current classification. |
-| Modulation eligibility unresolved | **14** | Must not be counted as destinations until descriptor policy is decided. |
-| Explicitly MIDI-mappable candidate rows | **22** | Minimum directly supported parameter subset; excludes command-only operations. |
-| MIDI eligibility unresolved | **192** | Cannot be promoted to MIDI-mappable by inference. |
-| Explicitly not MIDI-mappable | **3** | Current structural/discrete exclusions; some enum controls may still be mappable after explicit review. |
+| Modulation eligibility unresolved | **21** | Must not be counted as destinations until descriptor policy is decided. |
+| Explicitly MIDI-mappable candidate rows | **21** | Minimum directly supported parameter subset; excludes command-only operations. |
+| MIDI eligibility unresolved | **195** | Cannot be promoted to MIDI-mappable by inference. |
+| Explicitly not MIDI-mappable | **1** | Current structural/discrete exclusions; some enum controls may still be mappable after explicit review. |
 
 ### Expanded runtime instances — do not collapse into the unique-row count
 
