@@ -83,7 +83,7 @@ Detailed scenarios are specified in [PHASE3_STANDALONE_MIDI_DEVICE_AND_TRANSPORT
 No numeric pass thresholds, queue capacity, tempo range, jitter tolerance, NRPN timeout or source-switch phase policy is assigned. Existing 71 unlinked R1 requirements remain tracked; this fixture catalogue does not silently mark them formally covered.
 
 
-## 19. Standalone audio rate, decoder and deterministic resource admission fixtures
+## 20. Standalone audio rate, decoder and deterministic resource admission fixtures
 
 Detailed fixture definitions and expected contracts are in [PHASE3_STANDALONE_AUDIO_RATE_DECODE_AND_RESOURCE_ADMISSION_AUDIT.md](PHASE3_STANDALONE_AUDIO_RATE_DECODE_AND_RESOURCE_ADMISSION_AUDIT.md). These are Phase 5/7 planning fixtures only; they are not executed tests or formal acceptance-criteria pass records.
 
@@ -92,13 +92,13 @@ Detailed fixture definitions and expected contracts are in [PHASE3_STANDALONE_AU
 | SA-AUD-01…05 | Native source-rate playback at mismatched rates; reverse/pitch/scan/loop boundaries | Correct duration/pitch/phase, no out-of-bounds reads or uncontrolled discontinuity/aliasing | Q-T04 |
 | SA-AUD-06…08 | Device-rate, buffer and channel reconfiguration | Generation-safe prepare/publish; actual callback never exceeds prepared capacity; unsupported config fails cleanly | Q-T17 / DEC-043 |
 | SA-AUD-09…11 | AudioToolbox WAV/AIFF/FLAC and minimum OS/CPU parity | Exact metadata/frame count; corrupt/unsupported files rejected; FLAC fallback decision based on actual evidence | Q-T16 |
-| SA-AUD-12…14 | Six-minute source, four-layer coexistence, replacement, Freeze/record/save | Checked memory ledger; peak admission or safe rejection; retained generations not freed early | Q-T07 / GS-NFR-008 |
-| SA-GRN-01…08 | Maximum-valid grain demand, four-layer fairness, full-pool overload, deterministic replay, retirement saturation | Fixed pool remains bounded; deterministic policy and tie-breaking; no RT allocation/lock/destruction | Q-T07 / GS-NFR-001/003/005 |
+| SA-AUD-12…16 | Six-minute source, four-layer coexistence, replacement, Freeze/record/save, device negotiation and physical loopback latency | Checked memory ledger; peak admission or safe rejection; retained generations not freed early; physical latency separated from algorithmic latency | Q-T07/Q-T17 / GS-NFR-008 |
+| SA-GRN-01…10 | Maximum-valid grain demand, four-layer fairness, full-pool overload, deterministic replay across callback partitions, retirement saturation and burst isolation | Fixed pool remains bounded; deterministic policy and tie-breaking; no RT allocation/lock/destruction | Q-T07 / GS-NFR-001/003/005 |
 
 The 26 fixture IDs are planning identifiers only. No reference-machine benchmark, hardware device test or Phase 5 execution is authorized by this addition.
 
 
-## 20. Standalone parameter registry and state identity fixtures
+## 21. Standalone parameter registry and state identity fixtures
 
 Detailed contracts are in [PHASE3_STANDALONE_PARAMETER_REGISTRY_AND_STATE_CONTRACT_AUDIT.md](PHASE3_STANDALONE_PARAMETER_REGISTRY_AND_STATE_CONTRACT_AUDIT.md). These are planning fixtures only; no implementation or test pass is claimed.
 
