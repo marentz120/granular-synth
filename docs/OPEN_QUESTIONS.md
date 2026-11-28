@@ -158,6 +158,7 @@ The working source reconciliation is maintained in `PHASE3_R1_PARAMETER_FAMILY_I
 - The 149 benchmark destination figure is a capability target where corresponding R1 parameters exist, not evidence that 149 unique R1 destinations have been enumerated or implemented.
 - Candidate manifest v0.1 contains 217 rows: 95 explicit modulation-eligible, 101 explicit non-destination and 21 unresolved; MIDI eligibility is 21 explicit YES, 1 explicit NO and 195 OPEN. These are candidate-row classifications, not approved final unique/expanded/destination/MIDI counts.
 - The manifest preserves composite-scope, alias, state-vs-parameter and MIDI command-map questions instead of silently deciding them. Q-T12 remains PROPOSED pending resolution and owner review.
+- Added [PHASE3_STANDALONE_CONTROLLER_ACTION_MAPPING_AUDIT.md](PHASE3_STANDALONE_CONTROLLER_ACTION_MAPPING_AUDIT.md) to map the DEC-016/021 essential-operation set to parameter, command and native-protocol targets. It closes only the documentation-level operation-to-target gap; physical bindings, action semantics, mapping persistence and controller acceptance remain open.
 - PREG-01…15 are design fixtures only. No registry implementation or tests are claimed.
 
 ## C. Manual ambiguities & inconsistencies (resolve by A/B test, Tasty Chips release notes, or owner ruling)
