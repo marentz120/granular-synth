@@ -1,6 +1,6 @@
 # Threading and Ownership Specification
 
-**Version:** 0.6 — state callback concurrency and coherent capture publication clarified  
+**Version:** 0.7 — VST3 dirty-state notification context clarified  
 **Status:** Proposed; requires architecture approval. No implementation is authorized.  
 **Authority:** REQ-AUD-001…003, GS-NFR-001/005/006, DEC-020/025, Q-T08/Q-T09.
 
@@ -422,3 +422,19 @@ See **PHASE3_AU_STATE_FAILURE_SIGNALLING_AND_DEC025_COMPATIBILITY_AUDIT.md**.
 - Component restore validates a complete candidate and admission before publication; failed restore leaves the prior runtime authoritative. Old graph/asset retirement remains non-render.
 
 See PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md. No queue capacity, callback deadline, transfer slice, tresult mapping or numeric memory budget is selected.
+
+
+## 19. VST3 non-parameter dirty-state notification — 2026-11-28
+
+`IComponentHandler2::setDirty` is an optional host callback annotated UI-thread & Connected. It reports non-parameter persistent state changes; it is not an Audio Thread service.
+
+- Audio/recording/Freeze producers publish only a bounded generation record. No producer calls the host handler directly.
+- The edit controller owns the connected host-handler reference, checks optional IComponentHandler2 support, and drains/coalesces pending generations from a known UI-thread context.
+- No host call is permitted after disconnect/release. A missing extension or non-success tresult is recorded while the local persisted-state generation remains pending.
+- A successful component getState captures a generation but is not a host project-commit acknowledgement. If a newer generation appears during/after capture, retain it and schedule a post-callback dirty reassertion on the valid UI-thread path.
+- Do not call setDirty(false) merely because getState returned success. No project-save commit callback is currently identified.
+- Offline state callbacks that share the process thread must not call setDirty. If no valid UI-thread dispatch is available, the host/mode is a compatibility blocker, not permission to call from render.
+
+The mailbox must have bounded storage and explicit producer/consumer ownership. Queue capacity, atomic primitive, dispatcher/framework, retry policy and callback scheduling are not selected. No allocation, lock, wait, logging or host callback is introduced into render.
+
+See **PHASE3_VST3_DIRTY_STATE_NOTIFICATION_AND_SAVE_TRIGGER_AUDIT.md**.
