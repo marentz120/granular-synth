@@ -221,7 +221,7 @@ This section adds one product-level acceptance criterion for every R1 requiremen
 
 | Test ID | Requirement | Pass condition | Trace |
 |---|---|---|---|
-| AC-PRS-009 | Patch comments | A comment can be added, edited, saved and restored with its patch; comments do not mutate audio parameters or become hidden sample dependencies | GS-PRS-009 |
+| AC-PRS-011 | Patch comments | A comment can be added, edited, saved and restored with its patch; comments do not mutate audio parameters or become hidden sample dependencies | GS-PRS-009 |
 | AC-UI-001 | Waveform-centred main view | Main view presents the sample waveform as its central editing context with live grain visualization tied to the active layer/source | GS-UI-001 |
 | AC-UI-002 | Eight-knob engine section | Eight engine controls remap by selected Granular/Sampler engine; each control's semantic mapping is stable and exposed to the MIDI mapping workflow | GS-UI-002 |
 | AC-UI-003 | Window and density display | Window-shape visualization reflects the selected window controls and displays the density equation/value derived from active rate and size | GS-UI-003; GS-GRN-003 |
@@ -235,6 +235,6 @@ This section adds one product-level acceptance criterion for every R1 requiremen
 | AC-NFR-011 | DSP component test coverage | Every implemented DSP component has automated unit/property/regression coverage appropriate to its contract; unimplemented components are explicitly marked not yet testable, not counted as passed | GS-NFR-011 |
 | AC-NFR-013 | macOS deployment and signing | Release artifact targets the owner-approved minimum macOS version, is hardened-runtime signed and notarized; no minimum version is assumed before Q-T03 approval | GS-NFR-013; Q-T03 |
 
-**Coverage result:** this section adds 71 distinct direct AC-table links for the previously unlinked R1 requirement IDs. Combined with the existing 49 direct AC-table references, all 124 R1 requirements now have at least one direct AC-table reference. The four additional release-gate references remain separately identified; they are no longer needed to claim basic direct AC-table coverage.
+**Coverage result:** this section adds 71 acceptance criteria for the previously unlinked requirement families. Together with the pre-existing criteria, 121 of 124 R1 requirements now have direct AC-table references. The remaining three (GS-NFR-002, GS-NFR-006 and GS-NFR-007) are covered by explicit cross-domain release-gate criteria in §7. Therefore all 124 R1 requirements have at least one explicit acceptance/release-gate link; none remains unlinked.
 
 **Status boundary:** the 71 new criteria are product-level acceptance definitions. Their architecture details, numeric tolerances where unspecified, fixture implementation, reference environment, execution and pass evidence remain Phase 3/5/7 work. Plugin-only checks remain deferred under DEC-043 until the Standalone readiness gate; DEC-004/DEC-026 product format scope is unchanged.
