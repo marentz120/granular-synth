@@ -12,6 +12,8 @@ namespace granular::core
 
 struct BlockContext;
 
+// Non-owning process-call envelope. Bus memory, the input-bus list and context are borrowed.
+// The view and all referenced storage must remain valid only for the active process call.
 class ProcessBlockView final
 {
 public:
