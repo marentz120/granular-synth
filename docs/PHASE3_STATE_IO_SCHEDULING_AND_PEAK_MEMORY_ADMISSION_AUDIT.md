@@ -1,6 +1,6 @@
 # Phase 3 State I/O Scheduling and Peak Memory Admission Audit
 
-**Version:** 0.2 — cross-host callback context, coherent capture boundaries and failure signalling  
+**Version:** 0.3 — VST3 dirty-generation and save-race handling  
 **Status:** Proposed engineering contract; Q-T15 and Q-P09 remain open. No numeric memory budget, host callback deadline, concurrency limit or container ABI is approved.  
 **Baseline:** DEC-025, DEC-042, GS-NFR-001, GS-NFR-008, Q-T15, Q-P09, AR-06; `SAMPLE_AND_STATE_LIFECYCLE_SPECIFICATION.md` §§7/9; `THREADING_AND_OWNERSHIP_SPECIFICATION.md` §§4/5/14; `PHASE3_MEMORY_ADMISSION_AND_RENDER_CAPACITY_AUDIT.md` §9.  
 **Scope:** Documentation and test design only. No implementation, host prototype, benchmark or runtime measurement was performed.
@@ -263,3 +263,17 @@ No host callback was observed and no host was certified. DEC-025/DEC-042, AR-06,
 - A ClassInfo preset fallback is not a valid document restore unless the resulting state contains every required recording and Freeze chunk. The user-preset payload scope remains open and must not be silently broadened to make the fallback appear safe.
 
 See **PHASE3_AU_STATE_FAILURE_SIGNALLING_AND_DEC025_COMPATIBILITY_AUDIT.md**. No API status constant, fallback policy, host behavior or payload-size limit is selected.
+
+
+## 14. VST3 dirty notification and state-snapshot generation race — 2026-11-28
+
+The host dirty bit and the serialized component snapshot are related but distinct:
+
+- A committed non-parameter document mutation advances a persisted-state generation.
+- The controller coalesces a notification through optional `IComponentHandler2::setDirty(true)` on UI-thread & Connected.
+- Component `getState` records the generation represented by the immutable snapshot. It does not acknowledge host project-file commit.
+- If recording or another persistent mutation advances the generation beyond the snapshot while the synchronous host callback is active, the newer generation remains pending. Reassert dirty after callback completion through the controller's valid UI-thread dispatcher.
+- A host may invoke getState for workflows other than project save. Never infer a successful project commit or clear dirty state from callback success alone.
+- If the optional interface is absent, the handler is disconnected, or setDirty returns non-success, preserve local pending generation and record the host compatibility outcome.
+
+Dirty notifications carry fixed-size metadata only; they do not duplicate audio chunks or alter the aggregate audio-state payload. No host callback, lock, wait, allocation or retry loop is permitted on the Audio Thread. See **PHASE3_VST3_DIRTY_STATE_NOTIFICATION_AND_SAVE_TRIGGER_AUDIT.md**.
