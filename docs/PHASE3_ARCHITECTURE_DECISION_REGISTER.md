@@ -201,3 +201,19 @@ The active R1 technical contracts for Q-T04/Q-T07/Q-T16/Q-T17 are detailed in [P
 **Resource arithmetic:** six-minute stereo 48 kHz float32 raw audio is 138.24 MB decimal per layer; four full-length independent sources are 552.96 MB decimal. This is payload arithmetic, not a process-memory budget. The 1,000 grains/s × 5,000 ms requirement range implies up to 5,000 overlapping grains per voice before polyphony and layer concurrency; therefore a numeric global grain cap cannot be selected until maximum voices and valid parameter combinations are resolved.
 
 **Execution scope:** these recommendations apply to the Standalone device/audio path only. Plugin host-rate/bus behavior and host validation remain deferred by DEC-043. No tests, benchmarks or code were run.
+
+
+## 7. DEC-043 Standalone parameter-domain refinement (2026-11-28)
+
+See [PHASE3_STANDALONE_PARAMETER_REGISTRY_AND_STATE_CONTRACT_AUDIT.md](PHASE3_STANDALONE_PARAMETER_REGISTRY_AND_STATE_CONTRACT_AUDIT.md).
+
+| Q-T12 concern | Standalone working recommendation | Gate |
+|---|---|---|
+| Canonical identity | One immutable canonical string-ID registry shared by UI, DSP, modulation, MIDI Learn, presets/projects, undo/redo and tests | Owner review of grammar and complete generated R1 inventory |
+| Descriptor/value separation | Immutable descriptors; mutable runtime values owned by audio/render domain | Header/API and RT ownership verification |
+| Event updates | Resolve IDs off RT; bounded typed commands with deterministic offsets/order | IF-02/03 implementation and event-order tests |
+| Structural operations | Device/sample/engine/project operations are commands, not continuous parameter values | Command inventory and UI/controller behavior review |
+| Persistence/migration | Store semantic IDs and plain values with versioned migrations | Project/preset round-trip and unknown-ID recovery fixtures |
+| Host numeric IDs | No AU/VST3 numeric allocation in the active Standalone phase | Deferred by DEC-043 until plugin work resumes |
+
+The 15 PAR fixtures are planned only. Q-T12 remains PROPOSED; no final grammar, full inventory, numeric host ID, implementation or test pass is approved.
