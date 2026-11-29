@@ -476,3 +476,17 @@ RES-MAT-09…17 are planned validation links only. They do not add acceptance ID
 | GS-PRS-001…009; DEC-025 | Save/restore child work, required payload allocations and terminal outcomes remain represented until disposal/quiescence and safe replay compaction | RES-MAT-20/22…26 |
 
 RES-MAT-18…27 are planned validation links only. They do not add acceptance IDs, test results or a readiness-gate closure. The 124/124 R1 acceptance/release-gate link count is unchanged.
+
+
+## 21. Capacity evidence and enforcement traceability — DEC-043 Standalone
+
+| Requirement / decision family | Architecture responsibility | Planned evidence |
+|---|---|---|
+| GS-PRS-001…009; DEC-025 | Root document admission, restore child inheritance, bounded parsing/materialization and preservation of the prior runtime on failure | RES-CAP-01/03 |
+| GS-SMG-001…021; DEC-025/042 | Sample, recording and Freeze allocation/retention; distinct pinned pages, writable pages, leases and old/new generations | RES-CAP-02/04/09/10 |
+| GS-ARC-006/007; GS-NFR-001/005/008 | Device/render generations, callback-reader quiescence, fixed voice/grain pools and non-RT capacity enforcement | RES-CAP-05/07/09 |
+| GS-MID-001…008 | Bounded MIDI producer-stream topology, queue-set admission and reconnect retirement | RES-CAP-06 |
+| GS-NFR-001/005/008 | Permit, replay, attempt, allocation, retirement and completion-record capacity with fail-closed boundary behavior | RES-CAP-08 |
+| DEC-020/042; GS-SMG-021 | Preserve Global Freeze's four-participant resource envelope without choosing mixed-preparation publication policy | RES-CAP-10; AC-AUD-028 remains owner-gated |
+
+The matrix is a crosswalk, not a numeric-cap source. RES-CAP-01…10 are planned validation links only; they add no acceptance IDs, executed tests or readiness-gate closure. The 124/124 R1 acceptance/release-gate link count is unchanged.
