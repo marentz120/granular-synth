@@ -364,3 +364,12 @@ Before claim, the coordinator reserves the attempt, allocation-record and materi
 Terminal idempotency records cannot be evicted by wall-clock TTL alone. A finite table requires bounded per-root operation identities or safe compaction after all producers/workers are fenced and terminal outcomes consumed. Materialized allocation records transfer to the long-lived resource owner and remain until confirmed disposal.
 
 RES-MAT-18…27 are planned only. No concrete record pool, replay algorithm, numeric capacity or synchronization primitive is selected.
+
+
+## 14. Capacity evidence and enforcement crosswalk — 2026-11-29
+
+The [Capacity Evidence and Enforcement Matrix](PHASE3_CAPACITY_EVIDENCE_AND_ENFORCEMENT_MATRIX.md) maps each Standalone root domain to its evidence source, coordinator enforcement point, saturation behavior and planned validation oracle. It is subordinate to the canonical product decisions and existing lifecycle contracts; it does not create a second per-domain ledger.
+
+The coordinator remains the single serialized non-RT admission authority. Root/child requests reserve the aggregate byte and non-byte vector atomically; local owners enforce their declared limits before dispatch, permit claim, reader registration, callback/producer activation, publication or disposal dispatch. A child inherits its root reservation unless it introduces a distinct physical allocation/capacity claim. No domain may spend headroom already committed by another domain.
+
+The matrix uses A_d as the canonical admitted-root maximum, matching the concurrency envelope. Capacity exhaustion rejects/defer work before the relevant boundary and preserves the prior valid generation. No numeric maxima or implementation choices are added.
