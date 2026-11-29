@@ -142,3 +142,15 @@ This matrix completes the documentation-level producer/consumer inventory reques
 DECISIONS_LOG.md remains unchanged. DEC-025/028/039/040/042/043 are preserved. DEC-043 continues to limit active engineering work to Standalone; AU/VST3 host completion channels remain deferred without changing approved R1 format scope. AC-AUD-028 and multiple-open-document policy remain owner-gated. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124; no gate is closed.
 
 No source code, DSP, Plugin Shell, UI, AU/VST3 host research/implementation, benchmark, hardware test, process-memory measurement, Phase 5 execution, release or PR merge was performed.
+
+## 9. Record-lifetime coexistence and shared-pool proof — 2026-11-30
+
+The [Completion Record Lifetime Coexistence and Shared-Pool Transfer Proof](PHASE3_COMPLETION_RECORD_LIFETIME_COEXISTENCE_AND_SHARED_POOL_TRANSFER_PROOF.md) refines the matrix's final capacity question: which logical obligations may share one physical slot, and only after which handoff predicates.
+
+- A logical terminal result, writer-fence fact, reconciliation receipt, replay tombstone, status snapshot and lifecycle/quarantine fact remain distinct obligations even when a composite record stores disjoint fields for the same identity.
+- Composite co-residence is not sequential reuse. In-place transfer is permitted only after the old consumer, writer, retry and owner obligations have ended at a defined linearization point.
+- Permit/attempt/result, command/publication, lease/release and retirement/disposal transitions are conditional. The default is separate pre-reserved capacity until the exact layout and lifetime proof exists.
+- Global Freeze requires four independently represented participant outcomes plus the root aggregate; a fixed composite root envelope must contain all four participant cells. AC-AUD-028 remains owner-gated.
+- CompletionMax is computed from feasible simultaneous slot occupancy after proved sharing, not by summing all per-class maxima or taking only their largest value.
+
+RES-COEX-01…18 are planned fixtures only. No record layout, synchronization primitive, numeric capacity or gate closure is selected.
