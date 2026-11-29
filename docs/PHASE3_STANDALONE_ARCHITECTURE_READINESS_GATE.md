@@ -394,3 +394,16 @@ It closes a documentary ambiguity between:
 - exact-once source/destination ledger reconciliation.
 
 It does **not** close a readiness gate. All numeric maxima, concrete transfer/record ABI, synchronization primitive, executor/platform fence evidence and persistence crash-recovery behavior remain OPEN. Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, AC-AUD-028 and multiple-open-document policy remain explicit blockers. R1 traceability remains 124/124; documentary readiness remains 7/66 until separately re-audited and approved.
+
+## 24. Per-domain ownership-transfer evidence boundary — 2026-11-29
+
+The [Per-Domain Ownership Transfer and Persistent Resource Lifecycle Matrix](PHASE3_PER_DOMAIN_OWNERSHIP_TRANSFER_AND_PERSISTENT_RESOURCE_LIFECYCLE_MATRIX.md) applies the existing transfer proof to sample, recording, Freeze, Save/Restore, render/device, MIDI, persistent-asset and shutdown lifecycles.
+
+It closes a documentation-level ambiguity about source/destination owners and commit/release predicates. It does not prove selected platform APIs, finite capacity, liveness, file durability, implementation or owner approval.
+
+- RES-DOMOWN-01…16 are planned only; no Phase 5 execution is claimed.
+- Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, AC-AUD-028, multiple-open-document policy and process-exit behavior remain open.
+- DEC-025/028/039/040/042/043 remain unchanged. AU/VST3 host engineering remains deferred under DEC-043.
+- R1 traceability remains 124/124. Documentary readiness remains 7/66; no SG criterion is marked complete.
+
+**Gate effect:** documentary refinement only. No readiness gate is closed.
