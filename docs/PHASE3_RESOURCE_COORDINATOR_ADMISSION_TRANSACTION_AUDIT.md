@@ -574,3 +574,16 @@ The [Per-Domain Completion Producer/Consumer and Capacity Reconciliation Matrix]
 - The global physical-byte ledger charges each backing allocation once; capacity slots and byte accounting remain distinct dimensions.
 
 The matrix adds no product behavior or new capacity value. Numeric maxima, exact executor/API fences, record storage layout, service fairness and implementation enforcement remain OPEN. RES-PCC-01…12 are planned only.
+
+## 30. Completion record slot coexistence and exact-once transfer — 2026-11-30
+
+Normative slot/lifetime proof: [Completion Record Lifetime Coexistence and Shared-Pool Transfer Proof](PHASE3_COMPLETION_RECORD_LIFETIME_COEXISTENCE_AND_SHARED_POOL_TRANSFER_PROOF.md).
+
+- ResourceID, logical obligation identity and physical SlotID/SlotGeneration are separate. Address or reusable slot index is not an operation/resource identity.
+- A composite slot may represent multiple simultaneous obligations only through disjoint fields, bounded worst-case storage, exact producer/consumer ownership and a release predicate that covers every field.
+- In-place transfer is a sequential role change, not a capacity assumption. The old role must be consumed, all old writers fenced, retries closed or represented by a replay tombstone, and destination storage reserved before commit.
+- Permit→allocation, worker-attempt→terminal result, terminal→reconciliation receipt, command→publication result, lease→release state and retirement-ticket→disposal result are conditional transfers. Separate capacity remains the default where the obligations coexist.
+- Physical bytes remain charged once by ResourceID. Metadata slots, execution capacity, reader leases, callback anchors, replay identities and terminal/reconciliation records remain their own dimensions.
+- CompletionMax is the maximum simultaneous occupancy over feasible lifecycle states after only proved composite/in-place sharing. It is not an additional pool and cannot be reduced by comparing field names alone.
+
+RES-COEX-01…18 are planned only. No record ABI, slot allocator, atomic primitive, numeric maximum or implementation is selected; no gate is closed.
