@@ -52,6 +52,8 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 - [THREADING_AND_OWNERSHIP_SPECIFICATION.md](THREADING_AND_OWNERSHIP_SPECIFICATION.md) — thread, queue, lifetime and real-time ownership rules.
 - [PHASE3_ARCHITECTURE_DECISION_REGISTER.md](PHASE3_ARCHITECTURE_DECISION_REGISTER.md) — open architecture decisions and proposed resolutions.
 
+- [PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md](PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md) — Standalone producer/reader inventory and conditional symbolic proof for retirement tickets, handoff destinations and bounded completion capacity; numeric maxima and liveness remain open.
+
 ## Deferred under DEC-043 — retain as historical reference
 
 AU/VST3 host capability matrices, component/bus strategy, plugin host persistence, host-specific dirty-state notification, host prototypes and host certification are not active Phase 3 blockers until the owner-approved Standalone readiness gate. Existing documents remain available for later resumption; they do not authorize implementation or change DEC-004/DEC-026.
