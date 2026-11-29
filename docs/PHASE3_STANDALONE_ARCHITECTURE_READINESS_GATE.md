@@ -306,3 +306,14 @@ The [Standalone Executor and Callback Quiescence Evidence Gate](PHASE3_STANDALON
 - RES-QUIESCE-01…15 are planned only. No gate is closed and no API/executor is selected.
 
 Q-T01/Q-T03/Q-T16/Q-T17, J_d/X_d/Cw_d, producer/callback/reader maxima and AC-AUD-028 remain open. Documentary readiness remains 7/66; R1 traceability remains 124/124.
+## 17. Callback-context reclamation evidence boundary — 2026-11-29
+
+The [Callback Context Reclamation Protocol and Test Oracle](PHASE3_CALLBACK_CONTEXT_RECLAMATION_PROTOCOL_AND_TEST_ORACLE.md) strengthens SG-01/02/04/05/06/07/11 and IF-03/05/06/07/09/11.
+
+- Dispatch Anchor and Payload Context are separate lifetime obligations. A payload-use zero is authoritative only after payload admission is sealed; anchor zero is authoritative only after exact external no-future-entry evidence.
+- Payload reclamation also requires applicable audio-consumer drain, source-reader quiescence and deferred-side-effect closure. Anchor reclamation requires all invocations that could reach it to return.
+- If the API cannot prove no future entry, retain/quarantine the anchor; if anchor and payload cannot be separated safely, retain the combined object.
+- RES-CTX-01…14 are planned only. No callback primitive, API, layout, fallback or capacity is selected and no fixture is executed.
+- Q-T01/Q-T03/Q-T16/Q-T17, callback/anchor/consumer/reader maxima, safe per-domain post-seal fallback, AC-AUD-028 and multiple-open-document policy remain open.
+
+This evidence boundary closes no readiness gate. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124.
