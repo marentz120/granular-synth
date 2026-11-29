@@ -439,3 +439,16 @@ The [Capacity Evidence and Enforcement Matrix](PHASE3_CAPACITY_EVIDENCE_AND_ENFO
 The global byte ledger counts distinct physical allocation identities, including record-pool backing storage, staging, old/new generations and known workspace. Non-byte limits (queue slots, reader/lease records, pinned/writable pages, permit/attempt/completion slots, retirement credits and pool slots) remain separate dimensions. Shared immutable payload bytes are deduplicated by allocation identity; independent reader leases are not. Every domain's candidate/child work must fit the same root/global envelope before materialization or publication.
 
 Q-T07 measurements remain separately authorized; Q-T16 opaque decoder-private workspace is not treated as zero; Q-T15 container/migration peak remains open; Q-T17 device/callback bounds remain dependent on selected API evidence. This crosswalk assigns no numeric budget and closes no gate.
+
+
+## 19. Shutdown close-scope bytes and non-byte reservations — 2026-11-29
+
+The [Close-Scope Capacity Inventory and Pre-Reservation Proof](PHASE3_CLOSE_SCOPE_CAPACITY_INVENTORY_AND_PRE_RESERVATION_PROOF.md) applies the global admission model to shutdown without creating a second budget.
+
+- Physical bytes remain counted by distinct allocation identity plus committed-but-unmaterialized reservation bytes. Shared immutable assets are deduplicated; reader leases, queue slots, retirement tickets, completion records and quarantine identities remain separate non-byte dimensions.
+- Save/Freeze/recording staging is covered by the already admitted root reservation where possible. Any shutdown-started staging or copy must reserve its peak envelope before the operation starts and, when selected as part of quit, before the ordinary-admission seal.
+- Close-only job, completion, reader, quarantine and disposal capacities are incremental only when an existing root/registration/lease/publication record does not already cover the same identity.
+- Moving growth remains old + new + workspace until old disposal. Q-T16 opaque decoder/library workspace is not treated as zero; no total process-memory bound is claimed.
+- Saturation is rejected before materialization, reader exposure, callback activation, publication or disposal dispatch. No RT fallback allocation or post-hoc accounting is permitted.
+
+RES-CLOSE-01…12 are planned only. No numeric byte budget or non-byte maximum is assigned; Q-T07/Q-T15/Q-T16 remain open.
