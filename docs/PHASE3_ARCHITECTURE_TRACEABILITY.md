@@ -596,3 +596,20 @@ Source: [PHASE3_PER_DOMAIN_CALLBACK_ADMISSION_AND_SEAL_BOUNDARY_MATRIX.md](PHASE
 RES-QUAR-01…12 are planned design fixtures only. They add no R1 acceptance IDs, executed tests or readiness-gate closure. The 124/124 R1 acceptance/release-gate link count is unchanged.
 
 Source: [PHASE3_CALLBACK_FAILURE_TIMEOUT_AND_QUARANTINE_RECOVERY_STATE_MACHINE.md](PHASE3_CALLBACK_FAILURE_TIMEOUT_AND_QUARANTINE_RECOVERY_STATE_MACHINE.md).
+
+
+## 29. Standalone shutdown dependency traceability — DEC-043
+
+The aggregate contract is [PHASE3_STANDALONE_SHUTDOWN_DEPENDENCY_GRAPH_AND_STATUS_PROPAGATION.md](PHASE3_STANDALONE_SHUTDOWN_DEPENDENCY_GRAPH_AND_STATUS_PROPAGATION.md). This refines existing R1 requirement mappings; it adds no requirement or acceptance ID.
+
+| Requirement / decision / interface | Shutdown responsibility | Planned evidence |
+|---|---|---|
+| DEC-025; GS-PRS-001…009; GS-SMG-007…021; IF-06 | Explicit Save/Discard/Cancel, final recording watermark, coherent required-payload snapshot, reader release and exact commit generation | RES-SHUT-07…12 |
+| DEC-042; GS-SMG-017…021; IF-06/07 | Preserve immutable Freeze Source Snapshot identity/range and source/copy-reader obligations; mixed global result remains owner-gated | RES-SHUT-09/13/14 |
+| DEC-039; GS-MID-001…008; IF-09 | Separate MIDI producer fence, callback return, queue-consumer disposition and queue-generation retirement | RES-SHUT-06 |
+| GS-ARC-006/007; GS-NFR-001/008; IF-07 | Separate device stop, no-future-entry, IOProc return, render-consumer drain and reader release | RES-SHUT-05/14/15 |
+| GS-PRS-001…009; GS-NFR-005/008; IF-03/06/11 | Freeze accepted roots/children, close side effects, fence final writers, consume results and close roots exactly once | RES-SHUT-01…04/12/17 |
+| GS-NFR-001/005/008; IF-01/03/05/06/07/09/11 | Bounded close-scope admission, domain-owned status vector, quarantine, exact ledger reconciliation and fail-closed disposal | RES-SHUT-03/15/16/18 |
+| DEC-043 | Standalone-only active scope; no AU/VST3 host shutdown behavior selected | No host fixture added |
+
+RES-SHUT-01…18 are planned design fixtures only. They add no formal AC IDs, executed tests or readiness-gate closure. The 124/124 R1 acceptance/release-gate links remain unchanged.
