@@ -306,3 +306,15 @@ Any interface that can publish a replacement generation must receive a pre-reser
 Reader claims (voice/grain/Sampler, callback, MIDI consumer, serializer/copy and capture readers) delay ticket release but do not multiply the retirement-unit count. Their own reader/lease records must be bounded and generation checked. The collector reports terminal retirement only after reader quiescence and non-RT disposal/reuse. Admission, preparation, publication, persistence and retirement status remain separate owner facts.
 
 No queue topology, callback concurrency guarantee, numeric capacity or public API/ABI is selected. The contract remains proposed; SG-05/06/07/10 remain open.
+
+## 7.4 Admission concurrency and root/child transaction boundary — 2026-11-29
+
+The Standalone domain and reader maxima are organized in [PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md](PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md).
+
+- IF-01/03/05/06/07/09/11 participants submit root transactions to one serialized non-RT coordinator; child work inherits the root reservation unless it owns a distinct allocation or capacity claim.
+- The transaction envelope includes required overlap scenarios and finite enforced A_d/U_d/S_d/P_d/J_d/N_r/L_r maxima. Unknown maxima remain OPEN rather than being inferred from product cardinality.
+- Publication is forbidden until command, reader, retirement, handoff and terminal-completion destinations are reserved. Saturation rejects/defer before publication; render never waits.
+- Four-layer global Freeze is one root transaction with four participants. AC-AUD-028 still controls mixed-preparation outcome.
+- DEC-043 keeps AU/VST3 host-specific contracts and callback inventories deferred; this section applies to Standalone only.
+
+No public API/ABI, queue primitive, numeric capacity or implementation is selected.
