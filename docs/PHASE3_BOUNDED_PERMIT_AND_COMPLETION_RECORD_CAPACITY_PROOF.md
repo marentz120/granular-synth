@@ -204,3 +204,17 @@ No code, DSP, Plugin Shell, UI, AU/VST3 host research or implementation, benchma
 The cross-domain source/evidence/enforcement mapping is maintained in [PHASE3_CAPACITY_EVIDENCE_AND_ENFORCEMENT_MATRIX.md](PHASE3_CAPACITY_EVIDENCE_AND_ENFORCEMENT_MATRIX.md). It maps each Standalone domain's symbolic maxima to the evidence class, pre-boundary enforcement point, fail-closed behavior and planned fixture.
 
 **Symbol reconciliation:** this proof now uses A_d, matching the Standalone Admission Concurrency Envelope. The former T_d label described the same maximum number of simultaneously admitted root transactions; it was not a separate capacity dimension and must not be counted or multiplied again. PM_d remains distinct from P_d (permit records versus publication-result records).
+
+
+## 13. Replay compaction and generation-fencing protocol — 2026-11-29
+
+The detailed contract is in [PHASE3_REPLAY_COMPACTION_AND_GENERATION_FENCING_AUDIT.md](PHASE3_REPLAY_COMPACTION_AND_GENERATION_FENCING_AUDIT.md). It refines §5 without selecting a concrete token ABI or implementation:
+
+- Each side-effecting operation is keyed by domain, owner namespace, root ID/generation, bounded producer slot/epoch, monotonic non-wrapping sequence and operation kind; a canonical payload digest distinguishes an identical retry from conflicting identity reuse.
+- For each domain, `I_d >= I_control_d + Σ B_{d,k}`, where `K_d` is the bounded number of replay namespaces and `B_{d,k}` is each namespace's retained sequence window. The existing global IdempotencySlots inequality and `I_persist_max` remain unchanged.
+- Compaction advances only over a contiguous prefix whose outcomes are terminal and consumed, whose producer has acknowledged no further retries or whose epoch is retired, and whose completion writers are definitively unable to touch reused storage.
+- An unresolved/unknown outcome, unconsumed result, lower sequence gap or unfenced writer blocks the watermark. TTL alone is not a reclamation condition.
+- A compacted sequence/retired epoch is rejected as stale before ledger mutation. Sequence wrap and identity reuse are forbidden.
+- Live allocations transfer their later disposal identity to the persistent owner namespace before root replay state is reclaimed.
+
+Added RES-REPLAY-01…09 as planned fixtures only. `K_d`, `B_{d,k}`, acknowledgement semantics, worker-fence evidence and persistent-owner maxima remain OPEN. No numeric window, timeout, worker model, queue, synchronization primitive or token ABI is selected; no readiness gate is closed.
