@@ -290,6 +290,9 @@ The shared admission and transaction lifecycle is defined in [PHASE3_RESOURCE_CO
 - Timing: all byte arithmetic, allocation, reconciliation and reservation transitions are non-RT. IF-01/03 callbacks consume only fully prepared bounded payloads; they never query or lock the ledger.
 - Failure: insufficient aggregate headroom, overflow, stale generation, oversized actual payload or publication rejection preserves the prior active runtime. Candidate disposal precedes reservation release.
 - Accounting: physical bytes are deduplicated by actual shared allocation identity; retention and fixed-capacity units are tracked separately. Aliases/borrowed buffers are not copies; materialized copies are.
+- Retention: exact generation-bound lease tokens are tracked per independent reader; distinct pinned pages and writable recorder pages are separate capacity dimensions. Partial multi-range acquisition publishes no descriptor.
+- Retirement: a credit tied to the displaced generation is reserved before a structural swap. No credit/destination means no swap; the credit remains occupied until reader quiescence and non-RT disposal.
+- Status: admission, preparation, publication, retirement and persistence outcomes are reported by their respective owners through bounded completion paths; the coordinator does not claim operation success or choose UI/product failure semantics.
 - AC-AUD-028 remains the explicit IF-07 owner gate. The coordinator does not choose a mixed Global Freeze outcome.
 
 This is a proposed cross-interface contract, not an approved public API or implementation.
