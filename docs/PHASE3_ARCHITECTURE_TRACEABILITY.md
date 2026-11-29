@@ -629,3 +629,19 @@ The [Close-Scope Capacity Inventory and Pre-Reservation Proof](PHASE3_CLOSE_SCOP
 | DEC-043 | Active execution scope remains Standalone; AU/VST3 shutdown behavior is not selected | No host fixture added |
 
 RES-CLOSE-01 through RES-CLOSE-12 are planned traceability links only. They add no formal AC IDs, executed test results or readiness-gate closure; the 124/124 R1 link baseline is unchanged.
+
+
+## 31. Shutdown reservation manifest and pre-seal gate traceability — DEC-043
+
+The [Shutdown Reservation Manifest and Pre-Seal Gate Contract](PHASE3_SHUTDOWN_RESERVATION_MANIFEST_AND_PRE_SEAL_GATE_CONTRACT.md) refines existing R1 architecture mappings; it adds no requirement or acceptance ID.
+
+| Requirement / decision family | Manifest responsibility | Planned evidence |
+|---|---|---|
+| GS-NFR-001/005/008; IF-01/03/11 | Complete accepted-set inventory, atomic seal, exact-once capacity/accounting and stale-revision rejection | RES-MAN-01…05, RES-MAN-10/12 |
+| GS-ARC-006/007; GS-MID-001…008; IF-07/09 | Registration/anchor/consumer/quarantine provenance before external activation | RES-MAN-07 |
+| GS-SMG-007…021; DEC-042; IF-05/06/07 | Recording/Freeze participant and reader closure without inferring AC-AUD-028 | RES-MAN-09/11 |
+| GS-PRS-001…009; DEC-025; IF-03/06/11 | Explicit Save/Discard/Cancel branch, snapshot/staging/commit and root-generation identity | RES-MAN-01/02/06/10 |
+| GS-ARC-006/007; GS-NFR-001/008 | Pre-publication retirement and pre-dispatch disposal provenance | RES-MAN-03/08 |
+| DEC-043 | Active work remains Standalone; no AU/VST3 host shutdown contract | No host fixture added |
+
+RES-MAN-01 through RES-MAN-12 are planned traceability links only. They add no formal AC IDs, executed test results or readiness-gate closure; the 124/124 R1 link baseline is unchanged.
