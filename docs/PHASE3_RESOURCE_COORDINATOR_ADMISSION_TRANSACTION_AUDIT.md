@@ -495,3 +495,17 @@ The normative inventory and conditional proof are in [PHASE3_CLOSE_SCOPE_CAPACIT
 - N_close_roots remains OPEN; no single-document assumption is made while multiple-open-document policy is owner-gated. No numeric close-scope maximum or process-exit policy is selected.
 
 RES-CLOSE-01…12 are planned fixtures only. This section adds no acceptance ID, implementation or gate closure. DEC-025/028/039/040/042/043 and AC-AUD-028 remain unchanged.
+
+
+## 24. Shutdown reservation manifest and atomic pre-seal gate — 2026-11-29
+
+Normative proposal: [Shutdown Reservation Manifest and Pre-Seal Gate Contract](PHASE3_SHUTDOWN_RESERVATION_MANIFEST_AND_PRE_SEAL_GATE_CONTRACT.md).
+
+- The manifest is a generation-bound, read-only projection of the accepted root/child set, externally exposed registrations/readers, reachable teardown paths and canonical reservation identities. It is not a second ledger or capacity pool.
+- Manifest storage is covered by the existing root/control reservation before activation; it is not first allocated after SD-02. One manifest is scoped to the exact shutdown/root/root-generation identity; duplicate intent is idempotent.
+- Every obligation references its existing reservation provenance or a genuinely incremental close-only reservation. Distinct coexisting producer/consumer/collector records remain distinct; only proven in-place identity transfer avoids double charging.
+- Resource Coordinator must validate accepted-set revision, ledger revision, all obligation entries, failure-retention paths and feasible-overlap inequalities in one serialized validate-and-seal transition. Separate check then seal is prohibited because it creates a TOCTOU window.
+- A stale revision, missing/duplicate identity, unknown maximum, capacity deficit or unresolved owner gate blocks SD-02; no late reservation, fallback record or post-seal repair is allowed.
+- After seal, the inventory is immutable; only same-identity evidence/state may advance. Unexpected work remains charged on its owning lifecycle record and blocks clean reconciliation.
+
+RES-MAN-01…12 are planned fixtures only. No schema ABI, digest algorithm, primitive, numeric capacity or product policy is selected; AC-AUD-028 and N_close_roots remain open.
