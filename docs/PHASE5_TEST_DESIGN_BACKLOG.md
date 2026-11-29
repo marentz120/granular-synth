@@ -602,3 +602,24 @@ Detailed contract: [PHASE3_BOUNDED_COMPLETION_CHANNELS_STATUS_PROPAGATION_AND_ST
 | RES-COMP-16 | GS-NFR-005/008; IF-01/11 | Reconciliation acknowledgement is lost after ledger commit | Same identity reconciles idempotently; no second mutation or premature slot reuse |
 
 Shared oracle: immutable operation/root/domain/producer identities and generations, terminal digest, status revision, writer-fence evidence, consumer identity, reservation provenance, capacity class, ledger revision, exact-once transition count and aggregate lifecycle status. These fixtures are design obligations only, not formal acceptance IDs or executed results.
+
+## 44. Per-domain completion producer/consumer and capacity reconciliation fixtures — 2026-11-30
+
+Detailed contract: [PHASE3_PER_DOMAIN_COMPLETION_PRODUCER_CONSUMER_AND_CAPACITY_RECONCILIATION_MATRIX.md](PHASE3_PER_DOMAIN_COMPLETION_PRODUCER_CONSUMER_AND_CAPACITY_RECONCILIATION_MATRIX.md). Planning only; no fixture is authorized or executed by this section.
+
+| Fixture | Requirement / decision family | Stimulus | Required observable/assertion |
+|---|---|---|---|
+| RES-PCC-01 | GS-NFR-001/005/008; IF-01/03/11 | Inventory every accepted asynchronous boundary and callback activation | One authoritative owner, terminal producer/consumer, status owner, reservation and applicable fence set are identified |
+| RES-PCC-02 | GS-NFR-005/008; IF-01/11 | Duplicate terminal delivery with same identity/digest | One authoritative result and one ledger transition; conflicting payload is rejected |
+| RES-PCC-03 | GS-NFR-001/005; IF-03/11 | Writer fence and result consumption arrive in both orders | Destination remains charged until both exact predicates hold |
+| RES-PCC-04 | GS-PRS-001…009; DEC-025; Q-T15 | Serializer returns before file commit/verification | Persistence success is not published before exact commit evidence |
+| RES-PCC-05 | GS-SMG-001…021; DEC-020/025/042 | Recording finalization overlaps Freeze/save readers | Final watermark/writer closure and each reader lease are independent; no RT completion allocation |
+| RES-PCC-06 | GS-SMG-001…021; DEC-020/042; AC-AUD-028 | Global Freeze participants complete mixed/out of order | Participant outcomes remain distinct; root policy is not inferred |
+| RES-PCC-07 | GS-ARC-006/007; Q-T17; IF-05/06/07 | Device builder completes while old callback remains active | Old anchor/payload and retirement capacity remain charged |
+| RES-PCC-08 | GS-MID-001…008; Q-T17; IF-07/09 | MIDI reconnect completes while old producer callback/consumer backlog remains | Producer quiescence and consumer drain are independently proved |
+| RES-PCC-09 | GS-ARC-006/007; GS-NFR-001/005/008 | Structural publication overlaps old readers | Command/result/worker completion are not conflated; retirement waits for reader quiescence |
+| RES-PCC-10 | GS-NFR-005/008; IF-05/06/07/12 | Status revisions arrive out of order or consumer restarts | Same-identity monotonicity; revision gap requests authoritative snapshot |
+| RES-PCC-11 | GS-NFR-001/005/008; IF-01/11 | Terminal/status/reconciliation capacity reaches its maximum | New work rejects before dispatch; accepted obligations remain represented; no cross-domain pool theft |
+| RES-PCC-12 | GS-NFR-001/005/008; IF-01/11/12; DEC-043 | Disposal outlives root while shutdown includes a quarantined domain | Persistent identity remains charged; aggregate is non-clean; no timeout/process-exit release |
+
+Shared oracle: root/domain/operation/attempt/producer identities and generations; terminal digest; status revision; writer-fence source/scope; reader/consumer identity; reservation provenance; capacity class; ledger revision; exact-once transition count; physical allocation identity/bytes; lifecycle aggregate. These are design fixtures only, not formal AC IDs or executed tests.
