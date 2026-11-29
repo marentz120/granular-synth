@@ -334,3 +334,24 @@ Detailed contract: [PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.m
 | RES-FENCE-13 | Stale completion after root close | Reject before current-ledger mutation; old destination retained until exact fence/reconciliation | GS-NFR-005/008; GS-SMG-001…021 |
 
 No test was executed. No executor, callback API, capacity, benchmark or implementation is selected.
+
+
+## 33. Executor close/drain and callback-quiescence fixtures — 2026-11-29
+
+Detailed contract: [PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md](PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md). Planned design fixtures only; not formal AC IDs and not authorization to execute Phase 5.
+
+| Fixture | Scenario | Required observable/assertion | Requirement linkage |
+|---|---|---|---|
+| RES-QUIESCE-01 | Executor admission closes while submitters race | No task accepted after close linearization; every accepted task has a reserved identity/destination | GS-NFR-001/005/008 |
+| RES-QUIESCE-02/03 | Queued or running operation receives cancellation | Job/completion charges remain until actual terminal execution and side-effect closure | GS-NFR-001/005/008 |
+| RES-QUIESCE-04/05 | Completion delivery or drain barrier races new submission | Destination remains valid through final delivery; admission seal prevents barrier bypass | GS-NFR-005/008 |
+| RES-QUIESCE-06 | Parent schedules nested/deferred work | Root cannot close until child work is represented, fenced and reconciled | GS-PRS-001…009; GS-SMG-001…021 |
+| RES-QUIESCE-07 | Callback entry races generation invalidation | Context remains valid until entry closure and all prior invocations return | GS-NFR-001/008 |
+| RES-QUIESCE-08/09 | Core Audio stop/destroy while IOProc is in flight | Stop/destroy status alone cannot release old callback/render memory without exact fence evidence | GS-ARC-006/007; GS-NFR-001/008 |
+| RES-QUIESCE-10/11 | Core MIDI disconnect/dispose while receive callback is in flight | Old refCon/queue generation remains until producer quiescence and audio-consumer drain | GS-MID-001…008 |
+| RES-QUIESCE-12 | Property-listener removal races queued work | Listener context remains valid until the exact callback queue/generation is drained | GS-ARC-006/007; GS-NFR-001/008 |
+| RES-QUIESCE-13 | AudioConverter disposal races active conversion/input callback | Dispose is deferred until active call and callback access end | GS-SMG-001…006; GS-NFR-001/008 |
+| RES-QUIESCE-14 | Producer quiescent but audio consumer retains old records | Queue storage remains charged until consumer drain/retirement | GS-MID-001…008; GS-NFR-001/005/008 |
+| RES-QUIESCE-15 | Shutdown stop/drain fails or returns OutcomeUnknown | Contexts/bytes remain quarantined; no false save/close success or early release | GS-PRS-001…009; GS-NFR-001/005/008 |
+
+No fixture was executed; no executor, API, timeout, numeric capacity or implementation is selected.
