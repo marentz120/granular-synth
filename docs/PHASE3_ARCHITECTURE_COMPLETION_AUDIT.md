@@ -605,3 +605,21 @@ The refinement:
 - adds RES-MAT-01…08 as planned fixtures and cross-links the Resource Coordinator, memory, decoder, lifecycle, threading, interface, traceability, backlog and readiness-gate documents.
 
 DEC-025/042/043 and DECISIONS_LOG are unchanged. The 7/66 documentary readiness snapshot and 124/124 R1 acceptance/release-gate links are unchanged. No code, DSP, Plugin Shell, AU/VST3 host research/implementation, benchmark, hardware test, Phase 5 execution or PR merge was performed.
+
+
+## Materialization permit lifecycle and idempotent accounting — 2026-11-29
+
+A follow-up review found that the pre-allocation permit rule did not yet define replay-safe state transitions, cancellation during an in-flight allocator call or the distinction between permit completion and allocation disposal. Added [PHASE3_MATERIALIZATION_PERMIT_LIFECYCLE_AND_IDEMPOTENT_ACCOUNTING_AUDIT.md](PHASE3_MATERIALIZATION_PERMIT_LIFECYCLE_AND_IDEMPOTENT_ACCOUNTING_AUDIT.md).
+
+The refinement:
+- defines single-use, root-generation-bound permits for one physical allocation identity or bounded chunk;
+- reserves permit, allocation-record and terminal-completion capacity before a worker may claim/allocate;
+- makes Issue/Claim/Materialize/FailedNoAllocation/Revoke/Extend/Cancel/Release replay-safe by stable operation identity;
+- keeps a claimed permit fully charged while its allocator outcome is in flight or unknown; cancellation is not revocation or proof of no allocation;
+- transfers the permit maximum to actual allocation bytes on success, returns unused extent to the root once, and keeps allocation bytes charged through reader quiescence and confirmed non-RT disposal;
+- prevents duplicate/stale release from decrementing twice or affecting a reused address/generation;
+- adds RES-MAT-09…17 as planned fixtures and cross-links Resource Coordinator, Interface Contracts, Threading/Ownership, Memory Admission, Traceability, Readiness Gate, Phase 5 backlog and README.
+
+DEC-025/042/043 and DECISIONS_LOG remain unchanged; AC-AUD-028 remains a separate owner gate. The 7/66 documentary readiness snapshot and 124/124 R1 acceptance/release-gate links are unchanged. No numeric capacity, allocator, token ABI, synchronization primitive or retry timeout was selected.
+
+No code, DSP, Plugin Shell, UI, AU/VST3 host research/implementation, benchmark, hardware test, Phase 5 execution, process-memory measurement or PR merge was performed.
