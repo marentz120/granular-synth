@@ -74,6 +74,8 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 - [PHASE3_CALLBACK_FAILURE_TIMEOUT_AND_QUARANTINE_RECOVERY_STATE_MACHINE.md](PHASE3_CALLBACK_FAILURE_TIMEOUT_AND_QUARANTINE_RECOVERY_STATE_MACHINE.md) — Standalone fail-closed lifecycle for stop/fence/drain/worker/disposal failures; timeout is not release evidence, same-generation late evidence only, pre-reserved quarantine retention and 12 planned RES-QUAR fixtures; no retry policy or numeric capacity selected.
 - [PHASE3_STANDALONE_SHUTDOWN_DEPENDENCY_GRAPH_AND_STATUS_PROPAGATION.md](PHASE3_STANDALONE_SHUTDOWN_DEPENDENCY_GRAPH_AND_STATUS_PROPAGATION.md) — aggregate Standalone shutdown DAG across admission, accepted work, Audio/MIDI callback fences, recording/Freeze, DEC-025/042 persistence, readers, retirement and ledger close; bounded close-scope capacity and owner-reported status vector; 18 planned RES-SHUT fixtures only, process-exit policy remains open.
 
+- [PHASE3_CLOSE_SCOPE_CAPACITY_INVENTORY_AND_PRE_RESERVATION_PROOF.md](PHASE3_CLOSE_SCOPE_CAPACITY_INVENTORY_AND_PRE_RESERVATION_PROOF.md) — SD-00…SD-16 close-scope inventory, pre-reservation/overlap inequalities, fail-closed saturation rules and 12 planned RES-CLOSE fixtures; no numeric maxima or gate closure.
+
 ## Deferred under DEC-043 — retain as historical reference
 
 AU/VST3 host capability matrices, component/bus strategy, plugin host persistence, host-specific dirty-state notification, host prototypes and host certification are not active Phase 3 blockers until the owner-approved Standalone readiness gate. Existing documents remain available for later resumption; they do not authorize implementation or change DEC-004/DEC-026.
