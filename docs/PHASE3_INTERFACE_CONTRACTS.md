@@ -1,6 +1,6 @@
 # Phase 3 R1 Cross-Module Interface Contracts
 
-**Version:** 0.7 — AC-AUD-028 mixed-result policy marked owner-gated  
+**Version:** 0.8 — materialization permit lifecycle and idempotent IF accounting added  
 **Status:** Proposed contracts for owner review. No public API, framework choice, numeric capacity, or production implementation is approved by this document.  
 **Baseline:** `GRANULAR_SYNTH_REQUIREMENTS.md` v1.0; DEC-017…DEC-042; companion Phase 3 specifications.
 
@@ -333,3 +333,19 @@ The [Reservation-Enforced Materialization Audit](PHASE3_RESERVATION_ENFORCED_MAT
 - Callback contexts never request permits or allocate.
 
 RES-MAT-01…08 are planned fixtures only. No public API/ABI, allocator, codec, numeric capacity or implementation is selected; DEC-043 keeps AU/VST3 host work deferred.
+
+
+## 7.6 Materialization permit lifecycle — IF-03/05/06/07/11
+
+The [Materialization Permit Lifecycle and Idempotent Accounting Audit](PHASE3_MATERIALIZATION_PERMIT_LIFECYCLE_AND_IDEMPOTENT_ACCOUNTING_AUDIT.md) refines the existing §7.5 pre-allocation contract:
+
+- IF-03/IF-11 issue one single-use permit per project-owned allocation identity or bounded output chunk, scoped to a root transaction generation and owner.
+- IF-06 reserves permit, allocation-record and terminal-completion capacity before a worker may claim/allocate. Claim, materialization result, no-allocation failure, extension, cancellation and release are replay-safe by stable operation identity.
+- A claimed permit remains fully charged while allocation outcome is in flight or unknown. Only definitive no-allocation evidence or successful materialization can close that permit.
+- Successful materialization converts the permit maximum into the actual allocation record under the same root accounting identity; unused capacity returns to the root once. Permit completion does not release the allocation.
+- IF-05 publication and IF-07 sample/recording/Freeze/state lifecycle continue through Candidate/Prepared/PublishPending/Active/Retiring/DisposalPending/Released. Disposal confirmation and reader quiescence precede byte release.
+- Stale generations, duplicate releases and conflicting completion payloads cannot mutate a newer allocation or decrement the ledger twice.
+- All transitions remain in the serialized non-RT coordinator/owner path; render and MIDI/device callbacks never claim, retry, cancel, allocate, dispose or wait.
+
+RES-MAT-09…17 are planned only. No public token ABI, allocator, synchronization primitive, numeric capacity or implementation is selected; DEC-043 keeps AU/VST3 host work deferred.
+
