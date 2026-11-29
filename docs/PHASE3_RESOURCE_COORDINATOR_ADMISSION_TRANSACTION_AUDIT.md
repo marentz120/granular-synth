@@ -92,13 +92,26 @@ Checked wide multiplication/addition is performed before allocation. The final b
 
 ### 3.2 Estimate-to-actual reconciliation
 
-An estimate is a reservation ceiling, not permission to exceed the ledger:
-- actual use at or below the reservation is reconciled to the exact physical allocation/capacity while preserving the same transaction identity;
-- unused reserved headroom may be released only after the worker confirms it was never materialized and no dependent operation relies on it;
-- actual use above the reservation is rejected before publication. The candidate is disposed through its non-RT owner, then a larger request may be submitted as a new admission transaction if the operation remains valid;
-- no worker may silently allocate beyond its reservation or borrow untracked global headroom.
+An estimate is a reservation ceiling, not permission to allocate beyond it. Reconciliation is safe only when materialization is already constrained by that ceiling:
 
-Where exact size is knowable before allocation, reserve the exact size rather than an estimate.
+- All project-owned allocations and capacity increases require a pre-materialization permit derived from the root transaction reservation. A post-allocation size check is not an admission mechanism.
+- Actual use at or below the reservation is reconciled to exact physical allocations/capacities while preserving the same transaction identity. Reserved bytes become materialized bytes; they are not charged a second time.
+- Unused reserved headroom may be released only after the owner confirms it was never materialized and no dependent operation relies on it.
+- If a worker needs more than the remaining permit, it must request a reservation extension from the non-RT coordinator before the next allocation/growth. If denied, it aborts the unpublished candidate.
+- Actual use above the reservation is expected to be prevented before materialization. If a backend has already allocated beyond the permit, that is an admission-contract violation: do not publish, record the overshoot, dispose off RT and retain accounting until disposal completes.
+- No worker may silently allocate beyond its reservation, borrow untracked global headroom or rely on a future reconciliation to make an over-budget allocation safe.
+- Where exact size is knowable before allocation, reserve the exact size rather than an estimate.
+
+See [Reservation-Enforced Materialization Audit](PHASE3_RESERVATION_ENFORCED_MATERIALIZATION_AUDIT.md) for per-allocation permits, chunked output, moving-growth peak and opaque decoder-workspace rules.
+
+### 3.2.1 Materialization-permit invariants
+
+- A permit is a bounded sub-allocation of an already admitted root reservation; it does not create a second spendable budget or a second physical-byte charge.
+- Each permit is tied to the parent transaction, resource category, generation and intended allocation identity/maximum extent. The concrete token layout remains an implementation choice.
+- For variable-size output, every chunk/growth step is covered before materialization. An unbounded append-until-EOF path is not admissible.
+- Moving reallocation is charged as old + new + any separate workspace until the old block is disposed; in-place growth is not assumed without target-specific evidence.
+- Known alignment, guard and allocator overhead is included in the permit. Unknown platform/library-owned workspace remains explicit and prevents a complete process-memory-bound claim until characterized.
+- Permit acquisition, extension, allocation and disposal remain non-RT. Render and MIDI/device callbacks never consult the coordinator or materialize storage.
 
 ### 3.3 Publication and accounting continuity
 
