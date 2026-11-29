@@ -93,3 +93,9 @@ Phase 3/architecture may be declared **verified** only after the authorized impl
 - **Deferred:** AU/VST3 engineering and host research under DEC-043; product formats remain approved under DEC-004/026.
 
 **Recommended disposition:** use this dossier as the final review packet for the Standalone architecture gate. It closes documentation ambiguity and makes every remaining blocker actionable. It does not manufacture owner approvals or measurement results.
+
+## 8. Admission concurrency-envelope disposition
+
+The Standalone admission concurrency envelope is now documented in [PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md](PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md) and cross-linked to the Resource Coordinator, bounded-retirement proof, Threading/Ownership, Memory Admission, State I/O, device/MIDI/audio audits, readiness gate, interface contracts, traceability and Phase 5 backlog.
+
+This closes a documentation gap between symbolic maxima and required workflow overlap. It does not close any numeric maximum: A_d/U_d, callback/producer counts, reader/worker/lease multiplicities and concrete record capacities remain OPEN. Four layers, four global-Freeze participants and five recording targets are product cardinalities, not concurrency caps. The 7/66 documentary readiness snapshot and 124/124 requirement links are unchanged. AC-AUD-028 and multiple-open-document policy remain owner gates. No benchmark, hardware test, implementation or Phase 5 execution was performed.
