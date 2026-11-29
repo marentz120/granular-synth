@@ -289,4 +289,10 @@ State save and restore participate in the cross-domain admission transaction def
 - The coordinator reservation is not a persistence commit. Standalone temp-file replacement and host-owned stream completion-marker semantics remain separate. A successful state write is not proof that runtime restore was published.
 - Any pre-publication restore failure keeps the old runtime authoritative; candidate resources are disposed off-render before reservation release.
 
-No container encoding, chunk size, codec, callback deadline, host rollback guarantee or numeric budget is selected.
+- Each independent serializer/copy reader must hold a lease token for the exact source/page generations it may read. If a save and a Freeze/export reader overlap, one reader's cancellation cannot release the other's lease.
+- The coordinator reserves lease-record capacity, distinct pinned-page capacity and writable-page headroom separately. The same backing page is counted once physically and once as a pinned page, while each independent reader consumes its own lease-record slot.
+- A required multi-source save acquires the complete lease set or publishes no snapshot descriptor. A failed partial acquisition is rolled back off-render. A lease is released only after its reader is quiescent and any owned staging is disposed.
+- Serializer completion is not reader quiescence if a copy worker or another serializer still owns a token. Persistence failure is reported by state I/O; the coordinator only releases the related accounting after the owner confirms disposal.
+- State capture/replacement that can displace a runtime generation also reserves retirement capacity before publication. RetirementPending remains charged until all readers release and the collector completes non-RT disposal.
+
+No container encoding, chunk size, codec, callback deadline, host rollback guarantee, lease algorithm or numeric budget is selected.
