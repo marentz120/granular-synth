@@ -341,3 +341,15 @@ The cross-domain register is in [PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOP
 - Queue-set bytes, per-stream slots/metadata, parser/recovery storage, producer quiescence and consumer drain are included in the same root admission envelope.
 - The endpoint/stream ceiling, callback concurrency guarantee, A_midi/U_midi, queue capacities and transition-job maximum remain OPEN until the Standalone API is selected and its contract is verified.
 - RES-ADM-32 is a planned cross-domain fixture; the existing MIDI-MEM-01…04 remain planned only. No API or hardware test is claimed.
+
+
+## 15. MIDI callback-producer quiescence versus control-plane worker termination — 2026-11-29
+
+See [PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md](PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md).
+
+- Endpoint enumeration, connection setup, parser/queue-set preparation and reconnect orchestration are non-RT control-plane operations. MIDI packet callbacks are producer streams, not worker tasks.
+- A control-plane task completing or an unregister request returning does not prove that an already-entered callback has returned. The selected API must provide a documented callback-drain/quiescence guarantee, or a reviewed adapter serialization protocol must establish it.
+- The old queue generation remains charged until both the producer callback source is quiescent and the audio consumer has relinquished queued/visible records. Generation invalidation rejects stale events but does not itself make old queue storage reclaimable.
+- No callback joins, waits for a worker, allocates a replacement queue, or performs queue-set retirement. Queue-set admission and retirement remain non-RT operations.
+
+RES-FENCE-09 is planned only. Endpoint/producer-stream maxima, callback concurrency and unregister semantics remain OPEN; no MIDI API or hardware test is selected.
