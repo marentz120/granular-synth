@@ -512,3 +512,18 @@ The concurrency envelope is detailed in [PHASE3_STANDALONE_ADMISSION_CONCURRENCY
 - Global Freeze is one root transaction with four layer participants at one logical boundary; AC-AUD-028 remains the owner gate for mixed preparation.
 
 No new thread, callback, queue primitive, concurrency maximum or synchronization algorithm is selected. RES-ADM-26…35 remain planned fixtures.
+
+
+## 23. Reservation permits and allocation ownership — 2026-11-29
+
+The [Reservation-Enforced Materialization Audit](PHASE3_RESERVATION_ENFORCED_MATERIALIZATION_AUDIT.md) makes the allocation boundary explicit:
+
+- The root transaction owner obtains admission before preparation. Child workers inherit the root reservation and request bounded sub-allocation permits; they do not open independent budgets for the same payload.
+- Permit acquisition/extension, allocation, decode, migration, growth, disposal and ledger reconciliation belong to non-RT owners.
+- Every project-owned allocation/growth is covered before it occurs. A post-allocation size check cannot make an overshoot safe.
+- Moving growth retains the old allocation while the new block/workspace is materialized; all coexisting bytes remain charged until disposal.
+- A permit denial or allocation failure aborts only the unpublished candidate. Materialized partial blocks stay charged until their owner disposes them; the active generation remains authoritative.
+- Platform/library-private workspace is recorded as unknown unless bounded by evidence; it is not assumed to be zero.
+- Audio render and MIDI/device callbacks never request permits, extend reservations, allocate, resize, free or wait for resource admission.
+
+RES-MAT-01…08 are planned only. No allocator, queue, decoder or synchronization primitive is selected.
