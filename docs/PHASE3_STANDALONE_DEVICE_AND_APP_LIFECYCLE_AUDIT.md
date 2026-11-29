@@ -243,3 +243,13 @@ These questions do not justify reopening approved DEC-025, DEC-039, DEC-040 or D
 ## 9. Phase 3 exit contribution
 
 For the Standalone-first path, this audit supplies a proposed ownership/state boundary and validation inventory for application lifecycle, device lifecycle and project persistence. It does **not** close Phase 3 by itself. Exit still requires the relevant owner/technical decisions, requirement-level traceability, approved architecture choices and explicit resource evidence gates. No production implementation, benchmark or Phase 5 execution is authorized here.
+
+## 10. Document/device concurrency envelope — 2026-11-29
+
+The required overlap and root-transaction register is maintained in [PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md](PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md).
+
+- A candidate document/runtime restore must coexist with the current valid runtime until validation and safe-point publication succeed; failure disposes the candidate before releasing its reservation.
+- The restore's sample decode, asset resolution, graph preparation and render preparation are child operations of one root document transaction unless a separately owned allocation/capacity claim is created.
+- Multiple simultaneously open documents/tabs remain explicitly undecided. No multi-document feature or concurrency maximum is inferred.
+- Device reconfiguration includes candidate configuration/scratch while the active configuration and any in-flight old callback remain valid; old resources retire only after callback quiescence.
+- Recording/save/Freeze generation overlap follows DEC-025/042 and the state-I/O contract. AC-AUD-028 remains open.
