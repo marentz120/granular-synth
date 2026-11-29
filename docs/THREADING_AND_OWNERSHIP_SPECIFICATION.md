@@ -637,3 +637,17 @@ Normative proposal: [Callback Context Reclamation Protocol and Test Oracle](PHAS
 - Callback-created asynchronous work receives its own pre-reserved child identity, completion destination and payload/reader ownership; callback return does not close the child.
 
 RES-CTX-01…14 are planned only. No callback primitive, layout, API, fallback behavior or numeric capacity is selected; no Phase 5 test is authorized or executed.
+
+
+## 32. Per-domain callback admission, seal and reclamation — 2026-11-29
+
+Normative proposal: [Per-Domain Callback Admission and Seal Boundary Matrix](PHASE3_PER_DOMAIN_CALLBACK_ADMISSION_AND_SEAL_BOUNDARY_MATRIX.md).
+
+- **Core Audio IOProc:** stop request, registration destruction, no-future-entry, in-flight return, audio-consumer drain and source-reader release are separate. Keep the old anchor and render generation charged until the exact applicable barriers are proven.
+- **Core Audio property listener:** listener removal does not automatically drain a block already queued/executing. A queue barrier is conditional on proving no later enqueue for the exact listener generation and draining the exact registered queue.
+- **Core MIDI receive:** disconnect/dispose does not prove callback return or serialization. Producer callback quiescence, in-flight return and audio-consumer queue drain are independent; no SPSC assumption is made without single-producer evidence.
+- **AudioConverter:** outer decoder-worker termination does not prove active conversion-call closure. Converter, input callback context and supplied buffers remain alive until the enclosing call and all callback/source-buffer readers are closed.
+- Payload admission may be sealed before source stop only if a bounded, domain-approved fallback is established. Otherwise the seal boundary remains open pending selected API semantics and product review.
+- All drain, queue barrier, join, dispose and ledger work is non-RT. Callback entry/rejection/release remains bounded and non-blocking. Missing or unknown fence evidence retains/quarantines the affected anchor/payload and its capacity charge.
+
+RES-DOMAIN-01…12 are planned only. No callback API, queue, synchronization primitive, fallback, worker model or numeric capacity is selected.
