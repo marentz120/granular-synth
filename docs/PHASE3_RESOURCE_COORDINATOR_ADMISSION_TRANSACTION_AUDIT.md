@@ -561,3 +561,16 @@ Normative contract: [Bounded Completion Channels, Status Propagation and Starvat
 - Per-domain service fairness/starvation remains an implementation evidence requirement separate from finite-capacity safety. No scheduler policy or numeric capacity is selected.
 
 RES-COMP-01…16 are planned only; no new formal AC IDs, test results or readiness-gate closure are created.
+
+## 29. Per-domain completion producer/consumer and capacity reconciliation — 2026-11-30
+
+The [Per-Domain Completion Producer/Consumer and Capacity Reconciliation Matrix](PHASE3_PER_DOMAIN_COMPLETION_PRODUCER_CONSUMER_AND_CAPACITY_RECONCILIATION_MATRIX.md) is the consolidated Standalone boundary map for terminal outcomes, writer fences, status snapshots, coordinator reconciliation and lifecycle/quarantine propagation.
+
+- Domain owners remain authoritative for their terminal semantics; the Resource Coordinator consumes only the evidence needed for exact-once ledger transitions.
+- A worker completion destination is not a reader lease, callback anchor, structural command, publication result, replay tombstone or status snapshot.
+- Cw_d/Cw_max count worker destinations through both writer fencing and result reconciliation. Typed Cmat_d/Cext_d/Ccancel_d/D_d records share that capacity only with a proven in-place lifetime transition; otherwise simultaneous records remain separately reserved.
+- S_max/P_max, R_max/RetireDoneSlots, L_max, I_d/I_persist_max and persistent Cw capacity retain their existing meanings. Cap_term,d is a logical mapping over applicable result destinations; Cap_recon,d, Cap_status,d and Cap_life,d remain separately reserved when their identities/lifetimes coexist.
+- CompletionMax is an aggregate over feasible simultaneous outstanding records, not an extra pool to add to the component maxima.
+- The global physical-byte ledger charges each backing allocation once; capacity slots and byte accounting remain distinct dimensions.
+
+The matrix adds no product behavior or new capacity value. Numeric maxima, exact executor/API fences, record storage layout, service fairness and implementation enforcement remain OPEN. RES-PCC-01…12 are planned only.
