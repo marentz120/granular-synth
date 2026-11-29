@@ -613,3 +613,19 @@ The aggregate contract is [PHASE3_STANDALONE_SHUTDOWN_DEPENDENCY_GRAPH_AND_STATU
 | DEC-043 | Standalone-only active scope; no AU/VST3 host shutdown behavior selected | No host fixture added |
 
 RES-SHUT-01…18 are planned design fixtures only. They add no formal AC IDs, executed tests or readiness-gate closure. The 124/124 R1 acceptance/release-gate links remain unchanged.
+
+
+## 30. Close-scope capacity and shutdown pre-reservation traceability — 2026-11-29
+
+The [Close-Scope Capacity Inventory and Pre-Reservation Proof](PHASE3_CLOSE_SCOPE_CAPACITY_INVENTORY_AND_PRE_RESERVATION_PROOF.md) refines existing R1 architecture mappings; it adds no requirement or acceptance ID.
+
+| Requirement / decision family | Architecture responsibility | Planned evidence |
+|---|---|---|
+| GS-NFR-001/005/008; IF-01/03/06/11 | Bounded shutdown identity/status, accepted-work completion, close-only jobs/results and exact-once root reconciliation | RES-CLOSE-01/02/08/09/10/12 |
+| GS-ARC-006/007; GS-MID-001…008; IF-07/09 | Anchor, callback, queue/consumer and quarantine capacity reserved before external activation | RES-CLOSE-04/10 |
+| GS-SMG-007…021; DEC-042; IF-05/06/07 | Recording watermark, Freeze participant, source-reader and snapshot capacity across the declared overlap | RES-CLOSE-05/06 |
+| GS-PRS-001…009; DEC-025; IF-03/06/11 | Save staging/readers/workers, exact persistence commit and persistent-owner transfer | RES-CLOSE-03/06/11 |
+| GS-ARC-006/007; GS-NFR-001/008 | Retirement and disposal destinations reserved before publication/dispatch | RES-CLOSE-07/11 |
+| DEC-043 | Active execution scope remains Standalone; AU/VST3 shutdown behavior is not selected | No host fixture added |
+
+RES-CLOSE-01…12 are planned traceability links only. They add no formal AC IDs, executed test results or readiness-gate closure; the 124/124 R1 link baseline is unchanged.
