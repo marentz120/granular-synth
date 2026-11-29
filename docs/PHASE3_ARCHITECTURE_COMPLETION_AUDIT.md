@@ -718,3 +718,14 @@ Added RES-DOMAIN-01…12 as planned fixtures and cross-linked the matrix into th
 Consistency review: DEC-025/028/039/040/042/043 and the approved Standalone/R1 behavior remain unchanged. AC-AUD-028 and multiple-open-document policy remain owner-gated. Q-T01/Q-T03/Q-T16/Q-T17, exact API fences, post-seal fallbacks and all callback/queue/reader maxima remain OPEN. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124. No gate is closed.
 
 No source code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
+
+
+## Callback failure, timeout and quarantine recovery state machine — 2026-11-29
+
+Added [PHASE3_CALLBACK_FAILURE_TIMEOUT_AND_QUARANTINE_RECOVERY_STATE_MACHINE.md](PHASE3_CALLBACK_FAILURE_TIMEOUT_AND_QUARANTINE_RECOVERY_STATE_MACHINE.md) to close the failure-path gap left by the per-domain callback seal matrix. The new proposal defines independent per-identity lifecycle states, a generation-bound Quarantined state, timeout semantics, exact late-evidence recovery, domain-specific retained ownership and shutdown behavior.
+
+The key correction is explicit: timeout, cancellation, stop/unregister/disconnect success without the required fence, worker exit, queue emptiness or a zero observed before the correct seal cannot authorize release. Quarantine preserves the last confirmed evidence and every unresolved byte/non-byte charge; recovery is same-identity and non-RT. Retry is not automatic and requires exact idempotency evidence. Quarantine capacity must be reserved before crossing callback/worker/activation/publication boundaries; saturation rejects before the boundary.
+
+Added RES-QUAR-01…12 to the Phase 5 design backlog and cross-linked the state machine into Resource Coordinator, Threading/Ownership, Interface Contracts, Architecture Traceability, Readiness Gate and README. DECISIONS_LOG remains unchanged; DEC-025/028/039/040/042/043 and AC-AUD-028 are preserved. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124. No gate is closed.
+
+No code, DSP, Plugin Shell, UI, AU/VST3 host implementation/research, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
