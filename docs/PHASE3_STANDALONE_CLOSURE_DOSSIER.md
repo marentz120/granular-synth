@@ -99,3 +99,9 @@ Phase 3/architecture may be declared **verified** only after the authorized impl
 The Standalone admission concurrency envelope is now documented in [PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md](PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md) and cross-linked to the Resource Coordinator, bounded-retirement proof, Threading/Ownership, Memory Admission, State I/O, device/MIDI/audio audits, readiness gate, interface contracts, traceability and Phase 5 backlog.
 
 This closes a documentation gap between symbolic maxima and required workflow overlap. It does not close any numeric maximum: A_d/U_d, callback/producer counts, reader/worker/lease multiplicities and concrete record capacities remain OPEN. Four layers, four global-Freeze participants and five recording targets are product cardinalities, not concurrency caps. The 7/66 documentary readiness snapshot and 124/124 requirement links are unchanged. AC-AUD-028 and multiple-open-document policy remain owner gates. No benchmark, hardware test, implementation or Phase 5 execution was performed.
+
+## 9. Reservation-to-ledger ownership-transfer disposition
+
+The cross-lifecycle accounting and handoff contract is documented in [PHASE3_RESERVATION_TO_LEDGER_RECONCILIATION_AND_OWNERSHIP_TRANSFER_PROOF.md](PHASE3_RESERVATION_TO_LEDGER_RECONCILIATION_AND_OWNERSHIP_TRANSFER_PROOF.md).
+
+This improves documentary closure for permit conversion, allocation lifecycle, independent reader/worker/callback obligations and persistent-owner transfer. It does not close Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, approve a numeric capacity or implementation, resolve AC-AUD-028/multiple-open-document policy, or change the Standalone-only active scope under DEC-043. AU/VST3 engineering remains deferred; no benchmark or Phase 5 execution is authorized.
