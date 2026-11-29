@@ -355,3 +355,27 @@ Detailed contract: [PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_
 | RES-QUIESCE-15 | Shutdown stop/drain fails or returns OutcomeUnknown | Contexts/bytes remain quarantined; no false save/close success or early release | GS-PRS-001…009; GS-NFR-001/005/008 |
 
 No fixture was executed; no executor, API, timeout, numeric capacity or implementation is selected.
+## 34. Callback-context reclamation and deterministic oracle fixtures — 2026-11-29
+
+Detailed proposal: [PHASE3_CALLBACK_CONTEXT_RECLAMATION_PROTOCOL_AND_TEST_ORACLE.md](PHASE3_CALLBACK_CONTEXT_RECLAMATION_PROTOCOL_AND_TEST_ORACLE.md). Planned design fixtures only; not formal R1 acceptance IDs and not authorization to execute Phase 5.
+
+| Fixture | Scenario | Required observable/assertion | Requirement linkage |
+|---|---|---|---|
+| RES-CTX-01 | Callback entry races payload-admission seal | Exactly one linearized outcome: admitted and counted before seal, or denied after seal with no payload read | GS-NFR-001/008; GS-ARC-006/007 |
+| RES-CTX-02 | Admitted callback is still active at seal | Payload remains valid until the admitted invocation releases after its final access | GS-NFR-001/008 |
+| RES-CTX-03 | Late callback reaches anchor after payload seal | Anchor remains valid; invocation is denied before payload dereference | GS-ARC-006/007; GS-MID-001…008 |
+| RES-CTX-04 | In-flight count is zero while admission remains open | Zero is not treated as stable; payload remains retained | GS-NFR-001/008 |
+| RES-CTX-05 | External source fence is missing/unknown | Anchor remains charged; payload retires only if a separate safe anchor can reject late entry | GS-NFR-001/005/008 |
+| RES-CTX-06 | External fence precedes return of an already-entered invocation | Anchor remains alive until that invocation returns | GS-NFR-001/008 |
+| RES-CTX-07 | Anchor count reaches zero before external no-future-entry proof | Anchor is not reclaimed because another invocation may still begin | GS-ARC-006/007; GS-MID-001…008 |
+| RES-CTX-08 | MIDI producer quiescent, audio consumer still owns old records | Queue generation remains charged until consumer drain and reader release | GS-MID-001…008; GS-NFR-001/005 |
+| RES-CTX-09 | Audio consumer drained, producer callback still possible | Queue/anchor storage remains charged until producer fence and callback drain | GS-MID-001…008; GS-NFR-001/008 |
+| RES-CTX-10 | Callback schedules deferred child work and returns | Child has independent pre-reserved identity, completion and payload/reader ownership | GS-PRS-001…009; GS-NFR-005/008 |
+| RES-CTX-11 | Stale callback arrives after generation replacement | Reject before payload access, current-generation mutation or ledger decrement | GS-NFR-005/008 |
+| RES-CTX-12 | Stop/unregister/drain fails or returns OutcomeUnknown | No early release or false close; unresolved anchor/payload/queue obligations remain charged | GS-PRS-001…009; GS-NFR-001/005/008 |
+| RES-CTX-13 | Anchor/admitted-use capacity saturates | Reject/defer before registration activation; no callback allocation or wait | GS-NFR-001/005/008 |
+| RES-CTX-14 | Duplicate release/completion races generation reuse | One exact identity is reconciled once; stale/duplicate event cannot decrement new generation | GS-NFR-005/008 |
+
+Oracle requirements: generation-tagged event trace; deterministic barriers around acquire/seal, external fence and final return; assertion that every payload dereference has a matching admitted permit; stable-zero checks only after the relevant gate/fence; independent producer/consumer/reader assertions; exact-once ledger reconciliation; and RT trace rejection of wait/join/drain/allocation/free/ledger access/unbounded retry. Canary/poison checks are supplemental, not the proof.
+
+No fixture was executed; no harness, callback code, benchmark, hardware test or Phase 5 run was performed.
