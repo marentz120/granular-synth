@@ -159,3 +159,19 @@ Detailed contracts and lifecycle oracles are in [PHASE3_RESOURCE_COORDINATOR_ADM
 | RES-ADM-18 | GS-NFR-001/005/008; DEC-025/042 | Admission, prepare, publish, retire and persistence fail at distinct boundaries | Each status has one authoritative owner; admission success is not operation success; prior valid state is preserved and render never waits |
 
 No numeric threshold, concurrency count, process-memory budget, allocator primitive or test result is assigned by this fixture catalogue.
+
+## 24. Bounded retirement and completion-capacity fixtures — 2026-11-29
+
+Detailed inventory, equations and safety proof: [PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md](PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md). These fixtures are planned only.
+
+| Fixture | Requirement linkage | Scenario | Required observable/assertion |
+|---|---|---|---|
+| RES-ADM-19 | GS-NFR-001/005/008; GS-SMG-001…021; GS-MID-001…006; GS-PRS-001…009 | Audit all Standalone retirement producers and reader classes | Every class has an owner, generation identity, release event and finite-bound status; no unlisted reader can retain an object |
+| RES-ADM-20 | GS-NFR-001/005/008 | Exercise enforced per-domain outstanding-operation and displacement maxima | Outstanding retirement units never exceed R_max; next operation is rejected/deferred before publication |
+| RES-ADM-21 | GS-NFR-001/005 | Exhaust retirement ticket, handoff, collector or terminal-completion capacity before a structural swap | No swap occurs; old generation remains authoritative; no callback waits or overwrites an outstanding record |
+| RES-ADM-22 | GS-SMG-001…021; GS-ARC-006/007; GS-NFR-008 | Multiple aliases/readers share one allocation while a transaction displaces multiple distinct generations | Tickets follow distinct generations; reader/lease records follow independent readers; physical bytes are counted once per allocation |
+| RES-ADM-23 | GS-NFR-001/005/008; GS-PRS-001…009 | Saturate preparation, publication, reader-release and retirement completion paths independently and concurrently | Every admitted operation retains a durable completion/ownership record; no lost acknowledgement, premature release or RT wait |
+| RES-ADM-24 | GS-NFR-001/005/008 | Reader or collector remains non-quiescent while new replacements arrive | Credit stays occupied; later admissions are backpressured before swap; no early destruction, reuse or overwrite |
+| RES-ADM-25 | GS-SMG-007…021; GS-MID-001…006; GS-ARC-006/007; GS-PRS-001…009; DEC-042 | State restore and four-layer Freeze overlap sample, MIDI and render retirement | Aggregate capacity covers the union of distinct generations/records; AC-AUD-028 outcome is not inferred |
+
+No numeric threshold, capacity, callback guarantee or test result is assigned. These fixtures do not authorize Phase 5 execution.
