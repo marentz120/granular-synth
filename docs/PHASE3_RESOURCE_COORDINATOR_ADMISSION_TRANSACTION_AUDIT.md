@@ -438,3 +438,17 @@ The [Callback Context Reclamation Protocol and Test Oracle](PHASE3_CALLBACK_CONT
 - Callback registration saturation rejects/defer before activation/publication. No callback waits for capacity or mutates the ledger.
 
 All callback, registration, in-flight and queue maxima remain OPEN pending selected API/executor evidence. RES-CTX-01…14 are planned only; no gate is closed.
+
+
+## 20. Per-domain callback/fence capacity enforcement — 2026-11-29
+
+See [Per-Domain Callback Admission and Seal Boundary Matrix](PHASE3_PER_DOMAIN_CALLBACK_ADMISSION_AND_SEAL_BOUNDARY_MATRIX.md).
+
+- Core Audio IOProc registration reserves a generation-bound anchor/fence record, render payload bytes, applicable queue/scratch capacity, retirement credit and completion destination before activation/reconfiguration.
+- Property listeners reserve registration/anchor and queued-work accounting separately from referenced device/application payload and reader leases. Queue drain is not inferred from unregister.
+- Core MIDI reserves endpoint, producer-stream, in-flight callback, queue-set, consumer and reader dimensions separately. Endpoint count is not a callback concurrency bound.
+- AudioConverter reserves the conversion attempt, converter/input-buffer bytes, callback context, source-reader and completion records through active-call closure and non-RT disposal.
+- The symbolic dimensions A_anchor_d, I_anchor_d, I_payload_d, R_callback_d and Q_consumer_d remain distinct from J_d, X_d, Cw_d, L_max and physical byte budgets unless a coexistence proof permits safe record sharing.
+- Any missing/failed/unknown external fence or active-call closure keeps the corresponding records and bytes charged. Admission rejects/defer before activation/publication; no callback allocates fallback records or mutates the ledger.
+
+All maxima and exact enforcement values remain OPEN. RES-DOMAIN-01…12 are planned only; no gate is closed.
