@@ -364,3 +364,13 @@ See [PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md](PHASE3
 - Endpoint count, producer-stream count and simultaneous in-flight callback count remain separate open dimensions. No endpoint serialization or multi-producer guarantee is inferred from the high-priority-thread statement.
 
 RES-QUIESCE-10/11/14 are planned only. Core MIDI API selection, callback concurrency and numeric maxima remain open.
+
+## 17. Per-domain MIDI receive callback seal boundary — 2026-11-29
+
+Normative matrix: [Per-Domain Callback Admission and Seal Boundary Matrix](PHASE3_PER_DOMAIN_CALLBACK_ADMISSION_AND_SEAL_BOUNDARY_MATRIX.md).
+
+- MIDIPortDisconnectSource and MIDIPortDispose are not treated as proof that an already-entered receive block returned.
+- The documented high-priority thread does not prove per-endpoint callback serialization. Endpoint count, producer-stream count and simultaneous in-flight callback maximum remain separate.
+- Old receive-block anchor/refCon and queue generation remain charged until exact no-future-entry and producer callback return are proven; the audio consumer then separately drains/rejects old-generation events before queue storage is reclaimed.
+- Post-seal event rejection/drop behavior remains OPEN and must preserve DEC-016/021 controller-only behavior, DEC-034 channel fan-out and DEC-039 transport semantics.
+- RES-DOMAIN-07…10 are planned only. No Core MIDI API, endpoint count, producer topology, numeric capacity or hardware behavior is selected.
