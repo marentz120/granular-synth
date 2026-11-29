@@ -565,3 +565,17 @@ Source: [PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md](PH
 RES-CTX-01…14 are planned traceability links only. They add no R1 acceptance IDs, executed tests or readiness-gate closure. The 124/124 R1 acceptance/release-gate link count is unchanged.
 
 Source: [PHASE3_CALLBACK_CONTEXT_RECLAMATION_PROTOCOL_AND_TEST_ORACLE.md](PHASE3_CALLBACK_CONTEXT_RECLAMATION_PROTOCOL_AND_TEST_ORACLE.md).
+
+
+## 27. Per-domain callback admission and seal boundary — DEC-043 Standalone
+
+| Requirement / interface family | Architecture responsibility | Planned evidence |
+|---|---|---|
+| GS-ARC-006/007; GS-NFR-001/008; IF-07 | Core Audio IOProc stop/destroy is distinct from external no-future-entry and in-flight callback return; render payload additionally waits for audio-consumer and source-reader drain | RES-DOMAIN-01…03 |
+| GS-ARC-006/007; GS-NFR-001/008; IF-07/11 | Property-listener removal is distinct from queued-block drain; a queue barrier is valid only after no-later-enqueue evidence for the exact registration/queue generation | RES-DOMAIN-04…06 |
+| GS-MID-001…008; GS-NFR-001/005/008; IF-09 | Core MIDI disconnect/dispose, producer callback quiescence, callback concurrency and audio-consumer queue drain remain separate | RES-DOMAIN-07…10 |
+| GS-SMG-001…006; GS-NFR-001/008; IF-05/11 | AudioConverter active-call closure, input callback completion and supplied-buffer reader release precede converter/buffer disposal | RES-DOMAIN-11…12 |
+
+RES-DOMAIN-01…12 are planned design fixtures only. They add no R1 acceptance IDs, executed tests or readiness-gate closure. The 124/124 R1 acceptance/release-gate link count is unchanged.
+
+Source: [PHASE3_PER_DOMAIN_CALLBACK_ADMISSION_AND_SEAL_BOUNDARY_MATRIX.md](PHASE3_PER_DOMAIN_CALLBACK_ADMISSION_AND_SEAL_BOUNDARY_MATRIX.md).
