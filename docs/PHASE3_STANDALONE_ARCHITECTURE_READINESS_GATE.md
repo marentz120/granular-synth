@@ -381,3 +381,16 @@ The [Shutdown Reservation Manifest and Pre-Seal Gate Contract](PHASE3_SHUTDOWN_R
 - RES-MAN-01…12 are planned only. AC-AUD-028, N_close_roots and all contributing numeric maxima remain open.
 
 **Gate effect:** documentary refinement only. SG-01 remains open; no criterion is marked complete. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124.
+
+## 23. Reservation-to-ledger reconciliation evidence boundary — 2026-11-29
+
+The cross-lifecycle transfer proof is documented in [PHASE3_RESERVATION_TO_LEDGER_RECONCILIATION_AND_OWNERSHIP_TRANSFER_PROOF.md](PHASE3_RESERVATION_TO_LEDGER_RECONCILIATION_AND_OWNERSHIP_TRANSFER_PROOF.md) and cross-linked to Resource Coordinator, Threading/Ownership, Interface Contracts, Architecture Traceability and the Phase 5 design backlog.
+
+It closes a documentary ambiguity between:
+- permit-to-allocation conversion;
+- Candidate/Active/Retiring/DisposalPending lifecycle changes;
+- independent reader/callback/worker/completion lifetimes;
+- root-local to persistent-owner transfer;
+- exact-once source/destination ledger reconciliation.
+
+It does **not** close a readiness gate. All numeric maxima, concrete transfer/record ABI, synchronization primitive, executor/platform fence evidence and persistence crash-recovery behavior remain OPEN. Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, AC-AUD-028 and multiple-open-document policy remain explicit blockers. R1 traceability remains 124/124; documentary readiness remains 7/66 until separately re-audited and approved.
