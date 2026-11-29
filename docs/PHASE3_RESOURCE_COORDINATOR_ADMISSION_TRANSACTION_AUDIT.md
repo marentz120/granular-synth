@@ -482,3 +482,16 @@ Normative cross-domain graph: [Standalone Shutdown Dependency Graph and Status P
 - If close-scope capacity is missing/full, reject/defer the relevant transition and retain the existing owner/resource; never invent a late record or release an unresolved resource to make shutdown progress.
 
 No numeric close-scope capacity, process-exit policy, executor, queue or synchronization primitive is selected. Q-T01/Q-T03/Q-T15/Q-T16/Q-T17 and all maxima remain OPEN.
+
+
+## 23. Close-scope capacity inventory and pre-reservation proof — 2026-11-29
+
+The normative inventory and conditional proof are in [PHASE3_CLOSE_SCOPE_CAPACITY_INVENTORY_AND_PRE_RESERVATION_PROOF.md](PHASE3_CLOSE_SCOPE_CAPACITY_INVENTORY_AND_PRE_RESERVATION_PROOF.md).
+
+- Close-scope capacity is a reserved subset of the existing global pools, not a second budget. Existing root/job/replay/permit/reader/anchor/retirement/disposal reservations continue to cover their original identities through shutdown.
+- SD-00…SD-16 are mapped to control/status, accepted work, callback/source, consumer, recording/Freeze, persistence, reader, worker, retirement, disposal, quarantine and persistent-owner obligations.
+- A shutdown-triggered Save must own its staging, serializer, source-reader and terminal-result envelope before SD-02. Recording finalization metadata is reserved before recording starts; callback/quarantine records before registration/activation; retirement before publication; disposal completion before dispatch.
+- For every feasible simultaneously-live obligation set F and capacity dimension k, pre-reserved units must cover demand: Σ p(o,k) >= Σ q(o,k). Global pool capacity must cover the maximum feasible overlap set after only proven in-place record transfers/deduplication.
+- N_close_roots remains OPEN; no single-document assumption is made while multiple-open-document policy is owner-gated. No numeric close-scope maximum or process-exit policy is selected.
+
+RES-CLOSE-01…12 are planned fixtures only. This section adds no acceptance ID, implementation or gate closure. DEC-025/028/039/040/042/043 and AC-AUD-028 remain unchanged.
