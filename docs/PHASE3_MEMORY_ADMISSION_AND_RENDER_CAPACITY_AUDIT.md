@@ -363,4 +363,8 @@ The shared ledger now has a proposed cross-domain admission contract in [PHASE3_
 - Save/file/host-stream completion is distinct from runtime graph publication. Existing standalone atomic-file and host-owned stream limitations remain unchanged.
 - AC-AUD-028 remains open; no mixed Global Freeze publication policy is selected.
 
-RES-ADM-01…12 are planned fixtures only. No numeric budget, coordinator implementation, lock-free primitive or measurement is introduced.
+The resource vector now explicitly distinguishes physical bytes, distinct pinned-page generations, per-reader lease records, recorder writable-page slots, structural-command slots, retirement credits and bounded worker/completion records. A page lease does not add physical bytes; a copied snapshot does. Multiple readers of one page add lease-record capacity but do not multiply the page's pinned-page or byte charge.
+
+Before any publication that can displace a live generation, the owner must reserve a retirement credit tied to the expected old generation. Retirement queue/fallback saturation rejects or defers the replacement before swap. The credit and old allocation remain charged until all readers quiesce and non-RT destruction/reuse completes. These are capacity obligations, not numeric limits.
+
+RES-ADM-01…18 are planned fixtures only. No numeric budget, coordinator implementation, lock-free primitive or measurement is introduced.
