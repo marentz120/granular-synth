@@ -1,6 +1,6 @@
 # Phase 3 Standalone Architecture Readiness Gate
 
-**Version:** 0.8 — cross-domain resource-coordinator admission refinement (2026-11-29)  
+**Version:** 0.9 — permit lifecycle and idempotent admission evidence added (2026-11-29)  
 **Status:** Proposed objective gate model; not an approval to implement or test.  
 **Active scope:** macOS Standalone R1 only. AU/VST3 implementation and host-specific research remain deferred until the owner-approved Standalone readiness gate.  
 **Authority:** DEC-043; approved R1 requirements and product decisions; IF-01…IF-12; the active Standalone architecture audits.
@@ -105,6 +105,7 @@ Close when:
 - [ ] Overload decisions and tie-breaking are deterministic across callback partitioning and replay.
 - [ ] Every memory owner has a byte ledger, admission point, retirement rule and failure behavior.
 - [ ] Every project-owned allocation/growth consumes a pre-materialization permit from its root reservation; estimate reconciliation alone is not treated as enforcement.
+- [ ] Permit issue/claim/materialization/failure/revoke/extension/release transitions are single-use, generation-bound and idempotent; claimed/unknown outcomes remain charged and allocation-record/completion capacity is reserved before claim.
 - [ ] Rolling-source capture reserves distinct pinned-page capacity, per-reader lease records and recorder writable-page headroom; multi-range acquisition is all-or-none and cancellation waits for reader quiescence.
 - [ ] Every structural replacement reserves a generation-bound retirement credit before publication; retirement saturation rejects/defer before swap, and credits/bytes remain charged until all readers quiesce and non-RT disposal completes.
 - [ ] Admission, preparation, publication, retirement and persistence status have one authoritative owner and bounded completion path.
@@ -141,6 +142,7 @@ Close when:
 - [ ] Each serializer/copy reader holds a generation-bound lease until quiescence; multiple readers cannot release a page prematurely, and stale/duplicate release cannot affect a reused page generation.
 - [ ] Save/restore staging and retention leases are admitted through the shared coordinator; cancellation releases reservations only after readers and serializers are quiescent and owned staging is disposed.
 - [ ] Every save/restore payload and staging allocation is permitted before materialization; declared and expanded chunk lengths are checked, and opaque decoder workspace remains an explicit Q-T16 evidence gap.
+- [ ] Duplicate/stale permit or release messages cannot double-decrement the ledger; cancellation of a claimed restore/save allocation waits for a definitive worker result and disposal/quiescence.
 - [ ] Persistence completion (Standalone file replacement or host-stream completion marker) remains distinct from runtime safe-point publication.
 - [ ] Save commit is atomic or demonstrably recoverable under interruption; durability claims match actual filesystem evidence.
 - [ ] Schema migration, unknown fields, corrupt chunks, external relink/collect and hash mismatch are covered.
@@ -254,3 +256,11 @@ This strengthens SG-05/06/07/10 but closes none of them. A_d/U_d, reader/worker/
 The [Reservation-Enforced Materialization Audit](PHASE3_RESERVATION_ENFORCED_MATERIALIZATION_AUDIT.md) strengthens SG-05, SG-07 and SG-10. It adds a pre-allocation permit requirement for project-owned sample, recording, Freeze, state and staging allocations; bounded growth/extension; old + new transient-peak accounting; and an explicit unknown-workspace boundary for platform decoders.
 
 RES-MAT-01…08 are planned only. No readiness gate is closed, no process-memory budget is claimed, and Q-T07/Q-T15/Q-T16 remain open. DEC-025/042/043 are unchanged.
+
+
+## 11. Materialization permit lifecycle evidence boundary — 2026-11-29
+
+The [Materialization Permit Lifecycle and Idempotent Accounting Audit](PHASE3_MATERIALIZATION_PERMIT_LIFECYCLE_AND_IDEMPOTENT_ACCOUNTING_AUDIT.md) refines SG-05/07/10 with a single-use, generation-bound permit state machine; replay-safe issue/claim/materialize/failure/extension/cancel/release operations; OutcomeUnknown charge retention; separate permit and allocation lifecycles; pre-reserved record/completion capacity; and root-envelope conservation.
+
+RES-MAT-09…17 are planned only. This strengthens the documentary contract but closes no gate: no allocator, synchronization primitive, worker/record capacity, retry timeout or numeric budget is selected; no implementation or test is verified. The documentary readiness snapshot remains 7/66, R1 acceptance/release-gate traceability remains 124/124, and Q-T07/Q-T15/Q-T16 plus AC-AUD-028 remain open. DEC-025/042/043 are unchanged.
+
