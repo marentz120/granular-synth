@@ -413,3 +413,16 @@ The [Worker Boundary Inventory and Fence Evidence Matrix](PHASE3_WORKER_BOUNDARY
 - A stalled or unfenced attempt retains its destination and accounting. A stalled reader retains its lease. Admission rejects/defer new work off RT; no callback waits or creates fallback records.
 
 RES-FENCE-01…13 are planned only. No executor, callback API, worker maximum or numeric capacity is selected.
+
+
+## 18. Executor close/drain and callback-quiescence evidence — 2026-11-29
+
+The [Standalone Executor and Callback Quiescence Evidence Gate](PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md) supplies the API-evidence layer for the worker/callback inventory.
+
+- Admission is sealed before drain; accepted tasks, nested work, completion blocks and callback registrations remain separately accounted.
+- Operation cancellation is cooperative. A drain/wait is non-RT and must cover the exact accepted-task set; it does not automatically include detached work.
+- Core Audio stop/destroy, Core MIDI disconnect/dispose and property-listener removal are not treated as in-flight callback drains unless the selected API's exact contract proves that guarantee.
+- AudioConverter disposal follows active fill/input-callback closure; a decoder task result alone is not a converter-call fence.
+- Callback-producer quiescence and audio-consumer drain remain separate before old queue/configuration storage can be reclaimed.
+
+RES-QUIESCE-01…15 are planned only. J_d/X_d/Cw_d, callback-registration/in-flight maxima and all API-specific fence guarantees remain OPEN. No executor or platform API is selected.
