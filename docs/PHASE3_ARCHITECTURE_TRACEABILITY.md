@@ -536,3 +536,18 @@ RES-FENCE-01…13 are planned traceability links only. They add no R1 acceptance
 
 
 Worker-domain source: [PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md](PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md). RES-FENCE-01…13 are planned evidence links only; no acceptance ID or readiness-gate closure is added.
+
+
+## 25. Executor and callback-quiescence evidence traceability — DEC-043 Standalone
+
+| Requirement / decision family | Architecture responsibility | Planned evidence |
+|---|---|---|
+| GS-NFR-001/005/008 | Admission close, cooperative cancellation, accepted-task drain and nested-work accounting are separate; no RT caller waits or joins | RES-QUIESCE-01…06 |
+| GS-ARC-006/007; GS-NFR-001/008 | Core Audio stop/destroy and property-listener removal require exact callback-entry closure and in-flight callback evidence before render/device context reclamation | RES-QUIESCE-07…09/12 |
+| GS-MID-001…008; GS-NFR-001/005/008 | Core MIDI disconnect/dispose does not release callback context or queue storage until producer quiescence and independent audio-consumer drain | RES-QUIESCE-10/11/14 |
+| GS-SMG-001…006; GS-NFR-001/008 | AudioConverter active fill/input-callback use ends before converter, input buffers or decoder context are disposed | RES-QUIESCE-13 |
+| GS-PRS-001…009; DEC-025/042 | Shutdown and save/restore roots retain worker, reader, callback and completion obligations on failure/unknown outcome | RES-QUIESCE-06/15 |
+
+RES-QUIESCE-01…15 are planned traceability links only. They add no acceptance IDs, executed tests or readiness-gate closure; the 124/124 R1 acceptance/release-gate link count is unchanged.
+
+Source: [PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md](PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md).
