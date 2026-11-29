@@ -471,3 +471,19 @@ Normative proposal: [Callback Failure, Timeout and Quarantine Recovery State Mac
 - No RT callback waits, retries, allocates quarantine records, accesses the coordinator/ledger or frees unresolved context. Required retention capacity is reserved before crossing the external boundary.
 
 RES-QUAR-01…12 are planned only. No API, executor, status ABI, retry policy, timeout, fallback or numeric capacity is selected.
+
+
+## 7.16 Standalone shutdown dependency and status propagation — IF-03/05/06/07/09/11, DEC-043
+
+Normative proposal: [PHASE3_STANDALONE_SHUTDOWN_DEPENDENCY_GRAPH_AND_STATUS_PROPAGATION.md](PHASE3_STANDALONE_SHUTDOWN_DEPENDENCY_GRAPH_AND_STATUS_PROPAGATION.md).
+
+- IF-03/IF-06 freeze ordinary root/child admission by generation but preserve already accepted operations and their completion obligations. Teardown-only operations use bounded pre-reserved close-scope capacity; they cannot bypass admission limits.
+- IF-05 decoder/converter active calls, input callbacks, supplied buffers and source readers close independently before converter/buffer disposal.
+- IF-07 device/IOProc stop, external no-future-entry, in-flight return, render-consumer drain and source-reader release are separate predecessors to render-generation retirement.
+- IF-09 MIDI producer callback quiescence does not imply audio-consumer drain. Old queue generations remain charged until consumer drain or explicit closed-generation disposition and reader release.
+- IF-06 persistence requires a coherent snapshot, DEC-025/042 required-payload completeness, serializer/copy reader release and exact verified commit. Save/Discard/Cancel is an explicit branch; no timeout or callback failure implies Discard.
+- IF-11 reports exact worker/side-effect/writer-fence/result-consumption evidence. Resource Coordinator accounting and retirement collector disposal remain separate owner facts.
+- The application coordinator derives `CleanShutdownEligible` only when every applicable source, callback, worker, consumer, reader, persistence, disposal and ledger predicate is proven. One quarantined domain blocks clean disposition but does not undo independent completed domains.
+- No RT callback waits, joins, drains, allocates/frees, accesses the coordinator/ledger or performs shutdown recovery.
+
+RES-SHUT-01…18 are planned only. No public status ABI, executor, host behavior, process-exit policy or numeric capacity is selected.
