@@ -724,3 +724,16 @@ Normative proposal: [Reservation-to-Ledger Reconciliation and Ownership Transfer
 - Persistent ownership is established before root-local allocation/disposal identity is released. Quarantine preserves the last confirmed owner and all unresolved charges.
 
 No implementation, transfer ABI, numeric capacity, crash-durability claim or synchronization primitive is selected.
+
+## 38. Standalone domain-owner authority and transfer boundaries — 2026-11-29
+
+Normative matrix: [Per-Domain Ownership Transfer and Persistent Resource Lifecycle Matrix](PHASE3_PER_DOMAIN_OWNERSHIP_TRANSFER_AND_PERSISTENT_RESOURCE_LIFECYCLE_MATRIX.md).
+
+- The Resource Coordinator owns serialized ledger mutation; it does not own the truth of domain completion. Sample/recording/Freeze, Save/Restore, device/render, MIDI producer/consumer and persistent-store owners publish their own evidence.
+- Ownership changes use Prepare → Validate → serialized Commit → Acknowledge/Reconcile with one TransferID. Before Commit the source remains authoritative; after Commit the destination is authoritative, while old metadata can remain charged until its own references end.
+- Render callbacks, MIDI receive blocks and device callbacks never initiate or reconcile a transfer and never access the coordinator ledger. They cannot allocate, wait, join, drain, free or perform persistence.
+- Worker termination, writer fence, callback external no-future-entry, in-flight callback return, reader quiescence, queue consumer drain, file commit, retirement eligibility and disposal completion are distinct evidence classes.
+- A candidate failure preserves the current runtime/source file. A superseded candidate remains charged until its worker/reader side effects close and disposal completes.
+- Persistent ownership of a kept recording, Freeze payload or project asset is committed before root-local capacity is released. External library references remain references until Collect creates and verifies a distinct copy.
+- No owner transfer may collapse the separate physical-byte, reader-lease, callback-anchor, producer-queue, worker/completion, retirement, disposal or quarantine capacities.
+- No synchronization primitive, executor, owner ABI, numeric maximum or crash-recovery semantics is selected.
