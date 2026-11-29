@@ -1,6 +1,6 @@
 # Phase 3 R1 Architecture Traceability
 
-**Version:** 0.5 — Standalone MIDI ingress producer-topology refinement (2026-11-29)  
+**Version:** 0.6 — materialization permit lifecycle and replay-safety traceability (2026-11-29)  
 **Status:** Initial 124-row mapping against `GRANULAR_SYNTH_REQUIREMENTS.md` v1.0. This is an architecture coverage proposal, not evidence that the modules are implemented or tested.  
 **Baseline:** DEC-041 and `R1_RELEASE_SCOPE_MATRIX.md`.
 
@@ -446,3 +446,20 @@ The [Reservation-Enforced Materialization Audit](PHASE3_RESERVATION_ENFORCED_MAT
 | GS-PRS-001…009; DEC-025 | Declared/expanded state-chunk extents are checked before allocation; required embedded payloads are never silently omitted | RES-MAT-05/07; PERSIST and state-I/O fixtures |
 
 The permit is a sub-allocation of the root reservation, not a second budget. Unknown platform/library-private workspace remains explicit and prevents a complete process-memory-bound claim until characterized. RES-MAT-01…08 are planned fixtures only; no test result, benchmark, new acceptance ID or gate closure is claimed.
+
+
+## 19. Materialization permit lifecycle and idempotent accounting traceability — DEC-043
+
+The single-use permit state machine and root-envelope conservation rules are maintained in [PHASE3_MATERIALIZATION_PERMIT_LIFECYCLE_AND_IDEMPOTENT_ACCOUNTING_AUDIT.md](PHASE3_MATERIALIZATION_PERMIT_LIFECYCLE_AND_IDEMPOTENT_ACCOUNTING_AUDIT.md).
+
+| Requirement / decision | Architecture responsibility | Planned evidence |
+|---|---|---|
+| GS-NFR-001 | Claim, allocate, cancel, dispose and reconcile only on non-RT owners; ambiguous claimed work cannot be revoked by callback or assumed failed | RES-MAT-10/12; RT-safety fixtures |
+| GS-NFR-005/008 | Single-use permits and replay-safe operations conserve one root envelope; duplicate/stale messages cannot double-spend or double-release | RES-MAT-09…14/16/17 |
+| GS-SMG-001…006; DEC-028 | Sample/chunk allocation identity, actual-size conversion, no-block failure and disposal remain charged correctly | RES-MAT-11/13/15 |
+| GS-SMG-007…021; DEC-042 | Recording/Freeze partial chunks, cancellation and reader/retirement obligations remain distinct from permit completion | RES-MAT-12/14/15/16 |
+| GS-PRS-001…009; DEC-025 | State restore/save allocations and child workers cannot release required payload accounting before disposal/quiescence | RES-MAT-12/15/16/17 |
+| GS-ARC-006/007 | Root/child transactions reserve record/completion capacity before claim and close only after all child obligations are terminal | RES-MAT-10/16 |
+
+RES-MAT-09…17 are planned validation links only. They do not add acceptance IDs, test results or a readiness-gate closure. The 124/124 R1 acceptance/release-gate link count is unchanged.
+
