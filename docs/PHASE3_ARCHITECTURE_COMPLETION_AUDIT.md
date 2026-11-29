@@ -691,3 +691,12 @@ The audit distinguishes cooperative OperationQueue cancellation from actual task
 Added RES-QUIESCE-01…15 to the Phase 5 design backlog as planned fixtures only. Updated Resource Coordinator, Threading/Ownership, Interface Contracts, device/MIDI lifecycle, traceability, readiness gate, worker inventory and README cross-links. DECISIONS_LOG remains byte-identical; DEC-025/028/039/040/042/043 and AC-AUD-028 are preserved. Documentary readiness remains 7/66 and R1 traceability remains 124/124. No gate is closed.
 
 No code, DSP, Plugin Shell, AU/VST3 host research/implementation, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
+## Callback-context reclamation protocol and test oracle — 2026-11-29
+
+Added [PHASE3_CALLBACK_CONTEXT_RECLAMATION_PROTOCOL_AND_TEST_ORACLE.md](PHASE3_CALLBACK_CONTEXT_RECLAMATION_PROTOCOL_AND_TEST_ORACLE.md) after identifying that callback-entry closure, admitted payload use, external registration lifetime and consumer/reader drain must not be collapsed into one in-flight counter or one platform stop result.
+
+The proposal separates a stable Dispatch Anchor from the Payload Context. Callback acquire versus payload-admission seal must be linearizable: an invocation is either counted before the seal or denied before payload dereference. A payload may be reclaimed only after admitted-use drain plus its independent consumer, reader and deferred-side-effect obligations; the anchor additionally requires exact external no-future-entry evidence and return of every invocation that could have reached it. If the anchor cannot be separated safely or the API cannot fence future entry, the relevant object remains quarantined and charged.
+
+Added RES-CTX-01…14 to the Phase 5 design backlog and linked the protocol through Threading/Ownership, Resource Coordinator, Interface Contracts, worker-boundary inventory, executor/callback evidence, Architecture Traceability, Readiness Gate and README. These are planned fixtures only. No callback API, synchronization primitive, object layout, fallback behavior or numeric capacity was selected. DECISIONS_LOG remains byte-identical (blob SHA 967a29083b3760f34bb5e46d15dcb659d4c2194e); DEC-025/028/039/040/042/043 and AC-AUD-028 are preserved. Documentary readiness remains 7/66 and R1 traceability remains 124/124. No gate is closed.
+
+No source code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
