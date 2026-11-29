@@ -252,3 +252,23 @@ Detailed symbolic bounds and lifecycle rules are defined in [PHASE3_BOUNDED_PERM
 | RES-MAT-27 | Disposal completion capacity exhausted | Disposal is not dispatched without a result slot; allocation remains charged and render never waits | GS-NFR-001/005/008 |
 
 No numeric threshold, replay TTL, allocator/decoder choice, synchronization primitive, test execution, benchmark or owner policy is assigned.
+
+
+## 29. Capacity evidence and enforcement fixtures — 2026-11-29
+
+See [PHASE3_CAPACITY_EVIDENCE_AND_ENFORCEMENT_MATRIX.md](PHASE3_CAPACITY_EVIDENCE_AND_ENFORCEMENT_MATRIX.md). These fixtures are planned only; they are not new R1 acceptance IDs and have not been executed.
+
+| Fixture | Scenario | Required oracle | Requirement linkage |
+|---|---|---|---|
+| RES-CAP-01 | Root/child envelope reaches its enforced limit | Reject before candidate creation/child dispatch; prior document/runtime and ledger remain unchanged | GS-PRS-001…009; GS-NFR-005/008 |
+| RES-CAP-02 | Sample decode/chunk/replacement reaches permit or decoder-workspace bound | No unpermitted project-owned allocation/publication; old sample remains active; opaque workspace is not assumed zero | GS-SMG-001…021; GS-NFR-001/005/008; Q-T16 |
+| RES-CAP-03 | Restore/migration peak cannot coexist with current runtime | Reject candidate before over-capacity materialization/publication; preserve prior runtime/project | GS-PRS-001…009; DEC-025/042 |
+| RES-CAP-04 | Recording/Freeze cannot reserve complete leases plus writable-page headroom | Publish no partial snapshot descriptor; rollback partial leases off RT; recorder does not wait or overwrite leased pages | GS-SMG-001…021; DEC-025/042 |
+| RES-CAP-05 | Device/render candidate overlaps an old in-flight callback generation | Keep old generation charged until quiescence; reject candidate if complete envelope/retirement path cannot be reserved | GS-ARC-006/007; GS-NFR-001/005/008; Q-T17 |
+| RES-CAP-06 | MIDI reconnect creates active/candidate/retiring producer generations | Do not enable candidate callbacks before complete queue-set admission; no unproven concurrent SPSC writers | GS-MID-001…008; GS-NFR-001/005/008 |
+| RES-CAP-07 | Voice/grain pool reaches deterministic admission boundary | No callback allocation/growth/unbounded work; apply existing deterministic overload contract; numeric cap sourced only from authorized Q-T07 evidence | GS-ARC-006/007; GS-NFR-001/005/008; DEC-017/028 |
+| RES-CAP-08 | Permit/replay/attempt/allocation/completion/retirement metadata saturates | Reject before next async/publication boundary; do not evict replayable results or lose completions | GS-NFR-001/005/008; GS-SMG-001…021; GS-PRS-001…009 |
+| RES-CAP-09 | Required cross-domain overlap reaches global peak vector | Deduplicate physical allocations; retain independent lease/non-byte charges; atomically reject next bundle when any dimension is full | GS-ARC-006/007; GS-SMG-001…021; GS-PRS-001…009 |
+| RES-CAP-10 | Global Freeze has mixed preparation outcomes before AC-AUD-028 approval | Keep policy unresolved; do not assert successful-subset or all-or-nothing behavior | DEC-020/042; GS-SMG-021; AC-AUD-028 |
+
+No benchmark, hardware test, implementation or Phase 5 execution is authorized or claimed by this fixture list.
