@@ -104,6 +104,7 @@ Close when:
 - [ ] Global grain pool capacity and per-layer fairness/reclamation policy are numerically defined from authorized measurements.
 - [ ] Overload decisions and tie-breaking are deterministic across callback partitioning and replay.
 - [ ] Every memory owner has a byte ledger, admission point, retirement rule and failure behavior.
+- [ ] Every project-owned allocation/growth consumes a pre-materialization permit from its root reservation; estimate reconciliation alone is not treated as enforcement.
 - [ ] Rolling-source capture reserves distinct pinned-page capacity, per-reader lease records and recorder writable-page headroom; multi-range acquisition is all-or-none and cancellation waits for reader quiescence.
 - [ ] Every structural replacement reserves a generation-bound retirement credit before publication; retirement saturation rejects/defer before swap, and credits/bytes remain charged until all readers quiesce and non-RT disposal completes.
 - [ ] Admission, preparation, publication, retirement and persistence status have one authoritative owner and bounded completion path.
@@ -139,6 +140,7 @@ Close when:
 - [ ] Snapshot capture uses committed-frame watermarks and retained source generations; no torn recording/Freeze payload is possible.
 - [ ] Each serializer/copy reader holds a generation-bound lease until quiescence; multiple readers cannot release a page prematurely, and stale/duplicate release cannot affect a reused page generation.
 - [ ] Save/restore staging and retention leases are admitted through the shared coordinator; cancellation releases reservations only after readers and serializers are quiescent and owned staging is disposed.
+- [ ] Every save/restore payload and staging allocation is permitted before materialization; declared and expanded chunk lengths are checked, and opaque decoder workspace remains an explicit Q-T16 evidence gap.
 - [ ] Persistence completion (Standalone file replacement or host-stream completion marker) remains distinct from runtime safe-point publication.
 - [ ] Save commit is atomic or demonstrably recoverable under interruption; durability claims match actual filesystem evidence.
 - [ ] Schema migration, unknown fields, corrupt chunks, external relink/collect and hash mismatch are covered.
@@ -245,3 +247,10 @@ This strengthens SG-05/06/07/10 but closes none of them. Finite A_d/U_d transact
 The new [Standalone Admission Concurrency Envelope Audit](PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md) separates product cardinality, required simultaneous overlap and finite enforced maxima. It defines root/child transaction accounting and eight required overlap scenarios, and extends the planned validation catalogue with RES-ADM-26…35.
 
 This strengthens SG-05/06/07/10 but closes none of them. A_d/U_d, reader/worker/callback/producer maxima and concrete capacity records remain OPEN. The five recording targets and four layers are not concurrency caps. Required recording/Freeze/save, replacement/reader, device/callback and MIDI reconnect overlaps must be represented in the eventual peak envelope. Multiple-open-document policy and AC-AUD-028 remain owner gates. Q-T07 still requires separately authorized reference-machine evidence. The documentary readiness snapshot remains 7/66; 124/124 R1 traceability links remain documentation coverage, not executed tests.
+
+
+## 10. Reservation-enforced materialization evidence boundary — 2026-11-29
+
+The [Reservation-Enforced Materialization Audit](PHASE3_RESERVATION_ENFORCED_MATERIALIZATION_AUDIT.md) strengthens SG-05, SG-07 and SG-10. It adds a pre-allocation permit requirement for project-owned sample, recording, Freeze, state and staging allocations; bounded growth/extension; old + new transient-peak accounting; and an explicit unknown-workspace boundary for platform decoders.
+
+RES-MAT-01…08 are planned only. No readiness gate is closed, no process-memory budget is claimed, and Q-T07/Q-T15/Q-T16 remain open. DEC-025/042/043 are unchanged.
