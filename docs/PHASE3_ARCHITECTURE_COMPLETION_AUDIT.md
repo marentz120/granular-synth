@@ -742,3 +742,15 @@ Added RES-SHUT-01…18 to the Phase 5 design backlog as planned fixtures only. I
 Consistency review: DECISIONS_LOG remains byte-identical; DEC-025/039/040/042/043 and the Standalone-first DEC-043 boundary are unchanged. AC-AUD-028 remains owner-gated. Q-T01/Q-T03/Q-T15/Q-T16/Q-T17, process-exit behavior with an externally reachable callback anchor, and all close-scope/domain maxima remain OPEN. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124; no gate is closed.
 
 No code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
+
+## Close-scope capacity inventory and pre-reservation proof — 2026-11-29
+
+Added [PHASE3_CLOSE_SCOPE_CAPACITY_INVENTORY_AND_PRE_RESERVATION_PROOF.md](PHASE3_CLOSE_SCOPE_CAPACITY_INVENTORY_AND_PRE_RESERVATION_PROOF.md) after reconciling the shutdown dependency graph with the Resource Coordinator, bounded-retirement proof, admission concurrency envelope, Threading/Ownership and memory-admission contracts.
+
+The inventory maps SD-00…SD-16 to shutdown control/status, accepted work, callback/source fences, consumer drain, recording/Freeze, Save, reader release, worker reconciliation, retirement, disposal, quarantine and persistent-owner transfer. It distinguishes obligations already covered by root/registration/reader/publication reservations from genuinely incremental close-only jobs/results/staging, preventing both double charging and unreserved teardown work.
+
+A conditional overlap proof requires pre-reserved capacity to cover every feasible simultaneously-live obligation set. Save staging/readers/jobs are admitted before SD-02; callback/quarantine capacity before registration; recording finalization before recording; Freeze capacity before preparation; retirement before publication; disposal completion before dispatch; persistent-owner capacity before root transfer. N_close_roots remains OPEN because multiple-open-document policy is owner-gated.
+
+Added RES-CLOSE-01…12 to the Phase 5 design backlog as planned fixtures only. Readiness remains 7/66; R1 acceptance/release-gate traceability remains 124/124. DECISIONS_LOG is unchanged; DEC-025/028/039/040/042/043 and AC-AUD-028 are preserved. No gate is closed.
+
+No source code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution, release or PR merge was performed.
