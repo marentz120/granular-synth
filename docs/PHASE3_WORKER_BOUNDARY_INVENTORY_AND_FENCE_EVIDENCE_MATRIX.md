@@ -181,3 +181,11 @@ The [Callback Context Reclamation Protocol and Test Oracle](PHASE3_CALLBACK_CONT
 The table does not assert that any reviewed platform unregister/stop/dispose call supplies these fences. Exact API evidence remains OPEN. Worker termination, callback-producer quiescence, anchor drain, payload-use drain, audio-consumer drain and source-reader quiescence remain distinct.
 
 RES-CTX-01…14 are planned only. No API, anchor layout, callback concurrency maximum or capacity is selected.
+
+## 12. Completion producer/consumer and capacity crosswalk — 2026-11-30
+
+The [Per-Domain Completion Producer/Consumer and Capacity Reconciliation Matrix](PHASE3_PER_DOMAIN_COMPLETION_PRODUCER_CONSUMER_AND_CAPACITY_RECONCILIATION_MATRIX.md) composes this worker/callback inventory with the terminal/status/reconciliation taxonomy.
+
+It preserves the distinction between non-RT worker terminal producers, MIDI/device callback event producers, the audio render consumer, domain status owners and the serialized Resource Coordinator. In particular, callback event publication is not a worker terminal outcome; builder/serializer completion is not callback/reader quiescence or durable file commit. The matrix maps each domain to the existing A_d/J_d/X_d/Cw_d, typed outcome, S_max/P_max, R_max, L_max and replay/persistent-owner dimensions without introducing a duplicate pool.
+
+No API, executor, callback maximum, record layout or numeric capacity is selected. All RES-PCC fixtures are planned only.
