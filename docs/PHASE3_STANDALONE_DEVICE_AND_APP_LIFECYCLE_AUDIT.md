@@ -285,3 +285,18 @@ Normative matrix: [Per-Domain Callback Admission and Seal Boundary Matrix](PHASE
 - Property-listener removal is not treated as a drain of blocks already queued or executing. A queue barrier is only a candidate after no-later-enqueue is established for the exact listener generation and the barrier covers its dispatch queue.
 - The order of payload-admission seal relative to source stop remains OPEN. Early seal requires an approved bounded fallback; no silence/drop behavior is inferred.
 - RES-DOMAIN-01…06 are planned only. Q-T01/Q-T03/Q-T17, exact API/macOS-target guarantees and callback/queue maxima remain open. No Core Audio API or framework is selected.
+
+
+## 14. Aggregate shutdown dependency graph and clean-shutdown eligibility — 2026-11-29
+
+The aggregate dependency contract is [PHASE3_STANDALONE_SHUTDOWN_DEPENDENCY_GRAPH_AND_STATUS_PROPAGATION.md](PHASE3_STANDALONE_SHUTDOWN_DEPENDENCY_GRAPH_AND_STATUS_PROPAGATION.md).
+
+- Shutdown is a partial order of independently owned obligations, not one `audioRunning` flag or one timeout. The application coordinator aggregates owner-reported evidence; it does not claim callback return, worker termination, save commit or disposal on another owner's behalf.
+- Ordinary user-originated admission is sealed for the exact closing generation. Already accepted roots/children remain accounted and must complete or be cooperatively cancelled, have side effects/final writers closed, and have terminal outcomes reconciled.
+- Teardown-only recording finalization, persistence, callback unregister, reader release and retirement may use only bounded close-scope capacity already reserved by the corresponding resource/root. This is not an unbounded admission bypass; numeric capacity and implementation remain OPEN.
+- Audio/MIDI/device stop, external no-future-entry, in-flight callback return, audio/queue consumer drain, source-reader release, worker/child completion and non-RT disposal remain independent predecessors to retirement.
+- A final save requires a stable recording committed-frame watermark, a terminal Freeze outcome under the approved policy, coherent DEC-025/042 payloads, serializer/copy reader release and exact verified commit. Explicit Discard is distinct from timeout or cancellation; no implicit data loss is inferred.
+- Save failure, OutcomeUnknown or any unresolved external callback/worker/reader/disposal obligation prevents `CleanShutdownEligible`. Independent domains may continue safe drain/disposal while the affected identity remains quarantined.
+- Process-exit/unload behavior with an externally reachable unresolved anchor remains open under Q-T01/Q-T17. No forced free, unload or clean-shutdown claim is authorized.
+
+This refinement adds no product behavior or readiness closure. AC-AUD-028 remains owner-gated; Q-T01/Q-T03/Q-T15/Q-T16/Q-T17 and all close-scope/domain maxima remain OPEN.
