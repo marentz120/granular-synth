@@ -499,3 +499,16 @@ See [PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md](PHASE3_BOUNDED_
 - A reader/collector stall retains the ticket and causes non-RT admission backpressure. Audio render never waits, allocates, destroys or overwrites an outstanding handoff/completion record.
 
 The reader, callback, worker and transaction maxima are not yet evidenced. RES-ADM-19…25 remain planned only; this section does not choose a queue primitive, concurrency count or synchronization algorithm.
+
+## 22. Standalone admission concurrency and root/child ownership — 2026-11-29
+
+The concurrency envelope is detailed in [PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md](PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md).
+
+- One root transaction owns the admission ID, generation, complete resource envelope and terminal completion owner. Child workers inherit that reservation; they do not open independent spendable budgets for the same payload.
+- A_d counts outstanding admitted transactions through preparation, publication, active use and retirement, not only executing worker threads.
+- Required overlap must be preserved: recording with Freeze/save, old sample readers during replacement, old render callbacks during device reconfiguration, and old MIDI producers/consumer during reconnect.
+- The render callback never queries the ledger, waits for admission, allocates, resizes, frees or destroys. It only performs bounded ownership transfer into destinations reserved before publication.
+- A superseded candidate cannot publish, but its reservation remains until its owner disposes materialized resources and all relevant readers are quiescent.
+- Global Freeze is one root transaction with four layer participants at one logical boundary; AC-AUD-028 remains the owner gate for mixed preparation.
+
+No new thread, callback, queue primitive, concurrency maximum or synchronization algorithm is selected. RES-ADM-26…35 remain planned fixtures.
