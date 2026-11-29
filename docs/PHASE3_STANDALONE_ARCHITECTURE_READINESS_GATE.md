@@ -1,6 +1,6 @@
 # Phase 3 Standalone Architecture Readiness Gate
 
-**Version:** 0.7 — SG-06 MIDI queue-memory admission refinement (2026-11-29)  
+**Version:** 0.8 — cross-domain resource-coordinator admission refinement (2026-11-29)  
 **Status:** Proposed objective gate model; not an approval to implement or test.  
 **Active scope:** macOS Standalone R1 only. AU/VST3 implementation and host-specific research remain deferred until the owner-approved Standalone readiness gate.  
 **Authority:** DEC-043; approved R1 requirements and product decisions; IF-01…IF-12; the active Standalone architecture audits.
@@ -105,6 +105,8 @@ Close when:
 - [ ] Overload decisions and tie-breaking are deterministic across callback partitioning and replay.
 - [ ] Every memory owner has a byte ledger, admission point, retirement rule and failure behavior.
 - [ ] Four-layer worst-case coexistence, replacement, Freeze, recording and save staging fit the approved memory envelope or reject safely before publication.
+- [ ] Sample/decode, render-generation, MIDI, recording, Freeze and state-I/O requests reserve against one serialized aggregate ledger; a multi-category bundle is admitted completely or rejected without partial charges.
+- [ ] Reserved, materialized, active and retiring allocations retain one accounting identity through publication; old generations remain charged until reader quiescence and non-RT disposal.
 - [ ] Mixed-preparation global-Freeze behavior is explicitly owner-approved under AC-AUD-028; implementation does not infer successful-subset or all-or-nothing semantics.
 - [ ] CPU, memory, glitch, latency and overload criteria pass on the approved reference machine.
 
@@ -118,6 +120,7 @@ Close when:
 - [ ] Every SPSC ingress has a proven single producer; independent callback streams are isolated, and same-endpoint concurrent callbacks use a reviewed bounded multi-producer/serialization design.
 - [ ] Per-source queue saturation, stale-generation rejection and bounded merge are covered without callback blocking or arrival-race ordering.
 - [ ] Fixed queue slots, event-record stride, per-stream metadata and any separate recovery/mailbox/parser storage are reserved in the global ledger before producer activation; reconnect overlap and non-RT retirement are accounted without double-counting.
+- [ ] MIDI topology admission shares the same serialized ledger with sample, recording, Freeze, state-I/O and render-generation requests; callback contexts never query or mutate the ledger.
 - [ ] Note-on/off, sustain, MPE identity, 14-bit CC, NRPN and channel-mode cleanup are covered.
 - [ ] Internal BPM, MIDI Clock and Link have one selected authority and explicit transition behavior.
 - [ ] DEC-039 Start/Continue/Stop/clock-loss/SPP behavior is preserved.
@@ -131,6 +134,8 @@ Close when:
 - [ ] Every persisted field has an owner and a Patch/Multi/Pattern/Project/preferences/runtime scope.
 - [ ] DEC-025 unsaved recordings and DEC-042 Freeze snapshots are included in one coherent project transaction.
 - [ ] Snapshot capture uses committed-frame watermarks and retained source generations; no torn recording/Freeze payload is possible.
+- [ ] Save/restore staging and retention leases are admitted through the shared coordinator; cancellation releases reservations only after readers and serializers are quiescent and owned staging is disposed.
+- [ ] Persistence completion (Standalone file replacement or host-stream completion marker) remains distinct from runtime safe-point publication.
 - [ ] Save commit is atomic or demonstrably recoverable under interruption; durability claims match actual filesystem evidence.
 - [ ] Schema migration, unknown fields, corrupt chunks, external relink/collect and hash mismatch are covered.
 - [ ] Autosave/recovery behavior and user-visible dirty generations are verified.
@@ -170,7 +175,7 @@ Close when:
 - [x] API/service symbols map to requirements without treating candidate signatures as approved public ABI.
 - [ ] Conflicting assumptions across audio, MIDI, state, parameter and signal-flow documents are resolved.
 
-Evidence: Interface Contracts; API and Signal-Flow Specification; Architecture Traceability; Phase 5 backlog.
+Evidence: Interface Contracts; API and Signal-Flow Specification; Architecture Traceability; Phase 5 backlog; [Resource Coordinator Admission Transaction Audit](PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md).
 
 ### SG-11 — Testability and evidence
 
@@ -185,13 +190,13 @@ Evidence: Phase 5 backlog; framework/macOS target brief; RT-safety specification
 
 ## 4. Current readiness snapshot
 
-The active architecture work now has complete R1 acceptance-link coverage (124/124) and consolidated Standalone exit criteria. Documentation coverage is complete for the requirement-to-acceptance link dimension. The remaining gaps are technical decision closure, a complete generated parameter descriptor manifest, owner approvals, implementation and verification evidence.
+The active architecture work now has complete R1 acceptance-link coverage (124/124), consolidated Standalone exit criteria and a proposed cross-domain resource-admission transaction. Documentation coverage is complete for the requirement-to-acceptance link dimension. The remaining gaps are technical decision closure, a complete generated parameter descriptor manifest, owner approvals, implementation and verification evidence.
 
 | Readiness dimension | Current position |
 |---|---|
 | Product and R1 requirements baseline | Approved product scope; 124 R1 rows |
 | Standalone execution boundary | Recorded by DEC-043 |
-| Architecture contracts | Broadly documented; several remain proposals |
+| Architecture contracts | Broadly documented; several remain proposals, including the Resource Coordinator admission transaction |
 | Technical decision closure | Q-T01/Q-T03/Q-T04/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 remain open/proposed to varying degrees |
 | Parameter inventory | 219-entry candidate inventory exists (218 parameter candidates + 1 controller alias); Granular Position scope is refined, Sampler Position target and Layer Pan remain open, and final canonical IDs/metadata/counts are incomplete |
 | Acceptance traceability | 100% linked — 124/124 acceptance/release-gate links (121 direct AC rows + 3 release-gate-only NFRs); zero unlinked. All 124 architecture rows also have a primary module owner, IF mapping and planned validation family. Criteria are not executed test evidence. |
@@ -216,3 +221,8 @@ The active architecture work now has complete R1 acceptance-link coverage (124/1
 5. Keep implementation, benchmarks, hardware tests and Phase 5 execution blocked until explicitly authorized. Q-T08 worker activation and Q-T10/Q-T11 Spectral decisions are deferred outside active R1.
 
 **Recommended disposition:** use this gate matrix as the controlling Phase 3 Standalone exit checklist. It consolidates existing architecture work; it does not declare any technical gate closed, authorize implementation or claim test completion.
+
+
+## 7. Resource-coordinator evidence boundary — 2026-11-29
+
+The cross-domain reservation model is documented in [PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md](PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md). It strengthens SG-05/06/07/10 closure criteria but closes no gate: the coordinator is not implemented, the numeric memory envelope and concurrency capacities remain open, and RES-ADM-01…12 have not been executed. AC-AUD-028 remains an owner decision. The current 7/66 documentary checklist snapshot is unchanged.
