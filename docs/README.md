@@ -80,6 +80,8 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 
 - [PHASE3_PER_DOMAIN_OWNERSHIP_TRANSFER_AND_PERSISTENT_RESOURCE_LIFECYCLE_MATRIX.md](PHASE3_PER_DOMAIN_OWNERSHIP_TRANSFER_AND_PERSISTENT_RESOURCE_LIFECYCLE_MATRIX.md) — applies the exact-once ResourceID/TransferID ledger proof to sample replacement, recording, Freeze, Save/Restore, device/render, MIDI, persistent assets and shutdown; RES-DOMOWN-01…16 planned only, no API/capacity/owner policy selected.
 
+- [PHASE3_CROSS_DOMAIN_WAIT_FOR_ORDERING_AND_DEADLOCK_ANALYSIS.md](PHASE3_CROSS_DOMAIN_WAIT_FOR_ORDERING_AND_DEADLOCK_ANALYSIS.md) — Standalone wait-for graph semantics, no-hold-and-wait ordering, cross-domain overlap/deadlock review and 16 planned RES-WFG fixtures; structural proposal only, no executor/lock/capacity or liveness claim selected.
+
 ## Deferred under DEC-043 — retain as historical reference
 
 AU/VST3 host capability matrices, component/bus strategy, plugin host persistence, host-specific dirty-state notification, host prototypes and host certification are not active Phase 3 blockers until the owner-approved Standalone readiness gate. Existing documents remain available for later resumption; they do not authorize implementation or change DEC-004/DEC-026.
