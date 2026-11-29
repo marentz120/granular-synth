@@ -232,3 +232,23 @@ Detailed state machine and conservation rules: [PHASE3_MATERIALIZATION_PERMIT_LI
 
 No numeric threshold, allocator/decoder choice, synchronization primitive, test execution, benchmark or owner policy is assigned.
 
+
+
+## 28. Bounded permit and completion-record capacity fixtures — 2026-11-29
+
+Detailed symbolic bounds and lifecycle rules are defined in [PHASE3_BOUNDED_PERMIT_AND_COMPLETION_RECORD_CAPACITY_PROOF.md](PHASE3_BOUNDED_PERMIT_AND_COMPLETION_RECORD_CAPACITY_PROOF.md). The following are planned fixtures only, not formal AC IDs or executed tests.
+
+| Fixture | Stimulus | Required observable/assertion | Gate |
+|---|---|---|---|
+| RES-MAT-18 | Permit/idempotency capacity exhausted | New issue is rejected before permit publication; no replayable result is evicted | GS-NFR-005/008 |
+| RES-MAT-19 | Allocation-record slot unavailable before claim | Claim and allocator start are rejected; no physical block is created | GS-NFR-001/005/008 |
+| RES-MAT-20 | Materialization outcome slot unavailable | Attempt does not start without a reserved terminal destination | GS-NFR-001/005/008 |
+| RES-MAT-21 | Parallel child permits approach root/global limits | Aggregate record and byte use stays within admitted maxima; next child is rejected before claim | GS-ARC-006/007 |
+| RES-MAT-22 | OutcomeUnknown plus retry/cancellation | Permit, attempt, allocation reservation, completion and bytes remain charged; no timeout release | GS-NFR-005/008 |
+| RES-MAT-23 | Duplicate terminal result inside replay range | Original result is returned without another slot or ledger mutation | GS-NFR-005/008 |
+| RES-MAT-24 | Stale result after generation fence/compaction | Old result is rejected and cannot recreate a permit or release a reused allocation | GS-NFR-005/008 |
+| RES-MAT-25 | Root close and terminal-result compaction | Compaction waits for child/worker/producer fencing and consumed outcomes | GS-NFR-005/008; GS-PRS-001…009 |
+| RES-MAT-26 | Materialized allocation outlives root | Allocation record and bytes transfer to persistent owner and remain until disposal | GS-SMG-001…021; GS-PRS-001…009 |
+| RES-MAT-27 | Disposal completion capacity exhausted | Disposal is not dispatched without a result slot; allocation remains charged and render never waits | GS-NFR-001/005/008 |
+
+No numeric threshold, replay TTL, allocator/decoder choice, synchronization primitive, test execution, benchmark or owner policy is assigned.
