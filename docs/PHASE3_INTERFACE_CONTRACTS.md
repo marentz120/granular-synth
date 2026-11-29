@@ -389,3 +389,17 @@ The normative proposal is [PHASE3_REPLAY_COMPACTION_AND_GENERATION_FENCING_AUDIT
 - Stale compacted sequences and retired epochs are rejected before ledger mutation. TTL-only retention and sequence wrap are forbidden.
 
 RES-REPLAY-01…09 are planned only; no public ABI or implementation is selected.
+
+
+## 7.10 Worker attempt, terminal outcome and writer-fence contract — IF-01/03/06/07/11
+
+The normative proposal is [PHASE3_REPLAY_NAMESPACE_CAPACITY_AND_WORKER_TERMINATION_PROOF.md](PHASE3_REPLAY_NAMESPACE_CAPACITY_AND_WORKER_TERMINATION_PROOF.md).
+
+- IF-03/IF-06 dispatch is permitted only after reserving the job/attempt, permit/allocation, replay and generation-bound completion destination.
+- The worker's terminal outcome must follow closure of its side-effect scope. Terminal publication and WriterFenced are separate observations unless the selected executor contract proves a one-shot final-write operation.
+- IF-11 consumes/reconciles the terminal result exactly once. The completion destination is not reusable until both WriterFenced and result consumption are established.
+- Producer retry closure is distinct from worker termination and result consumption; all three barriers participate in safe replay compaction.
+- Cancellation/timeout/queue-empty/result-visible signals alone do not authorize record release. Unknown outcomes retain their conservative charges.
+- Job, execution, completion-destination and replay-record maxima are independently bounded and enforced before dispatch. No RT callback joins, waits, drains or creates fallback records.
+
+RES-WORK-01…10 are planned only; no executor API or implementation is selected.
