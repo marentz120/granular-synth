@@ -792,3 +792,16 @@ Added [PHASE3_PER_DOMAIN_OWNERSHIP_TRANSFER_AND_PERSISTENT_RESOURCE_LIFECYCLE_MA
 - Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, all numeric maxima, process-exit behavior and the exact Standalone-versus-DAW DEC-025 wording boundary remain open. AU/VST3 host work remains deferred under DEC-043.
 
 No source code, DSP, Plugin Shell, UI, AU/VST3 host research/implementation, benchmark, hardware test, process-memory measurement, Phase 5 execution, release or PR merge was performed.
+
+## Cross-domain wait-for ordering and deadlock analysis — 2026-11-29
+
+Added [PHASE3_CROSS_DOMAIN_WAIT_FOR_ORDERING_AND_DEADLOCK_ANALYSIS.md](PHASE3_CROSS_DOMAIN_WAIT_FOR_ORDERING_AND_DEADLOCK_ANALYSIS.md) after reviewing the current Resource Coordinator, concurrency envelope, worker-boundary, callback, shutdown and per-domain ownership-transfer contracts.
+
+- Separated prerequisite, synchronous wait-for, ownership/retention and completion-delivery edges; a prerequisite cycle is not automatically a deadlock, and bounded-pool capacity deadlock is reviewed separately from lock cycles.
+- Defined a phase order that prevents holding coordinator serialization across worker/callback/reader/platform/file/disposal waits, prevents parent workers from blocking slots needed by child work, and keeps callback producer return independent from audio-consumer drain.
+- Added explicit ordering/failure analysis for Save/recording, Freeze/recording, shared readers, sample replacement, device reconfiguration, MIDI reconnect, Restore, four-participant Global Freeze, shutdown, persistent-owner transfer and partial quarantine.
+- Added RES-WFG-01…16 to the Phase 5 design backlog as planned fixtures only. AC-AUD-028 and multiple-open-document policy remain owner-gated.
+- DECISIONS_LOG remains unchanged. DEC-025/042/043 are preserved; documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124. No gate is closed.
+
+No source code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution, release or PR merge was performed.
+
