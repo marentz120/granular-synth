@@ -562,3 +562,20 @@ Refinements:
 Verification is documentation-only. The transaction state machine distinguishes Reserved, Preparing, Prepared, PublishPending, Active, Retiring, Aborting and Released. Multi-category admission is all-or-none at the ledger level; publication retains the same accounting identity; disposal/quiescence precedes release. This does not select a thread, mutex, allocator, queue primitive, numeric budget or product behavior.
 
 AC-AUD-028 remains open; no Global Freeze mixed-preparation policy was inferred. DECISIONS_LOG was not changed. The 7/66 documentary readiness snapshot is unchanged. No code, DSP, Plugin Shell, AU/VST3 implementation, benchmark, hardware test or Phase 5 execution was performed.
+
+
+## Resource Coordinator retention-lease and retirement-capacity reconciliation — 2026-11-29
+
+A cross-document review of the Resource Coordinator against the rolling-recording, Freeze, state-I/O and Threading/Ownership protocols found that the generic Retiring state did not yet make several bounded capacity and ownership facts explicit: multiple readers can retain the same page generation; a recorder needs writable capacity while pages are pinned; a structural swap needs a reclaim destination before publication; and admission, preparation, publication, retirement and persistence failures have different authorities.
+
+The proposed contract was refined without selecting a page-pinning algorithm, queue topology, numeric capacity or product behavior:
+
+- `PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md` v0.2 §§4.1–4.3 defines physical-allocation identity separately from page-generation, per-reader lease token, pinned-page capacity, writable-page capacity and retirement credit. It specifies all-or-none multi-range capture, last-reader release, generation-safe duplicate/stale-release handling, pre-publication retirement-credit reservation and boundary-specific status ownership.
+- `THREADING_AND_OWNERSHIP_SPECIFICATION.md` §20 binds reader quiescence and retirement-credit transfer to the existing non-RT ownership model; render never calls the coordinator, waits, destroys or overwrites an outstanding retirement entry.
+- `SAMPLE_AND_STATE_LIFECYCLE_SPECIFICATION.md` §16 and `PHASE3_STATE_IO_SCHEDULING_AND_PEAK_MEMORY_ADMISSION_AUDIT.md` §15 now distinguish multiple reader leases from physical copies and require cancellation to retain leases until readers and staging are quiescent.
+- `PHASE3_MEMORY_ADMISSION_AND_RENDER_CAPACITY_AUDIT.md` §15 and `PHASE3_INTERFACE_CONTRACTS.md` §7.2 carry the capacity-vector and status-ownership obligations.
+- SG-05/07/10, Architecture Traceability §15, Phase 5 backlog §23 and README now reference RES-ADM-13…18.
+
+Consistency review preserves DEC-025 recording persistence, DEC-042 Source Snapshot behavior, DEC-043 Standalone-first scope and AC-AUD-028 as an unresolved owner gate. No decision was made about page/segment implementation, maximum reader count, writable-page reserve, retirement queue/fallback capacity, collector scheduling or status UX. The documentary readiness snapshot remains 7/66; no gate is closed by a proposal.
+
+All six new RES-ADM fixtures are planned only. No source code, DSP, Plugin Shell, AU/VST3 implementation, benchmark, hardware test or Phase 5 execution was performed.
