@@ -624,3 +624,16 @@ The normative evidence register is [PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIE
 - A simple in-flight counter is insufficient unless the protocol also closes callback entry and proves the final zero cannot race a new invocation. No atomic layout, hazard scheme, queue primitive or executor is selected.
 
 RES-QUIESCE-01…15 are planned only. Executor/API semantics and callback/worker/reader maxima remain OPEN.
+## 31. Callback-context reclamation and dispatch-anchor lifetime — 2026-11-29
+
+Normative proposal: [Callback Context Reclamation Protocol and Test Oracle](PHASE3_CALLBACK_CONTEXT_RECLAMATION_PROTOCOL_AND_TEST_ORACLE.md).
+
+- Distinguish the externally registered **Dispatch Anchor** from the reclaimable **Payload Context**. A late callback may still need a live anchor to reject itself after payload admission is sealed; it must not dereference the payload without a successful generation-bound use permit.
+- Callback acquire versus payload-admission seal must be linearizable: either the invocation is admitted and counted before the seal, or it is denied and performs no payload access. A zero in-flight observation while admission remains open is not stable.
+- Keep anchor invocation drain, admitted payload-use drain, external no-future-entry evidence, audio-consumer drain, independent source-reader quiescence and deferred-side-effect closure as separate facts.
+- Payload reclamation requires sealed admission, all admitted uses released, applicable consumer/reader obligations drained, and side effects closed/transferred. Anchor reclamation additionally requires exact external no-future-entry evidence and all anchor invocations returned.
+- If the selected API cannot fence future callback entry, retain/quarantine the anchor. If anchor and payload cannot be separated safely, retain the combined object.
+- Callback entry/rejection/release remains bounded and non-blocking: no wait/join/drain, allocation/free, coordinator/ledger access, or unbounded retry. Any post-seal fallback is domain-specific and must be approved before sealing.
+- Callback-created asynchronous work receives its own pre-reserved child identity, completion destination and payload/reader ownership; callback return does not close the child.
+
+RES-CTX-01…14 are planned only. No callback primitive, layout, API, fallback behavior or numeric capacity is selected; no Phase 5 test is authorized or executed.
