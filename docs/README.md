@@ -76,6 +76,7 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 
 - [PHASE3_CLOSE_SCOPE_CAPACITY_INVENTORY_AND_PRE_RESERVATION_PROOF.md](PHASE3_CLOSE_SCOPE_CAPACITY_INVENTORY_AND_PRE_RESERVATION_PROOF.md) — SD-00…SD-16 close-scope inventory, pre-reservation/overlap inequalities, fail-closed saturation rules and 12 planned RES-CLOSE fixtures; no numeric maxima or gate closure.
 - [PHASE3_SHUTDOWN_RESERVATION_MANIFEST_AND_PRE_SEAL_GATE_CONTRACT.md](PHASE3_SHUTDOWN_RESERVATION_MANIFEST_AND_PRE_SEAL_GATE_CONTRACT.md) — generation-bound accepted-set/closure manifest, reservation-provenance and overlap validation, atomic SD-02 validate-and-seal gate, and 12 planned RES-MAN fixtures; no new pool, numeric maximum or gate closure.
+- [PHASE3_RESERVATION_TO_LEDGER_RECONCILIATION_AND_OWNERSHIP_TRANSFER_PROOF.md](PHASE3_RESERVATION_TO_LEDGER_RECONCILIATION_AND_OWNERSHIP_TRANSFER_PROOF.md) — cross-lifecycle identity and byte/non-byte conservation; generation-bound Prepare/Validate/Commit/Acknowledge handoff, permit/allocation conversion, independent lease/callback/worker lifetimes and persistent-owner transfer; RES-XFER-01…14 planned only.
 
 ## Deferred under DEC-043 — retain as historical reference
 
