@@ -68,12 +68,15 @@ For each domain d:
 
 - A_d = maximum number of simultaneously outstanding **credit-bearing operations** admitted by the coordinator. This includes prepared, published and not-yet-retired work; it is not merely the number of workers currently preparing.
 - U_d = maximum number of distinct old retirement units one such operation can displace after allocation-identity deduplication.
+- S_d = maximum structural-command records one operation can leave outstanding.
 - P_d = maximum publication-result records one operation can leave outstanding.
 - J_d = maximum preparation jobs one operation can leave outstanding.
 
 Then the global maxima required by the current model are:
 
 R_max = Σ(d in D) (A_d × U_d) — distinct outstanding retirement units/tickets.
+
+S_max = Σ(d in D) (A_d × S_d) — outstanding structural-command records.
 
 P_max = Σ(d in D) (A_d × P_d) — outstanding publication-result records.
 
@@ -86,7 +89,7 @@ For each reader class r:
 
 L_max = Σ(r) (N_r × L_r) — maximum simultaneous reader/lease records, where a reader can span multiple pages or source generations.
 
-These equations are finite only when every contributing maximum is finite and enforced. A shared asset referenced by four layers contributes one physical allocation and one retirement unit for that allocation generation, but may have several reader claims. Conversely, one restore transaction may displace several distinct generations and must reserve one ticket per distinct retirement unit.
+These equations are finite only when every contributing maximum is finite and enforced. R_max is the cardinality of the union of distinct reserved retirement identities; the sum is a conservative upper bound only after each old generation has one canonical retirement owner. A shared asset referenced by four layers contributes one physical allocation and one retirement unit for that allocation generation, but may have several reader claims. Conversely, one restore transaction may displace several distinct generations and must reserve one ticket per distinct retirement unit.
 
 ## 6. Required reservation inequalities and transaction invariant
 
@@ -96,12 +99,12 @@ Before a structural publication is allowed to displace an old generation, its no
 2. **Audio-to-collector handoff capacity:** at least one reserved destination per outstanding retirement unit (HandoffSlots >= R_max), unless the exact ticket record itself is the reserved destination and ownership is transferred in place.
 3. **Collector ownership capacity:** enough durable records for all tickets the collector may own or be processing (CollectorSlots >= R_max), unless the same ticket storage is transferred without duplication.
 4. **Retirement completion capacity:** one durable terminal completion destination per outstanding retirement unit (RetireDoneSlots >= R_max), or an equivalent per-ticket status cell that cannot be overwritten before the coordinator observes terminal disposal/reuse.
-5. **Structural command capacity:** StructuralCommandSlots >= P_max for the publication commands that can be simultaneously outstanding.
+5. **Structural command capacity:** StructuralCommandSlots >= S_max for the commands that can be simultaneously outstanding.
 6. **Publication completion capacity:** PublishDoneSlots >= P_max; a rejected/stale/full-queue command must return ownership to its producer without losing the result.
 7. **Preparation capacity:** worker and preparation-completion slots must cover J_max; a candidate cannot begin if its completion/ownership record has no reserved destination.
 8. **Reader release capacity:** explicit lease/release records must cover L_max, or the selected per-generation counter/token design must provide equivalent bounded storage and stale/duplicate-release protection.
 
-If channels are separate, each channel must meet its own inequality. If a shared completion pool is used and all record classes can coexist, its capacity must cover the sum of the simultaneously outstanding independent records (at least J_max + P_max + R_max + L_max for the fully shared case). A term may be omitted only when the same record identity is demonstrably transferred/reused and the two states cannot coexist; this is a no-double-count proof, not an assumed optimization. Every separately allocated ticket, queue slot, status cell and metadata block is charged by physical allocation identity in the global byte ledger.
+If channels are separate, each channel must meet its own inequality. If one shared asynchronous-record pool stores structural commands, preparation, publication, reader-release and retirement records and all can coexist, its capacity must cover at least S_max + J_max + P_max + R_max + L_max. A narrower shared completion pool that excludes command/lease records must cover the corresponding subset. A term may be omitted only when the same record identity is demonstrably transferred/reused and the two states cannot coexist; this is a no-double-count proof, not an assumed optimization. Every separately allocated ticket, queue slot, status cell and metadata block is charged by physical allocation identity in the global byte ledger.
 
 **Pre-publication invariant:** no safe-point swap is enqueued unless the transaction owns its structural command slot, all required retirement tickets/destinations, publication completion path and reader-release tracking. A missing slot or stale ticket rejects/defer the operation while the old generation remains authoritative.
 
@@ -111,7 +114,7 @@ If one ticket record is transferred through states rather than copied between qu
 
 ## 7. Conditional safety proof and unresolved maxima
 
-Given finite enforced A_d, U_d, P_d, J_d, N_r and L_r, and capacities satisfying §6:
+Given finite enforced A_d, U_d, S_d, P_d, J_d, N_r and L_r, and capacities satisfying §6:
 
 1. Every admitted operation reserves its full displacement count before publication.
 2. Therefore the number of live retirement units cannot exceed R_max.
@@ -127,7 +130,7 @@ The current documents do not yet provide the following maxima/evidence:
 - A_d: concurrent credit-bearing sample replacements, graph/FX changes, device reconfigurations, MIDI topology changes, state restores, Freeze operations and recording/pool generation changes.
 - U_d: maximum distinct old generations displaced by each operation, especially a full state restore and the four-layer Freeze transaction.
 - N_r/L_r: maximum voices/grains/Sampler heads, overlapping audio callbacks, MIDI producer streams, capture/export readers and concurrent serializers/copy workers.
-- P_d/J_d: maximum structural commands, preparation jobs and independent completion records per admitted operation.
+- S_d/P_d/J_d: maximum structural commands, publication results, preparation jobs and independent completion records per admitted operation.
 - Finite MIDI producer-stream maximum and selected API callback-concurrency guarantees.
 - Finite recorder page/segment, lease-record and writable-page capacities.
 - Collector scheduling/worker bound and the concrete handoff/completion storage layout.
