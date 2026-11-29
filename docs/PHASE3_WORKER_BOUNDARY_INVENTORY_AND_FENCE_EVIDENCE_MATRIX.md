@@ -155,3 +155,15 @@ No fixture was executed. No benchmark, hardware test, process-memory measurement
 This inventory closes a documentation gap between the generic worker-fence proof and the concrete Standalone lifecycle domains. It strengthens SG-01/02/05/06/07/10 and IF-03/05/06/07/09/11, but closes no readiness gate. The documentary 7/66 snapshot and 124/124 R1 acceptance/release-gate traceability count remain unchanged.
 
 No source code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge is included or authorized.
+
+## 10. API-evidence crosswalk for executor and callback quiescence — 2026-11-29
+
+The exact API-evidence classification and close-and-drain ordering are maintained in [PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md](PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md).
+
+- OperationQueue cancellation is cooperative; accepted work and completion delivery remain owned until terminal drain. Detached/nested work must be represented as child obligations.
+- Core Audio IOProc stop/destroy, Core MIDI source disconnect/port dispose, property-listener removal and AudioConverter disposal are not presumed to drain an invocation already in flight.
+- Callback entry closure and return are distinct from audio-consumer queue drain and source-reader lease release.
+- A callback generation is not reclaimable merely because its generation is stale. The callback context must remain valid until no new entry is possible and all prior entries have returned.
+- Missing/failed API fence evidence retains the old context and its capacity charge; the coordinator rejects/defer replacement off RT.
+
+RES-QUIESCE-01…15 are planned only. No executor/API/primitive or numeric maximum is selected.
