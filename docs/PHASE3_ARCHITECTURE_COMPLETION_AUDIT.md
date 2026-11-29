@@ -779,3 +779,16 @@ Added RES-XFER-01…14 to the Phase 5 design backlog as planned fixtures only. I
 DECISIONS_LOG remains unchanged. DEC-025/028/042/043, AC-AUD-028 and the multiple-open-document owner gate are preserved. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124; no gate is closed. No numeric capacity, transfer ABI, synchronization primitive, executor, persistence/crash-recovery behavior or owner policy is selected.
 
 No source code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution, release or merge was performed.
+
+## Per-domain ownership-transfer and persistent-resource lifecycle — 2026-11-29
+
+Added [PHASE3_PER_DOMAIN_OWNERSHIP_TRANSFER_AND_PERSISTENT_RESOURCE_LIFECYCLE_MATRIX.md](PHASE3_PER_DOMAIN_OWNERSHIP_TRANSFER_AND_PERSISTENT_RESOURCE_LIFECYCLE_MATRIX.md) to apply the existing TransferID/ledger proof to Standalone sample load/replacement, recording, Freeze, Save/Restore/migration, render/device, MIDI producer queues, persistent assets and shutdown.
+
+- Each domain now identifies source owner, destination owner, serialized commit boundary and independent release evidence. The source remains authoritative until commit; OutcomeUnknown uses the same TransferID.
+- Physical bytes are charged once per allocation identity; coexisting metadata, reader leases, callback anchors, producer queues, worker/completion, retirement, disposal and quarantine records remain separate capacity classes.
+- Added RES-DOMOWN-01…16 to the Phase 5 design backlog as planned fixtures only and cross-linked the matrix to domain lifecycle, Resource Coordinator, Threading/Ownership, Interface Contracts, Traceability, Readiness Gate and Closure Dossier.
+- Removed one duplicated trailing MIDI §17 subsection during read-back; the remaining §17 content is unchanged and the new ownership section is §18.
+- DECISIONS_LOG remains byte-identical. DEC-025/028/039/040/042/043, AC-AUD-028 and multiple-open-document policy remain unchanged. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124; no gate is closed.
+- Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, all numeric maxima, process-exit behavior and the exact Standalone-versus-DAW DEC-025 wording boundary remain open. AU/VST3 host work remains deferred under DEC-043.
+
+No source code, DSP, Plugin Shell, UI, AU/VST3 host research/implementation, benchmark, hardware test, process-memory measurement, Phase 5 execution, release or PR merge was performed.
