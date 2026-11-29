@@ -570,3 +570,16 @@ The [Capacity Evidence and Enforcement Matrix](PHASE3_CAPACITY_EVIDENCE_AND_ENFO
 - If a limit is full, the non-RT owner rejects/defer work and retains the old generation/valid runtime. A stalled reader keeps its lease and retirement credit; it does not justify early reclamation.
 
 A_d is the canonical admitted-root maximum. All maxima remain OPEN until their source and enforcement configuration are evidenced. RES-CAP-01…10 are planned only.
+
+
+## 27. Replay compaction ownership and stale-writer fencing — 2026-11-29
+
+See [PHASE3_REPLAY_COMPACTION_AND_GENERATION_FENCING_AUDIT.md](PHASE3_REPLAY_COMPACTION_AND_GENERATION_FENCING_AUDIT.md).
+
+- Sequence assignment, replay lookup, payload comparison, acknowledgement, watermark advancement, epoch retirement and compaction belong to the serialized non-RT coordinator/owner.
+- A worker receives an immutable operation identity and pre-reserved completion destination; it cannot mint a new identity after an ambiguous acknowledgement.
+- A completion slot cannot be reused while an old writer can still touch it. Cancellation is not a worker fence, and OutcomeUnknown blocks compaction.
+- A stale sequence/epoch is rejected before it can mutate a permit, allocation, byte ledger or newer generation.
+- Render, MIDI and device callbacks never consult replay state, assign sequence numbers, compact, wait for acknowledgement/fencing, allocate fallback records or free.
+
+RES-REPLAY-01…09 are planned only. No worker topology, synchronization primitive, sequence representation or capacity is selected.
