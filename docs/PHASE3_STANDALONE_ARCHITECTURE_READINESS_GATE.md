@@ -293,3 +293,16 @@ RES-REPLAY-01…09 are planned only. `K_d`, `B_{d,k}`, `I_control_d`, producer a
 The [Worker Boundary Inventory and Fence Evidence Matrix](PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md) maps each Standalone worker domain, callback producer, reader and retirement operation to its owner, pre-dispatch reservation, completion destination and applicable quiescence/fence evidence.
 
 This strengthens SG-01/02/05/06/07/10 and IF-03/05/06/07/09/11 but closes no gate. Execution termination, side-effect closure, completion-writer fencing, result consumption, producer retry closure, source-reader quiescence, callback-producer quiescence and audio-consumer quiescence remain distinct. Executor/API semantics and J_d/X_d/Cw_d plus producer/reader/callback maxima remain OPEN. RES-FENCE-01…13 are planned only. DEC-025/028/039/040/042/043 and AC-AUD-028 are unchanged; documentary readiness remains 7/66 and R1 traceability remains 124/124.
+
+
+## 16. Executor and callback-quiescence evidence boundary — 2026-11-29
+
+The [Standalone Executor and Callback Quiescence Evidence Gate](PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md) adds API-evidence requirements to SG-01/02/04/05/06/11.
+
+- Foundation OperationQueue cancellation is cooperative; queued/running operations and completion blocks remain accounted until the exact accepted-task set is terminal and drained off RT.
+- The reviewed Core Audio stop/destroy, Core MIDI disconnect/dispose, property-listener removal and AudioConverter disposal references do not by themselves establish the required in-flight callback/active-call drain.
+- Callback-entry closure, in-flight callback return, audio-consumer drain and source-reader quiescence remain separate proof obligations.
+- On missing/failed/unknown fence evidence, keep callback contexts, queues, converter state and bytes charged/quarantined; no timeout or generation increment releases them.
+- RES-QUIESCE-01…15 are planned only. No gate is closed and no API/executor is selected.
+
+Q-T01/Q-T03/Q-T16/Q-T17, J_d/X_d/Cw_d, producer/callback/reader maxima and AC-AUD-028 remain open. Documentary readiness remains 7/66; R1 traceability remains 124/124.
