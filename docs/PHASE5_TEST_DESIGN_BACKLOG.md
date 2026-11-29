@@ -212,3 +212,23 @@ Detailed contract and failure semantics: [PHASE3_RESERVATION_ENFORCED_MATERIALIZ
 | RES-MAT-08 | GS-NFR-001; GS-MID-001…006 | Allocation/growth is attempted from render or MIDI callback context | Guard reports violation; no coordinator call, allocation, resize, free or blocking wait occurs |
 
 No numeric threshold, allocator/decoder choice, test execution, benchmark or owner policy is assigned.
+
+
+## 27. Materialization permit lifecycle and idempotent accounting fixtures — 2026-11-29
+
+Detailed state machine and conservation rules: [PHASE3_MATERIALIZATION_PERMIT_LIFECYCLE_AND_IDEMPOTENT_ACCOUNTING_AUDIT.md](PHASE3_MATERIALIZATION_PERMIT_LIFECYCLE_AND_IDEMPOTENT_ACCOUNTING_AUDIT.md). These fixtures are planned only and do not authorize Phase 5 execution.
+
+| Fixture | Requirement linkage | Scenario | Required oracle |
+|---|---|---|---|
+| RES-MAT-09 | GS-NFR-005/008 | Duplicate Issue/Claim retry | Identical request/attempt returns one permit/claim; conflicting payload or second attempt cannot spend the same extent |
+| RES-MAT-10 | GS-NFR-001/005/008 | Concurrent child workers under one root | Disjoint permits cannot exceed the root envelope; record/completion capacity is reserved before claim |
+| RES-MAT-11 | GS-NFR-005/008; GS-SMG-001…006 | Allocator failure with definitive no-block result | Permit extent returns to the root once; duplicate failure acknowledgement causes no second ledger decrement |
+| RES-MAT-12 | GS-NFR-001/005/008; GS-PRS-001…009 | Cancellation races a claimed allocation / worker outcome is unknown | Full extent remains charged until definitive reconciliation; no premature retry, release or publication |
+| RES-MAT-13 | GS-NFR-005/008; GS-SMG-001…021; GS-PRS-001…009 | Duplicate/conflicting materialization completion | Identical replay is idempotent; conflicting extent/identity is quarantined and cannot double-count or publish |
+| RES-MAT-14 | GS-NFR-005/008; GS-SMG-001…021 | Duplicate or stale allocation release | One allocation generation is released once; stale token/address reuse cannot release a newer allocation |
+| RES-MAT-15 | GS-NFR-001/005/008; GS-SMG-001…021; GS-PRS-001…009 | Partial chunked decode/copy failure | Each successful chunk remains charged under its own identity until disposal; failed chunk does not erase earlier allocations |
+| RES-MAT-16 | GS-NFR-005/008; GS-ARC-006/007; GS-PRS-001…009 | Root close with outstanding permit, lease, job or retirement/completion record | Close/release is rejected or deferred until all child obligations are terminal; unused remainder is released once |
+| RES-MAT-17 | GS-NFR-005/008; GS-SMG-001…006; GS-PRS-001…009 | Duplicate extension request and stale-generation replay | Same extension ID returns one decision; conflicting replay/stale generation cannot expand or spend the envelope |
+
+No numeric threshold, allocator/decoder choice, synchronization primitive, test execution, benchmark or owner policy is assigned.
+
