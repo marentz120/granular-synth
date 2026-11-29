@@ -73,3 +73,4 @@ AU/VST3 host capability matrices, component/bus strategy, plugin host persistenc
 
 
 - [PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md](PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md) — Standalone executor cancellation/drain and Core Audio/Core MIDI/AudioToolbox callback-quiescence evidence; API semantics are classified without selecting an executor or platform API; RES-QUIESCE-01…15 planned only.
+- [PHASE3_CALLBACK_CONTEXT_RECLAMATION_PROTOCOL_AND_TEST_ORACLE.md](PHASE3_CALLBACK_CONTEXT_RECLAMATION_PROTOCOL_AND_TEST_ORACLE.md) — separates stable callback Dispatch Anchor from reclaimable Payload Context; defines linearizable acquire/seal, independent anchor/payload/consumer/reader drains, fail-closed retention and RES-CTX-01…14 planned oracle fixtures only.
