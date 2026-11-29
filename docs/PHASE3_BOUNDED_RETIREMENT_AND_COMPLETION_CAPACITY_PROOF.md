@@ -190,3 +190,15 @@ The [Close-Scope Capacity Inventory and Pre-Reservation Proof](PHASE3_CLOSE_SCOP
 - Feasible overlap sets determine the required pool size. Mutually exclusive shutdown phases are not summed, while genuinely concurrent producer/consumer/collector/coordinator records are not collapsed.
 
 RES-CLOSE-01…12 are planned only. This extension adds no numeric maximum and does not change the conditional safety proof or close any SG gate.
+
+## 13. Retirement ticket and disposal-result coexistence — 2026-11-30
+
+The [Completion Record Lifetime Coexistence and Shared-Pool Transfer Proof](PHASE3_COMPLETION_RECORD_LIFETIME_COEXISTENCE_AND_SHARED_POOL_TRANSFER_PROOF.md) distinguishes the retirement identity from the storage that reports disposal completion.
+
+- One pre-reserved retirement ticket may also be the disposal-completion destination only when its schema and capacity cover both phases, the exact collector owns the same slot generation, and the result remains retained through writer fencing and coordinator reconciliation.
+- If a collector queue entry, retirement ticket and terminal disposal result coexist in separate storage, each consumes its own bounded slot. A planned future handoff does not eliminate this overlap.
+- Reader leases remain separate from retirement-unit count: several readers may delay one displaced generation, and each reader lease has its own quiescence/release predicate.
+- Callback anchor/payload lifetimes remain separate where their release predicates differ. No disposal result, queue-empty observation or timeout substitutes for reader/consumer quiescence.
+- D_d/RetireDoneSlots and R_max may be reconciled only through the explicit same-ticket proof; otherwise their coexistence is included in the feasible-state maximum.
+
+RES-COEX-08…11/16 are planned only. No collector topology, record layout, numeric maximum or readiness-gate closure is selected.
