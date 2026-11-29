@@ -369,3 +369,15 @@ The [Close-Scope Capacity Inventory and Pre-Reservation Proof](PHASE3_CLOSE_SCOP
 - RES-CLOSE-01…12 are planned only; no implementation, test execution or numeric proof is claimed.
 
 **Gate effect:** documentary refinement only. SG-01 remains open; no SG criterion is marked complete. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124.
+
+
+## 22. Shutdown reservation manifest and pre-seal evidence boundary — 2026-11-29
+
+The [Shutdown Reservation Manifest and Pre-Seal Gate Contract](PHASE3_SHUTDOWN_RESERVATION_MANIFEST_AND_PRE_SEAL_GATE_CONTRACT.md) makes the SD-02 seal condition auditable.
+
+- A generation-bound manifest enumerates the accepted set, reachable teardown obligations, owner evidence, reservation provenance and feasible overlap sets without creating a second capacity pool.
+- The accepted-set and ledger revisions must be checked in the same serialized transition that seals ordinary admission. A check-then-seal race is not accepted.
+- Missing capacity, stale/duplicate identities, unknown maxima or a required unresolved owner gate blocks SD-02; no post-seal allocation or repair is permitted.
+- RES-MAN-01…12 are planned only. AC-AUD-028, N_close_roots and all contributing numeric maxima remain open.
+
+**Gate effect:** documentary refinement only. SG-01 remains open; no criterion is marked complete. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124.
