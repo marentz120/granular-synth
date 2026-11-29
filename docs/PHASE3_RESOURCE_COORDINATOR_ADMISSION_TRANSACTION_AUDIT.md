@@ -1,10 +1,10 @@
 # Phase 3 Resource Coordinator Admission Transaction Audit
 
-**Version:** 0.2 — retention-lease and retirement-capacity integration (2026-11-29)  
+**Version:** 0.3 — materialization permit lifecycle and idempotent accounting (2026-11-29)  
 **Status:** Proposed architecture contract; requires review. No implementation, numeric process-memory budget, allocator, queue primitive or product behavior is approved.  
 **Execution scope:** macOS Standalone only under DEC-043. AU/VST3 implementation and host research remain deferred.  
 **Authority:** DEC-017/020/025/028/040/042/043; IF-01/03/05/06/07/09/11; GS-ARC-006/007; GS-MID-001…006; GS-SMG-001…021; GS-PRS-001…009; GS-NFR-001/005/008.  
-**Related documents:** Memory Admission and Render Capacity Audit; Sample and State Lifecycle Specification; State I/O Scheduling and Peak Memory Admission Audit; Threading and Ownership Specification; Standalone Audio Rate, Decode and Resource Admission Audit.
+**Related documents:** Materialization Permit Lifecycle and Idempotent Accounting Audit; Reservation-Enforced Materialization Audit; Memory Admission and Render Capacity Audit; Sample and State Lifecycle Specification; State I/O Scheduling and Peak Memory Admission Audit; Threading and Ownership Specification; Standalone Audio Rate, Decode and Resource Admission Audit.
 
 ## 1. Finding and objective
 
@@ -112,6 +112,23 @@ See [Reservation-Enforced Materialization Audit](PHASE3_RESERVATION_ENFORCED_MAT
 - Moving reallocation is charged as old + new + any separate workspace until the old block is disposed; in-place growth is not assumed without target-specific evidence.
 - Known alignment, guard and allocator overhead is included in the permit. Unknown platform/library-owned workspace remains explicit and prevents a complete process-memory-bound claim until characterized.
 - Permit acquisition, extension, allocation and disposal remain non-RT. Render and MIDI/device callbacks never consult the coordinator or materialize storage.
+
+### 3.2.2 Permit lifecycle, replay safety and record reservation
+
+The detailed state machine is maintained in [PHASE3_MATERIALIZATION_PERMIT_LIFECYCLE_AND_IDEMPOTENT_ACCOUNTING_AUDIT.md](PHASE3_MATERIALIZATION_PERMIT_LIFECYCLE_AND_IDEMPOTENT_ACCOUNTING_AUDIT.md). The coordinator contract is:
+
+- A permit is a single-use sub-allocation for one physical allocation identity or bounded chunk, tied to root transaction ID/generation, owner, category and maximum extent. It is not a reusable worker budget.
+- Permit issuance reserves the permit record, allocation record and terminal completion capacity needed to represent the result. If that bounded record capacity is unavailable, no claim/allocation may begin.
+- Permit states are Draft → Issued → Claimed → Materialized, FailedNoAllocation or OutcomeUnknown; Issued may instead become Revoked only before claim. An observed overrun is recorded as OvershootObserved and cannot be published. OutcomeUnknown retains the full maximum charge.
+- Claim is single-attempt. A retry with the same attempt ID returns the existing outcome; a different attempt cannot claim the permit. The permit maximum is immutable after claim.
+- Identical Issue/Claim/Materialize/Fail/Revoke/Extend/Cancel/Release operations are idempotent by stable request identity. A replay with conflicting fields or a stale generation is rejected/quarantined without a second ledger mutation.
+- A definitive no-allocation result returns the unused permit extent to the root once. Successful materialization replaces the permit maximum with the actual allocation extent under the same accounting identity; unused difference returns to the root once. The allocation remains charged through its independent Candidate/Prepared/PublishPending/Active/Retiring/Aborting/DisposalPending/Released lifecycle.
+- Cancellation cannot revoke a Claimed permit or release a possibly materialized block. A claimed worker must return a definitive outcome; an unpublished materialized candidate is disposed off RT, while a published allocation follows normal retirement/quiescence.
+- A duplicate/stale release cannot decrement bytes, leases or capacity twice or affect a new allocation that reuses an address/slot. Conflicting completion data retains the conservative charge pending non-RT reconciliation.
+
+For each root/category, Committed = UnissuedRootRemainder + InFlightPermitMaximum + LiveMaterializedAllocationBytes + OtherCommittedReservations. Permit transitions move charge between terms; they do not create or erase it. The unused root remainder may be returned only after materialization is sealed and no child can issue/extend work. Allocation bytes and leases remain charged independently until their own terminal lifecycle completes.
+
+No concrete token ABI, allocator, synchronization primitive, queue, retry timeout, record size or numeric capacity is selected. All coordinator mutations remain non-RT.
 
 ### 3.3 Publication and accounting continuity
 
@@ -330,3 +347,9 @@ The domain and reader maxima are organized in [PHASE3_STANDALONE_ADMISSION_CONCU
 - Superseded candidates retain their reservation until candidate disposal and reader quiescence. Cancellation invalidates publication but is not a release event.
 
 No framework, thread, queue, allocator, endpoint cap, worker count or numeric envelope is selected. RES-ADM-26…35 are planned only.
+
+
+## 12. Materialization permit lifecycle and idempotent accounting — 2026-11-29
+
+The single-use permit state machine, operation identities, OutcomeUnknown handling, cancellation races, root-envelope conservation and allocation/permit lifecycle separation are detailed in [PHASE3_MATERIALIZATION_PERMIT_LIFECYCLE_AND_IDEMPOTENT_ACCOUNTING_AUDIT.md](PHASE3_MATERIALIZATION_PERMIT_LIFECYCLE_AND_IDEMPOTENT_ACCOUNTING_AUDIT.md). RES-MAT-09…17 are planned fixtures only. This refinement closes no readiness gate and changes no product decision.
+
