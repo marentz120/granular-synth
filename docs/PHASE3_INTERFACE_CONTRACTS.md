@@ -417,3 +417,16 @@ The normative Standalone inventory is [PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENC
 - Cancellation, timeout, unregister request, queue emptiness and executor-idle snapshots are not universal fence evidence. Exact selected API semantics remain required.
 
 RES-FENCE-01…13 are planned only; no ABI, executor, callback API or implementation is selected.
+
+## 7.12 Executor and callback-quiescence boundary — IF-03/05/06/07/09/11
+
+The normative Standalone evidence gate is [PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md](PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md).
+
+- IF-03/IF-06 seal root admission before executor drain; all accepted tasks, nested work, completion destinations and reader leases remain separately accounted.
+- IF-05 decoder/converter state and supplied input buffers remain alive until active conversion and input-callback use have ended; disposal is a non-RT owner action.
+- IF-07 old render/device generations remain charged until the exact Core Audio callback source is closed, all in-flight callbacks return and the audio consumer relinquishes the old generation.
+- IF-09 old MIDI receive context/queue storage remains alive until Core MIDI producer callbacks are quiescent and the audio consumer has drained/rejected old-generation events.
+- IF-11 completion destinations are reusable only after the exact writer is fenced and the coordinator consumes/reconciles the terminal outcome. Cancellation, stop, disconnect, unregister or dispose alone are not universal proof.
+- No RT callback performs join/drain/wait, allocates fallback records or destroys a context it may still reference.
+
+RES-QUIESCE-01…15 are planned only; no public ABI, API, executor or synchronization primitive is selected.
