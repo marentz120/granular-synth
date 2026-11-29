@@ -417,3 +417,17 @@ The conditional capacity proof and producer/reader inventory are in [PHASE3_BOUN
 | GS-NFR-001/005/008 | Enforce R_max, S_max, P_max, J_max, L_max; reject before publication when any required capacity is unavailable; never wait or destroy on render | RES-ADM-20…24 |
 
 RES-ADM-19…25 are planned fixtures only. The maxima remain symbolic; no numeric bound, test execution or readiness-gate closure is claimed.
+
+## 17. Admission concurrency-envelope traceability — 2026-11-29
+
+The domain/reader register, required overlap scenarios and root/child transaction rules are maintained in [PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md](PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md).
+
+| Fixture family | Requirement/decision mapping | Architecture evidence |
+|---|---|---|
+| RES-ADM-26…29 | DEC-020/025/042; GS-SMG-007…021; GS-PRS-001…009; GS-NFR-001/005/008 | Recording/Freeze/save coexistence, four-participant global Freeze, generation-bound leases and owner-gated mixed preparation |
+| RES-ADM-30 | GS-SMG-001…006; GS-GRN-001…020; GS-SMP-001…004; GS-NFR-001/005 | Active/candidate/retiring sample generations and voice/grain/Sampler reader quiescence |
+| RES-ADM-31 | DEC-043; GS-PLT-001…004; GS-NFR-001/005/008 | Standalone device/render generation overlap and callback-safe retirement |
+| RES-ADM-32 | DEC-043; GS-MID-001…006; GS-NFR-001/005 | Producer-stream topology, reconnect queue generations and consumer drain |
+| RES-ADM-33…35 | DEC-025/042; GS-PRS-001…009; GS-SMG-001…021; GS-NFR-001/005/008 | Restore rollback, root/child reservation identity and superseded-candidate disposal |
+
+These are planned validation links, not executed test evidence or new acceptance passes. The 124/124 R1 requirement-to-acceptance/release-gate link count is unchanged. No requirement is marked implemented or verified by this addition.
