@@ -667,3 +667,18 @@ Normative proposal: [Callback Failure, Timeout and Quarantine Recovery State Mac
 - Render, MIDI and device callbacks never wait, join, drain, retry, log unboundedly, allocate/free, reconcile the ledger or perform recovery.
 
 RES-QUAR-01…12 are planned only. No executor, API, retry policy, timeout, fallback, status ABI or numeric capacity is selected.
+
+
+## 34. Standalone shutdown dependency and ownership graph — 2026-11-29
+
+Normative proposal: [PHASE3_STANDALONE_SHUTDOWN_DEPENDENCY_GRAPH_AND_STATUS_PROPAGATION.md](PHASE3_STANDALONE_SHUTDOWN_DEPENDENCY_GRAPH_AND_STATUS_PROPAGATION.md).
+
+- Shutdown is coordinated on a non-RT lifecycle path. Audio render, MIDI receive and device callbacks never coordinate shutdown, wait/join/drain, allocate fallback records, access the Resource Coordinator, perform file I/O or free callback-owned state.
+- Ordinary user-originated admission is sealed by generation. Pre-accepted roots/children and their deferred side effects remain owned until terminal outcome, writer fence and result consumption. Teardown-only work is allowed only from bounded pre-reserved close-scope capacity.
+- Source stop, external no-future-entry, in-flight callback return, render/queue consumer drain, source-reader release, worker termination, completion-writer fencing and disposal are distinct barriers. No one status substitutes for another.
+- Recording finalization publishes an exact committed-frame watermark. Save/Discard/Cancel remains an explicit persistence branch; DEC-025/042 payloads and reader leases are preserved. A save commit is not inferred from serializer completion.
+- Each domain reports its own generation-bound status and unresolved obligations. The application coordinator derives aggregate disposition but cannot manufacture a fence or reader release.
+- A quarantined domain blocks clean-shutdown eligibility without invalidating independent completed domains. Late evidence is accepted only for the same identity; ledger/result reconciliation is exact-once.
+- If a platform callback anchor remains externally reachable, retain it and its charge. Process-exit/unload behavior remains open; no force-free or RT cleanup is allowed.
+
+No executor, API, queue, synchronization primitive, numeric capacity, timeout or process-exit policy is selected. RES-SHUT-01…18 are planned only.
