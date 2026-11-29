@@ -457,3 +457,26 @@ Detailed contract: [PHASE3_STANDALONE_SHUTDOWN_DEPENDENCY_GRAPH_AND_STATUS_PROPA
 Shared oracle: immutable shutdown/domain/resource identity, generation, owner, predecessor evidence, unresolved obligations and byte/non-byte charges are checked at every transition. Assert exact-once ledger/result reconciliation, no stale-generation mutation, no implicit discard, no timeout-based release, no RT wait/join/drain/allocation/free/ledger access, and no clean-shutdown claim while any required predicate is pending/quarantined.
 
 No fixture was executed; no Phase 5 run, benchmark, hardware test or implementation was performed.
+
+## 38. Close-scope capacity and pre-reservation fixtures — 2026-11-29
+
+Detailed contract: [PHASE3_CLOSE_SCOPE_CAPACITY_INVENTORY_AND_PRE_RESERVATION_PROOF.md](PHASE3_CLOSE_SCOPE_CAPACITY_INVENTORY_AND_PRE_RESERVATION_PROOF.md). Design only; not formal R1 acceptance IDs, executed tests, Phase 5 authorization or pass results.
+
+| Fixture | Scenario | Required observable/assertion | Requirement linkage |
+|---|---|---|---|
+| RES-CLOSE-01 | Shutdown intent repeats for the same generation | One shutdown identity/status envelope; no duplicate reservation or root close | GS-PRS-001…009; GS-NFR-005/008 |
+| RES-CLOSE-02 | Accepted roots/children exist at ordinary-admission seal | Original job/replay/writer reservations remain charged; no new ordinary child is admitted | GS-PRS-001…009; GS-NFR-001/005/008 |
+| RES-CLOSE-03 | Save selected immediately before the seal | Staging, reader, worker and completion envelope is reserved before SD-02; otherwise seal is deferred | DEC-025; GS-PRS-001…009; Q-T15 |
+| RES-CLOSE-04 | Audio, MIDI and property-listener stop/fence obligations overlap | Each registration's anchor/fence/in-flight/quarantine identity remains separately represented | GS-ARC-006/007; GS-MID-001…008 |
+| RES-CLOSE-05 | Recording finalization overlaps Save and pending Freeze | Watermark, writer, snapshot readers, participant results and staging fit the overlap envelope; no AC-AUD-028 outcome is inferred | DEC-025/042; GS-SMG-007…021 |
+| RES-CLOSE-06 | Save/Freeze/export readers share one immutable source generation | Physical bytes counted once; independent lease/release records all remain charged | DEC-025/042; GS-NFR-001/008 |
+| RES-CLOSE-07 | Structural publication immediately precedes shutdown seal | Retirement/handoff/completion credits were reserved before publication and remain held through disposal | GS-ARC-006/007; GS-NFR-001/008 |
+| RES-CLOSE-08 | Close-only worker lane reaches its maximum | Next operation rejects/defer before dispatch; no detached job or fallback allocation | GS-PRS-001…009; GS-NFR-001/005 |
+| RES-CLOSE-09 | Close-only completion destinations reach capacity | No live result is overwritten/dropped; next boundary rejects/defer before dispatch | GS-NFR-001/005/008 |
+| RES-CLOSE-10 | Stop/fence/disposal failure requires quarantine during shutdown | Existing lifecycle record transfers safely or pre-reserved quarantine slot is used; all charges remain | GS-NFR-001/005/008 |
+| RES-CLOSE-11 | Root closes with a live allocation that must outlive the document | Persistent owner/disposal identity and completion capacity are reserved before transfer; otherwise root close is denied | GS-PRS-001…009; GS-SMG-001…021 |
+| RES-CLOSE-12 | Maximum feasible multi-domain shutdown overlap is saturated | All inequalities hold or the earliest responsible boundary fails closed; no clean-shutdown claim | GS-NFR-001/005/008; DEC-043 |
+
+Shared oracle: immutable shutdown/root/domain/resource identity, generation, owner, reservation provenance, overlap set, unresolved obligations and byte/non-byte charges. Assert no duplicate accounting, no capacity reuse before terminal evidence, no implicit Save/Discard/Cancel change, no RT work, no timeout-based release and no CleanShutdownEligible while any required predicate is pending/quarantined.
+
+No fixture was executed; no Phase 5 run, benchmark, hardware test or implementation was performed.
