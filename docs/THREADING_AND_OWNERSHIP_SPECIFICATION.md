@@ -696,3 +696,17 @@ Normative proposal: [Close-Scope Capacity Inventory and Pre-Reservation Proof](P
 - Callbacks remain non-RT: no close-scope admission, fallback allocation, wait/join/drain, ledger access, file I/O or disposal from Audio/MIDI/device callback contexts.
 
 RES-CLOSE-01…12 are planned only. No executor, queue, synchronization primitive, numeric maximum, timeout or process-exit behavior is selected.
+
+
+## 36. Shutdown reservation manifest and pre-seal ownership — 2026-11-29
+
+Normative proposal: [Shutdown Reservation Manifest and Pre-Seal Gate Contract](PHASE3_SHUTDOWN_RESERVATION_MANIFEST_AND_PRE_SEAL_GATE_CONTRACT.md).
+
+- The application/document lifecycle owner supplies explicit Save/Discard/Cancel intent and the exact root generation. Resource Coordinator owns the accepted-set snapshot, reservation provenance, manifest validation and atomic ordinary-admission seal.
+- Manifest control storage is covered by the existing root/control reservation before the root is active; no shutdown-time allocation is assumed. The manifest references canonical reservation IDs and does not duplicate ledger charges.
+- Domain owners provide the closure inventory and terminal predicates for their own callbacks, consumers, readers, recording/Freeze, persistence, workers and disposal. Coordinator validation cannot manufacture those facts.
+- Validation and SD-02 sealing share one serialized linearization point over the accepted-set and ledger revisions. A revision race requires revalidation before seal; a separate check-then-seal sequence is not safe.
+- After seal, header/accepted-set/closure/reservation references are immutable. Only monotonic same-generation evidence and state transitions are accepted. Unexpected nested work remains charged/quarantined on an existing owner record and blocks clean shutdown.
+- Audio/MIDI/device callbacks never build, validate, mutate or reconcile the manifest; they perform no allocation, wait, ledger access, join/drain or shutdown recovery.
+
+RES-MAN-01…12 are planned only. No status ABI, storage layout, serialization, synchronization primitive, executor or numeric capacity is selected.
