@@ -105,3 +105,16 @@ These fixtures are design artifacts only. They do not add R1 acceptance IDs, exe
 This matrix closes the documentation crosswalk between symbolic capacities, evidence sources, enforcement points and fail-closed behavior. It does **not** close any numeric maximum or readiness gate. The next implementation-independent review should verify that every source document uses the same canonical A_d root-transaction symbol, every matrix row has one authoritative owner, and every capacity exhaustion path is represented in the global ledger and planned validation backlog.
 
 No product decision, framework/API, allocator, synchronization primitive, numeric capacity, process-memory budget, benchmark or implementation is selected by this document.
+
+
+## 9. Close-scope capacity crosswalk — 2026-11-29
+
+The [Close-Scope Capacity Inventory and Pre-Reservation Proof](PHASE3_CLOSE_SCOPE_CAPACITY_INVENTORY_AND_PRE_RESERVATION_PROOF.md) extends this matrix from per-domain activation/publication boundaries to the SD-00…SD-16 shutdown path.
+
+- Existing root/job/replay/permit/reader/callback/retirement/disposal reservations remain the canonical capacity for their original identities; close-scope is a reserved subset, not a second ledger.
+- Shutdown control/status, close-only jobs/results, reader leases created by shutdown Save, quarantine identities, disposal dispatch and staging bytes are counted only where not already covered by a live root or lifecycle record.
+- The enforcement point is always before the boundary that can create the obligation: root admission, worker dispatch, callback registration, reader exposure, recording/Freeze start, Save start, publication, disposal dispatch or root transfer.
+- Saturation rejects/defer before that boundary. After crossing it, the existing identity and all charges remain live/quarantined; no emergency record or RT fallback is permitted.
+- Capacity is evaluated over feasible concurrent sets from the shutdown DAG. No assumption is made that one app-level quit means one document generation.
+
+RES-CLOSE-01…12 are planned fixtures only. This crosswalk assigns no numeric maximum and closes no readiness gate.
