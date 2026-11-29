@@ -218,3 +218,15 @@ The detailed contract is in [PHASE3_REPLAY_COMPACTION_AND_GENERATION_FENCING_AUD
 - Live allocations transfer their later disposal identity to the persistent owner namespace before root replay state is reclaimed.
 
 Added RES-REPLAY-01…09 as planned fixtures only. `K_d`, `B_{d,k}`, acknowledgement semantics, worker-fence evidence and persistent-owner maxima remain OPEN. No numeric window, timeout, worker model, queue, synchronization primitive or token ABI is selected; no readiness gate is closed.
+
+## 14. Record coexistence and permit/allocation slot transfer — 2026-11-30
+
+The [Completion Record Lifetime Coexistence and Shared-Pool Transfer Proof](PHASE3_COMPLETION_RECORD_LIFETIME_COEXISTENCE_AND_SHARED_POOL_TRANSFER_PROOF.md) defines the conditions under which the permit, attempt, materialization outcome, allocation record, replay tombstone and disposal destination may share storage.
+
+- A claimed permit remains charged while the allocator may still act or its outcome is unknown. The attempt's execution capacity X_d is not replaced by a metadata-slot alias.
+- A permit envelope may include a pre-reserved materialization-result field, but the result remains immutable and retained until its consumer/reconciliation obligations complete.
+- Permit-to-allocation in-place transfer is conditional on definitive allocator outcome, exact writer fencing, result consumption/reconciliation, a complete ResourceID/actual-extent/disposal representation and separately retained replay identity.
+- If the permit payload and allocation record must coexist, both slots are reserved. A future transfer does not remove the Prepare/Validate overlap.
+- Cw_d, typed materialization/extension/cancellation outcomes, I_d/I_persist_max and D_d remain separate capacity dimensions unless a concrete composite/in-place proof establishes their exact lifetime relation.
+
+RES-COEX-01/04/05/14/15 are planned cross-checks only. No token ABI, record layout, numeric maximum or implementation is selected.
