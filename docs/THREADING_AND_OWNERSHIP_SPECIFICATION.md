@@ -558,3 +558,15 @@ The bounded permit-record proof is defined in [PHASE3_BOUNDED_PERMIT_AND_COMPLET
 - If any record/completion pool is full, reject/defer before dispatch or publication. No callback waits, allocates a fallback record, overwrites another result or performs ledger mutation.
 
 RES-MAT-18…27 are planned only. No lock/atomic primitive, queue topology, worker count, replay timeout or concrete record layout is selected.
+
+
+## 26. Capacity evidence, boundary enforcement and RT ownership — 2026-11-29
+
+The [Capacity Evidence and Enforcement Matrix](PHASE3_CAPACITY_EVIDENCE_AND_ENFORCEMENT_MATRIX.md) identifies the owner and enforcement boundary for root/child admission, decoder permits, state restore, recording/Freeze leases, device callbacks, MIDI producers, voice/grain pools and retirement/completion records.
+
+- Every capacity check and ledger mutation occurs on the owning non-RT admission/service context before the operation crosses its asynchronous or callback-activation boundary.
+- Reader/lease limits are enforced before a snapshot/reader is published; callback/producer limits before registration or activation; worker/attempt/permit/completion limits before dispatch or claim; pool limits at deterministic render admission using already allocated storage.
+- Audio render and MIDI/device callbacks never query the coordinator, reserve/claim a record, allocate a fallback slot, wait for admission, compact replay state, block for quiescence or free an object.
+- If a limit is full, the non-RT owner rejects/defer work and retains the old generation/valid runtime. A stalled reader keeps its lease and retirement credit; it does not justify early reclamation.
+
+A_d is the canonical admitted-root maximum. All maxima remain OPEN until their source and enforcement configuration are evidenced. RES-CAP-01…10 are planned only.
