@@ -330,3 +330,16 @@ The [Per-Domain Callback Admission and Seal Boundary Matrix](PHASE3_PER_DOMAIN_C
 - RES-DOMAIN-01…12 are planned only. No API, executor, queue, fallback, numeric maximum or implementation is selected.
 
 This strengthens SG-01/02/04/05/06/11 and IF-05/07/09/11 but closes no gate. Q-T01/Q-T03/Q-T16/Q-T17, callback/registration/queue/reader maxima, post-seal fallback behavior, AC-AUD-028 and multiple-open-document policy remain open. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124.
+
+
+## 19. Callback failure and quarantine recovery evidence boundary — 2026-11-29
+
+The [Callback Failure, Timeout and Quarantine Recovery State Machine](PHASE3_CALLBACK_FAILURE_TIMEOUT_AND_QUARANTINE_RECOVERY_STATE_MACHINE.md) extends SG-01/02/04/05/06/07/11 and IF-03/05/06/07/09/11 with failure-path ownership.
+
+- Stop/fence/drain/disposal failure or OutcomeUnknown retains the exact generation, unresolved obligations and byte/non-byte charges in Quarantined; a timeout is not a release predicate.
+- Late evidence advances only the same immutable identity. Conflicting/duplicate/stale completion cannot mutate a newer generation. Retry is not automatic and requires exact operation idempotency evidence plus a bounded non-RT owner policy.
+- Quarantine retention capacity must be reserved before callback registration, worker dispatch, activation or publication. Saturation rejects/defer before the boundary; no callback allocates fallback metadata or waits.
+- Shutdown may not force-free an externally reachable anchor/context. Process-exit policy remains open; no liveness guarantee is claimed.
+- RES-QUAR-01…12 are planned only. No gate is closed, no host error mapping is selected and no Phase 5 fixture is executed.
+
+Q-T01/Q-T03/Q-T16/Q-T17, all Q_* capacities, retry/timeout policy, AC-AUD-028 and multiple-open-document policy remain open. Documentary readiness remains 7/66 and R1 traceability remains 124/124.
