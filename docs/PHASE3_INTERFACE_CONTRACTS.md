@@ -349,3 +349,17 @@ The [Materialization Permit Lifecycle and Idempotent Accounting Audit](PHASE3_MA
 
 RES-MAT-09…17 are planned only. No public token ABI, allocator, synchronization primitive, numeric capacity or implementation is selected; DEC-043 keeps AU/VST3 host work deferred.
 
+
+
+## 7.7 Bounded permit, replay and completion-record capacity — IF-03/05/06/07/11
+
+The bounded symbolic record-capacity model is defined in [PHASE3_BOUNDED_PERMIT_AND_COMPLETION_RECORD_CAPACITY_PROOF.md](PHASE3_BOUNDED_PERMIT_AND_COMPLETION_RECORD_CAPACITY_PROOF.md).
+
+- IF-03 may expose a claimed allocation attempt only after permit, attempt, pre-reserved allocation-record and materialization-outcome capacity is owned.
+- IF-06 reserves idempotency/result storage before issue, extension, cancellation, revoke and disposal operations cross asynchronous boundaries. Same-identity retries return one recorded result; conflicting payloads and fenced stale generations are rejected.
+- IF-05/IF-07 transfer the pre-reserved allocation record through candidate, active, retiring and disposal states without a second charge. The record survives root closure when the physical allocation survives.
+- IF-11/status observation consumes a reserved terminal result exactly once. A full completion pool rejects/defer work before claim/publication; no result is dropped or overwritten.
+- Replay compaction is allowed only after a bounded sequence/watermark or equivalent generation-fencing rule proves that old operations cannot be accepted as new work.
+- All record-pool storage is charged by physical allocation identity; render and MIDI/device callbacks never reserve, mutate, compact or wait for these records.
+
+RES-MAT-18…27 are planned only. No public ABI, queue topology, token representation, replay TTL, numeric capacity or implementation is selected.
