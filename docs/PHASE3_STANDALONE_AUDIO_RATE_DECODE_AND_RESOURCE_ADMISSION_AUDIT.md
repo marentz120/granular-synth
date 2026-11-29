@@ -285,3 +285,17 @@ See [PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md](PHASE3_STANDALON
 - The four-layer global grain pool remains one bounded pool with per-layer admission/fairness requirements. Four layers do not determine voice/grain slots, and the theoretical 5,000-overlapping-grains-per-voice case does not establish a product-valid polyphony maximum.
 - Q-T08's initial single-render-thread planning boundary does not prove platform callback serialization or a maximum number of in-flight callbacks.
 - Q-T07 voice/grain maxima, device callback overlap, candidate reconfiguration count and render-generation displacement count remain OPEN. No benchmark or hardware test is authorized or performed.
+
+
+## 13. Decoder materialization and workspace admission — 2026-11-29
+
+Q-T16's AudioToolbox recommendation is subject to the [Reservation-Enforced Materialization Audit](PHASE3_RESERVATION_ENFORCED_MATERIALIZATION_AUDIT.md).
+
+- The project-owned canonical float32 output, conversion buffers, validation metadata and any copied staging must be covered by permits before allocation.
+- File metadata and checked output-size arithmetic are preflighted off-thread. Variable output must use a bounded output ceiling or chunked materialization with a permit before each chunk.
+- The reservation includes known alignment, guard and decoder/convert workspace. The audit does not assume that AudioToolbox's private internal allocations are zero or fully visible to the project.
+- If a required decoder path cannot provide a reliable output bound and its internal workspace remains unknown, Q-T16 and any complete process-memory-bound claim remain open. This does not by itself authorize a fallback decoder.
+- A permit/extension failure aborts the candidate off RT; the previous active sample remains valid. A backend that has already exceeded its admitted envelope is recorded as a contract violation, never published.
+- RES-MAT-01…06 cover sample/decode materialization. RES-MAT-07 covers bounded state-chunk expansion; RES-MAT-08 covers callback allocation guards.
+
+No decoder prototype, benchmark, hardware test or Phase 5 execution was performed. The approved six-minute source target in DEC-028 is unchanged; no total process-memory budget is inferred from raw sample arithmetic.
