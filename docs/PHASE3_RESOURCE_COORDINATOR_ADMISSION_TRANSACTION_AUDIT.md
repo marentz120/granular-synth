@@ -401,3 +401,15 @@ The [Replay Namespace Capacity and Worker Termination Proof](PHASE3_REPLAY_NAMES
 - Render, MIDI and device callbacks never join, drain, cancel, fence, wait for or reconcile workers. Saturation rejects/defer before dispatch on the non-RT owner.
 
 J_d, X_d, Cw_d, Cw_persist_max and the selected termination/fence evidence remain OPEN. RES-WORK-01…10 are planned only.
+
+
+## 17. Worker-domain inventory and callback/reader fence integration — 2026-11-29
+
+The [Worker Boundary Inventory and Fence Evidence Matrix](PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md) maps each Standalone preparation, analysis, restore, persistence, Freeze/export, device-configuration, MIDI control-plane and disposal boundary to its owner and required closure evidence.
+
+- The coordinator reserves root-inherited job/attempt, permit/allocation, replay and completion capacity before each worker dispatch. Child operations do not create a second independently spendable root budget.
+- Reader leases, MIDI producer queue sets, audio callback generations and retirement tickets are separate capacity/lifetime obligations; they are not inferred from J_d, X_d or Cw_d.
+- Worker termination does not establish callback-producer or audio-consumer quiescence. Those require selected platform/API evidence and are enforced before queue/configuration storage can be reclaimed.
+- A stalled or unfenced attempt retains its destination and accounting. A stalled reader retains its lease. Admission rejects/defer new work off RT; no callback waits or creates fallback records.
+
+RES-FENCE-01…13 are planned only. No executor, callback API, worker maximum or numeric capacity is selected.
