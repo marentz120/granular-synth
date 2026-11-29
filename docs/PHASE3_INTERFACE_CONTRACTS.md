@@ -403,3 +403,17 @@ The normative proposal is [PHASE3_REPLAY_NAMESPACE_CAPACITY_AND_WORKER_TERMINATI
 - Job, execution, completion-destination and replay-record maxima are independently bounded and enforced before dispatch. No RT callback joins, waits, drains or creates fallback records.
 
 RES-WORK-01…10 are planned only; no executor API or implementation is selected.
+
+
+## 7.11 Worker, callback-producer and reader boundary contract — IF-03/05/06/07/09/11
+
+The normative Standalone inventory is [PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md](PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md).
+
+- IF-03/IF-05 preparation attempts receive immutable root/attempt/source generations, side-effect scope, permits and a pre-reserved completion destination before dispatch.
+- IF-06 snapshot/copy/serialization readers own independent generation-bound leases through reader quiescence and staging disposal; a task result does not release a reader still accessing source pages.
+- IF-07 render/device generations remain charged until the builder result is reconciled and the old audio consumer is separately quiescent.
+- IF-09 MIDI callbacks are producer streams, not worker tasks. Queue storage is reclaimed only after producer callback quiescence and audio-consumer retirement.
+- IF-11 consumes one authoritative result after its side-effect scope closes; completion storage is reusable only after the exact writer is fenced and the result is reconciled.
+- Cancellation, timeout, unregister request, queue emptiness and executor-idle snapshots are not universal fence evidence. Exact selected API semantics remain required.
+
+RES-FENCE-01…13 are planned only; no ABI, executor, callback API or implementation is selected.
