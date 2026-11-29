@@ -579,3 +579,20 @@ Source: [PHASE3_CALLBACK_CONTEXT_RECLAMATION_PROTOCOL_AND_TEST_ORACLE.md](PHASE3
 RES-DOMAIN-01…12 are planned design fixtures only. They add no R1 acceptance IDs, executed tests or readiness-gate closure. The 124/124 R1 acceptance/release-gate link count is unchanged.
 
 Source: [PHASE3_PER_DOMAIN_CALLBACK_ADMISSION_AND_SEAL_BOUNDARY_MATRIX.md](PHASE3_PER_DOMAIN_CALLBACK_ADMISSION_AND_SEAL_BOUNDARY_MATRIX.md).
+
+
+## 28. Callback failure and quarantine recovery traceability — DEC-043 Standalone
+
+| Requirement / interface family | Architecture responsibility | Planned evidence |
+|---|---|---|
+| GS-ARC-006/007; GS-NFR-001/008; IF-07 | Stop/fence failure or callback deadline expiry retains the exact anchor and payload obligations; timeout is not no-future-entry or callback return | RES-QUAR-01…03 |
+| GS-ARC-006/007; GS-NFR-001/008; IF-07/11 | Property-listener removal/queue-drain failure retains registration, anchor and queued work until no-later-enqueue and exact queue drain | RES-QUAR-04 |
+| GS-MID-001…008; GS-NFR-001/005; IF-09 | MIDI producer success does not release queue storage while consumer/reader drain remains unresolved | RES-QUAR-05 |
+| GS-SMG-001…006; GS-NFR-001/008; IF-05 | Worker termination does not release converter/input buffers while active conversion or callback use remains | RES-QUAR-06 |
+| GS-PRS-001…009; GS-NFR-005/008; IF-03/06/11 | Child writer, completion destination and replay identity remain charged until exact fence, side-effect closure and result reconciliation | RES-QUAR-07/09 |
+| GS-ARC-006/007; GS-NFR-001/008 | Disposal failure retains allocation bytes and retirement credit until confirmed disposal | RES-QUAR-08 |
+| GS-NFR-001/005/008 | Quarantine-capacity saturation rejects before activation; late exact-generation evidence may recover without reuse; shutdown does not force-free | RES-QUAR-10…12 |
+
+RES-QUAR-01…12 are planned design fixtures only. They add no R1 acceptance IDs, executed tests or readiness-gate closure. The 124/124 R1 acceptance/release-gate link count is unchanged.
+
+Source: [PHASE3_CALLBACK_FAILURE_TIMEOUT_AND_QUARANTINE_RECOVERY_STATE_MACHINE.md](PHASE3_CALLBACK_FAILURE_TIMEOUT_AND_QUARANTINE_RECOVERY_STATE_MACHINE.md).
