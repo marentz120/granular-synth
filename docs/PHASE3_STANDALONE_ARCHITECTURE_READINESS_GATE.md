@@ -421,3 +421,14 @@ The [Cross-Domain Wait-For Ordering and Deadlock Analysis](PHASE3_CROSS_DOMAIN_W
 
 **Gate effect:** documentary composition only. No readiness gate is closed.
 
+## 26. Completion-channel and status-propagation evidence boundary — 2026-11-29
+
+The [Bounded Completion Channels, Status Propagation and Starvation Analysis](PHASE3_BOUNDED_COMPLETION_CHANNELS_STATUS_PROPAGATION_AND_STARVATION_ANALYSIS.md) consolidates terminal-result, writer-fence, domain-status and coordinator-reconciliation lifetimes.
+
+- Terminal results are immutable and non-coalescible; only same-identity, newer status snapshots may be coalesced.
+- Every accepted attempt must reserve terminal, writer/replay, status/lifecycle, reconciliation and failure-retention destinations before dispatch. Result consumption and writer fencing remain separate reuse predicates.
+- Status revisions are monotonic and generation-bound. A revision gap requires authoritative owner snapshot recovery; UI polling and diagnostic delivery are not correctness dependencies.
+- Capacity safety and scheduler/service fairness are separate proofs. A selected executor/coordinator must later demonstrate that one domain cannot indefinitely starve another domain's finite accepted terminal/reconciliation work.
+- RES-COMP-01…16 are planned only. No test execution, numeric capacity, scheduler policy or liveness claim is added.
+
+**Gate effect:** documentary refinement only. No SG criterion is marked complete. SG-01/05/07/10 and all relevant Q-T evidence remain open; documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124.
