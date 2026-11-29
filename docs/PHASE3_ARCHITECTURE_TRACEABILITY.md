@@ -533,3 +533,6 @@ RES-WORK-01…10 are planned traceability links only. They add no R1 acceptance 
 | GS-PRS-001…009; GS-NFR-001/008 | Shutdown retains unresolved save/worker/recovery obligations rather than inferring success from process exit | RES-FENCE-11 |
 
 RES-FENCE-01…13 are planned traceability links only. They add no R1 acceptance IDs, executed tests or readiness-gate closure; the 124/124 R1 acceptance/release-gate link count is unchanged.
+
+
+Worker-domain source: [PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md](PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md). RES-FENCE-01…13 are planned evidence links only; no acceptance ID or readiness-gate closure is added.
