@@ -379,3 +379,27 @@ Detailed proposal: [PHASE3_CALLBACK_CONTEXT_RECLAMATION_PROTOCOL_AND_TEST_ORACLE
 Oracle requirements: generation-tagged event trace; deterministic barriers around acquire/seal, external fence and final return; assertion that every payload dereference has a matching admitted permit; stable-zero checks only after the relevant gate/fence; independent producer/consumer/reader assertions; exact-once ledger reconciliation; and RT trace rejection of wait/join/drain/allocation/free/ledger access/unbounded retry. Canary/poison checks are supplemental, not the proof.
 
 No fixture was executed; no harness, callback code, benchmark, hardware test or Phase 5 run was performed.
+
+
+## 35. Per-domain callback admission and seal-boundary fixtures — 2026-11-29
+
+Detailed proposal: [PHASE3_PER_DOMAIN_CALLBACK_ADMISSION_AND_SEAL_BOUNDARY_MATRIX.md](PHASE3_PER_DOMAIN_CALLBACK_ADMISSION_AND_SEAL_BOUNDARY_MATRIX.md). Planned design fixtures only; not formal R1 acceptance IDs and not authorization to execute Phase 5.
+
+| Fixture | Scenario | Required observable/assertion | Requirement linkage |
+|---|---|---|---|
+| RES-DOMAIN-01 | IOProc Stop returns while callback is held in flight | Old anchor/payload remain valid; no early byte or record release | GS-ARC-006/007; GS-NFR-001/008 |
+| RES-DOMAIN-02 | IOProc DestroyIOProcID with a prior invocation outstanding | Destroy status alone does not satisfy anchor invocation drain | GS-ARC-006/007; GS-NFR-001/008 |
+| RES-DOMAIN-03 | IOProc entry races payload seal | Exactly one linearized result: admitted and counted, or denied before payload dereference | GS-NFR-001/008 |
+| RES-DOMAIN-04 | Property-listener removal races an already-enqueued block | Listener anchor/payload remain valid until exact queue-generation drain | GS-ARC-006/007; GS-NFR-001/008 |
+| RES-DOMAIN-05 | Listener removal races a potential later enqueue | Queue barrier follows proven no-later-enqueue evidence for that registration | GS-ARC-006/007; GS-NFR-001/008 |
+| RES-DOMAIN-06 | Property listener uses a concurrent queue | Every queued invocation is accounted; no serial-queue assumption | GS-NFR-001/005/008 |
+| RES-DOMAIN-07 | MIDI disconnect races a receive block held in flight | Old refCon/anchor remains valid until producer fence and callback return | GS-MID-001…008; GS-NFR-001/008 |
+| RES-DOMAIN-08 | Two callbacks for one MIDI endpoint overlap | Capacity and queue topology do not assume undocumented serialization | GS-MID-001…008; GS-NFR-001/005 |
+| RES-DOMAIN-09 | MIDI port disposal follows disconnect with callback active | Port disposal is not accepted as in-flight drain without exact evidence | GS-MID-001…008; GS-NFR-001/008 |
+| RES-DOMAIN-10 | MIDI producer is quiescent but audio consumer retains old events | Queue generation remains charged until consumer drain/rejection | GS-MID-001…008; GS-NFR-001/005 |
+| RES-DOMAIN-11 | AudioConverterDispose races an active fill/conversion call | Disposal and input-buffer free wait for active-call closure | GS-SMG-001…006; GS-NFR-001/008 |
+| RES-DOMAIN-12 | Input callback is invoked repeatedly with supplied buffers | Buffer lifetime follows documented converter callback contract; no premature mutation/free | GS-SMG-001…006; GS-NFR-001/008 |
+
+Shared oracle: generation-tagged registration/callback/active-call events; deterministic barriers around source stop, seal, queue drain and final return; same-generation payload permits; exact consumer/reader closure; exact-once non-RT ledger release; fail-closed retention on missing/unknown evidence; and RT trace rejection of wait/join/drain/allocation/free/ledger access/unbounded retry.
+
+No fixture was executed; no callback code, benchmark, hardware test or Phase 5 run was performed.
