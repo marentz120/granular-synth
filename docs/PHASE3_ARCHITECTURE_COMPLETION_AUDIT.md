@@ -590,3 +590,18 @@ The symbolic model defines R_max = Σ(A_d × U_d) for outstanding distinct retir
 The contract is cross-linked from Resource Coordinator §10, Threading §21, Sample/State Lifecycle §17, State I/O §16, Memory Admission §16, Interface Contracts §7.3, Readiness Gate §8 and Architecture Traceability §16. Phase 5 backlog §24 adds RES-ADM-19…25 as planned fixtures.
 
 The finite maxima remain open: outstanding operations and displacement per domain, reader/lease multiplicity, callback/producer concurrency, worker/completion capacity and concrete record sizes. Q-T07 and AC-AUD-028 remain gates. DECISIONS_LOG was not changed; DEC-025/042/043 are preserved. The 7/66 documentary readiness snapshot is unchanged. No code, DSP, Plugin Shell, AU/VST3 implementation, benchmark, hardware test or Phase 5 execution was performed.
+
+
+## Reservation-enforced materialization audit — 2026-11-29
+
+A cross-domain review identified that estimate-to-actual reconciliation is safe only when allocation itself is constrained before it occurs. The new [PHASE3_RESERVATION_ENFORCED_MATERIALIZATION_AUDIT.md](PHASE3_RESERVATION_ENFORCED_MATERIALIZATION_AUDIT.md) requires every project-owned allocation/growth to consume a bounded permit derived from an already admitted root transaction.
+
+The refinement:
+- makes reserved-to-materialized accounting a state transition under one allocation identity, not a second charge;
+- requires reservation extension before the next allocation when variable output exceeds the current permit;
+- accounts moving growth as old + new + workspace until disposal, without assuming realloc is in-place;
+- treats opaque platform/library decoder workspace as an explicit Q-T16 evidence gap rather than zero;
+- requires checked declared/expanded state-chunk sizes and preserves required DEC-025/042 payloads on restore rejection;
+- adds RES-MAT-01…08 as planned fixtures and cross-links the Resource Coordinator, memory, decoder, lifecycle, threading, interface, traceability, backlog and readiness-gate documents.
+
+DEC-025/042/043 and DECISIONS_LOG are unchanged. The 7/66 documentary readiness snapshot and 124/124 R1 acceptance/release-gate links are unchanged. No code, DSP, Plugin Shell, AU/VST3 host research/implementation, benchmark, hardware test, Phase 5 execution or PR merge was performed.
