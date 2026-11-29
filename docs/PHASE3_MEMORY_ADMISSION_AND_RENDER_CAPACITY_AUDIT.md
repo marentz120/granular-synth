@@ -421,3 +421,12 @@ The [Materialization Permit Lifecycle and Idempotent Accounting Audit](PHASE3_MA
 
 The compliant-path identity is: Committed = UnissuedRootRemainder + InFlightPermitMaximum + LiveMaterializedAllocationBytes + OtherCommittedReservations. This is a symbolic accounting identity, not a numeric process-memory budget. RES-MAT-09…17 are planned only; Q-T07/Q-T15/Q-T16 and finite capacities remain open.
 
+
+
+## 17. Permit and completion metadata memory — 2026-11-29
+
+Permit, idempotency, attempt, allocation-accounting and completion records consume physical metadata storage as well as non-byte capacity slots. Their backing pools/tables/queues must be reserved and charged once by physical allocation identity in the global byte ledger. The capacity proof is in [PHASE3_BOUNDED_PERMIT_AND_COMPLETION_RECORD_CAPACITY_PROOF.md](PHASE3_BOUNDED_PERMIT_AND_COMPLETION_RECORD_CAPACITY_PROOF.md).
+
+The symbolic metadata-byte envelope is the checked sum of each admitted record capacity multiplied by its implementation-derived stride, alignment and allocator/bookkeeping allowance. No stride or byte total is assumed. If a record is embedded in a preallocated owner object or transferred in place, its storage is counted once; separate simultaneously live records are counted separately. Capacity slots and bytes are not double-charged, but both constraints must pass admission before work starts.
+
+No metadata allocation may be deferred until after permit claim or worker dispatch. The byte reservation for record storage is itself part of coordinator initialization/admission; if that storage cannot be materialized within the admitted envelope, the associated operation is rejected before crossing its asynchronous boundary.
