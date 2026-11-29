@@ -403,3 +403,17 @@ The Resource Coordinator audit §§4.1–4.3 refines the shared ledger from a ge
 | GS-NFR-001/005/008 | Distinct pinned-page, lease-record, writable-page, retirement-credit and bounded completion capacities; no render wait, overwrite, premature release or duplicate accounting | RES-ADM-13…18; RT instrumentation and lifecycle fixtures |
 
 The resource vector is not a numeric memory budget. Lease algorithm, page/segment capacities, retirement queue/fallback size, reader maximum and collector policy remain open evidence items. No fixture has been executed and no readiness gate is closed by this mapping.
+
+## 16. Bounded retirement and completion capacity traceability — DEC-043
+
+The conditional capacity proof and producer/reader inventory are in [PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md](PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md).
+
+| Requirement / domain | Architecture responsibility | Planned evidence |
+|---|---|---|
+| GS-SMG-001…006; GS-ARC-006/007 | Count distinct sample, graph, render and pool generations displaced by each admitted structural transaction; reserve one reclaim ticket per generation before publication | RES-ADM-19/20/22 |
+| GS-SMG-007…021; DEC-025/042 | Separate rolling-page retention/reader leases from structural retirement units; bound Freeze, capture, serializer and copy-reader records | RES-ADM-19/22/25; existing PERSIST/Freeze fixtures |
+| GS-MID-001…006; GS-NFR-001/005 | Bound producer-stream and old queue-set generations; preserve callback quiescence and audio-consumer retirement | RES-ADM-19/20/23/24; MIDI-DEV-10…13 and MIDI-MEM-01…04 |
+| GS-PRS-001…009; GS-NFR-001/005/008 | Bound save/restore workers, per-reader leases and preparation/publication/persistence/retirement completions | RES-ADM-20/23/24 |
+| GS-NFR-001/005/008 | Enforce R_max, P_max, J_max, L_max; reject before publication when any required capacity is unavailable; never wait or destroy on render | RES-ADM-20…24 |
+
+RES-ADM-19…25 are planned fixtures only. The maxima remain symbolic; no numeric bound, test execution or readiness-gate closure is claimed.
