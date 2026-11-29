@@ -319,3 +319,18 @@ Remain open:
 No framework, API, executor, queue, synchronization primitive, timeout, retry, process-exit policy, UI status text, numeric capacity, memory budget or product behavior is selected. DEC-025/039/040/042/043 remain unchanged. Documentary readiness remains 7/66; R1 traceability remains 124/124. No readiness gate is closed.
 
 No source code, DSP, Plugin Shell, UI, AU/VST3 host implementation/research, benchmark, hardware test, process-memory measurement, Phase 5 execution, release or merge is authorized or performed.
+
+
+## 13. Close-scope capacity inventory and seal-eligibility proof — 2026-11-29
+
+The [Close-Scope Capacity Inventory and Pre-Reservation Proof](PHASE3_CLOSE_SCOPE_CAPACITY_INVENTORY_AND_PRE_RESERVATION_PROOF.md) supplies the capacity layer for SD-00…SD-16.
+
+- SD-00/01 require a shutdown identity/status cell and, for Save, a fully admitted persistence root, staging envelope, serializer, source-reader leases and terminal destinations before SD-02.
+- SD-02 is permitted only when the shutdown reservation manifest covers all accepted work and every teardown obligation that can be reached after the seal. The seal does not create new capacity or erase old reservations.
+- SD-04…SD-07 use registration/anchor, callback, queue/consumer and quarantine capacity reserved before external activation. SD-08 uses recording/Freeze capacity reserved before writer/capture start.
+- SD-09…SD-12 preserve existing persistence, reader and worker reservations; shutdown-only work needs distinct pre-reserved close-scope slots only when no existing root covers it.
+- SD-13/14 use retirement and disposal paths reserved before publication/dispatch. SD-15 requires a bounded persistent-owner identity before any live allocation outlives its root.
+- Capacity is checked over feasible concurrent obligation sets, not by adding mutually exclusive phases or assuming a single open document. N_close_roots remains OPEN.
+- Missing capacity prevents the responsible boundary from being crossed; after a boundary, unresolved identities remain charged/quarantined. No timeout, callback stop request or empty queue is a release predicate.
+
+RES-CLOSE-01…12 are planned only. This refines the graph without changing its partial order, Save/Discard/Cancel branch, AC-AUD-028 gate or process-exit non-decision. SG-01 remains open.
