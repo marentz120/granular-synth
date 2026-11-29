@@ -383,3 +383,15 @@ See [PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md](PHASE3_WORKE
 - Recording/Freeze/export readers release leases only after reader quiescence and staging disposal. The recorder writer remains an independent producer with separately admitted writable capacity.
 
 RES-FENCE-02…04/07/10 are planned only. No decoder, executor, allocator, lease primitive or numeric capacity is selected.
+
+## 21. Per-domain sample, recording and Freeze ownership transfer — 2026-11-29
+
+Normative cross-domain matrix: [Per-Domain Ownership Transfer and Persistent Resource Lifecycle Matrix](PHASE3_PER_DOMAIN_OWNERSHIP_TRANSFER_AND_PERSISTENT_RESOURCE_LIFECYCLE_MATRIX.md).
+
+- A sample-load root owns candidate permits and child attempts until validated publication. The target Layer Sample Runtime becomes owner at publication; the displaced generation becomes Retiring and remains charged until all grain/voice/render/analysis readers are quiescent and non-RT disposal completes.
+- Decoder and optional-analysis workers own execution scopes, not the long-lived sample payload. Decoder-private workspace remains a separate Q-T16 evidence item. A file path is a locator, not the sample ResourceID.
+- A recording session owns mutable writable pages and its writer generation. It becomes a kept immutable recording asset only after writer closure and a stable final committed-frame watermark. Explicit Discard is an exact-generation branch; timeout/cancellation is not Discard.
+- Save/export/Freeze readers each hold independent leases against the exact source generation/range. A watermark does not by itself prevent ring overwrite; writable-page capacity remains separate from retained-reader capacity.
+- Freeze publishes an immutable Source Snapshot under DEC-042 while the live/rolling source remains independently owned for thaw crossfade and recording continues. Global Freeze is one root with four participants at one logical boundary; AC-AUD-028 remains unresolved for mixed preparation results.
+- A published sample, recording asset or Freeze snapshot does not release source readers, copy readers, serializer leases or old render generations. Each release predicate remains independent.
+- RES-DOMOWN-01…06 are planned only. No copy algorithm, numeric duration, memory budget, allocator or implementation is selected.
