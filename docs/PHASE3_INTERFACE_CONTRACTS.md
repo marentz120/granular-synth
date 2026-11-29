@@ -279,3 +279,17 @@ IF-09's bounded-queue requirement includes a finite physical-memory reservation,
 The non-RT coordinator admits and prepares the entire candidate queue set before enabling callbacks. On failure, the candidate stream remains unavailable and the failure is visible; existing active streams are not partially replaced. During reconnect/topology replacement, distinct old, candidate and retiring queue sets remain reserved until old producers are quiescent and the audio consumer has relinquished old records. Destruction is non-RT. No queue allocation, growth, resize, lock wait or free occurs in MIDI/device or render callbacks.
 
 The finite total remains OPEN until endpoint policy and selected API evidence bound the number of concurrently active producer streams. This contract does not choose an endpoint limit, platform API, MPSC primitive or queue capacity. MIDI-MEM-01…04 provide the planned admission and lifecycle evidence; they are not executed tests.
+
+### 7.2 Cross-domain Resource Coordinator — IF-01/03/05/06/07/09/11
+
+The shared admission and transaction lifecycle is defined in [PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md](PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md).
+
+- Producers: loader/sample store, device/render configuration, MIDI device service, recorder/Freeze coordinator and state-I/O service; all submit from non-RT contexts.
+- Consumer/authority: one serialized non-RT ledger authority. It admits a complete multi-category reservation bundle or rejects it without partial charges.
+- Ownership: coordinator owns reservation records/accounting identity; domain preparers own unpublished payloads; the audio engine owns active payloads only after safe-point handoff; old payloads remain charged until non-RT retirement.
+- Timing: all byte arithmetic, allocation, reconciliation and reservation transitions are non-RT. IF-01/03 callbacks consume only fully prepared bounded payloads; they never query or lock the ledger.
+- Failure: insufficient aggregate headroom, overflow, stale generation, oversized actual payload or publication rejection preserves the prior active runtime. Candidate disposal precedes reservation release.
+- Accounting: physical bytes are deduplicated by actual shared allocation identity; retention and fixed-capacity units are tracked separately. Aliases/borrowed buffers are not copies; materialized copies are.
+- AC-AUD-028 remains the explicit IF-07 owner gate. The coordinator does not choose a mixed Global Freeze outcome.
+
+This is a proposed cross-interface contract, not an approved public API or implementation.
