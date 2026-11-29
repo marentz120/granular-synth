@@ -296,3 +296,13 @@ The shared admission and transaction lifecycle is defined in [PHASE3_RESOURCE_CO
 - AC-AUD-028 remains the explicit IF-07 owner gate. The coordinator does not choose a mixed Global Freeze outcome.
 
 This is a proposed cross-interface contract, not an approved public API or implementation.
+
+## 7.3 Bounded retirement and completion handoff — IF-01/03/05/06/07/09/11
+
+The full conditional proof is maintained in [PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md](PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md).
+
+Any interface that can publish a replacement generation must receive a pre-reserved retirement ticket for each distinct old generation, a bounded structural-command slot, and durable publication/retirement completion capacity. The ticket is bound to the expected allocation identity and generation. A stale/missing ticket or unavailable destination rejects the operation before the safe-point swap.
+
+Reader claims (voice/grain/Sampler, callback, MIDI consumer, serializer/copy and capture readers) delay ticket release but do not multiply the retirement-unit count. Their own reader/lease records must be bounded and generation checked. The collector reports terminal retirement only after reader quiescence and non-RT disposal/reuse. Admission, preparation, publication, persistence and retirement status remain separate owner facts.
+
+No queue topology, callback concurrency guarantee, numeric capacity or public API/ABI is selected. The contract remains proposed; SG-05/06/07/10 remain open.
