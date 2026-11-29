@@ -253,3 +253,15 @@ The required overlap and root-transaction register is maintained in [PHASE3_STAN
 - Multiple simultaneously open documents/tabs remain explicitly undecided. No multi-document feature or concurrency maximum is inferred.
 - Device reconfiguration includes candidate configuration/scratch while the active configuration and any in-flight old callback remain valid; old resources retire only after callback quiescence.
 - Recording/save/Freeze generation overlap follows DEC-025/042 and the state-I/O contract. AC-AUD-028 remains open.
+
+
+## 11. Worker versus callback quiescence for device and application lifecycle — 2026-11-29
+
+See [PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md](PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md).
+
+- Render-configuration building is a non-RT preparation attempt. Its completion proves only that the candidate was prepared and its result reconciled; it does not prove that an old device/audio callback has stopped referencing the active generation.
+- Reconfiguration/stop must separately establish audio-consumer quiescence under the selected Standalone API before old scratch, queue or device-facing storage is disposed. Callback silence or a device-selection UI change is not sufficient evidence by itself.
+- Application close seals new document-scoped dispatch, requests cancellation and coordinates child-result reconciliation, audio stop, callback quiescence, reader release and non-RT disposal. It does not treat process exit or UI cancellation as successful save/termination.
+- Exact stop/reconfigure/unregister callback guarantees remain OPEN until the device API and macOS target are selected and verified. No automatic sleep/wake restart or multiple-open-document policy is inferred.
+
+RES-FENCE-08/11 are planned only. Q-T01/Q-T03/Q-T17 and owner policy remain open.
