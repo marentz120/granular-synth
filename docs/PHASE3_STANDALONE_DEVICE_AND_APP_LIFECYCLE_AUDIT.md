@@ -265,3 +265,14 @@ See [PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md](PHASE3_WORKE
 - Exact stop/reconfigure/unregister callback guarantees remain OPEN until the device API and macOS target are selected and verified. No automatic sleep/wake restart or multiple-open-document policy is inferred.
 
 RES-FENCE-08/11 are planned only. Q-T01/Q-T03/Q-T17 and owner policy remain open.
+
+## 12. API evidence for device stop and callback quiescence — 2026-11-29
+
+See [PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md](PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md).
+
+- The reviewed Core Audio public references describe AudioDeviceStop as stopping the selected IOProc and AudioDeviceDestroyIOProcID as destroying its registration; they do not state that either call returns only after every already-entered IOProc invocation has returned.
+- The AudioDeviceCreateIOProcIDWithBlock reference describes synchronous dispatch and retained queue/block ownership until matching destruction; it is not treated as a destroy-time callback drain.
+- Device reconfiguration must retain the old callback context, render configuration, scratch and queue storage until callback-entry closure, all in-flight returns and audio-consumer retirement are independently proven.
+- A successful stop/destroy status, silent output or candidate-generation publication is not sufficient evidence to free the old generation.
+
+RES-QUIESCE-08/09 are planned only. Q-T01/Q-T03/Q-T17 and exact API/macOS-target evidence remain open. No Core Audio API or framework is selected.
