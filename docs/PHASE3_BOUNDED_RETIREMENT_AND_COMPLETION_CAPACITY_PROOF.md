@@ -66,15 +66,15 @@ D = {sample, graph/FX, render/device, MIDI topology, state restore, Freeze, reco
 
 For each domain d:
 
-- A_d = maximum number of simultaneously outstanding **credit-bearing operations** admitted by the coordinator. This includes prepared, published and not-yet-retired work; it is not merely the number of workers currently preparing.
-- U_d = maximum number of distinct old retirement units one such operation can displace after allocation-identity deduplication.
-- S_d = maximum structural-command records one operation can leave outstanding.
-- P_d = maximum publication-result records one operation can leave outstanding.
-- J_d = maximum preparation jobs one operation can leave outstanding.
+- A_d = maximum number of simultaneously outstanding admitted **root transactions** in domain d, consistent with the Standalone Admission Concurrency Envelope and Capacity Evidence Matrix. Count Preparing, Prepared, PublishPending, Active and not-yet-Retired roots; A_d is not a child-operation count or worker count.
+- U_d = maximum number of distinct old retirement units one root transaction can displace after allocation-identity deduplication, including all child operations owned by that root.
+- S_d = maximum structural-command records one root transaction can leave outstanding.
+- P_d = maximum publication-result records one root transaction can leave outstanding.
+- J_d = maximum preparation-job records one root transaction can leave outstanding.
 
 Then the global maxima required by the current model are:
 
-R_max = |union of distinct retirement identities reserved across D|, with R_max <= Σ(d in D) (A_d × U_d) when every operation has at most U_d distinct displaced generations and each generation has one canonical retirement owner.
+R_max = |union of distinct retirement identities reserved across D|, with R_max <= Σ(d in D) (A_d × U_d) when every root transaction has at most U_d distinct displaced generations and each generation has one canonical retirement owner.
 
 S_max = Σ(d in D) (A_d × S_d) — outstanding structural-command records.
 
@@ -127,8 +127,8 @@ This establishes bounded **safety**, conditional on the maxima and reservation i
 
 The current documents do not yet provide the following maxima/evidence:
 
-- A_d: concurrent credit-bearing sample replacements, graph/FX changes, device reconfigurations, MIDI topology changes, state restores, Freeze operations and recording/pool generation changes.
-- U_d: maximum distinct old generations displaced by each operation, especially a full state restore and the four-layer Freeze transaction.
+- A_d: maximum simultaneously outstanding root transactions per credit-bearing domain (including prepared, published and not-yet-retired roots); child operations inherit the root envelope unless they create a separately owned capacity claim.
+- U_d: maximum distinct old generations displaced by one root transaction after allocation-identity deduplication, especially a full state restore and the four-participant Global Freeze transaction.
 - N_r/L_r: maximum voices/grains/Sampler heads, overlapping audio callbacks, MIDI producer streams, capture/export readers and concurrent serializers/copy workers.
 - S_d/P_d/J_d: maximum structural commands, publication results, preparation jobs and independent completion records per admitted operation.
 - Finite MIDI producer-stream maximum and selected API callback-concurrency guarantees.
@@ -144,7 +144,7 @@ No numeric cap, worker count, endpoint maximum, queue primitive, allocator, sync
 | Fixture | Scenario | Required assertion |
 |---|---|---|
 | RES-ADM-19 | Audit every Standalone publication producer and reader class against the inventory | No retirement-capable producer or reader is omitted; every class has an owner, release event and explicit finite-bound status |
-| RES-ADM-20 | Admit operations at each declared A_d and U_d maximum | Observed outstanding retirement units never exceed R_max; the next request is rejected/deferred before publication |
+| RES-ADM-20 | Admit root transactions at each declared A_d and U_d maximum | Observed outstanding retirement units never exceed R_max; child operations inherit the root envelope without duplicate charging; the next root/child request is rejected/deferred before publication |
 | RES-ADM-21 | Exhaust one retirement/handoff/collector/completion destination before a structural swap | No swap occurs; prior active generation remains authoritative; no callback blocks or overwrites a ticket |
 | RES-ADM-22 | One shared allocation has multiple aliases/readers while a transaction displaces several distinct allocations | Retirement tickets follow distinct allocation generations; reader records follow independent readers; byte accounting has no double count |
 | RES-ADM-23 | Saturate preparation, publication, reader-release and retirement completion channels independently and together | Every admitted operation retains a durable owner/status record; no completion is lost; no release/reuse occurs before terminal acknowledgement |
