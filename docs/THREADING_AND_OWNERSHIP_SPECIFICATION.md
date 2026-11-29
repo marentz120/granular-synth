@@ -583,3 +583,17 @@ See [PHASE3_REPLAY_COMPACTION_AND_GENERATION_FENCING_AUDIT.md](PHASE3_REPLAY_COM
 - Render, MIDI and device callbacks never consult replay state, assign sequence numbers, compact, wait for acknowledgement/fencing, allocate fallback records or free.
 
 RES-REPLAY-01…09 are planned only. No worker topology, synchronization primitive, sequence representation or capacity is selected.
+
+
+## 28. Worker termination, writer fencing and completion ownership — 2026-11-29
+
+See [PHASE3_REPLAY_NAMESPACE_CAPACITY_AND_WORKER_TERMINATION_PROOF.md](PHASE3_REPLAY_NAMESPACE_CAPACITY_AND_WORKER_TERMINATION_PROOF.md).
+
+- A dispatched attempt receives one immutable operation/attempt identity, permit/allocation identity and pre-reserved generation-bound completion destination.
+- Execution termination, side-effect closure, terminal-result publication, writer fencing and result consumption are separately tracked. Do not collapse them into one completion flag without a selected executor guarantee proving equivalence.
+- Completion storage is reusable only after the exact old writer is fenced and the coordinator has consumed/reconciled the result. Producer retry closure is a further, separate prerequisite for replay compaction.
+- Cancellation is a request, not termination or fencing. Timeout, visible result, result consumption, queue emptiness or generation change alone cannot prove that an old writer/continuation is gone.
+- A valid fence must cover all accepted tasks and deferred callbacks for the exact attempt/epoch. Otherwise the attempt and destination remain charged/quarantined.
+- Join/drain/fence work is non-RT. Audio render, MIDI and device callbacks never wait, join, cancel, allocate fallback completion storage or reclaim worker-owned state.
+
+RES-WORK-01…10 are planned only. Executor model, synchronization primitive and capacities remain OPEN.
