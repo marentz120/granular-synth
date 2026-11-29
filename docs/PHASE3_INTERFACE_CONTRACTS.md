@@ -529,3 +529,21 @@ Normative proposal: [Reservation-to-Ledger Reconciliation and Ownership Transfer
 - Root close is rejected/deferred until each surviving allocation has a committed persistent-owner/disposal identity and every child/result/lease/retirement/disposal obligation is reconciled.
 
 No concrete API, ABI, token format, synchronization primitive, numeric capacity or crash-recovery behavior is selected.
+
+## 7.20 Per-domain Standalone ownership transfer contracts — IF-01/03/05/06/07/09/11/12, DEC-043
+
+Normative matrix: [Per-Domain Ownership Transfer and Persistent Resource Lifecycle Matrix](PHASE3_PER_DOMAIN_OWNERSHIP_TRANSFER_AND_PERSISTENT_RESOURCE_LIFECYCLE_MATRIX.md).
+
+- IF-01 serializes the exact-once ledger Commit and same-TransferID reconciliation.
+- IF-03 supplies root/child, operation and permit provenance; a child cannot outlive or disappear from its root accounting.
+- IF-05 supplies candidate publication, active-generation replacement and pre-reserved retirement evidence.
+- IF-06 supplies allocation, sample/recording/Freeze identity and independent reader-lease lifetimes.
+- IF-07 supplies audio/device callback, render-generation, Freeze participant and retirement evidence.
+- IF-09 supplies MIDI endpoint/producer-epoch/queue ownership and separately observed consumer drain.
+- IF-11 supplies terminal result consumption, persistent-owner transfer reconciliation and root-close eligibility.
+- IF-12 supplies Standalone document snapshot, file commit, restore/migration and external asset relink/collect evidence.
+- Each domain reserves destination and failure-retention capacity before activation or publication. Source remains authoritative until the serialized Commit. OutcomeUnknown is reconciled with the same TransferID.
+- A file commit does not transfer live runtime ownership; a worker completion does not release readers; callback unregister does not prove callback return; queue drain does not prove producer quiescence.
+- DEC-043 remains controlling: no AU/VST3 host transfer contract is added by this Standalone matrix.
+
+No public ABI, schema, synchronization primitive, executor, numeric capacity or crash-durability claim is selected.
