@@ -1,6 +1,6 @@
 # Phase 3 Resource Coordinator Admission Transaction Audit
 
-**Version:** 0.1 — cross-domain reservation and publication contract (2026-11-29)  
+**Version:** 0.2 — retention-lease and retirement-capacity integration (2026-11-29)  
 **Status:** Proposed architecture contract; requires review. No implementation, numeric process-memory budget, allocator, queue primitive or product behavior is approved.  
 **Execution scope:** macOS Standalone only under DEC-043. AU/VST3 implementation and host research remain deferred.  
 **Authority:** DEC-017/020/025/028/040/042/043; IF-01/03/05/06/07/09/11; GS-ARC-006/007; GS-MID-001…006; GS-SMG-001…021; GS-PRS-001…009; GS-NFR-001/005/008.  
@@ -143,6 +143,77 @@ Rollback is not performed by the audio thread. No destructor, allocator, blockin
 
 This matrix does not add a product feature or change a domain's source-of-truth lifecycle. Domain specifications remain authoritative for payload semantics; this document defines only their shared admission and accounting boundary.
 
+## 4.1 Retention-lease identity, capacity and release
+
+The coordinator must account for the existing rolling-recording lease protocol without replacing the domain's page/segment ownership mechanism. A reservation, a page lease and a physical allocation are different records:
+
+| Identity | Meaning | Accounting consequence |
+|---|---|---|
+| Physical allocation ID | One backing pool/page allocation or immutable payload | Physical bytes are charged once while that allocation exists |
+| Source/page generation | The exact recording or source generation and page/segment incarnation | Prevents a reused ring slot from satisfying a stale lease |
+| Lease token | One reader's bounded claim on an exact source-generation/page-generation/frame range | Consumes one lease-record slot; does not create another physical copy |
+| Retention-capacity unit | One distinct page/segment generation protected from overwrite | Counted once per distinct pinned page generation, even if several readers lease it |
+| Writable-capacity unit | A separately reserved page/segment into which the recorder can continue writing | Counted independently from pinned-page occupancy |
+| Snapshot/copy allocation ID | A materialized immutable copy or staging page | Adds physical bytes and its own lifecycle |
+
+Required rules:
+
+1. A lease token is generation-checked and immutable in scope: source ID/generation, exact page/segment IDs and generations, frame range, committed watermark, reader owner and parent operation ID are fixed when granted. Extending the range requires a new admission/lease request.
+2. Multiple readers may lease the same page generation. Charge its physical allocation once and its pinned-page capacity once; charge one bounded lease-record slot per reader token. Do not release the pinned-page unit until the final valid lease token for that page generation has been released.
+3. A multi-page or multi-source capture reserves the complete lease-record, distinct pinned-page and writable-page capacity before it publishes a snapshot descriptor. If any required page cannot be protected, roll back any partial lease acquisition off-render and publish no descriptor.
+4. The domain's bounded capture protocol binds the granted capacity to the exact page generations at the capture boundary. An off-thread reader must not start until that binding and the committed-frame watermark are validated. The audio writer never calls the coordinator, waits for a lease, copies a large range or writes into a leased page.
+5. While pages are retained, the recorder writes only into separately reserved writable pages/segments. If the request cannot guarantee both retention and writable headroom, reject the new capture before snapshot/source publication; preserve the active source and recording. Do not invent a fallback that overwrites a leased page or silently stops an existing recording.
+6. Each independent copy/serializer reader holds its own lease token, or an explicitly documented shared-reader token whose lifetime covers every reader. Cancelling one reader does not release another reader's claim.
+7. Cancellation moves a lease to CancelPending; it is not released until the reader has stopped accessing the range and any owned copy/staging has been disposed. A stale, duplicate or wrong-generation release must not decrement capacity twice or free a reused page.
+8. Lease release changes retention capacity, not physical-byte accounting for a page that remains in the recording pool. Physical bytes are released only when the backing allocation itself is disposed or no longer owned.
+
+The exact pinning, segment-rotation, atomic page-state and lease-table primitives remain implementation choices. This contract does not select a lock-free algorithm or require the coordinator to run on the render thread.
+
+## 4.2 Retirement credit and generation-safe reclamation
+
+Retirement is a bounded capacity dimension, not merely a later cleanup task.
+
+- Before a structural publication can displace an active generation, its non-RT owner reserves a retirement credit for the distinct old object/generation that the audio thread may have to hand to the collector. The credit covers the bounded retirement queue or preallocated fallback slot and the metadata/completion capacity needed to track it.
+- The credit is bound to the expected old allocation identity and generation. The publication command carries the immutable credit/token; it cannot borrow a generic “free slot” after the swap.
+- At the safe point, the audio thread performs only a bounded ownership transfer into the already reserved retirement destination. It does not destroy, decrement a final reference, allocate, wait or overwrite an older retirement entry.
+- If no valid credit exists, the retirement destination is stale/full, or its bounded completion path cannot accept the handoff, the replacement is rejected/deferred before the pointer swap. The prior active generation remains authoritative.
+- After a successful swap, the credit becomes Retiring and remains occupied until all relevant readers have relinquished the generation (including voices/grains, callbacks, serializers/copy workers and any other documented owner) and the non-RT collector has completed destruction or safe reuse. “Enqueued”, “reader-free”, “destroyed” and “released” are separate observations.
+- One shared physical allocation is not charged once per layer alias. Retirement is associated with the distinct retireable allocation/object generation; the implementation must prove which owner performs the final retirement transfer.
+- A never-published candidate remains owned and disposed by its non-RT preparer; it does not enter the audio retirement queue. A published generation cannot be reclaimed by cancellation alone: it requires a later safe-point transition and the ordinary retirement path.
+- Queue/fallback slots, retirement credits, reader-lease records and physical bytes are separate ledger dimensions. Saturation is an admission failure, never permission to block render or overwrite an outstanding entry.
+
+No queue topology, fallback count, maximum outstanding generation count, collector scheduling policy or synchronization primitive is selected here. A finite proof is still required before implementation.
+
+## 4.3 Capacity vector and status ownership
+
+A request is admitted against a resource vector, not one scalar “memory available” value. At minimum, the implementation must inventory the applicable dimensions below and record the unit and owner for each:
+
+| Capacity dimension | Unit / identity | Typical owner | Admission/release boundary |
+|---|---|---|---|
+| Physical bytes | Bytes by allocation ID | Resource coordinator ledger; payload remains domain-owned | Reserve before materialization; release after disposal/final ownership ends |
+| Recording retention | Distinct pinned page/segment generations | Recording/Freeze capture owner | Reserve before descriptor/reader publication; release after final lease |
+| Recording writable headroom | Writable page/segment slots | Recorder | Reserve while retained pages prevent reuse; release when no longer needed |
+| Lease metadata | Bounded lease-token records | Capture/serializer/copy owner | Reserve per independent reader; release after reader quiescence |
+| Retirement capacity | Queue/fallback tickets per distinct retireable generation | Runtime owner and non-RT collector | Reserve before replacement publication; release after destruction/reuse |
+| Structural-command capacity | Bounded command slots | Domain producer / audio consumer | Reserve before publication; release after consume/reject completion |
+| Producer/event capacity | Queue slots and bounded recovery/mailbox records | MIDI/device owner | Reserve before producer activation; release after producer and consumer quiescence |
+| Worker/serializer capacity | Bounded job and completion records | Loader/state-I/O/housekeeping owner | Reserve before work starts; release after job and readers terminate |
+
+A dimension is counted only where it is a distinct bounded resource. If its backing storage is separately allocated, its bytes are also charged by allocation ID; this is not double counting because the vector records a capacity constraint while the byte ledger records physical storage.
+
+Status has one authoritative owner per boundary:
+
+| Result | Authority | Meaning / required behavior |
+|---|---|---|
+| AdmissionRejected | Resource coordinator | No partial reservation; return a bounded reason (byte envelope, capacity vector, arithmetic/size conversion, stale generation or retirement credit unavailable) |
+| PreparationFailed | Domain preparer | Candidate/leases remain owned until safely disposed/released; prior active state remains authoritative |
+| PublicationRejected | Runtime/consumer completion path | No swap; candidate remains producer-owned and is disposed off RT |
+| RetirementPending / Retired | Non-RT retirement collector | Pending is not success or failure; Retired is reported only after readers quiesce and disposal/reuse completes |
+| PersistenceFailed / PersistenceComplete | State-I/O owner | Independent of memory admission and runtime publication; required payloads are never silently omitted |
+| User-visible operation status | Owning domain/service | Maps the authoritative result to one visible operation status; never exposes raw runtime pointers or treats admission success alone as operation success |
+
+The coordinator owns ledger facts and admission outcomes, not UI copy or product-level failure policy. A domain must not overwrite a more specific preparation, publication, retirement or persistence result with a generic “memory available” status.
+
 ## 5. Save/restore transaction is not the same as runtime publication
 
 The coordinator's memory reservation transaction must not be confused with a persistence commit:
@@ -175,6 +246,12 @@ Transaction-publication failure continues to mean no layer switches, consistent 
 | Retirement capacity is exhausted | Backpressure/reject new structural replacement before a swap would create an unretirable object |
 | Save stream or file commit fails | Report persistence failure independently; preserve in-memory recording and valid prior state |
 | Global Freeze has mixed preparation results | Remain blocked by AC-AUD-028; do not infer a subset/all-or-nothing policy |
+| Required recording/Freeze page lease cannot be acquired for the complete range set | Roll back partial lease records off-render; publish no descriptor; preserve recording and active source |
+| Pinned-page capacity exists but writable-page headroom does not | Reject the new capture before publication; never make the recorder wait or overwrite a leased page |
+| A stale/duplicate lease release arrives after page-slot reuse | Reject/ignore the stale token; do not underflow capacity or release a newer page generation |
+| No retirement credit or bounded destination is available before replacement | Reject/defer before safe-point swap; prior active generation remains authoritative |
+| Retirement collector still has readers or has not disposed the object | Keep bytes and retirement credit charged; report RetirementPending, not Retired |
+| Bounded completion/status capacity is exhausted | Do not block render; preserve the pending ownership record in pre-reserved capacity or reject the new admission before publication |
 
 ## 8. Planned validation fixtures — not executed
 
@@ -192,6 +269,12 @@ Transaction-publication failure continues to mean no layer switches, consistent 
 | RES-ADM-10 | Retirement queue/fallback capacity is saturated | New replacement is rejected/deferred before it can create an unretirable old generation |
 | RES-ADM-11 | Standalone file save and host-owned stream failure paths are compared | Reservation release follows serializer disposal; persistence completion remains distinct from runtime publication |
 | RES-ADM-12 | Global Freeze mixed-preparation case is reached before AC-AUD-028 approval | No publication-policy result is assumed; fixture remains blocked pending owner decision |
+| RES-ADM-13 | Two or more readers lease overlapping pages from one recording generation | Physical bytes and pinned-page capacity are charged once per distinct page generation; one lease-record slot is charged per independent reader; pinned capacity releases only after the final valid lease |
+| RES-ADM-14 | A multi-page/multi-source capture cannot acquire one required lease | Partial lease records roll back off-render; no snapshot descriptor/reader is published; prior recording/source remains valid |
+| RES-ADM-15 | Rolling writer reaches a page held by one or more readers | Writer uses separately reserved writable capacity and never waits/writes into leased pages; if that capacity was not admitted, the new capture was rejected before publication |
+| RES-ADM-16 | Structural replacement is requested when retirement queue/fallback credits are exhausted | Admission rejects/defer before swap; old generation remains active; no retirement entry is overwritten |
+| RES-ADM-17 | Retired generation still has a reader, then receives stale/duplicate completion | Bytes and retirement credit remain charged until all valid readers quiesce and collector disposal completes; duplicate/stale completion cannot release twice |
+| RES-ADM-18 | Admission, preparation, publication, retirement and persistence fail at different boundaries | Each boundary reports through its authoritative owner; admission success is not operation success; prior valid state is preserved and no RT wait occurs |
 
 These are design fixtures only. No software test, benchmark, hardware test, reference-machine measurement or Phase 5 execution was performed.
 
@@ -200,7 +283,9 @@ These are design fixtures only. No software test, benchmark, hardware test, refe
 Still open:
 - numeric process-memory budget, warning threshold and concurrency envelope;
 - finite producer-stream count, concrete MIDI event layout and queue capacities;
-- exact recording page/segment strategy and retention capacity;
+- exact recording page/segment strategy, lease-record capacity, distinct pinned-page capacity and writable-page reserve;
+- finite retirement-credit/fallback capacity, maximum outstanding generations and proof that every publication has a reclaim destination;
+- reader-class inventory and bounded quiescence/completion reporting for voice/grain, callback, serializer and copy readers;
 - global grain/voice pool sizes and deterministic numeric overload limits;
 - allocator/ledger implementation, synchronization primitive and bounded request/completion capacities;
 - platform size_t/process constraints on the approved minimum macOS target;
