@@ -442,3 +442,17 @@ Normative proposal: [Callback Context Reclamation Protocol and Test Oracle](PHAS
 - No callback waits, joins, drains, allocates, frees, accesses the coordinator/ledger or performs unbounded retry. Missing fence evidence retains/quarantines the relevant anchor/payload and backpressures replacement off RT.
 
 RES-CTX-01…14 are planned only. No public ABI, callback API, primitive, fallback behavior or numeric capacity is selected.
+
+
+## 7.14 Per-domain callback admission and reclamation contract — IF-05/07/09/11, DEC-043 Standalone
+
+Normative evidence matrix: [Per-Domain Callback Admission and Seal Boundary Matrix](PHASE3_PER_DOMAIN_CALLBACK_ADMISSION_AND_SEAL_BOUNDARY_MATRIX.md).
+
+- IF-07: AudioDeviceStop and IOProc registration destruction are not treated as an in-flight callback drain. The old Dispatch Anchor, render payload and queue/scratch storage remain charged until exact external no-future-entry, admitted-use return, audio-consumer drain and source-reader release are proven.
+- IF-07/IF-11: Core Audio property-listener removal and queue drain are separate. A queue barrier is valid only after exact no-later-enqueue evidence for the listener generation and only if it covers the queue used by that registration.
+- IF-09: Core MIDI disconnect/dispose does not prove receive-block return or per-endpoint serialization. Producer callback quiescence and audio-consumer queue drain remain separate; endpoint, producer-stream and in-flight callback maxima are distinct.
+- IF-05: AudioConverter disposal cannot race an active fill/conversion call or input callback. Supplied buffers remain owned until the documented converter-use boundary and all readers close.
+- Every domain reserves anchor/fence, payload, queue/reader, retirement and completion capacity before crossing its registration/activation/publication boundary. Missing/unknown evidence retains the corresponding charge and backpressures off RT.
+- No RT callback performs wait/join/drain, allocation/free, coordinator/ledger access or destruction of a context it may still reference.
+
+RES-DOMAIN-01…12 are planned only. No API, queue, synchronization primitive, fallback policy, ABI or numeric capacity is selected.
