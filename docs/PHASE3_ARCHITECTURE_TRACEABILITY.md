@@ -656,3 +656,16 @@ RES-MAN-01 through RES-MAN-12 are planned traceability links only. They add no f
 | DEC-043 | Active architecture remains Standalone-only; AU/VST3 host transfer behavior is not added | No host fixture |
 
 RES-XFER-01…14 are planned design fixtures only, not executed tests or new acceptance IDs. This section adds no product behavior, numeric capacity or gate closure.
+
+## 33. Per-domain ownership-transfer and persistent-resource traceability — DEC-043 Standalone
+
+| Requirement / decision family | Architectural obligation | Planned fixtures |
+|---|---|---|
+| GS-SMG-001…021; DEC-020/028/040/042; IF-05/06/07 | Sample candidate publication, recording writer finalization, immutable Freeze snapshot, independent source readers and old render-generation retirement | RES-DOMOWN-01…06, 09 |
+| GS-PRS-001…009; DEC-025; Q-T15; IF-03/06/11/12 | Save snapshot and verified file commit, restore/migration candidate publication, required recording/Freeze payloads and external relink/collect ownership | RES-DOMOWN-07/08, 12…15 |
+| GS-ARC-006/007; Q-T17; IF-05/07/09 | Device/render-generation replacement and callback/consumer fences | RES-DOMOWN-09/10 |
+| GS-MID-001…008; DEC-016/021/034/039; IF-07/09 | MIDI endpoint registration, producer epoch, queue storage, consumer drain and preserved transport/controller semantics | RES-DOMOWN-11 |
+| GS-NFR-001/005/008; IF-01/03/11 | Exact-once owner commit, byte/non-byte conservation, persistent handoff and root-close reconciliation | RES-DOMOWN-14…16 |
+| DEC-043 | Active architecture remains Standalone-only; AU/VST3 host transfer is not introduced | No host fixture |
+
+RES-DOMOWN-01…16 are planned design fixtures only. They add no formal acceptance IDs or executed test results and do not change the 124/124 R1 acceptance/release-gate link baseline.
