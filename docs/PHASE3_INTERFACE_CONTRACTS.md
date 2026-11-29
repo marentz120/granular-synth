@@ -430,3 +430,15 @@ The normative Standalone evidence gate is [PHASE3_STANDALONE_EXECUTOR_AND_CALLBA
 - No RT callback performs join/drain/wait, allocates fallback records or destroys a context it may still reference.
 
 RES-QUIESCE-01…15 are planned only; no public ABI, API, executor or synchronization primitive is selected.
+## 7.13 Callback-context entry and reclamation contract — IF-03/05/06/07/09/11, DEC-043 Standalone
+
+Normative proposal: [Callback Context Reclamation Protocol and Test Oracle](PHASE3_CALLBACK_CONTEXT_RECLAMATION_PROTOCOL_AND_TEST_ORACLE.md).
+
+- Callback registration publishes a generation-bound Dispatch Anchor only after its anchor/fence, payload, retirement and completion capacity is reserved.
+- A callback may dereference the Payload Context only after successful linearizable admission for that exact generation. Admission sealing denies all later payload-use permits; denied callbacks may touch only a still-live anchor and a pre-approved bounded fallback.
+- Payload-use drain is not anchor drain. Anchor reclamation requires external no-future-entry evidence plus all prior anchor invocations returned. Payload reclamation additionally requires admitted-use drain, applicable audio-consumer drain, source-reader quiescence and deferred-side-effect closure.
+- IF-07 render/device payload, IF-09 MIDI queue/payload and IF-05 decoder/converter payload remain charged until their domain-specific obligations are closed. MIDI producer quiescence never substitutes for audio-consumer drain.
+- Callback-created child work transfers to a separately reserved job/reader/completion identity before callback return.
+- No callback waits, joins, drains, allocates, frees, accesses the coordinator/ledger or performs unbounded retry. Missing fence evidence retains/quarantines the relevant anchor/payload and backpressures replacement off RT.
+
+RES-CTX-01…14 are planned only. No public ABI, callback API, primitive, fallback behavior or numeric capacity is selected.
