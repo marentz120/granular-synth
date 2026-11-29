@@ -680,3 +680,14 @@ The key additional distinction is that worker termination does not prove callbac
 Added RES-FENCE-01…13 as planned fixtures and integrated the matrix into Threading/Ownership, Resource Coordinator, IF contracts, device/MIDI/state/sample lifecycle, Architecture Traceability, Readiness Gate, Phase 5 backlog and README. Executor/API semantics, worker/producer/reader/callback maxima and all numeric capacities remain OPEN. DECISIONS_LOG and DEC-025/028/039/040/042/043 remain unchanged; AC-AUD-028 remains owner-gated. Documentary readiness remains 7/66 and R1 traceability remains 124/124. No gate is closed.
 
 No code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
+
+
+## Standalone executor and callback-quiescence evidence — 2026-11-29
+
+Added [PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md](PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md) after reviewing the worker-boundary inventory against current official Apple API references.
+
+The audit distinguishes cooperative OperationQueue cancellation from actual task termination/drain, and distinguishes Core Audio stop/destroy, Core MIDI disconnect/dispose, property-listener removal and AudioConverter disposal from proof that an already-entered callback/active conversion has returned. The reviewed public references do not establish a universal in-flight drain for these operations. Callback-entry closure, callback return, audio-consumer drain, source-reader quiescence and result reconciliation therefore remain separate obligations.
+
+Added RES-QUIESCE-01…15 to the Phase 5 design backlog as planned fixtures only. Updated Resource Coordinator, Threading/Ownership, Interface Contracts, device/MIDI lifecycle, traceability, readiness gate, worker inventory and README cross-links. DECISIONS_LOG remains byte-identical; DEC-025/028/039/040/042/043 and AC-AUD-028 are preserved. Documentary readiness remains 7/66 and R1 traceability remains 124/124. No gate is closed.
+
+No code, DSP, Plugin Shell, AU/VST3 host research/implementation, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
