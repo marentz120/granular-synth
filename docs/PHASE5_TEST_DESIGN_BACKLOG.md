@@ -427,3 +427,33 @@ Detailed proposal: [PHASE3_CALLBACK_FAILURE_TIMEOUT_AND_QUARANTINE_RECOVERY_STAT
 Shared oracle: immutable identity/generation, owner, last confirmed evidence, unresolved obligation set and byte/non-byte charge are recorded at every transition. Assert no release on timeout/failure/unknown result; exact-generation late evidence only; no duplicate reconciliation or capacity overwrite; independent anchor/payload/producer/consumer/reader/active-call/worker/disposal predicates; and no RT wait/join/drain/allocation/free/coordinator access/unbounded retry.
 
 No fixture was executed; no callback code, benchmark, hardware test or Phase 5 run was performed.
+
+
+## 37. Standalone shutdown dependency and status-propagation fixtures — 2026-11-29
+
+Detailed contract: [PHASE3_STANDALONE_SHUTDOWN_DEPENDENCY_GRAPH_AND_STATUS_PROPAGATION.md](PHASE3_STANDALONE_SHUTDOWN_DEPENDENCY_GRAPH_AND_STATUS_PROPAGATION.md). Design only; not formal R1 acceptance IDs, executed tests, Phase 5 authorization or pass results.
+
+| Fixture | Scenario | Required observable/assertion | Requirement linkage |
+|---|---|---|---|
+| RES-SHUT-01 | Repeated quit for one shutdown generation | One idempotent shutdown identity; no duplicate root close or ledger decrement | GS-PRS-001…009; GS-NFR-005/008 |
+| RES-SHUT-02 | Admission seals with a pre-accepted child pending | Accepted set freezes; child reconciles; new ordinary child rejects | GS-NFR-001/005/008 |
+| RES-SHUT-03 | Teardown needs completion/retirement capacity after seal | Only pre-reserved close-scope capacity is used; saturation fails closed | GS-ARC-006/007; GS-NFR-001/005/008 |
+| RES-SHUT-04 | Worker cancellation returns while a nested writer remains possible | Root stays open until side effects, writer fence and result consumption close | GS-PRS-001…009; GS-NFR-005/008 |
+| RES-SHUT-05 | Audio stop succeeds while IOProc is held in flight | Anchor/render payload remain live until no-future-entry and callback return | GS-ARC-006/007; GS-NFR-001/008 |
+| RES-SHUT-06 | MIDI producer fenced while audio consumer owns old events | Queue remains charged until consumer disposition and reader release | GS-MID-001…008; GS-NFR-001/005 |
+| RES-SHUT-07 | Recording stops with committed frames pending | Final watermark is stable; saved bytes match exact committed range | DEC-025; GS-SMG-007…021 |
+| RES-SHUT-08 | Save captures N while later generation N+1 exists | N cannot mark N+1 clean | DEC-025; GS-PRS-001…009 |
+| RES-SHUT-09 | Required recording/Freeze payload is corrupt or incomplete | Save is not complete; previous valid/recovery state remains authoritative | DEC-025/042; Q-T15 |
+| RES-SHUT-10 | Explicit Discard with unsaved recording | Discard is tied to exact document generation; no implicit discard | DEC-025; GS-PRS-001…009 |
+| RES-SHUT-11 | Cancel before admission seal | No shutdown seal or retirement; active generation remains authoritative | GS-PRS-001…009 |
+| RES-SHUT-12 | Cancel after admission seal | Old generation is not blindly reopened; only reconciled abort/recovery may resume | GS-NFR-005/008 |
+| RES-SHUT-13 | Mixed global-Freeze preparation at shutdown | No subset/all-or-nothing result inferred while AC-AUD-028 is open | DEC-042; AC-AUD-028 |
+| RES-SHUT-14 | Serializer completes while a separate source reader remains | Reader and bytes remain charged; retirement waits for exact lease release | DEC-025/042; GS-NFR-001/008 |
+| RES-SHUT-15 | Disposal fails after callback/reader drain | Allocation and retirement credit remain quarantined | GS-ARC-006/007; GS-NFR-001/008 |
+| RES-SHUT-16 | One domain quarantined while independent domains complete | Completed domains reconcile once; aggregate shutdown remains non-clean | GS-NFR-005/008 |
+| RES-SHUT-17 | Old-generation completion arrives after recovery starts | Stale result is rejected before new-generation mutation | GS-NFR-005/008 |
+| RES-SHUT-18 | External callback anchor unresolved at process-exit boundary | No forced free/unload or clean claim; process-exit policy remains open | Q-T01/Q-T17; GS-NFR-001/008 |
+
+Shared oracle: immutable shutdown/domain/resource identity, generation, owner, predecessor evidence, unresolved obligations and byte/non-byte charges are checked at every transition. Assert exact-once ledger/result reconciliation, no stale-generation mutation, no implicit discard, no timeout-based release, no RT wait/join/drain/allocation/free/ledger access, and no clean-shutdown claim while any required predicate is pending/quarantined.
+
+No fixture was executed; no Phase 5 run, benchmark, hardware test or implementation was performed.
