@@ -645,3 +645,14 @@ The [Shutdown Reservation Manifest and Pre-Seal Gate Contract](PHASE3_SHUTDOWN_R
 | DEC-043 | Active work remains Standalone; no AU/VST3 host shutdown contract | No host fixture added |
 
 RES-MAN-01 through RES-MAN-12 are planned traceability links only. They add no formal AC IDs, executed test results or readiness-gate closure; the 124/124 R1 link baseline is unchanged.
+
+## 32. Reservation-to-ledger reconciliation and ownership-transfer traceability — DEC-043 Standalone
+
+| Requirement / decision | Architectural obligation | Planned fixtures |
+|---|---|---|
+| GS-NFR-001/005/008; IF-01/03/11 | Generation-bound transfer identity, serialized exact-once commit, byte and non-byte capacity conservation, stale evidence rejection | RES-XFER-01…05, 09…12 |
+| GS-SMG-001…021; DEC-028/042; IF-05/06/07 | Allocation identity persists across publication/retirement; reader leases and callback/payload lifetimes remain independent | RES-XFER-04…07, 13 |
+| GS-PRS-001…009; DEC-025; IF-03/06/11 | Root close requires persistent-owner transfer for surviving allocations and exact reconciliation of save/restore children | RES-XFER-08…11, 14 |
+| DEC-043 | Active architecture remains Standalone-only; AU/VST3 host transfer behavior is not added | No host fixture |
+
+RES-XFER-01…14 are planned design fixtures only, not executed tests or new acceptance IDs. This section adds no product behavior, numeric capacity or gate closure.
