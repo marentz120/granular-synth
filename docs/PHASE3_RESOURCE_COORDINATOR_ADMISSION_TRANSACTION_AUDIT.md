@@ -548,3 +548,16 @@ Normative analysis: [Cross-Domain Wait-For Ordering and Deadlock Analysis](PHASE
 - Prerequisite edges are distinguished from synchronous wait-for edges. Capacity deadlock is reviewed separately from lock cycles. Timeout/cancellation never releases an unresolved identity.
 - RES-WFG-01…16 are planned fixtures only. This is a conditional structural contract, not an executor/scheduler liveness proof; no lock, queue, worker maximum, numeric capacity or implementation is selected. AC-AUD-028 and multiple-open-document policy remain owner-gated.
 
+## 28. Bounded completion channels and status reconciliation — 2026-11-29
+
+Normative contract: [Bounded Completion Channels, Status Propagation and Starvation Analysis](PHASE3_BOUNDED_COMPLETION_CHANNELS_STATUS_PROPAGATION_AND_STARVATION_ANALYSIS.md).
+
+- Terminal outcome, writer-fence evidence, domain status snapshot, coordinator reconciliation receipt, lifecycle aggregate and diagnostic telemetry are distinct record classes with distinct producers, consumers and reuse predicates.
+- Every accepted attempt reserves its terminal/replay/writer, status/lifecycle, reconciliation and failure-retention destinations before dispatch. This reservation is reconciled with existing J_d/X_d/Cw_d, replay, permit, reader, retirement and close-scope accounting; no duplicate charge is introduced for one record whose lifetime is safely transferred in place.
+- Terminal outcomes are immutable and never coalesced. Same-identity status snapshots may advance monotonically; status cannot overwrite terminal/replay/fence/reconciliation records.
+- Result consumption and writer fencing may occur in either order. Reuse requires both exact result reconciliation and the applicable writer fence; an observed zero, queue emptiness, timeout or UI status is not a substitute.
+- Capacity shortage rejects before admission/dispatch. Unexpected post-acceptance failure retains/quarantines the exact identity and all charges; no fallback allocation or overwrite is allowed.
+- Resource Coordinator consumes and commits evidence on its serialized non-RT owner; producers do not wait for it. Application lifecycle status is derived from domain-owner evidence and does not manufacture completion facts.
+- Per-domain service fairness/starvation remains an implementation evidence requirement separate from finite-capacity safety. No scheduler policy or numeric capacity is selected.
+
+RES-COMP-01…16 are planned only; no new formal AC IDs, test results or readiness-gate closure are created.
