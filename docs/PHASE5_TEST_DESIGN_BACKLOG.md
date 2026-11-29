@@ -311,3 +311,26 @@ Detailed contract: [PHASE3_REPLAY_NAMESPACE_CAPACITY_AND_WORKER_TERMINATION_PROO
 | RES-WORK-10 | Job, execution or completion capacity saturated | Reject before dispatch; old runtime remains valid; no RT wait, fallback allocation or overwrite | GS-NFR-001/005/008 |
 
 No test was executed; no executor, worker count, timeout, benchmark or implementation is selected.
+
+
+## 32. Worker-boundary inventory and callback/reader fence fixtures — 2026-11-29
+
+Detailed contract: [PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md](PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md). Planned design fixtures only; not formal AC IDs and not authorization to execute Phase 5.
+
+| Fixture | Scenario | Required observable/assertion | Requirement linkage |
+|---|---|---|---|
+| RES-FENCE-01 | Inventory completeness | Every dispatch, callback activation and reader registration has a named owner, generation, capacity reservation and applicable fence | GS-NFR-001/005/008 |
+| RES-FENCE-02 | Child decode/analysis under one restore root | Root reservation is inherited; no duplicate headroom charge; attempts retain separate completion/reader records | GS-PRS-001…009; GS-SMG-001…021 |
+| RES-FENCE-03 | Cancel sample decode after partial materialization | Partial bytes remain charged until side effects close and disposal completes; active sample remains unchanged | GS-SMG-001…006; GS-NFR-001/008 |
+| RES-FENCE-04 | Cancel analysis while source is read | Source lease remains until reader quiescence; stale result cannot occupy publication slot | GS-SMG-001…006; GS-NFR-005/008 |
+| RES-FENCE-05 | Close restore root with child attempts pending | No root compaction or candidate release before termination, fence, result reconciliation and disposal/transfer | GS-PRS-001…009; GS-NFR-005/008 |
+| RES-FENCE-06 | Cancel save during serialization/copy | Leases and staging remain charged until every reader stops; no false save success | DEC-025; GS-PRS-001…009 |
+| RES-FENCE-07 | Freeze and export read same source | Each reader has its own lease; one cancellation cannot release another reader's protection | DEC-020/042; GS-SMG-001…021 |
+| RES-FENCE-08 | New device configuration prepared while old callback remains in flight | Old generation remains charged until audio-consumer quiescence | GS-ARC-006/007; GS-NFR-001/008 |
+| RES-FENCE-09 | MIDI unregister with callback in flight | Old queue set remains until producer quiescence and audio-consumer drain | GS-MID-001…008; GS-NFR-001/008 |
+| RES-FENCE-10 | Destructor schedules deferred cleanup | Disposal remains pending until nested obligation is represented, fenced and consumed or transferred | GS-SMG-001…021; GS-NFR-001/005/008 |
+| RES-FENCE-11 | Shutdown with unresolved worker/save | No implicit save success or premature resource release; recovery evidence retained | GS-PRS-001…009; GS-NFR-001/008 |
+| RES-FENCE-12 | Job/completion/reader/producer capacity saturation | Reject before dispatch/registration; no fallback allocation, overwrite or RT wait | GS-NFR-001/005/008 |
+| RES-FENCE-13 | Stale completion after root close | Reject before current-ledger mutation; old destination retained until exact fence/reconciliation | GS-NFR-005/008; GS-SMG-001…021 |
+
+No test was executed. No executor, callback API, capacity, benchmark or implementation is selected.
