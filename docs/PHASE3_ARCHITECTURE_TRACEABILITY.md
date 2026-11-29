@@ -669,3 +669,18 @@ RES-XFER-01…14 are planned design fixtures only, not executed tests or new acc
 | DEC-043 | Active architecture remains Standalone-only; AU/VST3 host transfer is not introduced | No host fixture |
 
 RES-DOMOWN-01…16 are planned design fixtures only. They add no formal acceptance IDs or executed test results and do not change the 124/124 R1 acceptance/release-gate link baseline.
+
+## 34. Cross-domain wait-for ordering and deadlock traceability — DEC-043 Standalone
+
+| Requirement / decision family | Architectural obligation | Planned fixtures |
+|---|---|---|
+| GS-NFR-001/005/008; IF-01/03/11 | No coordinator hold across external wait; pre-reserved completion destinations; exact terminal-result/writer-fence reconciliation | RES-WFG-09…13, 15 |
+| GS-SMG-001…021; DEC-020/028/042; IF-05/06/07 | Save/Freeze/recording/sample replacement preserve independent source readers, writable capacity, callback fences and publication order | RES-WFG-01…05 |
+| GS-MID-001…008; GS-ARC-006/007; Q-T17; IF-07/09 | Device and MIDI producer/consumer progress is independent; no callback waits; old generations remain retained through their own fences | RES-WFG-05/06 |
+| GS-PRS-001…009; DEC-025; Q-T15; IF-03/06/11/12 | Restore candidate does not block current runtime; persistent transfer/root close serialize without losing ownership | RES-WFG-07/10 |
+| DEC-020/042; AC-AUD-028; IF-07 | Four-participant Global Freeze uses one root/boundary; mixed-result commit remains owner-gated | RES-WFG-08 |
+| DEC-043; GS-NFR-001/005/008; IF-01/03/11 | Shutdown and quarantine preserve asynchronous progress and fail-closed aggregate status | RES-WFG-09/14/15 |
+| GS-NFR-001/005; IF-03/11 | Detect bounded worker-pool and completion-capacity deadlock; distinguish true wait-for SCC from prerequisite-only cycles | RES-WFG-11…13/16 |
+
+RES-WFG-01…16 are planned design fixtures only. They add no formal acceptance IDs or executed results and do not change the 124/124 R1 acceptance/release-gate link baseline.
+
