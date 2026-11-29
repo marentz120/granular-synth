@@ -54,6 +54,8 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 
 - [PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md](PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md) — Standalone producer/reader inventory and conditional symbolic proof for retirement tickets, handoff destinations and bounded completion capacity; numeric maxima and liveness remain open.
 
+- [PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md](PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md) — Standalone root/child transaction model, product-cardinality versus concurrency distinction, required recording/Freeze/save/device/MIDI overlap scenarios, domain/reader maximum register and RES-ADM-26…35; symbolic only, no numeric caps or implementation.
+
 ## Deferred under DEC-043 — retain as historical reference
 
 AU/VST3 host capability matrices, component/bus strategy, plugin host persistence, host-specific dirty-state notification, host prototypes and host certification are not active Phase 3 blockers until the owner-approved Standalone readiness gate. Existing documents remain available for later resumption; they do not authorize implementation or change DEC-004/DEC-026.
