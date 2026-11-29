@@ -519,3 +519,17 @@ RES-REPLAY-01…09 are planned traceability links only. They add no R1 acceptanc
 | GS-PRS-001…009; DEC-025/028/042 | Save/restore child jobs drain or transfer all worker/completion obligations before root-local replay compaction | RES-WORK-09 |
 
 RES-WORK-01…10 are planned traceability links only. They add no R1 acceptance IDs, executed tests or readiness-gate closure; the 124/124 R1 acceptance/release-gate link count is unchanged.
+
+
+## 24. Standalone worker-boundary inventory and fence evidence traceability — DEC-043
+
+| Requirement / decision family | Architecture responsibility | Planned evidence |
+|---|---|---|
+| GS-NFR-001/005/008 | Every non-RT attempt has pre-dispatch identity, root-inherited admission, bounded side-effect scope and completion destination | RES-FENCE-01/02/12 |
+| GS-SMG-001…021; GS-PRS-001…009; DEC-025/042 | Decode, restore, save, Freeze and export readers retain source/staging obligations through quiescence, disposal or explicit ownership transfer | RES-FENCE-03…07/11 |
+| GS-ARC-006/007; GS-NFR-001/008 | Render-configuration builder completion is distinct from old audio-callback quiescence and safe resource retirement | RES-FENCE-08 |
+| GS-MID-001…008 | MIDI control-plane preparation is distinct from callback producer quiescence and audio queue-consumer retirement | RES-FENCE-09 |
+| GS-SMG-001…021; GS-NFR-001/005/008 | Retirement/disposal completion includes final cleanup, fenced result delivery and exactly-once ledger reconciliation | RES-FENCE-10/13 |
+| GS-PRS-001…009; GS-NFR-001/008 | Shutdown retains unresolved save/worker/recovery obligations rather than inferring success from process exit | RES-FENCE-11 |
+
+RES-FENCE-01…13 are planned traceability links only. They add no R1 acceptance IDs, executed tests or readiness-gate closure; the 124/124 R1 acceptance/release-gate link count is unchanged.
