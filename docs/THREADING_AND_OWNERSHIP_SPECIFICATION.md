@@ -487,3 +487,15 @@ The cross-domain reservation contract is specified in [PHASE3_RESOURCE_COORDINAT
 - Admission, preparation, publication, retirement and persistence status have separate authorities. The coordinator reports ledger/admission outcomes; domain owners report preparation/persistence; the runtime completion path reports publication; the collector reports retirement. All completion paths are bounded and render never waits or destroys.
 
 RES-ADM-01…18 are planned validation fixtures, not executed tests. AC-AUD-028 remains an owner gate and is not resolved by this ownership contract.
+
+## 21. Bounded reader/producer inventory and completion capacity — 2026-11-29
+
+See [PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md](PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md) for the full Standalone inventory and symbolic proof.
+
+- Retirement-capable publication owners are loader/sample replacement, structural graph/FX updates, device/render reconfiguration, MIDI topology/reconnect, state restore, Freeze source switch and any recording or grain/voice-pool generation replacement that actually displaces a distinct object.
+- Reader classes that can delay reclamation are active voices/grains/Sampler heads; in-flight render callbacks; MIDI producer callbacks and the audio MIDI consumer; Freeze/capture/copy readers; state serializers/export workers; and any loader/analysis worker that retains an already-published handle. Optional RT workers are disabled for initial R1. UI must not retain raw runtime pointers.
+- One distinct old allocation/object generation consumes one retirement ticket regardless of alias count or reader count. Each independent reader/lease consumes its own bounded reader record and must release it against the exact generation.
+- Define finite enforced A_d and U_d for each credit-bearing domain; reserve R_max = Σ(A_d × U_d) ticket destinations before publication. Also reserve preparation, structural-command, publication-result and terminal retirement-completion capacity before the corresponding asynchronous boundary.
+- A reader/collector stall retains the ticket and causes non-RT admission backpressure. Audio render never waits, allocates, destroys or overwrites an outstanding handoff/completion record.
+
+The reader, callback, worker and transaction maxima are not yet evidenced. RES-ADM-19…25 remain planned only; this section does not choose a queue primitive, concurrency count or synchronization algorithm.
