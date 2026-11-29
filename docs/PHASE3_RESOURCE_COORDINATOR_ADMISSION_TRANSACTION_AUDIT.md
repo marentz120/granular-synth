@@ -467,3 +467,18 @@ The [Callback Failure, Timeout and Quarantine Recovery State Machine](PHASE3_CAL
 - Shutdown timeout retains unresolved externally reachable anchors/contexts. Process-exit policy remains open under Q-T01/Q-T17; no forced free or clean-retirement claim is authorized.
 
 RES-QUAR-01…12 are planned fixtures only. Q_anchor_d/Q_payload_d/Q_queue_d/Q_worker_d/Q_disposal_d, all retry/timeout policy and numeric capacities remain OPEN. No gate is closed.
+
+
+## 22. Shutdown close-scope admission and root-close proof — 2026-11-29
+
+Normative cross-domain graph: [Standalone Shutdown Dependency Graph and Status Propagation](PHASE3_STANDALONE_SHUTDOWN_DEPENDENCY_GRAPH_AND_STATUS_PROPAGATION.md).
+
+- The shutdown seal closes ordinary user-originated root/child admission for the exact generation; it does not erase accepted reservations, permits, workers, completion destinations, leases or disposal obligations.
+- Required teardown work (recording finalization, requested save, callback/source closure, reader release and retirement/disposal) may continue only within a bounded close-scope lane covered by pre-reserved control/completion/retirement/quarantine capacity or an existing live root reservation.
+- The close-scope lane is not a general admission bypass. Every operation has an immutable shutdown/root/child identity and bounded payload/capacity envelope. No RT fallback allocation, live-record overwrite, arbitrary child spawn or unbounded retry is permitted.
+- The accepted ordinary task set is frozen at the seal. Each accepted task must reach terminal execution, side-effect closure, final-writer fencing and exact-once result consumption; nested work must already have a reserved child identity or be a permitted close-scope operation.
+- A root cannot close while any child, writer, permit, replay result, reader lease, allocation, retirement credit or completion destination remains unresolved. A live allocation may outlive its root only after an explicit persistent-owner/disposal-identity transfer with its own bounded capacity.
+- `CleanShutdownEligible` requires exact reconciliation of all applicable byte and non-byte charges, not merely an empty task queue or zero active-worker snapshot.
+- If close-scope capacity is missing/full, reject/defer the relevant transition and retain the existing owner/resource; never invent a late record or release an unresolved resource to make shutdown progress.
+
+No numeric close-scope capacity, process-exit policy, executor, queue or synchronization primitive is selected. Q-T01/Q-T03/Q-T15/Q-T16/Q-T17 and all maxima remain OPEN.
