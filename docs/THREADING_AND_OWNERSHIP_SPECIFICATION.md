@@ -710,3 +710,17 @@ Normative proposal: [Shutdown Reservation Manifest and Pre-Seal Gate Contract](P
 - Audio/MIDI/device callbacks never build, validate, mutate or reconcile the manifest; they perform no allocation, wait, ledger access, join/drain or shutdown recovery.
 
 RES-MAN-01…12 are planned only. No status ABI, storage layout, serialization, synchronization primitive, executor or numeric capacity is selected.
+
+## 37. Reservation-to-ledger ownership transfer — 2026-11-29
+
+Normative proposal: [Reservation-to-Ledger Reconciliation and Ownership Transfer Proof](PHASE3_RESERVATION_TO_LEDGER_RECONCILIATION_AND_OWNERSHIP_TRANSFER_PROOF.md).
+
+- Resource Coordinator serializes reservation/ledger state changes on a non-RT owner. Domain owners remain authoritative for worker termination, callback no-future-entry/return, consumer drain, reader quiescence, persistence commit and disposal evidence.
+- A transfer carries immutable resource/root generation, source/destination owner, reservation provenance, TransferID and ledger revision. Pointer/address reuse is not evidence of identity.
+- Prepare reserves destination non-byte record and future disposal/completion capacity while the source remains authoritative. Commit changes ownership at one serialized linearization point; physical allocation bytes remain charged once.
+- Distinct source/destination metadata records both consume capacity while coexisting. In-place transfer is permitted only with a proof that record lifetime and capacity class safely span both states.
+- An unknown commit acknowledgement retains all unresolved record/byte charges and is reconciled with the same TransferID. No callback, render thread, MIDI producer or device callback initiates, retries, waits for or reconciles a transfer.
+- Allocation bytes, reader leases, callback anchors/payloads, worker attempts/completion destinations, retirement tickets and disposal completions have independent release predicates. Root close cannot absorb or erase those obligations.
+- Persistent ownership is established before root-local allocation/disposal identity is released. Quarantine preserves the last confirmed owner and all unresolved charges.
+
+No implementation, transfer ABI, numeric capacity, crash-durability claim or synchronization primitive is selected.
