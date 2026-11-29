@@ -494,3 +494,15 @@ RES-MAT-18…27 are planned validation links only. They do not add acceptance ID
 The cross-domain source is [PHASE3_CAPACITY_EVIDENCE_AND_ENFORCEMENT_MATRIX.md](PHASE3_CAPACITY_EVIDENCE_AND_ENFORCEMENT_MATRIX.md); RES-CAP-01…10 are planned validation links only.
 
 The matrix is a crosswalk, not a numeric-cap source. RES-CAP-01…10 are planned validation links only; they add no acceptance IDs, executed tests or readiness-gate closure. The 124/124 R1 acceptance/release-gate link count is unchanged.
+
+
+## 22. Replay compaction and generation fencing traceability — DEC-043 Standalone
+
+| Requirement / decision | Architecture responsibility | Planned evidence |
+|---|---|---|
+| GS-NFR-005/008 | Stable operation identity, bounded replay namespace/window, contiguous safe watermark and stale-generation rejection prevent duplicate side effects and unbounded replay storage | RES-REPLAY-01…06 |
+| GS-NFR-001/005/008 | Pre-reserved completion destinations cannot be reused while an old worker may still write; OutcomeUnknown blocks compaction and release | RES-REPLAY-03/04/08 |
+| GS-SMG-001…021; DEC-028/042 | Root close transfers live allocation/disposal identity to persistent ownership before root-local replay compaction | RES-REPLAY-07 |
+| GS-PRS-001…009; DEC-025 | Restore/save child operations retain replay and completion evidence through terminal reconciliation; stale prior-root results cannot mutate the current project generation | RES-REPLAY-05/06/08 |
+
+RES-REPLAY-01…09 are planned traceability links only. They add no R1 acceptance IDs, executed tests or readiness-gate closure; the 124/124 R1 acceptance/release-gate link count is unchanged.
