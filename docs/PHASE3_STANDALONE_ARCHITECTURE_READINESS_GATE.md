@@ -173,6 +173,7 @@ Close when:
 - [x] All 124 R1 requirements have primary architecture owners, interface mapping and observable validation family.
 - [x] Every R1 requirement has a direct acceptance-table link or explicit release-gate link; 124/124 are now linked (121 direct AC rows + 3 release-gate-only NFRs), zero unlinked.
 - [x] API/service symbols map to requirements without treating candidate signatures as approved public ABI.
+- [ ] Cross-domain IF-01/03/05/06/07/09/11 admission and ownership rules are reconciled to one serialized ledger; no conflicting per-feature budget or premature reservation release remains.
 - [ ] Conflicting assumptions across audio, MIDI, state, parameter and signal-flow documents are resolved.
 
 Evidence: Interface Contracts; API and Signal-Flow Specification; Architecture Traceability; Phase 5 backlog; [Resource Coordinator Admission Transaction Audit](PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md).
