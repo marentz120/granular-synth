@@ -189,3 +189,12 @@ The Standalone concurrency model now distinguishes product cardinality, required
 The next task is not to invent caps. It is to close each row with one of: an approved product constraint, a selected platform/API guarantee, an explicit bounded implementation configuration, or separately authorized measurement. Q-T07 and callback/producer maxima remain evidence gates. Multiple-document policy and AC-AUD-028 remain owner gates.
 
 This audit closes no SG gate and does not change the 7/66 documentary readiness snapshot or 124/124 R1 traceability links. DEC-017/019/020/025/028/039/040/042/043 remain unchanged. No DSP, Plugin Shell, AU/VST3 host research/implementation, benchmark, hardware test, Phase 5 execution or PR merge is authorized.
+
+
+## 12. Permit and completion-record concurrency envelope — 2026-11-29
+
+The per-domain concurrency register must now include, in addition to A_d/U_d/S_d/P_d/J_d/N_r/L_r, the maximum simultaneously retained permit records (P_d), idempotency/replay records (I_d), claimed attempts (W_d), pre-reserved allocation records (G_d), materialization/extension/cancellation outcomes (Cmat_d/Cext_d/Ccancel_d), and disposal operations (D_d). To avoid reusing P_d for two meanings, the bounded-permit proof treats these as permit-specific symbols and keeps publication P_max unchanged.
+
+A finite I_d requires a bounded distinct-operation count or a safe compaction watermark plus generation fencing. A finite W_d/C*_d requires an enforced worker and asynchronous-boundary cap. A_live_max and D_persist_max must include allocations/completions that outlive their originating root.
+
+All new values remain OPEN. Four layers and four Global Freeze participants are product cardinality, not concurrency maxima. AC-AUD-028 and multiple-open-document policy remain owner-gated.
