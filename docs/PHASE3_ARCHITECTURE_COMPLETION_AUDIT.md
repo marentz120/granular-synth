@@ -643,3 +643,14 @@ Added [PHASE3_CAPACITY_EVIDENCE_AND_ENFORCEMENT_MATRIX.md](PHASE3_CAPACITY_EVIDE
 A consistency review found a duplicate symbol: the bounded permit proof used T_d for the maximum admitted root transactions, while the concurrency envelope used A_d for the same quantity. The permit proof now uses A_d; T_d is not an additional pool or multiplier. PM_d (permit records) remains distinct from P_d (publication results).
 
 Added RES-CAP-01…10 to the planned test backlog and linked them through Resource Coordinator, Memory Admission, Threading/Ownership, IF contracts, Architecture Traceability, Readiness Gate and README. AC-AUD-028 and multiple-open-document policy remain owner-gated; Q-T07/Q-T15/Q-T16/Q-T17 remain evidence gates. The 7/66 documentary snapshot and 124/124 R1 traceability links are unchanged. No decision record, numeric maximum, framework/API, allocator, code, DSP, Plugin Shell, benchmark, hardware test or Phase 5 execution was added.
+
+
+## Replay compaction and generation fencing — 2026-11-29
+
+Added [PHASE3_REPLAY_COMPACTION_AND_GENERATION_FENCING_AUDIT.md](PHASE3_REPLAY_COMPACTION_AND_GENERATION_FENCING_AUDIT.md) to turn the bounded-permit proof's replay-compaction prerequisite into an explicit conditional protocol.
+
+The proposal defines a complete operation identity (root generation, bounded producer slot/epoch, non-wrapping sequence, operation kind and payload digest), per-domain namespace/window bounds (`I_d >= I_control_d + Σ B_{d,k}`), and a contiguous safe watermark. Compaction requires terminal outcomes, result consumption, retry closure or epoch retirement, and proof that no old writer can touch reused completion storage. OutcomeUnknown, lower sequence gaps, unconsumed results and unfenced workers retain their records. Live allocation/disposal identity transfers to persistent ownership before root-local compaction.
+
+Added RES-REPLAY-01…09 as planned fixtures and cross-linked the permit-capacity proof, permit lifecycle, Resource Coordinator, Threading/Ownership, Interface Contracts, Architecture Traceability, Readiness Gate, Phase 5 backlog and README. `K_d`, `B_{d,k}`, acknowledgement/worker-fence evidence and persistent-owner maxima remain OPEN. No readiness gate is closed; 7/66 documentary readiness and 124/124 R1 traceability are unchanged. DECISIONS_LOG and DEC-025/042/043 remain unchanged; AC-AUD-028 and multiple-open-document policy remain owner-gated.
+
+No code, DSP, Plugin Shell, UI, AU/VST3 host research or implementation, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
