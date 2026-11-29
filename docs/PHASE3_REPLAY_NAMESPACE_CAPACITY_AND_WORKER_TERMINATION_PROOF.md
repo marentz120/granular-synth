@@ -194,3 +194,10 @@ This proof separates execution termination, side-effect closure, terminal public
 DEC-025/028/042/043 and DECISIONS_LOG.md are unchanged. AC-AUD-028 and multiple-open-document policy remain owner-gated. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124. No readiness gate is closed.
 
 No code, DSP, Plugin Shell, UI, AU/VST3 host research or implementation, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
+
+
+## 7. Domain inventory and callback-fence cross-reference — 2026-11-29
+
+The concrete Standalone operation inventory is maintained in [PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md](PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md). This proof remains the canonical per-attempt worker capability/fence contract; the matrix adds domain ownership and callback/reader distinctions without changing its independent barrier model.
+
+In particular, device-builder termination is not audio-consumer quiescence, MIDI control-plane completion is not callback-producer quiescence, serializer completion is not reader quiescence, and a retirement request is not disposal completion. All associated capacity remains charged until the exact applicable fence and consumer/reader release are established.
