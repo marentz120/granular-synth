@@ -684,3 +684,18 @@ RES-DOMOWN-01…16 are planned design fixtures only. They add no formal acceptan
 
 RES-WFG-01…16 are planned design fixtures only. They add no formal acceptance IDs or executed results and do not change the 124/124 R1 acceptance/release-gate link baseline.
 
+## 35. Bounded completion/status/starvation traceability — DEC-043 Standalone
+
+The [Bounded Completion Channels, Status Propagation and Starvation Analysis](PHASE3_BOUNDED_COMPLETION_CHANNELS_STATUS_PROPAGATION_AND_STARVATION_ANALYSIS.md) refines existing architecture obligations; it adds no R1 requirement or acceptance ID.
+
+| Requirement / decision family | Architectural obligation | Planned fixtures |
+|---|---|---|
+| GS-NFR-001/005/008; IF-01/03/11 | Pre-reserved terminal and reconciliation destinations, exact-once consumption/ledger commit, writer-fence retention and fail-closed saturation | RES-COMP-01…07, 16 |
+| GS-ARC-006/007; GS-SMG-001…021; IF-05/06/07 | Domain-owned evidence, independent reader/callback/consumer facts and same-identity monotonic status | RES-COMP-03/04, 08…10 |
+| GS-PRS-001…009; DEC-025; Q-T15; IF-03/06/11/12 | Persistence terminal outcome and ledger receipt remain separate from UI/status projection | RES-COMP-05/10/11/16 |
+| GS-MID-001…008; Q-T17; IF-07/09 | MIDI/device producer evidence remains bounded and non-blocking; no callback waits for status consumer/coordinator | RES-COMP-05/07/12 |
+| GS-NFR-001/005/008; IF-01/11/12 | Per-domain service progress, control-lane capacity and starvation isolation across accepted work | RES-COMP-12…15 |
+| DEC-020/042; AC-AUD-028; IF-07 | Freeze status cannot infer mixed-participant commit; owner gate remains authoritative | RES-COMP-15 |
+| DEC-043 | Active work remains Standalone; AU/VST3 host completion/status channels are not introduced | No host fixture |
+
+RES-COMP-01…16 are planned traceability links only, not executed tests or new acceptance IDs. The 124/124 R1 traceability baseline is unchanged.
