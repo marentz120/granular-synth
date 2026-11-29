@@ -167,3 +167,17 @@ The exact API-evidence classification and close-and-drain ordering are maintaine
 - Missing/failed API fence evidence retains the old context and its capacity charge; the coordinator rejects/defer replacement off RT.
 
 RES-QUIESCE-01…15 are planned only. No executor/API/primitive or numeric maximum is selected.
+## 11. Callback-context reclamation crosswalk — 2026-11-29
+
+The [Callback Context Reclamation Protocol and Test Oracle](PHASE3_CALLBACK_CONTEXT_RECLAMATION_PROTOCOL_AND_TEST_ORACLE.md) refines the callback-facing rows in this inventory.
+
+| Domain | Stable anchor obligation | Payload/queue obligation | Independent release evidence |
+|---|---|---|---|
+| Audio device / render IOProc | Retain the registered callback anchor until exact no-future-entry and anchor-invocation drain | Retain render/device payload through admitted callback uses and old audio-consumer references | API-specific source fence, admitted-use drain, audio-consumer drain and any reader leases |
+| MIDI receive | Retain receive/refCon anchor while a late receive callback remains possible | Retain queue-set/payload until admitted producer use ends and old events are consumed/rejected | API-specific producer fence plus independent audio-consumer drain |
+| Property listener | Retain listener block/context anchor through queued or in-flight listener delivery | Retain listener payload until admitted uses and dependent work close | Exact dispatch-queue/listener-generation drain and completion reconciliation |
+| AudioConverter input callback | Retain converter callback anchor through active converter/input callback use | Retain converter and supplied buffers through active conversion and reader use | Active-call/input-callback closure, source-reader release and non-RT disposal |
+
+The table does not assert that any reviewed platform unregister/stop/dispose call supplies these fences. Exact API evidence remains OPEN. Worker termination, callback-producer quiescence, anchor drain, payload-use drain, audio-consumer drain and source-reader quiescence remain distinct.
+
+RES-CTX-01…14 are planned only. No API, anchor layout, callback concurrency maximum or capacity is selected.
