@@ -1,6 +1,6 @@
 # Phase 3 Materialization Permit Lifecycle and Idempotent Accounting Audit
 
-**Version:** 0.1 — single-use permit lifecycle and replay-safe accounting contract (2026-11-29)  
+**Version:** 0.2 — bounded record-capacity integration (2026-11-29)  
 **Status:** Proposed architecture contract; no allocator API, token ABI, synchronization primitive, queue, numeric capacity or implementation is approved.  
 **Scope:** macOS Standalone R1 under DEC-043. AU/VST3 host engineering and research remain deferred.  
 **Authority:** DEC-025/028/042/043; GS-NFR-001/005/008; GS-SMG-001…021; GS-PRS-001…009; IF-03/05/06/07/11.  
@@ -147,3 +147,12 @@ This contract strengthens the existing pre-allocation permit, Resource Coordinat
 DEC-025/042 payload obligations, DEC-043 Standalone-first scope and AC-AUD-028's separate Global Freeze owner gate remain unchanged. Q-T07/Q-T15/Q-T16, finite concurrency maxima, opaque decoder workspace and all readiness gates remain open. No gate is closed by this document.
 
 No code, DSP, Plugin Shell, UI, AU/VST3 host research or implementation, benchmark, hardware test, Phase 5 execution, process-memory measurement or PR merge was performed or authorized.
+
+
+## 10. Bounded permit and completion-record capacity — 2026-11-29
+
+The symbolic capacity proof is in [PHASE3_BOUNDED_PERMIT_AND_COMPLETION_RECORD_CAPACITY_PROOF.md](PHASE3_BOUNDED_PERMIT_AND_COMPLETION_RECORD_CAPACITY_PROOF.md).
+
+It adds separate maxima for root records, permit records, idempotency/replay records, claimed attempts, pre-reserved allocation records, materialization/extension/cancellation outcomes, live allocation records and disposal completions. It also identifies a finite replay-retention/compaction rule as a prerequisite: stable IDs alone do not bound terminal-result storage.
+
+RES-MAT-18…27 are planned fixtures only. No numeric capacity, replay TTL, compaction algorithm, worker model or record layout is selected. OutcomeUnknown remains fully charged; root closure and record reclamation require generation fencing and terminal-observation evidence.
