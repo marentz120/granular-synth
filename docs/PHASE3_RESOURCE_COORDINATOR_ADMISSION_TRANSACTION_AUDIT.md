@@ -426,3 +426,15 @@ The [Standalone Executor and Callback Quiescence Evidence Gate](PHASE3_STANDALON
 - Callback-producer quiescence and audio-consumer drain remain separate before old queue/configuration storage can be reclaimed.
 
 RES-QUIESCE-01…15 are planned only. J_d/X_d/Cw_d, callback-registration/in-flight maxima and all API-specific fence guarantees remain OPEN. No executor or platform API is selected.
+## 19. Callback anchor/payload reclamation capacity — 2026-11-29
+
+The [Callback Context Reclamation Protocol and Test Oracle](PHASE3_CALLBACK_CONTEXT_RECLAMATION_PROTOCOL_AND_TEST_ORACLE.md) separates callback-registration lifetime from payload and consumer lifetime.
+
+- Before callback registration/activation or a replacement crosses its external boundary, reserve the generation-bound anchor/fence record, payload-use accounting, applicable queue/reader records, retirement ticket and terminal completion destination.
+- Keep Dispatch Anchor capacity distinct from Payload Context bytes, worker slots, reader leases and audio-consumer queue generations. The symbolic dimensions A_anchor_d, I_anchor_d, I_payload_d, R_callback_d and Q_consumer_d are not aliases for J_d, X_d, Cw_d, L_max or R_max.
+- A payload-use count reaches an authoritative zero only after admission is sealed against new successful acquisitions. A zero observed while admission remains open cannot authorize reclamation.
+- ExternalNoFutureEntry and AnchorInvocationDrain are both required before an anchor record can be disposed/reused. If API evidence is missing or OutcomeUnknown, keep the anchor charged; if anchor/payload cannot be safely separated, keep both.
+- Payload disposal additionally waits for independent audio-consumer drain, source-reader lease release and deferred side-effect closure. Each completion is consumed/reconciled exactly once on a non-RT owner.
+- Callback registration saturation rejects/defer before activation/publication. No callback waits for capacity or mutates the ledger.
+
+All callback, registration, in-flight and queue maxima remain OPEN pending selected API/executor evidence. RES-CTX-01…14 are planned only; no gate is closed.
