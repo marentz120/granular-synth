@@ -481,4 +481,9 @@ The cross-domain reservation contract is specified in [PHASE3_RESOURCE_COORDINAT
 - Cancellation, supersession, stale-generation rejection and publication failure dispose unpublished candidates before reservation release. A published object requires a later safe-point transition and ordinary retirement; it cannot be freed by cancellation.
 - Retirement capacity must be available or structural replacement must be rejected before a swap can create an unretirable object. No final destruction is performed on render.
 
-RES-ADM-01…12 are planned validation fixtures, not executed tests. AC-AUD-028 remains an owner gate and is not resolved by this ownership contract.
+- Rolling-source readers use generation-bound lease tokens for exact page/segment/frame ranges. Multiple readers of one page generation consume separate bounded lease records but do not duplicate the page's physical-byte or pinned-page charge; the page remains protected until the final valid reader token is released.
+- The recorder writes only into separately reserved writable pages while leases are held. Lease cancellation is pending until the reader is quiescent and its owned staging is disposed; stale/duplicate releases cannot free a reused page generation.
+- Every structural swap reserves a retirement credit for the displaced generation before publication. The audio thread transfers the old handle only into that reserved bounded destination; no credit means no swap. The non-RT collector releases the credit only after all reader classes quiesce and destruction/reuse completes.
+- Admission, preparation, publication, retirement and persistence status have separate authorities. The coordinator reports ledger/admission outcomes; domain owners report preparation/persistence; the runtime completion path reports publication; the collector reports retirement. All completion paths are bounded and render never waits or destroys.
+
+RES-ADM-01…18 are planned validation fixtures, not executed tests. AC-AUD-028 remains an owner gate and is not resolved by this ownership contract.
