@@ -208,7 +208,7 @@ Shared oracle: immutable operation/root/domain/producer identities and generatio
 
 | Evidence | Required source | State |
 |---|---|---|
-| Complete terminal/status/reconciliation producer-consumer inventory | Approved Standalone architecture and implementation boundary map | OPEN |
+| Per-domain terminal/status/reconciliation producer-consumer inventory | Proposed Standalone boundary map in [Per-Domain Completion Producer/Consumer and Capacity Reconciliation Matrix](PHASE3_PER_DOMAIN_COMPLETION_PRODUCER_CONSUMER_AND_CAPACITY_RECONCILIATION_MATRIX.md); implementation/API approval remains OPEN | DOCUMENTED / EVIDENCE OPEN |
 | Per-domain terminal/status/reconciliation maxima | Approved concurrency envelope plus bounded operation and overlap maxima | OPEN |
 | Shared-pool/no-coexistence proof | Record lifetime and ownership-transfer analysis | OPEN |
 | Selected completion/status handoff mechanism | Approved executor/channel design with memory-order and reclamation evidence | OPEN |
@@ -229,3 +229,11 @@ It does **not** prove a finite numeric bound, scheduler fairness, bounded comple
 DECISIONS_LOG remains unchanged. DEC-025/028/039/040/042/043 and the DEC-043 Standalone-only execution boundary remain unchanged. AC-AUD-028 and multiple-open-document policy remain owner-gated. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124 unless separately re-audited and approved.
 
 No source code, DSP, Plugin Shell, UI, AU/VST3 host research/implementation, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
+
+## 13. Per-domain producer/consumer and capacity reconciliation — 2026-11-30
+
+The [Per-Domain Completion Producer/Consumer and Capacity Reconciliation Matrix](PHASE3_PER_DOMAIN_COMPLETION_PRODUCER_CONSUMER_AND_CAPACITY_RECONCILIATION_MATRIX.md) now maps each Standalone accepted boundary to its terminal producer, first domain consumer, Resource Coordinator consumer, status owner, independent fence/release evidence and existing capacity symbols.
+
+The matrix reconciles Cap_term,d, Cap_recon,d, Cap_status,d and Cap_life,d against A_d, J_d, X_d, Cw_d, typed materialization/extension/cancellation/disposal outcomes, S_max/P_max, R_max/RetireDoneSlots, L_max and replay/persistent-owner records. These are logical capacity classes, not additive pools by default. A shared physical record is counted once only after an explicit in-place lifetime-transfer proof; otherwise coexisting identities require separate capacity.
+
+The documentation inventory is now mapped. Executor/API guarantees, numeric maxima, status/lifecycle backing storage, coordinator service fairness and all implementation evidence remain OPEN. No readiness gate is closed and no Phase 5 fixture is executed.
