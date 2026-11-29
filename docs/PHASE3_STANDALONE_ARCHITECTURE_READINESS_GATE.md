@@ -343,3 +343,16 @@ The [Callback Failure, Timeout and Quarantine Recovery State Machine](PHASE3_CAL
 - RES-QUAR-01…12 are planned only. No gate is closed, no host error mapping is selected and no Phase 5 fixture is executed.
 
 Q-T01/Q-T03/Q-T16/Q-T17, all Q_* capacities, retry/timeout policy, AC-AUD-028 and multiple-open-document policy remain open. Documentary readiness remains 7/66 and R1 traceability remains 124/124.
+
+
+## 20. Aggregate shutdown dependency evidence boundary — 2026-11-29
+
+The [Standalone Shutdown Dependency Graph and Status Propagation](PHASE3_STANDALONE_SHUTDOWN_DEPENDENCY_GRAPH_AND_STATUS_PROPAGATION.md) integrates the existing local close, persistence, worker, callback, reader, quarantine and retirement contracts into one partial-order proof.
+
+- SG-01 now has an explicit aggregate dependency model for quit/document close, Save/Discard/Cancel, accepted work, active audio/MIDI, recording/Freeze, pending writes, readers, retirement, disposal and root closure.
+- Ordinary admission seal is distinguished from bounded pre-reserved close-scope work; teardown is not an unbounded bypass.
+- Clean-shutdown eligibility requires exact owner evidence for external no-future-entry, in-flight return, consumer drain, worker/side-effect/writer closure, reader release, persistence outcome, disposal and Resource Coordinator reconciliation.
+- A failed/unknown obligation remains pending/quarantined; independent domains may continue. Process-exit/unload policy for an externally reachable anchor remains open.
+- RES-SHUT-01…18 are planned fixtures only; no Phase 5 execution or new R1 acceptance IDs are created.
+
+**Gate effect:** this is documentary integration only. SG-01 remains open; no SG criterion is marked complete. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124. Q-T01/Q-T03/Q-T15/Q-T16/Q-T17, AC-AUD-028 and all numeric close-scope/domain maxima remain OPEN.
