@@ -279,3 +279,10 @@ RES-MAT-18…27 are planned only. A_d/PM_d/I_d/W_d/G_d/C*_d/D_d, A_live_max, rep
 The [Capacity Evidence and Enforcement Matrix](PHASE3_CAPACITY_EVIDENCE_AND_ENFORCEMENT_MATRIX.md) extends SG-01…SG-07/SG-10 with a domain-by-domain mapping from symbolic maxima to evidence sources, pre-boundary enforcement points, saturation behavior and planned validation oracles.
 
 RES-CAP-01…10 are planned only. A_d/U_d, callback/producer/reader/worker limits, Q-T07 voice/grain limits, Q-T15 persistence peaks, Q-T16 decoder workspace and Q-T17 device bounds remain OPEN. A_d is the canonical admitted-root maximum; no separate T_d capacity exists. AC-AUD-028 and multiple-open-document policy remain owner-gated. No gate is closed; the documentary readiness snapshot remains 7/66 and R1 traceability remains 124/124.
+
+
+## 14. Replay compaction and generation-fencing evidence boundary — 2026-11-29
+
+The [Replay Compaction and Generation Fencing Audit](PHASE3_REPLAY_COMPACTION_AND_GENERATION_FENCING_AUDIT.md) strengthens SG-05/07/10 with a bounded replay namespace/window, contiguous acknowledgement watermark, non-reused producer epochs and persistent disposal handoff.
+
+RES-REPLAY-01…09 are planned only. `K_d`, `B_{d,k}`, `I_control_d`, producer acknowledgement semantics, worker-fence guarantees and persistent-owner maxima remain OPEN. A gap, OutcomeUnknown, unconsumed result or live completion writer blocks compaction; TTL is not sufficient. No readiness gate is closed: the documentary snapshot remains 7/66 and R1 traceability remains 124/124. DEC-025/042/043 and AC-AUD-028 are unchanged.
