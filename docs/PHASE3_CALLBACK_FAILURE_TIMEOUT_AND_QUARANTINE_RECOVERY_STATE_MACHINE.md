@@ -180,3 +180,18 @@ RES-QUAR-01…12 are planned design fixtures only. They add no formal acceptance
 No API, executor, thread pool, synchronization primitive, callback-entry algorithm, queue topology, retry strategy, timeout, quarantine-age policy, UI behavior, process-exit policy, numeric capacity, allocator, memory budget, AU/VST3 host error mapping or product behavior is selected.
 
 No source code, DSP, Plugin Shell, UI, AU/VST3 host implementation/prototype, benchmark, hardware test, process-memory measurement, Phase 5 execution, release or merge is authorized or performed by this document.
+
+
+## 12. Aggregate shutdown disposition and status-vector propagation — 2026-11-29
+
+The application-level dependency graph is [PHASE3_STANDALONE_SHUTDOWN_DEPENDENCY_GRAPH_AND_STATUS_PROPAGATION.md](PHASE3_STANDALONE_SHUTDOWN_DEPENDENCY_GRAPH_AND_STATUS_PROPAGATION.md). This state machine remains authoritative for each quarantined identity; the graph only aggregates those obligations.
+
+- A shutdown attempt has its own immutable identity and references exact document/runtime/device/MIDI/root generations. A late result advances only the same identity.
+- Overall shutdown disposition is derived from a vector of owner-reported states. One quarantined domain prevents clean shutdown, but it does not roll back or double-reconcile independent domains that have safely completed.
+- Ordinary admission may be sealed while already-reserved close-scope work continues. Such work is limited to required finalization/save/retirement and cannot create arbitrary new user work or unbounded child operations.
+- A final recording watermark, pending Freeze outcome, persistence result, callback/worker fences, reader leases, disposal and coordinator root-close eligibility remain separate predicates.
+- Save failure or OutcomeUnknown remains a persistence failure/pending condition; callback/worker quarantine does not authorize implicit Discard. AC-AUD-028 remains unresolved for mixed global-Freeze preparation.
+- `CleanShutdownEligible` is never emitted while any applicable external-entry, in-flight-use, worker-writer, consumer, reader, persistence, disposal or ledger obligation remains pending/quarantined.
+- If an external anchor may still be entered, preserve it and its charge. This document does not select process termination, code unload, UI blocking or a forced-free workaround.
+
+No new retry, timeout, process-exit, UI or product policy is selected. RES-SHUT-01…18 are planned only in the Phase 5 backlog.
