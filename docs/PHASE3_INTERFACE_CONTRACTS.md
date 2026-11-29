@@ -574,3 +574,16 @@ Normative proposal: [Bounded Completion Channels, Status Propagation and Starvat
 - The selected coordinator/executor must later demonstrate service fairness under a finite admitted workload. Reservation capacity alone is not a liveness proof.
 
 RES-COMP-01…16 are planned only. No wire ABI, queue primitive, scheduler, fairness policy, numeric maximum or host-specific AU/VST3 behavior is selected. AU/VST3 remains deferred under DEC-043.
+
+## 7.23 Completion record coexistence and shared-slot transfer — IF-01/03/05/06/07/09/11/12, DEC-043 Standalone
+
+Normative proposal: [Completion Record Lifetime Coexistence and Shared-Pool Transfer Proof](PHASE3_COMPLETION_RECORD_LIFETIME_COEXISTENCE_AND_SHARED_POOL_TRANSFER_PROOF.md).
+
+- IF-03/11 must reserve every logical terminal, writer-fence, replay and reconciliation obligation before dispatch; composite storage is allowed only with disjoint fields and a release predicate covering all represented facts.
+- IF-01 performs exact-once ledger reconciliation and may not infer slot reuse from a producer return, timeout or missing status update.
+- IF-05/06/07/09 retain independent callback, reader, audio-consumer and domain-owner lifetimes. Anchor/payload separation is allowed only when their different fences are explicit.
+- Structural command/publication and retirement/disposal slots may transfer in place only after exact consumer handoff and before any new owner is admitted to the slot.
+- IF-12 keeps serializer completion distinct from durable file commit and preserves persistent disposal identity across root close.
+- Real-time consumers may write only to pre-reserved bounded result fields; no dynamic allocation, blocking, coordinator access or fallback record creation is permitted.
+
+RES-COEX-01…18 are planned only. No wire ABI, synchronization primitive, numeric capacity or AU/VST3 host behavior is selected; AU/VST3 remains deferred under DEC-043.
