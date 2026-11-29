@@ -699,3 +699,19 @@ The [Bounded Completion Channels, Status Propagation and Starvation Analysis](PH
 | DEC-043 | Active work remains Standalone; AU/VST3 host completion/status channels are not introduced | No host fixture |
 
 RES-COMP-01…16 are planned traceability links only, not executed tests or new acceptance IDs. The 124/124 R1 traceability baseline is unchanged.
+
+## 36. Per-domain completion producer/consumer and capacity reconciliation — DEC-043 Standalone
+
+The [Per-Domain Completion Producer/Consumer and Capacity Reconciliation Matrix](PHASE3_PER_DOMAIN_COMPLETION_PRODUCER_CONSUMER_AND_CAPACITY_RECONCILIATION_MATRIX.md) maps existing architecture obligations to terminal producers/consumers, independent fences, status ownership and capacity classes. It adds no R1 requirement or acceptance ID.
+
+| Requirement / decision family | Architectural obligation | Planned fixtures |
+|---|---|---|
+| GS-SMG-001…021; GS-NFR-001/005/008; IF-03/05/06/11 | Sample/decode/analysis and replacement outcomes have exact attempt identity, source-reader release and old-generation retirement evidence | RES-PCC-01/03/09 |
+| GS-PRS-001…009; DEC-025; Q-T15; IF-03/06/11/12 | Restore root/child aggregation and persistence commit are distinct from worker return and UI status | RES-PCC-01/04/12 |
+| GS-SMG-001…021; DEC-020/042; AC-AUD-028; IF-07 | Recording finalization and each Freeze participant have independent terminal/fence evidence; Global Freeze root policy remains owner-gated | RES-PCC-05/06 |
+| GS-ARC-006/007; Q-T17; IF-05/06/07 | Device/render candidate completion does not release old callback or audio-consumer generations | RES-PCC-07 |
+| GS-MID-001…008; Q-T17; IF-07/09 | MIDI control-plane completion is distinct from receive callback producer quiescence and audio-consumer drain | RES-PCC-08 |
+| GS-ARC-006/007; GS-NFR-001/005/008; IF-01/03/11 | Structural command, publication result, worker completion, retirement and reader records remain distinct unless safe in-place transfer is proved | RES-PCC-09/11 |
+| GS-NFR-001/005/008; IF-01/11/12; DEC-043 | Persistent disposal and shutdown aggregate preserve unresolved identities; no timeout/process-exit release | RES-PCC-10…12 |
+
+RES-PCC-01…12 are planned traceability links only, not formal acceptance IDs or executed results. The 124/124 R1 traceability baseline is unchanged.
