@@ -544,3 +544,17 @@ See [Materialization Permit Lifecycle and Idempotent Accounting Audit](PHASE3_MA
 
 RES-MAT-09…17 are planned only. No lock/atomic primitive, queue topology, worker model, timeout or concrete token representation is selected.
 
+
+
+## 25. Permit-record and completion ownership — 2026-11-29
+
+The bounded permit-record proof is defined in [PHASE3_BOUNDED_PERMIT_AND_COMPLETION_RECORD_CAPACITY_PROOF.md](PHASE3_BOUNDED_PERMIT_AND_COMPLETION_RECORD_CAPACITY_PROOF.md).
+
+- The serialized non-RT coordinator owns root, permit, idempotency, attempt and allocation-accounting record state.
+- Each asynchronous worker/collector boundary receives a pre-reserved result destination before dispatch. The worker writes only its owned result; the coordinator consumes and reconciles it.
+- OutcomeUnknown retains its permit, attempt, allocation reservation and completion destination. A timeout or cancellation request cannot free them.
+- The non-RT coordinator/owner performs replay compaction only after all relevant producers/workers are fenced and terminal outcomes are consumed.
+- The allocation record transfers from the claimed permit reservation into Candidate/Active/Retiring/DisposalPending ownership and is not reclaimed at root close.
+- If any record/completion pool is full, reject/defer before dispatch or publication. No callback waits, allocates a fallback record, overwrites another result or performs ledger mutation.
+
+RES-MAT-18…27 are planned only. No lock/atomic primitive, queue topology, worker count, replay timeout or concrete record layout is selected.
