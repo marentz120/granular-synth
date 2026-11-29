@@ -445,4 +445,4 @@ The [Reservation-Enforced Materialization Audit](PHASE3_RESERVATION_ENFORCED_MAT
 | GS-SMG-007…021; DEC-042 | Recording/Freeze copies and staging are admitted independently from source leases and pinned-page capacity | RES-MAT-04/05; RES-ADM-13…18/26/28 |
 | GS-PRS-001…009; DEC-025 | Declared/expanded state-chunk extents are checked before allocation; required embedded payloads are never silently omitted | RES-MAT-05/07; PERSIST and state-I/O fixtures |
 
-The permit is a sub-allocation of the root reservation, not a second budget. Unknown platform/library-private workspace remains explicit and prevents a complete process-memory-bound claim until characterized. RES-MAT fixtures are planned only; no test result, benchmark, new acceptance ID or gate closure is claimed.
+The permit is a sub-allocation of the root reservation, not a second budget. Unknown platform/library-private workspace remains explicit and prevents a complete process-memory-bound claim until characterized. RES-MAT-01…08 are planned fixtures only; no test result, benchmark, new acceptance ID or gate closure is claimed.
