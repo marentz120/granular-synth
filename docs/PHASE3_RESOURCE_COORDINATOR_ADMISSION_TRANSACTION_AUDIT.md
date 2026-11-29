@@ -387,3 +387,17 @@ The [Replay Compaction and Generation Fencing Audit](PHASE3_REPLAY_COMPACTION_AN
 - Root close transfers surviving allocation/disposal identities to the persistent owner namespace; `I_persist_max` remains charged until disposal completion is consumed.
 
 The coordinator owns compaction off RT. It never relies on TTL, cancellation alone, or process restart to release an unresolved record. `K_d`, `B_{d,k}`, acknowledgement and worker-fence evidence remain OPEN.
+
+
+## 16. Worker execution and completion-writer capacity — 2026-11-29
+
+The [Replay Namespace Capacity and Worker Termination Proof](PHASE3_REPLAY_NAMESPACE_CAPACITY_AND_WORKER_TERMINATION_PROOF.md) makes the worker-side asynchronous obligations independently bounded.
+
+- Before dispatch, reserve the job/attempt record, execution slot where applicable, immutable attempt identity, permit/allocation accounting, replay record and generation-bound completion destination.
+- J_d counts admitted queued/dispatched job records through safe job closure; X_d counts simultaneously executing attempts; Cw_d counts completion destinations until both writer fencing and result consumption/reconciliation. These are not aliases for one another or for publication-result P_max.
+- A terminal result is authoritative only after its side-effect scope is closed. Result publication alone does not prove that the worker can no longer write the destination.
+- Cancellation, timeout, producer silence, result consumption or epoch increment alone cannot release a worker/completion record. If no valid writer fence is available, quarantine the destination and retain its charge.
+- Root close drains all child worker obligations unless a separately bounded persistent-worker owner is explicitly designed; no persistent-worker policy is selected.
+- Render, MIDI and device callbacks never join, drain, cancel, fence, wait for or reconcile workers. Saturation rejects/defer before dispatch on the non-RT owner.
+
+J_d, X_d, Cw_d, Cw_persist_max and the selected termination/fence evidence remain OPEN. RES-WORK-01…10 are planned only.
