@@ -237,3 +237,15 @@ The [Per-Domain Completion Producer/Consumer and Capacity Reconciliation Matrix]
 The matrix reconciles Cap_term,d, Cap_recon,d, Cap_status,d and Cap_life,d against A_d, J_d, X_d, Cw_d, typed materialization/extension/cancellation/disposal outcomes, S_max/P_max, R_max/RetireDoneSlots, L_max and replay/persistent-owner records. These are logical capacity classes, not additive pools by default. A shared physical record is counted once only after an explicit in-place lifetime-transfer proof; otherwise coexisting identities require separate capacity.
 
 The documentation inventory is now mapped. Executor/API guarantees, numeric maxima, status/lifecycle backing storage, coordinator service fairness and all implementation evidence remain OPEN. No readiness gate is closed and no Phase 5 fixture is executed.
+
+## 14. Completion record coexistence and slot reuse — 2026-11-30
+
+The [Completion Record Lifetime Coexistence and Shared-Pool Transfer Proof](PHASE3_COMPLETION_RECORD_LIFETIME_COEXISTENCE_AND_SHARED_POOL_TRANSFER_PROOF.md) supplies the missing slot-level proof behind the logical channel taxonomy.
+
+- Terminal outcome, writer-fence evidence and coordinator reconciliation may coexist. One Cw envelope can represent them only with disjoint reserved fields and independently valid producer/consumer ownership; otherwise separate destinations are required.
+- Result consumption and writer fencing remain independent. Cw storage is reusable only after both applicable facts, exact reconciliation and retry/replay closure.
+- A terminal result may transition to a compact reconciliation receipt only after the domain consumer no longer needs the result payload; the replay tombstone remains separately retained when its lifetime extends beyond the receipt.
+- Status snapshots may coalesce only for the same immutable identity and newer revision. They cannot overwrite terminal results, replay identities or quarantine records.
+- Diagnostics remain outside correctness-critical terminal, fence, reconciliation and quarantine capacity.
+
+RES-COEX-03…06/15/18 are planned fixtures only. No queue primitive, composite ABI, numeric capacity or scheduler policy is selected.
