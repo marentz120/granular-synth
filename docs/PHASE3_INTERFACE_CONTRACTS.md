@@ -516,3 +516,16 @@ Normative proposal: [Shutdown Reservation Manifest and Pre-Seal Gate Contract](P
 - Post-seal manifest inventories are immutable; unexpected work remains owned/charged and prevents clean status. The coordinator derives status from domain-owner evidence.
 
 RES-MAN-01…12 are planned only. No public ABI, serialization, primitive, executor, numeric capacity or AU/VST3 host shutdown behavior is selected; DEC-043 remains authoritative.
+
+## 7.19 Reservation-to-ledger reconciliation and ownership transfer — IF-01/03/05/06/07/09/11
+
+Normative proposal: [Reservation-to-Ledger Reconciliation and Ownership Transfer Proof](PHASE3_RESERVATION_TO_LEDGER_RECONCILIATION_AND_OWNERSHIP_TRANSFER_PROOF.md).
+
+- IF-01 owns the serialized ledger commit and exact-once transition identity; IF-03 supplies root/child and permit provenance; IF-05 supplies publication/retirement evidence; IF-06 preserves allocation/lease identity; IF-07 supplies callback/consumer/retirement evidence; IF-09 supplies bounded producer/queue ownership; IF-11 supplies terminal-result consumption and reconciliation.
+- Prepare requires a valid source identity and pre-reserved destination record plus future disposal/completion capacity. The source remains authoritative until Commit.
+- Commit atomically transfers the same ResourceID/generation to the destination owner. Physical bytes are not charged twice. Coexisting metadata slots are charged separately unless an in-place record-lifetime proof is documented.
+- Abort is allowed only before commit and releases only unused destination reservation. OutcomeUnknown is reconciled using the same TransferID; timeout, lost acknowledgement or stale evidence cannot release either owner or mutate a newer generation.
+- Permit conversion, reader release, callback reclamation, worker writer fencing, retirement eligibility and disposal completion remain separate transitions. No interface may infer one from another.
+- Root close is rejected/deferred until each surviving allocation has a committed persistent-owner/disposal identity and every child/result/lease/retirement/disposal obligation is reconciled.
+
+No concrete API, ABI, token format, synchronization primitive, numeric capacity or crash-recovery behavior is selected.
