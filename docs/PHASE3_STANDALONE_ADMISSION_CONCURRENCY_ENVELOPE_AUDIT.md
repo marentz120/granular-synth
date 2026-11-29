@@ -193,7 +193,7 @@ This audit closes no SG gate and does not change the 7/66 documentary readiness 
 
 ## 12. Permit and completion-record concurrency envelope — 2026-11-29
 
-The per-domain concurrency register must now include, in addition to A_d/U_d/S_d/P_d/J_d/N_r/L_r, the maximum simultaneously retained permit records (P_d), idempotency/replay records (I_d), claimed attempts (W_d), pre-reserved allocation records (G_d), materialization/extension/cancellation outcomes (Cmat_d/Cext_d/Ccancel_d), and disposal operations (D_d). To avoid reusing P_d for two meanings, the bounded-permit proof treats these as permit-specific symbols and keeps publication P_max unchanged.
+The per-domain concurrency register must now include, in addition to A_d/U_d/S_d/P_d/J_d/N_r/L_r, the maximum simultaneously retained permit records (PM_d), idempotency/replay records (I_d), claimed attempts (W_d), pre-reserved allocation records (G_d), materialization/extension/cancellation outcomes (Cmat_d/Cext_d/Ccancel_d), and disposal operations (D_d), plus persistent-allocation replay records (I_persist_max) after root ownership transfer. PM_d is distinct from P_d, which remains the per-domain publication-result maximum in the bounded-retirement proof; publication P_max is unchanged.
 
 A finite I_d requires a bounded distinct-operation count or a safe compaction watermark plus generation fencing. A finite W_d/C*_d requires an enforced worker and asynchronous-boundary cap. A_live_max and D_persist_max must include allocations/completions that outlive their originating root.
 
