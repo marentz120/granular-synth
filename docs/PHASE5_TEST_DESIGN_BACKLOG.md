@@ -527,3 +527,28 @@ Design-only fixtures for [Reservation-to-Ledger Reconciliation and Ownership Tra
 | RES-XFER-14 | Quarantine begins during partially prepared transfer | Same-generation obligations and unresolved charges remain; clean shutdown denied |
 
 Shared oracle: immutable resource/root/transfer/attempt/lease/completion identities, generation, source/destination owner, reservation provenance, ledger revision, physical extent, non-byte slot class, predecessor evidence and exact-once transition count. Assert byte conservation, per-class record conservation, no stale-generation mutation, no timeout release and no RT/coordinator work from callbacks.
+
+## 41. Per-domain ownership-transfer and persistent-resource fixtures — 2026-11-29
+
+Planning only; no fixture is authorized or executed by this section. Full domain contracts are in [PHASE3_PER_DOMAIN_OWNERSHIP_TRANSFER_AND_PERSISTENT_RESOURCE_LIFECYCLE_MATRIX.md](PHASE3_PER_DOMAIN_OWNERSHIP_TRANSFER_AND_PERSISTENT_RESOURCE_LIFECYCLE_MATRIX.md).
+
+| Fixture | Scenario | Required oracle |
+|---|---|---|
+| RES-DOMOWN-01 | Sample candidate publishes while old generation has active grain/reader leases | New owner commits once; old allocation stays charged until every old-generation reader is quiescent |
+| RES-DOMOWN-02 | Sample decode is superseded while analysis still reads the source | Source lease remains until analysis return; stale result cannot publish |
+| RES-DOMOWN-03 | Recording Stop races with an in-flight writer block | No immutable asset transfer before writer fence and exact final watermark |
+| RES-DOMOWN-04 | Save and export read the same committed recording generation | One physical-byte charge; separate reader leases and release evidence |
+| RES-DOMOWN-05 | Per-layer Freeze publishes while recording continues | Snapshot owner commits; recording writer and live-source owner remain independent |
+| RES-DOMOWN-06 | Global Freeze has mixed participant preparation outcomes | AC-AUD-028 blocks commit; no outcome is inferred |
+| RES-DOMOWN-07 | Save generation N overlaps a mutation to N+1 | N may commit; N+1 remains dirty; leases release only after exact readers stop |
+| RES-DOMOWN-08 | Restore/migration candidate fails after partial materialization | Candidate charges remain until children/readers stop and disposal completes; old runtime/source file remain authoritative |
+| RES-DOMOWN-09 | Audio render generation is replaced while an old callback is in flight | New publication does not release old anchor/payload; exact fence and consumer drain required |
+| RES-DOMOWN-10 | Device reconfiguration completes while old IOProc remains active | Old device/render generation remains charged; builder completion is not callback quiescence |
+| RES-DOMOWN-11 | MIDI endpoint disconnects while old receive callback and queued events remain | Producer fence/return and audio-consumer disposition are independently observed before queue/anchor release |
+| RES-DOMOWN-12 | Collect copies a library asset but verification fails | Project reference and original source remain unchanged; failed copy is disposed after copy reader closes |
+| RES-DOMOWN-13 | Relink finds a same-path asset with a different content identity | No silent substitution; explicit confirmation is required |
+| RES-DOMOWN-14 | Project root closes with a retained recording/Freeze asset | Persistent-owner transfer commits before root-local identity is released |
+| RES-DOMOWN-15 | Transfer commits but acknowledgement is lost | Same TransferID reconciles exactly once; one physical-byte charge and all coexisting metadata slots remain accounted |
+| RES-DOMOWN-16 | One domain is quarantined while other domains finish shutdown | Completed domains reconcile once; aggregate status remains non-clean with exact unresolved charges |
+
+Shared oracle: ResourceID/generation, root generation, TransferID, source/destination owner, reservation provenance, ledger revision, physical extent, non-byte capacity class, reader/producer/writer evidence and exact-once transition count. Assert byte and per-class record conservation, no stale-generation mutation, no timeout release, no implicit discard and no real-time coordinator work.
