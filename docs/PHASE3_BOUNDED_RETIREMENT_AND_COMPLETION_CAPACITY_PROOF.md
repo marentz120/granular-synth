@@ -177,3 +177,16 @@ No A_d, U_d, reader/worker maximum or numeric capacity is assigned. The audit cl
 The permit lifecycle adds record classes that are distinct from retirement tickets and reader leases: permit records, idempotency/replay results, claimed-attempt records, pre-reserved allocation records, materialization/extension/cancellation outcomes and disposal completions. Their symbolic maxima and inequalities are defined in [PHASE3_BOUNDED_PERMIT_AND_COMPLETION_RECORD_CAPACITY_PROOF.md](PHASE3_BOUNDED_PERMIT_AND_COMPLETION_RECORD_CAPACITY_PROOF.md).
 
 The existing R_max/S_max/P_max/J_max/L_max proof remains in force. The new record capacities are added to the shared completion envelope only where their records can coexist; a smaller shared pool requires a demonstrated record-transfer/no-coexistence proof. RES-MAT-18…27 are planned only. No numeric maxima or queue topology is selected, and this extension closes no readiness gate.
+
+
+## 12. Shutdown close-scope integration — 2026-11-29
+
+The [Close-Scope Capacity Inventory and Pre-Reservation Proof](PHASE3_CLOSE_SCOPE_CAPACITY_INVENTORY_AND_PRE_RESERVATION_PROOF.md) maps the existing retirement/completion envelope to shutdown nodes SD-00…SD-16.
+
+- R_max, handoff/collector capacity and retirement completion remain reserved before the publication that displaces each generation; shutdown does not create retirement tickets after the swap.
+- D_d and disposal completion remain reserved before collector dispatch. Retirement eligibility and disposal completion are separate states.
+- Existing J_d/X_d/Cw_d, replay and reader-release records continue to cover accepted work and readers; close-only work is incremental only when not covered by those existing reservations.
+- Quarantine may reuse a ticket/lifecycle record only when identity and storage lifetime safely span both states; otherwise a distinct quarantine slot is required before the failure boundary.
+- Feasible overlap sets determine the required pool size. Mutually exclusive shutdown phases are not summed, while genuinely concurrent producer/consumer/collector/coordinator records are not collapsed.
+
+RES-CLOSE-01…12 are planned only. This extension adds no numeric maximum and does not change the conditional safety proof or close any SG gate.
