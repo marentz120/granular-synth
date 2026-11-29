@@ -355,3 +355,18 @@ The required overlap scenarios and root/child transaction rules are maintained i
 - A restore is a root transaction; sample decode and render preparation performed for that restore are child operations unless they create separately owned allocations.
 - Four layers and five recording targets do not define simultaneous recording sessions, reader counts or worker counts. Multiple-open-document behavior remains unresolved.
 - No page algorithm, worker cap, transaction maximum, reader maximum or mixed Global Freeze policy is selected. AC-AUD-028 remains OPEN.
+
+
+## 19. Pre-materialization admission for sample and state payloads — 2026-11-29
+
+The [Reservation-Enforced Materialization Audit](PHASE3_RESERVATION_ENFORCED_MATERIALIZATION_AUDIT.md) refines §§5, 7 and 15 without changing DEC-025 or DEC-042.
+
+- The loader/restore owner obtains the root reservation before decode, copy, migration or candidate construction.
+- Each project-owned decoded sample, Freeze copy, recording copy, state chunk, conversion buffer and staging allocation is covered by a permit before materialization.
+- Variable-size output is bounded by a validated maximum or materialized in bounded chunks, each permitted before allocation. A denied extension aborts the candidate; it does not borrow free headroom from another domain.
+- A moving buffer growth counts old + new + workspace until the old allocation is disposed. Shared immutable sample aliases remain one physical allocation; actual copies remain separate.
+- Unknown decoder-private workspace is not silently counted as zero. Q-T16 remains open until the required backend workspace is bounded or separately characterized.
+- Restore validates declared and expanded chunk sizes before allocating. If required DEC-025/042 payloads cannot fit the admitted envelope, reject the candidate and preserve the current project; never silently omit them.
+- All allocation, growth, disposal and ledger operations remain off the render callback.
+
+RES-MAT-01…07 are planned fixtures only. No container format, codec, allocator, numeric budget, process-memory measurement or implementation is approved.
