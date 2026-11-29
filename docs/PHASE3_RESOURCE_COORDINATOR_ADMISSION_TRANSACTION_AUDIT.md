@@ -452,3 +452,18 @@ See [Per-Domain Callback Admission and Seal Boundary Matrix](PHASE3_PER_DOMAIN_C
 - Any missing/failed/unknown external fence or active-call closure keeps the corresponding records and bytes charged. Admission rejects/defer before activation/publication; no callback allocates fallback records or mutates the ledger.
 
 All maxima and exact enforcement values remain OPEN. RES-DOMAIN-01…12 are planned only; no gate is closed.
+
+
+## 21. Callback failure, timeout and quarantine recovery — 2026-11-29
+
+The [Callback Failure, Timeout and Quarantine Recovery State Machine](PHASE3_CALLBACK_FAILURE_TIMEOUT_AND_QUARANTINE_RECOVERY_STATE_MACHINE.md) defines fail-closed handling after stop/fence/drain/disposal failures or ambiguous outcomes.
+
+- Quarantine is a generation-bound ownership state, not retirement success. It preserves the last confirmed evidence, unresolved obligation set, owner, exact byte/non-byte charges and completion identity.
+- Deadline expiry is diagnostic/backpressure input only. It cannot establish no-future-entry, callback return, worker termination, consumer/reader drain, active-call closure or disposal.
+- A failed/unknown stop, fence, callback drain, consumer drain, active conversion call, child writer or disposal retains the corresponding anchor, payload, queue, worker, allocation, retirement and completion records.
+- Late evidence may advance only the same immutable identity. Conflicting/stale/duplicate completions cannot decrement a newer generation or release twice. Automatic retries are not implied; retry requires exact API/operation idempotency evidence and a bounded non-RT owner policy.
+- Quarantine retention capacity is reserved before callback registration, worker dispatch, device/MIDI activation, publication or disposal dispatch. If unavailable, reject/defer before crossing the boundary. A state transition may reuse the existing lifecycle record only when its lifetime already covers quarantine; no RT fallback allocation is allowed.
+- The proposed statuses StopRequested, RetirementPending, RetirementQuarantined, RecoveryPending, Retired and AdmissionRejected preserve boundary ownership; the coordinator reports accounting, while domain owners and the collector report their own facts.
+- Shutdown timeout retains unresolved externally reachable anchors/contexts. Process-exit policy remains open under Q-T01/Q-T17; no forced free or clean-retirement claim is authorized.
+
+RES-QUAR-01…12 are planned fixtures only. Q_anchor_d/Q_payload_d/Q_queue_d/Q_worker_d/Q_disposal_d, all retry/timeout policy and numeric capacities remain OPEN. No gate is closed.
