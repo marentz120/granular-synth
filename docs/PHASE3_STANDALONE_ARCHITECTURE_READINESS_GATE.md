@@ -239,3 +239,9 @@ The cross-domain reservation model is documented in [PHASE3_RESOURCE_COORDINATOR
 The conditional symbolic proof is documented in [PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md](PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md). It inventories Standalone publication producers and reader classes and derives R_max, P_max, J_max and L_max from enforced per-domain maxima.
 
 This strengthens SG-05/06/07/10 but closes none of them. Finite A_d/U_d transaction bounds, callback/producer counts, reader/lease counts, worker/completion capacities, concrete record layouts and Q-T07 resource evidence remain open. A stalled reader retains its ticket and causes admission backpressure; the document claims safety only, not bounded reclamation latency or liveness. RES-ADM-19…25 are planned, not executed. AC-AUD-028 remains an owner gate; the documentary readiness snapshot remains 7/66.
+
+## 9. Admission concurrency-envelope evidence boundary — 2026-11-29
+
+The new [Standalone Admission Concurrency Envelope Audit](PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md) separates product cardinality, required simultaneous overlap and finite enforced maxima. It defines root/child transaction accounting and eight required overlap scenarios, and extends the planned validation catalogue with RES-ADM-26…35.
+
+This strengthens SG-05/06/07/10 but closes none of them. A_d/U_d, reader/worker/callback/producer maxima and concrete capacity records remain OPEN. The five recording targets and four layers are not concurrency caps. Required recording/Freeze/save, replacement/reader, device/callback and MIDI reconnect overlaps must be represented in the eventual peak envelope. Multiple-open-document policy and AC-AUD-028 remain owner gates. Q-T07 still requires separately authorized reference-machine evidence. The documentary readiness snapshot remains 7/66; 124/124 R1 traceability links remain documentation coverage, not executed tests.
