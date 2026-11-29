@@ -375,3 +375,18 @@ The queue-topology refinement in §12 is now paired with a physical-memory reser
 | GS-SEQ-001…012 | Queue memory admission does not change normalized event ordering, one transport authority or the approved sequencer behavior | Existing MIDI-CLK-01…12 and cross-source ordering fixtures |
 
 This adds no product requirement, endpoint-count policy, queue capacity, event ABI or platform API. The aggregate queue memory remains symbolically bounded until a finite producer-stream maximum and concrete event-slot layout are evidenced. No fixture has been executed and SG-06 remains open.
+
+## 14. Cross-domain resource admission transaction traceability — DEC-043
+
+The proposed shared admission authority and lifecycle are specified in [PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md](PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md). This mapping adds no product requirement and does not close an acceptance criterion.
+
+| Requirement / decision | Coordinator responsibility | Planned evidence |
+|---|---|---|
+| GS-SMG-001…006; GS-SMP-001…004 | Sample decode/replacement reservation, shared-asset deduplication, candidate reconciliation and reader-held retirement | RES-ADM-03…08; SA-GRN-06 |
+| GS-SMG-007…021; DEC-025/042 | Recording/Freeze retention capacity, immutable snapshot staging and state payload coexistence | RES-ADM-09/11/12; PERSIST and SA-AUD fixtures |
+| GS-MID-001…006; GS-NFR-001/005 | MIDI producer queue/control storage admitted with other domains; reconnect overlap and non-RT retirement | MIDI-MEM-01…04; RES-ADM-02/09 |
+| GS-ARC-006/007; GS-NFR-008 | Render generation, working planes, grain/voice pools and cross-domain peak memory | SA-AUD-12…16; SA-GRN-01…10; RES-ADM-09 |
+| GS-PRS-001…009; GS-NFR-001/005 | State save/restore staging and candidate graph admission; persistence commit separated from runtime publication | RES-ADM-06…09/11; PERSIST fixtures |
+| GS-NFR-001/005/008 | Serialized non-RT admission, no double-spend, checked arithmetic, no callback ledger access, retirement-safe release | RES-ADM-01…10 |
+
+RES-ADM-01…12 are planned fixtures only. No code/test execution, benchmark, hardware run or numeric memory budget is claimed. SG-05/06/07/10 remain open to their existing evidence/owner criteria; AC-AUD-028 remains unresolved.
