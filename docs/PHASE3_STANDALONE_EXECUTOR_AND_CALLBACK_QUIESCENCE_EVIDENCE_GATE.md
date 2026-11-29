@@ -214,3 +214,16 @@ The normative lifecycle and deterministic oracle are maintained in [PHASE3_CALLB
 - Added RES-CTX-01…14 as planned fixtures only. They cover entry/seal races, late callbacks, independent anchor/payload drains, consumer/producer skew, child work, stale generations, saturation and OutcomeUnknown.
 
 This crosswalk selects no callback API, synchronization primitive, object layout, per-domain fallback or numeric capacity. DEC-025/028/039/040/042/043 and AC-AUD-028 remain unchanged; no readiness gate closes.
+
+
+## 11. Per-domain callback seal matrix crosswalk — 2026-11-29
+
+The [Per-Domain Callback Admission and Seal Boundary Matrix](PHASE3_PER_DOMAIN_CALLBACK_ADMISSION_AND_SEAL_BOUNDARY_MATRIX.md) refines the generic evidence classes for IOProc, property-listener, MIDI receive and AudioConverter input callbacks.
+
+- IOProc: stop is E-B; destroy/retained ownership is E-C; the reviewed references provide no E-A in-flight return guarantee.
+- Property listener: removal is E-B; queued/executing block drain is E-0 unless an exact no-later-enqueue plus queue-drain chain is separately proven.
+- Core MIDI: disconnect is E-B; port disposal is E-C; callback serialization and in-flight drain remain E-0 in the reviewed references.
+- AudioConverter: disposal is E-C; active fill/conversion and input-callback closure remain E-0 in the reviewed disposal reference.
+- The matrix adds RES-DOMAIN-01…12 as planned fixtures and keeps source stop, external no-future-entry, in-flight return, consumer drain, reader quiescence and active-call closure distinct.
+
+No new API guarantee is inferred. Q-T01/Q-T03/Q-T16/Q-T17, all callback and queue maxima, and domain-specific fallback policies remain open. No readiness gate closes.
