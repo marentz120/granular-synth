@@ -106,6 +106,7 @@ Close when:
 - [ ] Every memory owner has a byte ledger, admission point, retirement rule and failure behavior.
 - [ ] Every project-owned allocation/growth consumes a pre-materialization permit from its root reservation; estimate reconciliation alone is not treated as enforcement.
 - [ ] Permit issue/claim/materialization/failure/revoke/extension/release transitions are single-use, generation-bound and idempotent; claimed/unknown outcomes remain charged and allocation-record/completion capacity is reserved before claim.
+- [ ] Permit issue/claim/materialization/failure/revoke/extension/release transitions are single-use, generation-bound and idempotent; claimed/unknown outcomes remain charged and allocation-record/completion capacity is reserved before claim.
 - [ ] Rolling-source capture reserves distinct pinned-page capacity, per-reader lease records and recorder writable-page headroom; multi-range acquisition is all-or-none and cancellation waits for reader quiescence.
 - [ ] Every structural replacement reserves a generation-bound retirement credit before publication; retirement saturation rejects/defer before swap, and credits/bytes remain charged until all readers quiesce and non-RT disposal completes.
 - [ ] Admission, preparation, publication, retirement and persistence status have one authoritative owner and bounded completion path.
@@ -142,6 +143,7 @@ Close when:
 - [ ] Each serializer/copy reader holds a generation-bound lease until quiescence; multiple readers cannot release a page prematurely, and stale/duplicate release cannot affect a reused page generation.
 - [ ] Save/restore staging and retention leases are admitted through the shared coordinator; cancellation releases reservations only after readers and serializers are quiescent and owned staging is disposed.
 - [ ] Every save/restore payload and staging allocation is permitted before materialization; declared and expanded chunk lengths are checked, and opaque decoder workspace remains an explicit Q-T16 evidence gap.
+- [ ] Duplicate/stale permit or release messages cannot double-decrement the ledger; cancellation of a claimed restore/save allocation waits for a definitive worker result and disposal/quiescence.
 - [ ] Duplicate/stale permit or release messages cannot double-decrement the ledger; cancellation of a claimed restore/save allocation waits for a definitive worker result and disposal/quiescence.
 - [ ] Persistence completion (Standalone file replacement or host-stream completion marker) remains distinct from runtime safe-point publication.
 - [ ] Save commit is atomic or demonstrably recoverable under interruption; durability claims match actual filesystem evidence.
