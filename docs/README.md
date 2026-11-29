@@ -86,6 +86,8 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 
 - [PHASE3_PER_DOMAIN_COMPLETION_PRODUCER_CONSUMER_AND_CAPACITY_RECONCILIATION_MATRIX.md](PHASE3_PER_DOMAIN_COMPLETION_PRODUCER_CONSUMER_AND_CAPACITY_RECONCILIATION_MATRIX.md) — Standalone per-domain terminal producer/consumer, ledger/status owner, independent fence and release predicates; reconciles Cap_term/Cap_recon/Cap_status/Cap_life with existing worker, publication, retirement, lease and replay symbols; RES-PCC-01…12 planned only, all maxima and implementation evidence remain open.
 
+- [PHASE3_COMPLETION_RECORD_LIFETIME_COEXISTENCE_AND_SHARED_POOL_TRANSFER_PROOF.md](PHASE3_COMPLETION_RECORD_LIFETIME_COEXISTENCE_AND_SHARED_POOL_TRANSFER_PROOF.md) — Standalone logical-obligation/physical-slot coexistence matrix, composite-record and in-place-transfer proofs, feasible-overlap capacity bound and 18 planned RES-COEX fixtures; conditional only, no numeric maxima or gate closure.
+
 ## Deferred under DEC-043 — retain as historical reference
 
 AU/VST3 host capability matrices, component/bus strategy, plugin host persistence, host-specific dirty-state notification, host prototypes and host certification are not active Phase 3 blockers until the owner-approved Standalone readiness gate. Existing documents remain available for later resumption; they do not authorize implementation or change DEC-004/DEC-026.
