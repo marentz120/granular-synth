@@ -363,3 +363,16 @@ The bounded symbolic record-capacity model is defined in [PHASE3_BOUNDED_PERMIT_
 - All record-pool storage is charged by physical allocation identity; render and MIDI/device callbacks never reserve, mutate, compact or wait for these records.
 
 RES-MAT-18…27 are planned only. No public ABI, queue topology, token representation, replay TTL, numeric capacity or implementation is selected.
+
+
+## 7.8 Capacity evidence and enforcement crosswalk — IF-01/03/05/06/07/09/11
+
+The [Capacity Evidence and Enforcement Matrix](PHASE3_CAPACITY_EVIDENCE_AND_ENFORCEMENT_MATRIX.md) ties IF-01/03/05/06/07/09/11 to the Standalone domain maxima, evidence class, enforcement boundary and fail-closed response.
+
+- IF-01 owns aggregate root/child admission against one shared byte and non-byte ledger; A_d is the canonical admitted-root maximum.
+- IF-03/IF-06 require permit, attempt, idempotency and terminal-result capacity before claim or asynchronous dispatch.
+- IF-05/IF-07 require old/candidate/retiring allocations, reader leases and complete retirement destinations to fit before publication.
+- IF-09 requires the complete MIDI producer queue set to be reserved before callback activation, with SPSC only when one producer execution context is proven serialized.
+- IF-11 status/completion capacity must exist before an operation can create an asynchronous obligation; callbacks never wait or allocate fallback records.
+
+RES-CAP-01…10 are planned fixtures only. No numeric capacity, API, queue, allocator or synchronization primitive is selected.
