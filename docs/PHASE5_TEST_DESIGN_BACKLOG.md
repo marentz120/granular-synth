@@ -552,3 +552,29 @@ Planning only; no fixture is authorized or executed by this section. Full domain
 | RES-DOMOWN-16 | One domain is quarantined while other domains finish shutdown | Completed domains reconcile once; aggregate status remains non-clean with exact unresolved charges |
 
 Shared oracle: ResourceID/generation, root generation, TransferID, source/destination owner, reservation provenance, ledger revision, physical extent, non-byte capacity class, reader/producer/writer evidence and exact-once transition count. Assert byte and per-class record conservation, no stale-generation mutation, no timeout release, no implicit discard and no real-time coordinator work.
+
+## 42. Cross-domain wait-for ordering and deadlock fixtures — 2026-11-29
+
+Detailed structural contract: [PHASE3_CROSS_DOMAIN_WAIT_FOR_ORDERING_AND_DEADLOCK_ANALYSIS.md](PHASE3_CROSS_DOMAIN_WAIT_FOR_ORDERING_AND_DEADLOCK_ANALYSIS.md). These are planned design fixtures only; none is authorized or executed by this section.
+
+| Fixture | Requirement/decision family | Stimulus | Required observable/assertion |
+|---|---|---|---|
+| RES-WFG-01 | DEC-025; GS-PRS-001…009; GS-SMG-007…021 | Save captures N while recording advances to N+1 | Save and recorder progress independently; exact watermark and dirty generation preserved |
+| RES-WFG-02 | DEC-020/042; GS-SMG-001…021 | Freeze overlaps active recording/page wrap | Full lease/writable envelope reserved before publication or Freeze fails before switch; recorder does not stop for Freeze |
+| RES-WFG-03 | DEC-025/042; GS-NFR-001/008 | Save, Freeze and export read one immutable source | One physical-byte charge, separate reader leases; no partial lease hold-and-wait |
+| RES-WFG-04 | GS-ARC-006/007; GS-NFR-001/005 | Sample replacement overlaps render and analysis readers | Candidate preparation does not hold coordinator serialization; old generation retained until all readers quiesce |
+| RES-WFG-05 | Q-T17; GS-ARC-006/007; GS-NFR-001/005 | Device reconfiguration overlaps old IOProc callback | No coordinator/callback wait cycle; old anchor/payload retained through exact fence/return |
+| RES-WFG-06 | GS-MID-001…008; GS-NFR-001/005 | MIDI reconnect overlaps old producer and audio-consumer backlog | Producer return and consumer drain remain independent; old queue is not reused early |
+| RES-WFG-07 | DEC-025/042; GS-PRS-001…009 | Restore candidate fails while current runtime is active | Current runtime remains authoritative; candidate children/readers/disposal close independently |
+| RES-WFG-08 | DEC-020/042; AC-AUD-028 | Four Global Freeze participants complete in different orders | One root/one boundary; no participant waits while holding shared resources; mixed-result policy remains unresolved |
+| RES-WFG-09 | DEC-025/042/043; GS-NFR-001/005/008 | Shutdown begins with Save/Recording/Freeze/MIDI/device obligations pending | Pre-seal manifest covers obligations; close-scope work is pre-reserved; no callback/worker waits for coordinator |
+| RES-WFG-10 | GS-NFR-001/005/008; IF-01/11 | Persistent-owner transfer acknowledgement is lost while root close starts | Same TransferID reconciles; transfer or root close wins serialized ordering; no owner/charge is lost |
+| RES-WFG-11 | GS-NFR-001/005; IF-03 | All bounded worker slots are occupied by parent tasks waiting for queued children | Capacity deadlock is detected; no blocking parent-to-child wait on the same exhausted pool |
+| RES-WFG-12 | IF-01/11; GS-NFR-001/005 | Worker publishes completion while coordinator ledger operation is pending | Completion publication does not wait for coordinator lock; coordinator does not hold serialization while awaiting worker |
+| RES-WFG-13 | GS-NFR-001/005/008; IF-03/11 | Completion-destination pool reaches its enforced maximum | New work rejects before dispatch/activation; existing producers never block or allocate unbounded fallback storage |
+| RES-WFG-14 | GS-NFR-001/005/008; DEC-043 | One domain enters Quarantine while unrelated domains finish | Independent domains progress where resources are disjoint; aggregate status remains non-clean |
+| RES-WFG-15 | GS-NFR-001/005/008; IF-05/07/09/11 | Timeout occurs while a reader/callback remains active | Timeout does not release resource or mark cycle safe; exact identity remains unresolved/quarantined |
+| RES-WFG-16 | GS-NFR-001/005; IF-01/03/11 | Inject a true hold-and-wait SCC and a prerequisite-only cycle | True cycle is detected; asynchronous prerequisite cycle is not mislabeled as proven deadlock |
+
+Shared oracle: actor/operation/root/resource identities and generations, wait-edge class, held-resource set, capacity provenance, completion destination, reader/producer/worker evidence, release predicate and aggregate status. Assert no RT wait, no coordinator hold across external wait, no partial admission, no unreserved completion, no stale-generation mutation, no timeout release and no CleanShutdownEligible with unresolved obligations.
+
