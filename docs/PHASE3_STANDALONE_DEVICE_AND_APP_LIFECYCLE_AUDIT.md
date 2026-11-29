@@ -276,3 +276,12 @@ See [PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md](PHASE3
 - A successful stop/destroy status, silent output or candidate-generation publication is not sufficient evidence to free the old generation.
 
 RES-QUIESCE-08/09 are planned only. Q-T01/Q-T03/Q-T17 and exact API/macOS-target evidence remain open. No Core Audio API or framework is selected.
+
+## 13. Per-domain IOProc and property-listener seal boundary — 2026-11-29
+
+Normative matrix: [Per-Domain Callback Admission and Seal Boundary Matrix](PHASE3_PER_DOMAIN_CALLBACK_ADMISSION_AND_SEAL_BOUNDARY_MATRIX.md).
+
+- IOProc stop and registration destruction remain distinct from proof that no new callback can enter and all prior callbacks returned. Old render/configuration/scratch/queue storage stays charged until callback anchor/payload barriers, audio-consumer drain and applicable readers close.
+- Property-listener removal is not treated as a drain of blocks already queued or executing. A queue barrier is only a candidate after no-later-enqueue is established for the exact listener generation and the barrier covers its dispatch queue.
+- The order of payload-admission seal relative to source stop remains OPEN. Early seal requires an approved bounded fallback; no silence/drop behavior is inferred.
+- RES-DOMAIN-01…06 are planned only. Q-T01/Q-T03/Q-T17, exact API/macOS-target guarantees and callback/queue maxima remain open. No Core Audio API or framework is selected.
