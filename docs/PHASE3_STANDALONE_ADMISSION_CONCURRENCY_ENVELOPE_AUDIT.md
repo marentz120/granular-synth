@@ -198,3 +198,10 @@ The per-domain concurrency register must now include, in addition to A_d/U_d/S_d
 A finite I_d requires a bounded distinct-operation count or a safe compaction watermark plus generation fencing. A finite W_d/C*_d requires an enforced worker and asynchronous-boundary cap. A_live_max and D_persist_max must include allocations/completions that outlive their originating root.
 
 All new values remain OPEN. Four layers and four Global Freeze participants are product cardinality, not concurrency maxima. AC-AUD-028 and multiple-open-document policy remain owner-gated.
+
+
+## 13. Capacity evidence and enforcement matrix — 2026-11-29
+
+The [Capacity Evidence and Enforcement Matrix](PHASE3_CAPACITY_EVIDENCE_AND_ENFORCEMENT_MATRIX.md) is the cross-domain closure crosswalk for the maxima in §§3–5. It identifies whether each bound must come from approved product scope, a selected Standalone API guarantee, an enforced bounded configuration, authorized measurement or an owner policy; it also names the pre-boundary enforcement point and fail-closed outcome.
+
+A_d is the canonical maximum for simultaneously admitted root transactions. Product cardinalities (four layers, four Global Freeze participants and five logical recording targets) remain distinct from concurrency maxima. No numeric value is assigned, no API/configuration is selected, and AC-AUD-028 plus multiple-open-document policy remain owner-gated.
