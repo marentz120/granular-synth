@@ -1,6 +1,6 @@
 # Threading and Ownership Specification
 
-**Version:** 0.9 — MIDI ingress storage admission and retirement clarified (2026-11-29)  
+**Version:** 1.0 — materialization permit ownership and replay safety clarified (2026-11-29)  
 **Status:** Proposed; requires architecture approval. No implementation is authorized.  
 **Authority:** REQ-AUD-001…003, GS-NFR-001/005/006, DEC-020/025, Q-T08/Q-T09.
 
@@ -527,3 +527,20 @@ The [Reservation-Enforced Materialization Audit](PHASE3_RESERVATION_ENFORCED_MAT
 - Audio render and MIDI/device callbacks never request permits, extend reservations, allocate, resize, free or wait for resource admission.
 
 RES-MAT-01…08 are planned only. No allocator, queue, decoder or synchronization primitive is selected.
+
+
+## 24. Materialization permit claim and release ownership — 2026-11-29
+
+See [Materialization Permit Lifecycle and Idempotent Accounting Audit](PHASE3_MATERIALIZATION_PERMIT_LIFECYCLE_AND_IDEMPOTENT_ACCOUNTING_AUDIT.md) and Resource Coordinator §3.2.2.
+
+- The non-RT coordinator issues a generation-bound single-use permit for one physical allocation identity/chunk. Child workers receive disjoint permits carved from the same root envelope; they do not share an independently spendable counter.
+- The permit record, allocation/accounting record and terminal completion capacity are reserved before claim. A worker must obtain a successful claim for one attempt ID before entering the allocator.
+- A lost claim/result acknowledgement is retried with the same operation identity. The same request returns its recorded state; a different attempt or conflicting payload is rejected. No worker invents a new attempt after an ambiguous result.
+- While allocation is in flight or OutcomeUnknown, the full permit maximum remains charged. Cancellation is only a request; it cannot revoke a claimed permit or imply that the allocator created no block.
+- A definitive no-block result returns the unused extent once. A successful result transfers the charge to a distinct allocation record. Permit completion does not release memory.
+- Unpublished allocations are disposed by their non-RT owner; published allocations retire through the reserved safe-point/collector path. Final release follows reader quiescence and confirmed disposal/reuse.
+- Duplicate/stale release messages are idempotent and generation-checked. Address reuse is not allocation identity. Conflicting completion data retains the conservative charge for reconciliation.
+- Render and MIDI/device callbacks never issue/claim/retry/revoke permits, cancel workers, reconcile ledger state, allocate, free, wait or acknowledge disposal.
+
+RES-MAT-09…17 are planned only. No lock/atomic primitive, queue topology, worker model, timeout or concrete token representation is selected.
+
