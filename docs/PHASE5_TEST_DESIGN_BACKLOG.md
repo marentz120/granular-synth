@@ -578,3 +578,27 @@ Detailed structural contract: [PHASE3_CROSS_DOMAIN_WAIT_FOR_ORDERING_AND_DEADLOC
 
 Shared oracle: actor/operation/root/resource identities and generations, wait-edge class, held-resource set, capacity provenance, completion destination, reader/producer/worker evidence, release predicate and aggregate status. Assert no RT wait, no coordinator hold across external wait, no partial admission, no unreserved completion, no stale-generation mutation, no timeout release and no CleanShutdownEligible with unresolved obligations.
 
+## 43. Bounded completion channels, status propagation and starvation fixtures — 2026-11-29
+
+Detailed contract: [PHASE3_BOUNDED_COMPLETION_CHANNELS_STATUS_PROPAGATION_AND_STARVATION_ANALYSIS.md](PHASE3_BOUNDED_COMPLETION_CHANNELS_STATUS_PROPAGATION_AND_STARVATION_ANALYSIS.md). Planning only; no fixture is authorized or executed by this section.
+
+| Fixture | Requirement/decision family | Stimulus | Required observable/assertion |
+|---|---|---|---|
+| RES-COMP-01 | GS-NFR-001/005/008; IF-03/11 | Attempt reaches dispatch without a reserved terminal destination | Dispatch is rejected before the boundary |
+| RES-COMP-02 | GS-NFR-005/008; IF-01/11 | Same terminal result is delivered twice with identical identity/digest | One authoritative outcome and one ledger transition |
+| RES-COMP-03 | GS-NFR-001/005; IF-03/11 | Terminal result is consumed before exact writer fence | Result may reconcile; destination remains charged and cannot be reused |
+| RES-COMP-04 | GS-NFR-001/005; IF-03/11 | Writer fence arrives before terminal-result consumption | Destination remains charged until result reconciliation |
+| RES-COMP-05 | GS-NFR-001/005; IF-01/11 | Coordinator is delayed while a worker publishes its reserved result | Producer does not block or acquire coordinator serialization |
+| RES-COMP-06 | GS-NFR-001/005/008 | Terminal/reconciliation capacity is full before a new operation | New operation rejects before dispatch; no partial reservation |
+| RES-COMP-07 | GS-NFR-005/008 | Accepted producer reports destination failure or OutcomeUnknown | Exact attempt is quarantined; no overwrite, fallback allocation or timeout release |
+| RES-COMP-08 | GS-NFR-005/008; IF-05/06/07 | Multiple status revisions arrive for one immutable identity | Same-identity snapshot advances monotonically; terminal/replay records remain untouched |
+| RES-COMP-09 | GS-NFR-005/008; IF-05/06/07 | Older status revision arrives after a newer revision | Older revision is rejected without state regression |
+| RES-COMP-10 | GS-NFR-005/008; IF-12 | Status consumer misses revisions or restarts | Authoritative non-RT snapshot is requested; no success is inferred from a gap |
+| RES-COMP-11 | GS-NFR-001/005; IF-12 | UI/diagnostic consumer is stalled | Terminal delivery, ledger reconciliation and resource retention continue |
+| RES-COMP-12 | GS-NFR-001/005/008; IF-01/11 | One domain floods status updates while another has a terminal result | Status traffic cannot consume another domain's terminal/reconciliation reservation |
+| RES-COMP-13 | GS-NFR-001/005/008; IF-01/11 | One domain continuously publishes while another has finite accepted work | Selected service policy gives the second domain its documented service opportunity |
+| RES-COMP-14 | DEC-043; GS-NFR-001/005/008 | Close-scope control traffic overlaps accepted Save/Recording/Freeze results | Reserved control capacity progresses without starving accepted-result reconciliation |
+| RES-COMP-15 | DEC-043; GS-NFR-001/005/008 | One domain is quarantined while disjoint domains publish/reconcile | Disjoint domains progress; aggregate shutdown remains non-clean |
+| RES-COMP-16 | GS-NFR-005/008; IF-01/11 | Reconciliation acknowledgement is lost after ledger commit | Same identity reconciles idempotently; no second mutation or premature slot reuse |
+
+Shared oracle: immutable operation/root/domain/producer identities and generations, terminal digest, status revision, writer-fence evidence, consumer identity, reservation provenance, capacity class, ledger revision, exact-once transition count and aggregate lifecycle status. These fixtures are design obligations only, not formal acceptance IDs or executed results.
