@@ -389,4 +389,17 @@ The proposed shared admission authority and lifecycle are specified in [PHASE3_R
 | GS-PRS-001…009; GS-NFR-001/005 | State save/restore staging and candidate graph admission; persistence commit separated from runtime publication | RES-ADM-06…09/11; PERSIST fixtures |
 | GS-NFR-001/005/008 | Serialized non-RT admission, no double-spend, checked arithmetic, no callback ledger access, retirement-safe release | RES-ADM-01…10 |
 
-RES-ADM-01…12 are planned fixtures only. No code/test execution, benchmark, hardware run or numeric memory budget is claimed. SG-05/06/07/10 remain open to their existing evidence/owner criteria; AC-AUD-028 remains unresolved.
+RES-ADM-01…18 are planned fixtures only. No code/test execution, benchmark, hardware run or numeric memory budget is claimed. SG-05/06/07/10 remain open to their existing evidence/owner criteria; AC-AUD-028 remains unresolved.
+
+## 15. Retention-lease and retirement-capacity traceability — DEC-043
+
+The Resource Coordinator audit §§4.1–4.3 refines the shared ledger from a generic Retiring state into explicit reader-lease, writable-capacity and retirement-credit obligations. This does not add product behavior or select a page-pinning/lock-free primitive.
+
+| Requirement linkage | Architecture responsibility | Planned evidence |
+|---|---|---|
+| GS-SMG-007…021; DEC-042 | Generation-bound source/page/frame leases; multi-range all-or-none capture; writer uses separately reserved writable pages; Freeze does not switch before retention is secured | RES-ADM-13…15; existing Freeze and rolling-recording lifecycle fixtures |
+| GS-PRS-001…009; DEC-025 | Each serializer/copy reader retains its own lease until quiescence and staging disposal; required document payloads are not reported complete early | RES-ADM-13/14/17/18; PERSIST and state-I/O fixtures |
+| GS-SMG-001…006; GS-ARC-006/007 | Retirement credit is reserved before structural publication; old sample/render generations remain charged until all readers release and non-RT collector disposal completes | RES-ADM-16/17; SA-GRN-06; SA-AUD-12…16 |
+| GS-NFR-001/005/008 | Distinct pinned-page, lease-record, writable-page, retirement-credit and bounded completion capacities; no render wait, overwrite, premature release or duplicate accounting | RES-ADM-13…18; RT instrumentation and lifecycle fixtures |
+
+The resource vector is not a numeric memory budget. Lease algorithm, page/segment capacities, retirement queue/fallback size, reader maximum and collector policy remain open evidence items. No fixture has been executed and no readiness gate is closed by this mapping.
