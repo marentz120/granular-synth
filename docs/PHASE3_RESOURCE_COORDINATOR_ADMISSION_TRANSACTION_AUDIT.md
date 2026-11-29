@@ -353,3 +353,14 @@ No framework, thread, queue, allocator, endpoint cap, worker count or numeric en
 
 The single-use permit state machine, operation identities, OutcomeUnknown handling, cancellation races, root-envelope conservation and allocation/permit lifecycle separation are detailed in [PHASE3_MATERIALIZATION_PERMIT_LIFECYCLE_AND_IDEMPOTENT_ACCOUNTING_AUDIT.md](PHASE3_MATERIALIZATION_PERMIT_LIFECYCLE_AND_IDEMPOTENT_ACCOUNTING_AUDIT.md). RES-MAT-09…17 are planned fixtures only. This refinement closes no readiness gate and changes no product decision.
 
+
+
+## 13. Bounded permit and completion-record capacity — 2026-11-29
+
+The permit state machine is supplemented by [PHASE3_BOUNDED_PERMIT_AND_COMPLETION_RECORD_CAPACITY_PROOF.md](PHASE3_BOUNDED_PERMIT_AND_COMPLETION_RECORD_CAPACITY_PROOF.md). The coordinator must admit not only bytes and domain capacities but also root, permit, replay/idempotency, attempt, allocation-record and terminal-outcome slots.
+
+Before claim, the coordinator reserves the attempt, allocation-record and materialization-outcome destinations. Extension, cancellation and disposal reserve their own result destinations before crossing an asynchronous boundary. OutcomeUnknown retains all associated capacity; a duplicate/stale result cannot create a new record or mutate a newer generation.
+
+Terminal idempotency records cannot be evicted by wall-clock TTL alone. A finite table requires bounded per-root operation identities or safe compaction after all producers/workers are fenced and terminal outcomes consumed. Materialized allocation records transfer to the long-lived resource owner and remain until confirmed disposal.
+
+RES-MAT-18…27 are planned only. No concrete record pool, replay algorithm, numeric capacity or synchronization primitive is selected.
