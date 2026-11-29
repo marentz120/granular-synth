@@ -318,3 +318,18 @@ The Standalone domain and reader maxima are organized in [PHASE3_STANDALONE_ADMI
 - DEC-043 keeps AU/VST3 host-specific contracts and callback inventories deferred; this section applies to Standalone only.
 
 No public API/ABI, queue primitive, numeric capacity or implementation is selected.
+
+
+## 7.5 Reservation-enforced materialization — IF-03/05/06/07/11
+
+The [Reservation-Enforced Materialization Audit](PHASE3_RESERVATION_ENFORCED_MATERIALIZATION_AUDIT.md) adds a cross-interface invariant:
+
+- IF-03 sample/asset preparation and IF-11 state serialization/restore may materialize project-owned bytes only under permits derived from their admitted root transaction.
+- IF-05 prepared payload publication is forbidden until all materialized extents, transient peaks and required capacities reconcile within the root envelope.
+- IF-06 coordinator accounting transfers reserved bytes to materialized allocation identities without double charging; any extension is admitted before allocation.
+- IF-07 Freeze/recording copies and retained pages remain distinct physical-allocation, lease and writable-capacity dimensions.
+- Failure before publication leaves the old runtime/source authoritative; partial candidates are disposed by non-RT owners before reservation release.
+- Opaque decoder/library workspace remains an evidence gap; it cannot be treated as zero or used to claim a complete process-memory bound.
+- Callback contexts never request permits or allocate.
+
+RES-MAT-01…08 are planned fixtures only. No public API/ABI, allocator, codec, numeric capacity or implementation is selected; DEC-043 keeps AU/VST3 host work deferred.
