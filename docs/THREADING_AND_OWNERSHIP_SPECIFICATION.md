@@ -737,3 +737,17 @@ Normative matrix: [Per-Domain Ownership Transfer and Persistent Resource Lifecyc
 - Persistent ownership of a kept recording, Freeze payload or project asset is committed before root-local capacity is released. External library references remain references until Collect creates and verifies a distinct copy.
 - No owner transfer may collapse the separate physical-byte, reader-lease, callback-anchor, producer-queue, worker/completion, retirement, disposal or quarantine capacities.
 - No synchronization primitive, executor, owner ABI, numeric maximum or crash-recovery semantics is selected.
+
+## 39. Cross-domain wait-for and progress invariants — 2026-11-29
+
+Normative analysis: [Cross-Domain Wait-For Ordering and Deadlock Analysis](PHASE3_CROSS_DOMAIN_WAIT_FOR_ORDERING_AND_DEADLOCK_ANALYSIS.md).
+
+- Prerequisite dependencies are not synchronous waits. Every cross-domain wait must identify the actor, execution context and resources retained while waiting; implementation review must inspect wait-for strongly connected components and bounded-pool capacity deadlock separately.
+- Never retain coordinator serialization, a worker slot, completion destination, reader lease, queue slot, callback anchor or retirement record while waiting for an operation whose progress requires that same resource to be released.
+- No audio/render, MIDI receive or device callback waits, joins, drains, allocates fallback completion storage or calls the coordinator synchronously.
+- A worker does not block an occupied bounded executor slot waiting for child work on the same exhausted pool. Completion destinations and all materialization/retirement/failure paths are reserved before dispatch or publication.
+- Save captures a stable committed generation while recording may continue; Freeze uses its reserved source snapshot/lease while recording continues independently; independent readers release their own leases. No cross-domain stop is invented.
+- Device callback fences, MIDI producer return, audio-consumer drain, worker termination, writer fencing, reader quiescence, file commit and disposal remain separate evidence. One domain cannot wait while holding a resource needed to produce another domain's evidence.
+- Shutdown uses the existing pre-seal manifest and reserved close-scope lane. After seal, no ordinary admission/extension is assumed; missing capacity fails closed and unresolved work remains quarantined.
+- RES-WFG-01…16 are planned only. No lock order, executor, scheduler fairness, numeric maximum or liveness claim is selected; AC-AUD-028 and multiple-open-document policy remain open.
+
