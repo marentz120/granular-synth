@@ -373,7 +373,7 @@ RES-ADM-01…18 are planned fixtures only. No numeric budget, coordinator implem
 
 The symbolic proof and Standalone reader/producer inventory are in [PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md](PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md).
 
-Let R_max = Σ(A_d × U_d) be the maximum outstanding distinct retirement units, P_max the maximum outstanding publication results, J_max the maximum preparation jobs/completions and L_max the maximum reader/lease records. The control-memory ledger must include the actual ticket, handoff, collector, command, worker, lease and completion storage required by the chosen topology.
+Let R_max be the maximum cardinality of distinct outstanding retirement identities (bounded conservatively by Σ(A_d × U_d) when identities have one canonical owner), S_max the maximum outstanding structural-command records, P_max the maximum publication results, J_max the maximum preparation jobs/completions and L_max the maximum reader/lease records. The control-memory ledger must include the actual ticket, handoff, collector, command, worker, lease and completion storage required by the chosen topology.
 
 - Separate channels require capacity at least equal to their own simultaneous outstanding maximum. A shared completion pool must cover all independently outstanding record classes that can coexist.
 - One ticket record transferred in place is charged once; separate queue slots/status cells are separate physical allocations and are charged separately. No assumed coalescing or host-owned memory multiplier is allowed.
