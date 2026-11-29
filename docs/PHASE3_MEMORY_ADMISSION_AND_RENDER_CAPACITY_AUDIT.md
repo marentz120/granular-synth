@@ -379,3 +379,15 @@ Let R_max be the maximum cardinality of distinct outstanding retirement identiti
 - One ticket record transferred in place is charged once; separate queue slots/status cells are separate physical allocations and are charged separately. No assumed coalescing or host-owned memory multiplier is allowed.
 - Capacity is admitted before publication. If any required ticket, command, reader or completion capacity is unavailable, reject/defer before swap. A stalled reader/collector keeps the ticket and its bytes charged; backpressure is safe, early release is not.
 - Numeric sizes require the concrete record layouts and finite enforced A_d, U_d, P_d, J_d, N_r and L_r. These maxima remain open, so no numeric control-memory or process-memory budget is claimed.
+
+## 17. Scenario-based Standalone concurrency envelope — 2026-11-29
+
+The product-cardinality/overlap/concurrency distinction and domain register are maintained in [PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md](PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md).
+
+For each required overlap scenario s, the byte peak is the sum of distinct physical allocation identities that coexist (active, candidate, retiring, staging and separately allocated control storage), plus still-committed unmaterialized reservations. Shared immutable payloads are counted once; copies are separate allocations.
+
+Non-byte capacity is calculated independently for each dimension: voice/grain/queue slots, pinned pages, writable pages, reader leases, retirement credits, structural commands, preparation jobs and completion records. A page lease does not duplicate page bytes; each independent reader still consumes lease metadata.
+
+The required peak is the maximum across scenarios after combining scenarios that the approved workflow permits to overlap. In particular, the envelope must include recording with per-layer Freeze, recording with project save, Freeze snapshot reads during save, old sample readers during replacement, old render callbacks during device reconfiguration and old MIDI producers/consumer during reconnect.
+
+The five recording targets (four layers plus stereo master) and four layers are product cardinalities only. They do not set simultaneous recording, worker, callback, voice or grain maxima. Q-T07, callback/producer counts, reader multiplicities and all A_d/U_d values remain OPEN. No process-memory budget or numeric capacity is claimed.
