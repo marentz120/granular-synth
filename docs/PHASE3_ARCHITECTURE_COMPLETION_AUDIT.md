@@ -667,3 +667,16 @@ Integrated the contract into Replay Compaction, Resource Coordinator, Threading/
 DECISIONS_LOG and DEC-025/028/042/043 remain unchanged. AC-AUD-028 and multiple-open-document policy remain owner-gated. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124; no gate is closed.
 
 No code, DSP, Plugin Shell, UI, AU/VST3 host research or implementation, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
+
+
+## Worker-boundary inventory and callback-fence evidence — 2026-11-29
+
+Added [PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md](PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md) after cross-reading the current Standalone device/app, MIDI, sample/state, state-I/O, Resource Coordinator and Threading/Ownership contracts.
+
+The matrix distinguishes non-RT worker tasks from MIDI/device callback producers, the audio/render consumer, the serialized admission coordinator and independent source readers. It maps sample decode and optional analysis, project restore/migration, save/autosave/recovery/export, Freeze/recording copy, device configuration preparation, MIDI endpoint/queue-set preparation, retirement/disposal and application shutdown. For each it records the root/child boundary, side effects, required fence/quiescence evidence and fail-closed ownership rule.
+
+The key additional distinction is that worker termination does not prove callback or reader quiescence: a render-configuration builder may finish while an old audio callback is in flight; MIDI unregister may return while a producer callback is active; serializer completion may occur while another reader still owns a page lease. These resources remain charged until the exact applicable fence and consumer/reader release are established.
+
+Added RES-FENCE-01…13 as planned fixtures and integrated the matrix into Threading/Ownership, Resource Coordinator, IF contracts, device/MIDI/state/sample lifecycle, Architecture Traceability, Readiness Gate, Phase 5 backlog and README. Executor/API semantics, worker/producer/reader/callback maxima and all numeric capacities remain OPEN. DECISIONS_LOG and DEC-025/028/039/040/042/043 remain unchanged; AC-AUD-028 remains owner-gated. Documentary readiness remains 7/66 and R1 traceability remains 124/124. No gate is closed.
+
+No code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
