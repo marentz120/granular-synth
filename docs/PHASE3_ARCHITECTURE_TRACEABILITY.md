@@ -506,3 +506,16 @@ The matrix is a crosswalk, not a numeric-cap source. RES-CAP-01…10 are planned
 | GS-PRS-001…009; DEC-025 | Restore/save child operations retain replay and completion evidence through terminal reconciliation; stale prior-root results cannot mutate the current project generation | RES-REPLAY-05/06/08 |
 
 RES-REPLAY-01…09 are planned traceability links only. They add no R1 acceptance IDs, executed tests or readiness-gate closure; the 124/124 R1 acceptance/release-gate link count is unchanged.
+
+
+## 23. Worker termination and replay-capacity traceability — DEC-043 Standalone
+
+| Requirement / decision | Architecture responsibility | Planned evidence |
+|---|---|---|
+| GS-NFR-001/005/008 | Separate job, execution, completion-destination and replay-record capacities; reserve before dispatch and fail closed on saturation | RES-WORK-01/02/10 |
+| GS-NFR-005/008 | Terminal result, writer fence, result consumption and producer retry closure are distinct; completion storage is reused only after writer fence plus result reconciliation | RES-WORK-02…05 |
+| GS-NFR-005/008 | Stale/duplicate worker results cannot mutate current permit/allocation/ledger state or write into a reused destination | RES-WORK-06/07 |
+| GS-NFR-001/005/008 | OutcomeUnknown, worker abandonment and root-close races retain obligations until definitive reconciliation or bounded ownership transfer | RES-WORK-08/09 |
+| GS-PRS-001…009; DEC-025/028/042 | Save/restore child jobs drain or transfer all worker/completion obligations before root-local replay compaction | RES-WORK-09 |
+
+RES-WORK-01…10 are planned traceability links only. They add no R1 acceptance IDs, executed tests or readiness-gate closure; the 124/124 R1 acceptance/release-gate link count is unchanged.
