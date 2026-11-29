@@ -764,3 +764,16 @@ Normative proposal: [Bounded Completion Channels, Status Propagation and Starvat
 - Real-time callbacks do not allocate, wait, retry, log, touch the coordinator or create completion storage; only explicitly pre-reserved non-blocking evidence may cross their boundary.
 
 RES-COMP-01…16 are planned fixtures only. No queue, executor, scheduler, fairness policy, synchronization primitive, numeric capacity or liveness claim is selected.
+
+## 41. Completion-record slot ownership and shared-pool transfer — 2026-11-30
+
+Normative proposal: [Completion Record Lifetime Coexistence and Shared-Pool Transfer Proof](PHASE3_COMPLETION_RECORD_LIFETIME_COEXISTENCE_AND_SHARED_POOL_TRANSFER_PROOF.md).
+
+- Logical obligations and physical slots have separate identities. Slot reuse requires a new non-aliasing SlotGeneration; an address or index is not a lifetime token.
+- Composite records require disjoint fields and field-level writer/consumer ownership. A producer may not overwrite another live fact merely because both facts share a root or operation ID.
+- In-place transfer is allowed only after the prior consumer has relinquished the old representation, all old writers are fenced, retry closure is proved or a replay tombstone is retained, and the new role was reserved before the boundary.
+- A worker execution slot may be released on exact execution-termination evidence while its Cw destination remains retained. Result publication does not prove worker fencing.
+- Callback anchor, payload, source-reader lease and audio-consumer drain remain distinct where their lifetimes differ. RT callbacks do not allocate, wait, acquire coordinator serialization, or perform record-pool fallback.
+- If a composite/transfer memory-order or field-ownership proof is unavailable, reserve separate slots and fail closed on saturation.
+
+RES-COEX-01…18 are planned only. No lock-free algorithm, atomic ordering, queue topology, slot ABI or numeric maximum is selected.
