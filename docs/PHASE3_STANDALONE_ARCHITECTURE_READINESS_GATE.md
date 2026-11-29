@@ -407,3 +407,17 @@ It closes a documentation-level ambiguity about source/destination owners and co
 - R1 traceability remains 124/124. Documentary readiness remains 7/66; no SG criterion is marked complete.
 
 **Gate effect:** documentary refinement only. No readiness gate is closed.
+
+## 25. Cross-domain wait-for and deadlock evidence boundary — 2026-11-29
+
+The [Cross-Domain Wait-For Ordering and Deadlock Analysis](PHASE3_CROSS_DOMAIN_WAIT_FOR_ORDERING_AND_DEADLOCK_ANALYSIS.md) composes the existing Standalone admission, worker, reader, callback, ownership-transfer and shutdown contracts.
+
+- It distinguishes prerequisite dependencies from synchronous wait-for edges and bounded-capacity deadlock.
+- It defines a phase order that forbids holding coordinator serialization, callback/RT context or a finite resource needed by the awaited operation.
+- RES-WFG-01…16 are planned fixtures only; no wait-for test, Phase 5 fixture or runtime liveness test has been executed.
+- Executor topology/fairness, lock/queue primitives, numeric maxima, Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, AC-AUD-028, multiple-open-document policy and process-exit behavior remain open.
+- DEC-025/042/043 are unchanged. AU/VST3 host work remains deferred under DEC-043.
+- R1 traceability remains 124/124; documentary readiness remains 7/66. No SG criterion is marked complete.
+
+**Gate effect:** documentary composition only. No readiness gate is closed.
+
