@@ -318,3 +318,15 @@ See [PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md](PHASE3_STANDALON
 - The current runtime remains authoritative until candidate validation and safe-point publication succeed. Candidate disposal precedes reservation release on failure.
 - Multiple simultaneously open documents remain an unresolved product policy; this section does not assume or authorize multi-document operation.
 - Save/export/restore job maxima, per-job source-range counts, lease multiplicities and completion capacities remain OPEN. RES-ADM-27/28/33/34 are planned only.
+
+
+## 18. Serializer, copy-reader and file-commit worker boundaries — 2026-11-29
+
+See [PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md](PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md).
+
+- Snapshot capture, each independent page/source copy reader, serializer and Standalone file-commit phase must have an explicit owner and bounded job/completion record where their lifetimes can overlap. A combined implementation is acceptable only if it proves the same independent lifetimes and side effects.
+- A serializer result is not reader quiescence if a copy worker or another serializer still holds a source lease. A completed write is not a persistence commit until the Standalone candidate is closed, validated and replaced under the selected durability contract.
+- Save cancellation retains every source lease and staging allocation until the exact reader/writer is quiescent, its completion is fenced/consumed and owned staging is disposed. A stale save generation cannot mark newer document mutations clean.
+- Restore parsing, migration, asset decode and render preparation are child attempts of one root transaction. The prior runtime remains authoritative until complete candidate validation and safe-point publication.
+
+RES-FENCE-05…07/11 are planned only. Q-T15, file durability, worker maxima and callback/API evidence remain OPEN; no host-specific AU/VST3 callback work is activated under DEC-043.
