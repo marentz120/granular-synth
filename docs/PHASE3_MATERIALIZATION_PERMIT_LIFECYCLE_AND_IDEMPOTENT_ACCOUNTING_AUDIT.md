@@ -156,3 +156,16 @@ The symbolic capacity proof is in [PHASE3_BOUNDED_PERMIT_AND_COMPLETION_RECORD_C
 It adds separate maxima for root records, permit records, idempotency/replay records, claimed attempts, pre-reserved allocation records, materialization/extension/cancellation outcomes, live allocation records and disposal completions. It also identifies a finite replay-retention/compaction rule as a prerequisite: stable IDs alone do not bound terminal-result storage.
 
 RES-MAT-18…27 are planned fixtures only. No numeric capacity, replay TTL, compaction algorithm, worker model or record layout is selected. OutcomeUnknown remains fully charged; root closure and record reclamation require generation fencing and terminal-observation evidence.
+
+
+## 9. Replay compaction and epoch retirement — 2026-11-29
+
+The replay-retention contract is detailed in [PHASE3_REPLAY_COMPACTION_AND_GENERATION_FENCING_AUDIT.md](PHASE3_REPLAY_COMPACTION_AND_GENERATION_FENCING_AUDIT.md).
+
+- Operation identity includes root generation, producer slot/epoch, monotonic sequence, operation kind and payload digest; retries preserve the original identity.
+- The coordinator advances a per-epoch contiguous watermark only after authoritative outcome reconciliation, result consumption, retry closure/epoch retirement and proof that no old writer can touch a completion destination being reused.
+- Out-of-order completion cannot skip a lower gap. OutcomeUnknown, cancellation races, unconsumed results and live worker writers retain their records.
+- After compaction, requests at/below the committed floor or from a retired epoch are rejected as stale; they never recreate permits or affect a reused allocation.
+- Root close transfers live allocation disposal identity to the persistent owner namespace before root-local replay records are reclaimed.
+
+RES-REPLAY-01…09 are planned only. No TTL, retry timeout, sequence width, worker fence mechanism or numeric replay window is selected.
