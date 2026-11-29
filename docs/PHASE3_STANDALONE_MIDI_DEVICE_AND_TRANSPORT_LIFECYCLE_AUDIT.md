@@ -375,13 +375,13 @@ Normative matrix: [Per-Domain Callback Admission and Seal Boundary Matrix](PHASE
 - Post-seal event rejection/drop behavior remains OPEN and must preserve DEC-016/021 controller-only behavior, DEC-034 channel fan-out and DEC-039 transport semantics.
 - RES-DOMAIN-07…10 are planned only. No Core MIDI API, endpoint count, producer topology, numeric capacity or hardware behavior is selected.
 
+## 18. MIDI endpoint, producer-epoch and queue ownership transfer — 2026-11-29
 
-## 17. Per-domain MIDI receive callback seal boundary — 2026-11-29
+Normative cross-domain matrix: [Per-Domain Ownership Transfer and Persistent Resource Lifecycle Matrix](PHASE3_PER_DOMAIN_OWNERSHIP_TRANSFER_AND_PERSISTENT_RESOURCE_LIFECYCLE_MATRIX.md).
 
-Normative matrix: [Per-Domain Callback Admission and Seal Boundary Matrix](PHASE3_PER_DOMAIN_CALLBACK_ADMISSION_AND_SEAL_BOUNDARY_MATRIX.md).
-
-- MIDIPortDisconnectSource and MIDIPortDispose are not treated as proof that an already-entered receive block returned.
-- The documented high-priority thread does not prove per-endpoint callback serialization. Endpoint count, producer-stream count and simultaneous in-flight callback maximum remain separate.
-- Old receive-block anchor/refCon and queue generation remain charged until exact no-future-entry and producer callback return are proven; the audio consumer then separately drains/rejects old-generation events before queue storage is reclaimed.
-- Post-seal event rejection/drop behavior remains OPEN and must preserve DEC-016/021 controller-only behavior, DEC-034 channel fan-out and DEC-039 transport semantics.
-- RES-DOMAIN-07…10 are planned only. No Core MIDI API, endpoint count, producer topology, numeric capacity or hardware behavior is selected.
+- Endpoint registration owns the receive anchor/refCon and producer epoch. Queue storage and transport-consumer state retain distinct identities and capacity classes.
+- Disconnect/reconnect prepares a new endpoint/producer generation; it does not transfer or release the old generation. Old receive callbacks must be externally fenced and all already-entered callbacks must return before anchor/refCon reclamation.
+- The audio/transport consumer separately drains or applies the still-open post-seal disposition policy to the old queue generation. Producer quiescence is not consumer drain, and consumer drain is not producer quiescence.
+- Persistent controller mappings and endpoint preferences belong to document/settings state; transient queue slots and receive contexts are runtime resources and are not persisted as assets.
+- Event disposition after a producer seal remains OPEN and must preserve DEC-016/021 controller-only operation, DEC-034 channel fan-out and DEC-039 transport semantics. No drop/replay policy or Core MIDI API is selected.
+- RES-DOMOWN-11 is planned only; endpoint, producer, callback and queue maxima remain OPEN.
