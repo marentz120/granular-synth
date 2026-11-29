@@ -535,3 +535,16 @@ Normative matrix: [Per-Domain Ownership Transfer and Persistent Resource Lifecyc
 - OutcomeUnknown is reconciled with the same TransferID. No timeout release, duplicate transfer, stale-generation mutation or RT ledger operation is permitted.
 - Root close requires every surviving recording/Freeze/document/library resource to have a committed persistent owner and every runtime resource to have completed its own retirement/disposal path.
 - RES-DOMOWN-01…16 are planned only. No domain maximum, record ABI, numeric capacity, transfer primitive, file durability or process-exit policy is selected.
+
+## 27. Cross-domain wait-for ordering and deadlock guard — 2026-11-29
+
+Normative analysis: [Cross-Domain Wait-For Ordering and Deadlock Analysis](PHASE3_CROSS_DOMAIN_WAIT_FOR_ORDERING_AND_DEADLOCK_ANALYSIS.md).
+
+- The coordinator's serialized ledger authority is never retained across worker execution/join, callback fence, reader/consumer drain, file I/O, platform stop/unregister/dispose or domain-owner acknowledgement.
+- Every accepted attempt has a pre-reserved terminal/failure destination. Domain owners publish immutable evidence asynchronously; the coordinator consumes/reconciles it later. Result consumption, writer fencing and execution termination remain distinct.
+- Root/child admission reserves the complete feasible overlap envelope before dispatch, materialization, callback registration, queue activation or publication. No partial reservation is held while waiting for another domain to release capacity.
+- Bounded workers must not block an occupied slot waiting for child work that needs the same exhausted pool. No callback waits for a consumer or coordinator; no consumer joins a producer callback.
+- Save/recording, Freeze/recording, multi-reader Save/Freeze/export, sample replacement, device reconfiguration, MIDI reconnect, Restore, Global Freeze, shutdown and persistent-owner transfer now have explicit asynchronous ordering and failure dispositions.
+- Prerequisite edges are distinguished from synchronous wait-for edges. Capacity deadlock is reviewed separately from lock cycles. Timeout/cancellation never releases an unresolved identity.
+- RES-WFG-01…16 are planned fixtures only. This is a conditional structural contract, not an executor/scheduler liveness proof; no lock, queue, worker maximum, numeric capacity or implementation is selected. AC-AUD-028 and multiple-open-document policy remain owner-gated.
+
