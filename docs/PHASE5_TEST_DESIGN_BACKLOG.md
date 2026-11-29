@@ -132,3 +132,24 @@ Detailed source reconciliation is in [PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_Q
 | PREG-13…15 | Persistence scope, invalid/deprecated values, deterministic generation | Patch/Multi/Pattern/Project ownership is explicit; invalid values never silently retarget; inventory diff is reproducible | DEC-022/025 / Q-T12 |
 
 The candidate inventory is not a one-row-per-unique-parameter registry: it has 218 descriptor candidates plus one controller alias, and remaining aliases/composite scope prevent treating that total as the final unique count. The expanded instance count, modulation destination count and unique MIDI-target count remain separate open metrics. PREG fixtures are not executed tests or acceptance passes.
+
+## 23. Cross-domain Resource Coordinator admission transaction fixtures — 2026-11-29
+
+Detailed contracts and lifecycle oracles are in [PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md](PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md). These are planning fixtures only; none has been executed.
+
+| Fixture | Requirement linkage | Scenario | Required observable/assertion |
+|---|---|---|---|
+| RES-ADM-01 | GS-NFR-001/005/008 | Concurrent non-RT admission requests compete for shared headroom | Admission is linearizable; aggregate reservations never exceed the declared ledger envelope |
+| RES-ADM-02 | GS-NFR-005/008; GS-SMG-001…021 | One multi-category reservation bundle cannot fit | Whole bundle rejected; no partial reservation or domain activation remains |
+| RES-ADM-03 | GS-SMG-001…006; GS-ARC-006 | Shared immutable sample, aliases and materialized copy coexist | Shared payload counted once; copy counted separately; aliases are not copies |
+| RES-ADM-04 | GS-NFR-008 | Actual prepared size is below its estimate | Reconcile exact use and release unused reservation only after confirming it was not materialized |
+| RES-ADM-05 | GS-NFR-001/005 | Actual prepared size exceeds reservation | Candidate rejected before publication; old active generation remains unchanged |
+| RES-ADM-06 | GS-SMG-001…021; GS-PRS-001…009 | Cancel or supersede a candidate during preparation | Candidate disposed before reservation release; stale completion cannot publish |
+| RES-ADM-07 | GS-NFR-001/005 | Publication rejected by stale generation or bounded-queue saturation | Old runtime remains authoritative; candidate ownership/reservation survive until disposal |
+| RES-ADM-08 | GS-NFR-001/005/008 | Publication succeeds while old readers still exist | Same allocation identity becomes active; old generation remains charged until retirement |
+| RES-ADM-09 | GS-SMG-007…021; GS-MID-001…006; GS-ARC-006/007 | Sample, recording, Freeze, state I/O, MIDI reconnect and render reconfiguration overlap | Aggregate peak uses the union of simultaneously live physical allocations and capacity leases |
+| RES-ADM-10 | GS-NFR-001/005 | Retirement queue/fallback capacity is saturated | New structural replacement is rejected/deferred before an unretirable old generation can be created |
+| RES-ADM-11 | GS-PRS-001…009; DEC-025 | Standalone file save and host-owned stream failure paths | Reservation release follows serializer disposal; persistence completion remains distinct from runtime publication |
+| RES-ADM-12 | GS-SMG-021; DEC-042; AC-AUD-028 | Global Freeze mixed-preparation path before owner decision | No subset/all-or-nothing publication result is assumed; fixture remains blocked until AC-AUD-028 is resolved |
+
+No numeric threshold, concurrency count, process-memory budget, allocator primitive or test result is assigned by this fixture catalogue.
