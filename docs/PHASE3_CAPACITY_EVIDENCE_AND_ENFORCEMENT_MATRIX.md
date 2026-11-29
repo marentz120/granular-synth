@@ -1,0 +1,107 @@
+# Phase 3 Capacity Evidence and Enforcement Matrix
+
+**Version:** 0.1 — Standalone capacity-source and pre-boundary enforcement crosswalk (2026-11-29)  
+**Status:** Architecture evidence matrix; every numeric maximum remains OPEN unless a row cites a closed source and a verified enforcement configuration.  
+**Scope:** macOS Standalone R1 under DEC-043. AU/VST3 SDK, host-callback and host-persistence work remain deferred.  
+**Authority:** DEC-017/019/020/025/028/039/040/042/043; Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17; GS-ARC-006/007; GS-MID-001…008; GS-SMG-001…021; GS-PRS-001…009; GS-NFR-001/005/008.  
+**Related contracts:** Standalone Admission Concurrency Envelope; Bounded Retirement and Completion Capacity; Bounded Permit and Completion Record Capacity; Resource Coordinator; Reservation-Enforced Materialization; Threading and Ownership; Memory Admission and Render Capacity.
+
+## 1. Purpose
+
+The existing audits define symbolic maxima and local admission rules. This matrix connects each Standalone domain to four things that must be evidenced together:
+
+1. **Source of the bound** — an approved product constraint, a selected platform/API guarantee, an explicit bounded configuration, or separately authorized measurement.
+2. **Enforcement point** — the exact boundary where work is rejected before it creates an allocation, reader, callback, queue, worker or asynchronous obligation that cannot be represented.
+3. **Failure behavior** — the state that remains authoritative when a capacity dimension is exhausted.
+4. **Validation oracle** — a planned fixture that proves the boundary is enforced, rather than merely documenting a desired maximum.
+
+This is a crosswalk, not a source of new limits. It does not select numeric capacities, platform APIs, framework, allocator, synchronization primitive, queue topology, worker count, codec, product policy or benchmark configuration.
+
+## 2. Evidence classes and closure rule
+
+| Class | Acceptable evidence | Example in this project | Insufficient by itself |
+|---|---|---|---|
+| **P — approved product constraint** | An explicit approved decision or R1 requirement | Four layer identities (DEC-017); one central sequencer (DEC-019); four global-Freeze participants (DEC-020/042); five logical recording targets (DEC-020); six-minute stereo 48 kHz source target (DEC-028) | Turning product cardinality into concurrent jobs, readers, sessions, callbacks or memory caps |
+| **A — platform/API guarantee** | The selected Standalone API's documented and verified callback, lifecycle, format or quiescence guarantee on supported targets | Device callback overlap/stop semantics; MIDI producer serialization; decoder output and private-workspace bounds | Assuming CoreAudio, MIDI or AudioToolbox behavior before the API/contract is selected and checked |
+| **C — bounded configuration** | An explicit finite implementation configuration enforced before work begins, with storage charged in the global ledger | Fixed worker slots, queue slots, reader/lease records, root-operation caps and preallocated pools | A UI limit, typical usage, currently active thread count or an unenforced constant |
+| **M — authorized measurement** | Separately authorized, reproducible evidence on the declared reference machine and workload | Q-T07 voice/grain/CPU/RAM capacity; aggregate peak-memory evidence | An inferred value, an unapproved benchmark, or raw sample-payload arithmetic treated as a total process budget |
+| **O — owner policy** | An explicit owner decision recorded in the decision log or approved source document | Multiple-open-document policy; AC-AUD-028 Global Freeze mixed-preparation outcome | A technical convenience, a successful-subset assumption, or an all-or-nothing assumption |
+
+A finite maximum is closed only when its source is identified, its unit and lifetime are unambiguous, its enforcement point is implemented before the relevant boundary, its storage is included in the shared ledger, and its saturation path is covered by a validation oracle. A planned fixture or a documented proposal does not satisfy implementation or verification.
+
+## 3. Domain capacity and enforcement matrix
+
+| Domain | Capacity dimensions to close | Evidence source required | Enforcement point | Fail-closed behavior | Current blocker / planned fixture |
+|---|---|---|---|---|---|
+| **Root document/session transactions** | A_d; root slots; child-operation envelope; U_d displacement; root-close obligations | Approved document policy (including the unresolved multiple-open-document policy); Q-T15 lifecycle/persistence contract; bounded coordinator configuration | Root admission, before candidate document/runtime creation or child dispatch. Child decode/analysis/render preparation inherits the root reservation unless it owns a distinct allocation/capacity claim | Reject/defer the new root before work starts; keep the current valid document/runtime authoritative; no partial child reservations | Multiple-open-document policy is owner-gated; restore/migration job and child-operation maxima are not configured. RES-CAP-01 |
+| **Sample, asset and decoder materialization** | A_d/U_d; J_d; PM_d/G_d; Cmat_d; A_live_max; project-owned bytes; decoder-private workspace | Q-T16 format/bit-depth fixtures and selected decoder/API guarantees; bounded chunk/output policy; Q-T07 only where aggregate runtime capacity is involved | Preflight file metadata and checked extents; obtain a permit before every project-owned allocation/chunk/growth; admit old + candidate + staging coexistence before replacement | Abort the candidate off RT; preserve the old active sample; never publish an overshoot; do not silently select an unapproved fallback decoder | AudioToolbox private workspace and complete supported-format evidence remain open. RES-CAP-02 |
+| **Project open, restore and migration** | A_d/U_d; child jobs; PM_d/G_d; Cmat_d; A_live_max; old + candidate + migration/staging peak | Q-T15 container/schema/migration and durability evidence; DEC-025/042 required payload inventory; bounded parser/chunk rules | Validate header/manifest/extent arithmetic before large allocation; reserve the complete root peak; permit each materialization; publish only after complete validation | Reject invalid or over-capacity candidate; retain the previous runtime and source project; no partial restore publication or silent required-payload omission | Container framing/codec/migration and multi-document policy remain open. RES-CAP-03 |
+| **Recording pages and Freeze snapshots** | Session/job maxima; distinct pinned-page capacity; writable-page capacity; N_r/L_r reader/lease records; snapshot/copy bytes; U_d/R_max retirement obligations | DEC-025/042 payload and snapshot semantics; bounded page/range model; authorized workload evidence for numeric retention; O-class AC-AUD-028 decision for mixed Global Freeze results | Reserve the complete reader-lease set and writable-page headroom before publishing a snapshot descriptor; admit one Global Freeze root with four layer participants; keep recorder writes off leased pages | If any required lease or writable capacity is unavailable, publish no snapshot descriptor and roll back partial leases off RT; recording and prior snapshots remain valid. Do not infer mixed-result policy | Page/segment/session maxima remain open; AC-AUD-028 remains owner-gated. RES-CAP-04 and RES-CAP-10 |
+| **Device and render generations** | A_d/U_d; callback reader N_r/L_r; S_d/P_d/J_d; render scratch and old/new generation bytes | Q-T01/Q-T03 selected Standalone platform/framework; Q-T17 supported rate/block matrix; selected API callback overlap and stop/quiescence guarantees | Admit candidate configuration and scratch before activation; enforce callback/reader registration bound; retain old generation until all callbacks/readers quiesce and non-RT retirement completes | Reject/defer reconfiguration before activation if the candidate or retirement path cannot be represented; keep old configuration authoritative; callback never waits or frees | Framework/device API, callback overlap and supported target matrix remain open. RES-CAP-05 |
+| **MIDI producer topology and reconnect** | Producer-stream maximum; per-stream queue slots/stride/control metadata; A_d/U_d; producer reader and completion records | Selected MIDI API's callback-concurrency guarantee; explicit endpoint/stream admission policy; normalized event envelope and bounded payload | Reserve the entire candidate queue set before enabling its producer callbacks; one SPSC queue only where one producer execution context is proven serialized; retain old/candidate/retiring sets during reconnect | Keep the candidate stream unavailable on admission failure; do not merge endpoints or silently substitute another source; retire old storage only after producer quiescence and consumer drain/rejection | Endpoint count is not stream count; API and producer ceiling remain open. RES-CAP-06 |
+| **Voice, grain and runtime pools** | Global pool slots; per-layer admission/fairness capacity; pool-generation U_d; reader/retirement records; associated sample/window references | Q-T07 fixed-pool architecture plus separately authorized reference-machine CPU/RAM/voice/grain evidence; Q-T08 single-render-thread planning boundary | Enforce pool and per-layer admission at the render-generation/note/grain admission boundary using already prepared fixed storage; no pool growth or ledger consultation on the callback | Apply only the already documented deterministic overload contract; reject/defer work within the bounded render budget and preserve valid active objects; no adaptive CPU-feedback policy is inferred | Numeric voices/grains/pool sizes and worst-case four-layer evidence remain open. RES-CAP-07 |
+| **Permit, replay, retirement and completion metadata** | A_d; PM_d/I_d/W_d/G_d; Cmat_d/Cext_d/Ccancel_d/D_d; A_live_max; I_persist_max/D_persist_max; R_max/S_max/P_max/J_max/L_max; CompletionMax | Bounded Permit/Completion proof; Bounded Retirement proof; bounded producer/reader inventory; bounded operation sequence or safe compaction watermark plus generation fencing | Reserve record slots and backing bytes before permit issue/claim, every async boundary, publication and disposal dispatch; compact replay state only after all relevant producers/workers are fenced and terminal results consumed | Reject before issue/claim/dispatch/publication when any required slot is unavailable; retain OutcomeUnknown and live allocation charges; never drop/overwrite completion or release on timeout | Every maximum, record layout and safe compaction implementation remains open. RES-CAP-08 |
+| **Cross-domain peak envelope** | Union of distinct live allocation IDs plus unmaterialized reservations; each non-byte capacity dimension; root/child no-double-count ownership | Required overlap scenarios in the concurrency envelope; actual bounded per-domain maxima from the rows above; global Resource Coordinator ledger | Atomic root/child admission against the one shared ledger, before any child allocation/reader/worker/callback activation; re-evaluate only by a bounded reservation extension before additional materialization | Reject the whole bundle or child extension without partial charges; keep old active state; never allow per-domain sub-ledgers to spend the same headroom | Required overlap set exists, but maxima and allowed scenario combinations are not yet closed. RES-CAP-09 |
+
+## 4. Canonical symbol reconciliation
+
+The concurrency-envelope audit defines **A_d** as the maximum simultaneously outstanding admitted root transactions in domain d, including Preparing, Prepared, PublishPending, Active and not-yet-Retired work.
+
+The bounded permit proof's earlier **T_d** label described the same root-transaction maximum. This matrix normalizes the symbol to **A_d**: T_d is not an additional independent capacity dimension and must not be multiplied or added as a second pool. The permit proof is updated to use A_d in its definitions and inequalities.
+
+Other symbols remain distinct:
+- **U_d** counts distinct displaced old allocation/object generations per root after physical-allocation identity deduplication.
+- **S_d/P_d/J_d** are per-root structural-command, publication-result and preparation-job/completion maxima.
+- **N_r/L_r** are reader-instance and per-reader lease-record maxima.
+- **PM_d** is permit-record capacity; it is not **P_d**, which remains publication-result capacity.
+- **A_live_max** counts materialized allocation records that may outlive their originating root.
+- **I_persist_max** and **D_persist_max** cover replay and disposal-completion obligations that outlive the root.
+- **R_max/S_max/P_max/J_max/L_max** remain the global retirement/command/publication/preparation/lease bounds.
+
+## 5. Global admission and evidence algorithm
+
+For each root transaction, the admission owner must produce a reviewable envelope before dispatch:
+
+1. Identify the canonical domain, root ID/generation, owner and completion authority.
+2. Declare A_d and U_d, plus the per-root command, publication, preparation, reader/lease, permit, attempt, allocation and completion maxima that the operation can consume.
+3. Expand required overlap scenarios and identify distinct physical allocation IDs, reserved-but-not-materialized bytes and non-byte capacity tokens. Deduplicate shared immutable payloads by allocation identity; do not deduplicate independent lease records.
+4. Include old + candidate + staging/workspace coexistence and any resources that outlive root close.
+5. Reserve the complete vector atomically in the global coordinator. A child operation inherits the root envelope unless it introduces a distinct allocation or capacity claim.
+6. Enforce each local cap before its boundary: root admission, child dispatch, permit issue/claim, reader registration, callback/producer activation, pool admission, publication or disposal dispatch.
+7. On exhaustion, reject/defer before crossing that boundary and retain the previous valid generation. No callback waits, allocates fallback metadata, consults the coordinator or frees.
+8. Record the evidence class, source revision, target configuration, enforcement location and planned/verified fixture for every closed value.
+
+The envelope is finite only if every contributing maximum is finite and enforced. A bound on active worker threads is not a bound on admitted operations whose publication, readers or retirement are still outstanding.
+
+## 6. Owner gates and non-claims
+
+- **AC-AUD-028 remains OPEN.** This matrix requires complete resource admission for the four Global Freeze participants but does not choose successful-subset versus all-or-nothing publication after mixed preparation results. RES-CAP-10 is a guard fixture, not a policy decision.
+- **Multiple-open-document policy remains OPEN.** No concurrent-document count is inferred.
+- **Q-T07 remains an authorized-evidence gate.** No voice/grain cap, CPU target or total RAM budget is invented, and no benchmark is run.
+- **Q-T15/Q-T16/Q-T17 and Q-T01/Q-T03 remain open** for their documented container, decoder, device and target evidence.
+- DEC-004/026 product-format approval is not changed, but DEC-043 keeps AU/VST3 engineering and host research deferred until the Standalone readiness gate.
+- Four layers, four Global Freeze participants, five logical recording targets and the six-minute sample target are product/workflow facts, not concurrency maxima.
+- The 124/124 R1 acceptance/release-gate links are traceability coverage, not implementation or test evidence.
+
+## 7. Planned validation fixtures — not executed
+
+| Fixture | Scenario | Required oracle | Requirement / decision linkage |
+|---|---|---|---|
+| RES-CAP-01 | Root transaction and child-operation envelope reaches its enforced limit | New root/child is rejected before candidate creation/dispatch; current document/runtime and ledger remain unchanged | GS-PRS-001…009; GS-NFR-005/008 |
+| RES-CAP-02 | Sample decode, chunk materialization or replacement reaches permit/decoder-workspace bound | No unpermitted project-owned allocation or publication occurs; old sample remains active; opaque decoder workspace is reported as unknown rather than zero | GS-SMG-001…021; GS-NFR-001/005/008; Q-T16 |
+| RES-CAP-03 | Restore/migration peak cannot coexist with current runtime under the admitted envelope | Candidate is rejected before over-capacity materialization/publication; prior runtime and source project remain valid | GS-PRS-001…009; DEC-025/042 |
+| RES-CAP-04 | Recording/Freeze capture cannot reserve all leases plus writable-page headroom | No partial snapshot descriptor is published; partial leases roll back off RT; recorder does not wait or overwrite leased pages | GS-SMG-001…021; DEC-025/042 |
+| RES-CAP-05 | Device/render candidate overlaps an old in-flight callback generation | Old generation remains charged until proven quiescent; candidate activation is rejected if its complete envelope/retirement path cannot be reserved | GS-ARC-006/007; GS-NFR-001/005/008; Q-T17 |
+| RES-CAP-06 | MIDI reconnect creates active, candidate and retiring producer-stream generations | Candidate callbacks are not enabled until the full queue set is admitted; concurrent producers never share an unproven SPSC queue | GS-MID-001…008; GS-NFR-001/005/008 |
+| RES-CAP-07 | Voice/grain pool reaches its configured deterministic admission boundary | No allocation/growth or unbounded work occurs on render; overload follows the approved deterministic contract; numeric cap is sourced from authorized Q-T07 evidence | GS-ARC-006/007; GS-NFR-001/005/008; DEC-017/028 |
+| RES-CAP-08 | Permit/replay/attempt/allocation/completion/retirement record pool saturates | The operation is rejected before its next async/publication boundary; no replayable result is evicted and no completion is lost | GS-NFR-001/005/008; GS-SMG-001…021; GS-PRS-001…009 |
+| RES-CAP-09 | Required cross-domain overlap is admitted against the global peak vector | Distinct physical allocations are counted once; independent leases and non-byte capacities remain separate; next bundle is rejected atomically when any dimension is full | GS-ARC-006/007; GS-SMG-001…021; GS-PRS-001…009 |
+| RES-CAP-10 | Global Freeze preparation produces mixed per-layer outcomes before AC-AUD-028 is approved | Architecture/test harness reports the unresolved owner gate and does not assert either successful-subset or all-or-nothing publication behavior | DEC-020/042; GS-SMG-021; AC-AUD-028 |
+
+These fixtures are design artifacts only. They do not add R1 acceptance IDs, executed test results, benchmark authorization, hardware evidence or implementation evidence.
+
+## 8. Disposition
+
+This matrix closes the documentation crosswalk between symbolic capacities, evidence sources, enforcement points and fail-closed behavior. It does **not** close any numeric maximum or readiness gate. The next implementation-independent review should verify that every source document uses the same canonical A_d root-transaction symbol, every matrix row has one authoritative owner, and every capacity exhaustion path is represented in the global ledger and planned validation backlog.
+
+No product decision, framework/API, allocator, synchronization primitive, numeric capacity, process-memory budget, benchmark or implementation is selected by this document.
