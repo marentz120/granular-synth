@@ -291,3 +291,23 @@ Detailed protocol: [PHASE3_REPLAY_COMPACTION_AND_GENERATION_FENCING_AUDIT.md](PH
 | RES-REPLAY-09 | Replay namespace/window reaches capacity | Reject before side effect; do not overwrite records or block callbacks | GS-NFR-001/005/008 |
 
 No test was executed; no replay window, timeout, benchmark, worker model or implementation is selected.
+
+
+## 31. Replay namespace and worker-termination fixtures — 2026-11-29
+
+Detailed contract: [PHASE3_REPLAY_NAMESPACE_CAPACITY_AND_WORKER_TERMINATION_PROOF.md](PHASE3_REPLAY_NAMESPACE_CAPACITY_AND_WORKER_TERMINATION_PROOF.md). These are planned design fixtures only; they are not formal AC IDs and do not authorize Phase 5 execution.
+
+| Fixture | Scenario | Required observable/assertion | Requirement linkage |
+|---|---|---|---|
+| RES-WORK-01 | Cancellation requested during an active attempt | No execution, writer, result or allocation capacity is released solely by cancellation | GS-NFR-001/005/008 |
+| RES-WORK-02 | Terminal result visible while worker may still write | Completion destination remains reserved until a valid separate WriterFence | GS-NFR-001/005/008 |
+| RES-WORK-03 | WriterFence precedes result consumption | Destination remains reserved until coordinator consumption/reconciliation | GS-NFR-005/008 |
+| RES-WORK-04 | Result consumed before WriterFence | Result is reconciled, but destination generation is not reused | GS-NFR-001/005/008 |
+| RES-WORK-05 | Executor join or close-and-drain establishes a fence | Fence covers exact epoch, accepted tasks and deferred callbacks; no late writer remains | GS-NFR-001/005/008 |
+| RES-WORK-06 | Old worker reports after root/producer generation changes | Stale result rejected before permit/allocation/ledger mutation; old destination retained until fenced | GS-NFR-005/008 |
+| RES-WORK-07 | Duplicate terminal publication/delivery | One authoritative outcome and one ledger transition; no write into a reused destination | GS-NFR-005/008 |
+| RES-WORK-08 | Worker abandons/crashes with OutcomeUnknown | Conservative permit, attempt, completion and byte charges remain; no timeout release | GS-NFR-001/005/008 |
+| RES-WORK-09 | Root close races queued/running/unfenced child attempt | Close/compaction deferred until drain/reconciliation or bounded persistent transfer | GS-PRS-001…009; GS-NFR-005/008 |
+| RES-WORK-10 | Job, execution or completion capacity saturated | Reject before dispatch; old runtime remains valid; no RT wait, fallback allocation or overwrite | GS-NFR-001/005/008 |
+
+No test was executed; no executor, worker count, timeout, benchmark or implementation is selected.
