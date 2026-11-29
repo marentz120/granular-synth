@@ -651,3 +651,19 @@ Normative proposal: [Per-Domain Callback Admission and Seal Boundary Matrix](PHA
 - All drain, queue barrier, join, dispose and ledger work is non-RT. Callback entry/rejection/release remains bounded and non-blocking. Missing or unknown fence evidence retains/quarantines the affected anchor/payload and its capacity charge.
 
 RES-DOMAIN-01…12 are planned only. No callback API, queue, synchronization primitive, fallback, worker model or numeric capacity is selected.
+
+
+## 33. Callback failure, timeout and quarantine ownership — 2026-11-29
+
+Normative proposal: [Callback Failure, Timeout and Quarantine Recovery State Machine](PHASE3_CALLBACK_FAILURE_TIMEOUT_AND_QUARANTINE_RECOVERY_STATE_MACHINE.md).
+
+- Every independently reclaimable anchor, payload, queue generation, reader, worker attempt, active conversion call, allocation and completion destination retains its own generation-bound lifecycle. One failed barrier does not collapse or release the other obligations.
+- A deadline expiry changes the affected pending obligation to Quarantined; it does not imply callback return, worker termination, external no-future-entry, reader/consumer drain, active-call closure or disposal.
+- A quarantined identity preserves its last confirmed evidence and all unresolved charges. Late evidence is accepted only for that exact identity; conflicting, stale or duplicate results cannot affect a replacement generation.
+- Recovery and any retry are non-RT and owner-controlled. Repeat a stop/dispose/worker operation only when its exact contract proves repetition safe and idempotent; no automatic retry loop or timeout-based free is allowed.
+- Quarantine metadata/retention is reserved before registration, dispatch, activation or publication. If required capacity is unavailable, reject/defer before the boundary. Never allocate fallback quarantine storage, overwrite a live record or recycle its generation from Audio/MIDI/device callbacks.
+- A quarantined Payload Context may retire separately only if a distinct live Dispatch Anchor can safely reject late entry and all payload-specific reader/consumer/side-effect obligations have closed. Otherwise retain the combined object.
+- Shutdown seals new admission and drains each domain independently. An unresolved externally reachable anchor/context remains alive; process-exit behavior when a platform fence is unavailable remains an open lifecycle decision.
+- Render, MIDI and device callbacks never wait, join, drain, retry, log unboundedly, allocate/free, reconcile the ledger or perform recovery.
+
+RES-QUAR-01…12 are planned only. No executor, API, retry policy, timeout, fallback, status ABI or numeric capacity is selected.
