@@ -504,3 +504,26 @@ Detailed contract: [PHASE3_SHUTDOWN_RESERVATION_MANIFEST_AND_PRE_SEAL_GATE_CONTR
 Shared oracle: exact shutdown/root/manifest/resource identity, generation, accepted-set and ledger revisions, owner, reservation provenance, feasible overlap set, required/reserved extent, predecessor evidence and unresolved charges. Assert atomic validate-and-seal, no double charge, no post-seal allocation/child admission, no implicit user-intent change, no timeout-based release and no clean status while any required entry is pending/quarantined.
 
 No fixture was executed; no Phase 5 run, benchmark, hardware test or implementation was performed.
+
+## 40. Reservation-to-ledger reconciliation and ownership-transfer fixtures — 2026-11-29
+
+Design-only fixtures for [Reservation-to-Ledger Reconciliation and Ownership Transfer Proof](PHASE3_RESERVATION_TO_LEDGER_RECONCILIATION_AND_OWNERSHIP_TRANSFER_PROOF.md). These are not formal acceptance IDs and are not authorized for Phase 5 execution.
+
+| Fixture | Scenario | Required oracle |
+|---|---|---|
+| RES-XFER-01 | Permit maximum converts to smaller materialized allocation | Actual bytes plus returned unused extent equal original maximum; no second byte charge |
+| RES-XFER-02 | Same materialization result is delivered twice | One allocation identity and one ledger mutation |
+| RES-XFER-03 | Conflicting actual extent arrives for the same attempt | Conservative charge retained; no publication or last-writer-wins |
+| RES-XFER-04 | Candidate publishes as Active | Same allocation identity/bytes; no duplicate physical charge |
+| RES-XFER-05 | Old generation is displaced without retirement credit | Publication rejected before swap; old generation remains authoritative |
+| RES-XFER-06 | Reader lease remains while allocation owner changes | Lease independently charged; allocation bytes charged once |
+| RES-XFER-07 | Disposal requested without reserved terminal destination | Dispatch rejected; allocation remains charged |
+| RES-XFER-08 | Root closes while live allocation lacks persistent-owner capacity | Root close blocked; source root remains owner |
+| RES-XFER-09 | Root close races with persistent-owner transfer | Transfer commits first or root close remains blocked under serialized ordering |
+| RES-XFER-10 | Transfer commits but acknowledgement is lost | Same TransferID reconciles OutcomeUnknown; no second transfer or byte charge |
+| RES-XFER-11 | Old-generation transfer/completion arrives after slot reuse | Rejected before ledger mutation; new generation unchanged |
+| RES-XFER-12 | Source and destination records coexist during handoff | Both non-byte slots charged; physical bytes charged once |
+| RES-XFER-13 | Callback anchor is treated as an allocation lease | Anchor/payload/reader predicates remain separate; no premature release |
+| RES-XFER-14 | Quarantine begins during partially prepared transfer | Same-generation obligations and unresolved charges remain; clean shutdown denied |
+
+Shared oracle: immutable resource/root/transfer/attempt/lease/completion identities, generation, source/destination owner, reservation provenance, ledger revision, physical extent, non-byte slot class, predecessor evidence and exact-once transition count. Assert byte conservation, per-class record conservation, no stale-generation mutation, no timeout release and no RT/coordinator work from callbacks.
