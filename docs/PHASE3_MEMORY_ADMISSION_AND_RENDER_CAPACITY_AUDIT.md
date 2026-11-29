@@ -452,3 +452,15 @@ The [Close-Scope Capacity Inventory and Pre-Reservation Proof](PHASE3_CLOSE_SCOP
 - Saturation is rejected before materialization, reader exposure, callback activation, publication or disposal dispatch. No RT fallback allocation or post-hoc accounting is permitted.
 
 RES-CLOSE-01…12 are planned only. No numeric byte budget or non-byte maximum is assigned; Q-T07/Q-T15/Q-T16 remain open.
+
+## 20. Completion metadata coexistence and memory accounting — 2026-11-30
+
+The [Completion Record Lifetime Coexistence and Shared-Pool Transfer Proof](PHASE3_COMPLETION_RECORD_LIFETIME_COEXISTENCE_AND_SHARED_POOL_TRANSFER_PROOF.md) separates slot-count reduction from byte-accounting reduction.
+
+- A composite record's backing bytes are counted at their full bounded schema size, including all simultaneously live fields, alignment and generation metadata. Counting one slot does not imply counting only one logical obligation.
+- Physical sample/recording/Freeze/render/queue allocations remain charged once by ResourceID/generation. Permit, attempt, result, replay, reader, callback, retirement and disposal metadata remain separate non-byte dimensions unless a proven slot mapping applies.
+- A future in-place transfer does not remove the old/new metadata coexistence during Prepare/Validate. Source and destination slots remain charged until the serialized commit and old-role release predicates hold.
+- Peak memory includes old + candidate + staging/workspace and all composite-record backing storage. Q-T16 opaque decoder workspace remains unknown rather than zero.
+- No metadata-pool reduction is permitted from per-class maxima alone; the feasible simultaneous overlap set must be evaluated after exact composite/transfer proofs.
+
+RES-COEX-01…18 are planned only. No numeric byte budget, record layout or process-memory claim is added; Q-T07/Q-T15/Q-T16 remain open.
