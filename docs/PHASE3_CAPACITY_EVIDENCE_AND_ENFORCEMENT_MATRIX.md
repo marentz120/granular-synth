@@ -118,3 +118,11 @@ The [Close-Scope Capacity Inventory and Pre-Reservation Proof](PHASE3_CLOSE_SCOP
 - Capacity is evaluated over feasible concurrent sets from the shutdown DAG. No assumption is made that one app-level quit means one document generation.
 
 RES-CLOSE-01…12 are planned fixtures only. This crosswalk assigns no numeric maximum and closes no readiness gate.
+
+## 10. Completion producer/consumer and symbol-reconciliation crosswalk — 2026-11-30
+
+The [Per-Domain Completion Producer/Consumer and Capacity Reconciliation Matrix](PHASE3_PER_DOMAIN_COMPLETION_PRODUCER_CONSUMER_AND_CAPACITY_RECONCILIATION_MATRIX.md) supplies the missing per-domain producer, first consumer, ledger consumer, status owner and independent-fence map.
+
+The crosswalk retains A_d/J_d/X_d/Cw_d and the typed permit/disposal outcomes as the canonical admission/execution/worker-result dimensions; S_max/P_max, R_max/RetireDoneSlots and L_max remain command/publication/retirement/reader dimensions. Cap_term,d, Cap_recon,d, Cap_status,d and Cap_life,d are logical record classes reconciled against those existing identities, not additive pools by assumption. CompletionMax is the aggregate over feasible overlap sets. Any in-place record transfer requires a lifetime/no-coexistence proof.
+
+No maximum is closed by this crosswalk. API/executor evidence, finite domain/reader/producer maxima, status/quarantine storage and coordinator service policy remain OPEN. RES-PCC-01…12 are planned only.
