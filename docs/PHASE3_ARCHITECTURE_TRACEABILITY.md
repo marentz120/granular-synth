@@ -431,3 +431,18 @@ The domain/reader register, required overlap scenarios and root/child transactio
 | RES-ADM-33…35 | DEC-025/042; GS-PRS-001…009; GS-SMG-001…021; GS-NFR-001/005/008 | Restore rollback, root/child reservation identity and superseded-candidate disposal |
 
 These are planned validation links, not executed test evidence or new acceptance passes. The 124/124 R1 requirement-to-acceptance/release-gate link count is unchanged. No requirement is marked implemented or verified by this addition.
+
+
+## 18. Reservation-enforced materialization traceability — DEC-043
+
+The [Reservation-Enforced Materialization Audit](PHASE3_RESERVATION_ENFORCED_MATERIALIZATION_AUDIT.md) connects the shared admission ledger to the actual allocation boundary.
+
+| Requirement / decision | Architecture responsibility | Planned evidence |
+|---|---|---|
+| GS-NFR-001 | All materialization, growth and disposal occur off render/MIDI/device callbacks; callback allocation guards remain mandatory | RES-MAT-08; RT-safety fixtures |
+| GS-NFR-005/008 | Each project-owned allocation is covered before materialization; reserved/materialized/transient bytes reconcile without double charge | RES-MAT-01…05; RES-ADM-01…10 |
+| GS-SMG-001…006; DEC-028 | Canonical decoded sample output, conversion and moving-growth peak are admitted before allocation | RES-MAT-01…06; SA-AUD-09…16 |
+| GS-SMG-007…021; DEC-042 | Recording/Freeze copies and staging are admitted independently from source leases and pinned-page capacity | RES-MAT-04/05; RES-ADM-13…18/26/28 |
+| GS-PRS-001…009; DEC-025 | Declared/expanded state-chunk extents are checked before allocation; required embedded payloads are never silently omitted | RES-MAT-05/07; PERSIST and state-I/O fixtures |
+
+The permit is a sub-allocation of the root reservation, not a second budget. Unknown platform/library-private workspace remains explicit and prevents a complete process-memory-bound claim until characterized. RES-MAT fixtures are planned only; no test result, benchmark, new acceptance ID or gate closure is claimed.
