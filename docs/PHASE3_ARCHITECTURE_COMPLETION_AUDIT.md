@@ -654,3 +654,16 @@ The proposal defines a complete operation identity (root generation, bounded pro
 Added RES-REPLAY-01…09 as planned fixtures and cross-linked the permit-capacity proof, permit lifecycle, Resource Coordinator, Threading/Ownership, Interface Contracts, Architecture Traceability, Readiness Gate, Phase 5 backlog and README. `K_d`, `B_{d,k}`, acknowledgement/worker-fence evidence and persistent-owner maxima remain OPEN. No readiness gate is closed; 7/66 documentary readiness and 124/124 R1 traceability are unchanged. DECISIONS_LOG and DEC-025/042/043 remain unchanged; AC-AUD-028 and multiple-open-document policy remain owner-gated.
 
 No code, DSP, Plugin Shell, UI, AU/VST3 host research or implementation, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
+
+
+## Replay namespace capacity and worker termination — 2026-11-29
+
+Added [PHASE3_REPLAY_NAMESPACE_CAPACITY_AND_WORKER_TERMINATION_PROOF.md](PHASE3_REPLAY_NAMESPACE_CAPACITY_AND_WORKER_TERMINATION_PROOF.md) after reviewing the replay-compaction prerequisite and identifying that “worker completed” conflated distinct safety barriers.
+
+The new contract separately tracks execution termination, side-effect-scope closure, terminal-result publication, completion-writer fencing, coordinator result consumption and producer retry closure. It defines the pre-dispatch identity/reservation envelope, valid versus insufficient fence evidence, independent release conditions, root-close behavior and symbolic capacities J_d, X_d and Cw_d. A consumed result does not release a destination while an old writer may touch it; a fenced writer does not release a replay result while producer retries remain possible.
+
+Integrated the contract into Replay Compaction, Resource Coordinator, Threading/Ownership, IF-01/03/06/07/11, Architecture Traceability, Phase 5 Test Design Backlog and README. Added RES-WORK-01…10 as planned fixtures only. Executor/worker topology, side-effect closure, join/drain/final-writer-fence evidence and all maxima remain OPEN.
+
+DECISIONS_LOG and DEC-025/028/042/043 remain unchanged. AC-AUD-028 and multiple-open-document policy remain owner-gated. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124; no gate is closed.
+
+No code, DSP, Plugin Shell, UI, AU/VST3 host research or implementation, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
