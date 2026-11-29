@@ -370,3 +370,16 @@ The [Reservation-Enforced Materialization Audit](PHASE3_RESERVATION_ENFORCED_MAT
 - All allocation, growth, disposal and ledger operations remain off the render callback.
 
 RES-MAT-01…07 are planned fixtures only. No container format, codec, allocator, numeric budget, process-memory measurement or implementation is approved.
+
+
+## 20. Loader, analysis and copy-reader fence boundaries — 2026-11-29
+
+See [PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md](PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md).
+
+- Sample decode/materialization, optional waveform/onset/centroid analysis, recording/Freeze copy, restore decode and retirement disposal are separate attempt/reader classes whenever their lifetimes can overlap. They inherit the root reservation and use separate pre-reserved completion destinations.
+- Optional analysis reads immutable sample generations under a source lease; cancellation or supersession cannot release the asset while analysis can still read it. Analysis completion does not occupy or delay the sample's audio publication slot.
+- A loader result is not “load complete” until the candidate has been reconciled and either published/activated or disposed after stale/rejected publication. Existing active sample state remains valid on failure.
+- Decoder/file-handle closure and project-owned output disposal must be evidenced separately from the selected decoder's private workspace guarantees; Q-T16 remains open until those guarantees are known.
+- Recording/Freeze/export readers release leases only after reader quiescence and staging disposal. The recorder writer remains an independent producer with separately admitted writable capacity.
+
+RES-FENCE-02…04/07/10 are planned only. No decoder, executor, allocator, lease primitive or numeric capacity is selected.
