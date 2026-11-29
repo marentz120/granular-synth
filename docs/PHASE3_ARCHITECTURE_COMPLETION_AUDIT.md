@@ -542,3 +542,23 @@ Documentation updates:
 - `docs/README.md` updates the active audit and memory-ledger descriptions.
 
 The accounting remains symbolic because the endpoint/producer maximum, concrete normalized event-record layout, queue capacities and any MPSC implementation are not approved or evidenced. No numeric endpoint cap, byte budget, event ABI or platform API was selected. DEC-016/021/034/039/043 and DECISIONS_LOG remain unchanged. No code, DSP, Plugin Shell, benchmark, hardware test, Phase 5 execution or AU/VST3 implementation was performed.
+
+## Cross-domain Resource Coordinator admission transaction — 2026-11-29
+
+The latest memory-admission review identified a remaining integration gap: individual domains had reservation rules, but no explicit serialized transaction boundary prevented concurrent subsystems from spending the same remaining headroom or releasing accounting before candidate disposal and reader retirement.
+
+Added [PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md](PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md) as a proposed framework-independent contract and indexed it across the active Standalone architecture.
+
+Refinements:
+- PHASE3_MEMORY_ADMISSION_AND_RENDER_CAPACITY_AUDIT.md §15 defines the aggregate physical-byte/capacity ledger and reservation continuity.
+- THREADING_AND_OWNERSHIP_SPECIFICATION.md §20 establishes non-RT coordinator ownership and prohibits callback ledger access.
+- SAMPLE_AND_STATE_LIFECYCLE_SPECIFICATION.md §16 binds sample, recording, Freeze and restore ownership to the shared reservation lifecycle.
+- PHASE3_STATE_IO_SCHEDULING_AND_PEAK_MEMORY_ADMISSION_AUDIT.md §15 separates state-I/O admission from persistence commit and runtime publication.
+- PHASE3_INTERFACE_CONTRACTS.md §7.2 maps the coordinator across IF-01/03/05/06/07/09/11.
+- PHASE3_STANDALONE_AUDIO_RATE_DECODE_AND_RESOURCE_ADMISSION_AUDIT.md §11 binds decode, render and grain reservations to the same ledger.
+- SG-05/06/07/10 closure criteria and Phase 5 backlog were extended; RES-ADM-01…12 are planned fixtures.
+- Architecture Traceability and README now index the contract.
+
+Verification is documentation-only. The transaction state machine distinguishes Reserved, Preparing, Prepared, PublishPending, Active, Retiring, Aborting and Released. Multi-category admission is all-or-none at the ledger level; publication retains the same accounting identity; disposal/quiescence precedes release. This does not select a thread, mutex, allocator, queue primitive, numeric budget or product behavior.
+
+AC-AUD-028 remains open; no Global Freeze mixed-preparation policy was inferred. DECISIONS_LOG was not changed. The 7/66 documentary readiness snapshot is unchanged. No code, DSP, Plugin Shell, AU/VST3 implementation, benchmark, hardware test or Phase 5 execution was performed.
