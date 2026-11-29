@@ -469,3 +469,16 @@ See PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md. No queue capacit
 The mailbox must have bounded storage and explicit producer/consumer ownership. Queue capacity, atomic primitive, dispatcher/framework, retry policy and callback scheduling are not selected. No allocation, lock, wait, logging or host callback is introduced into render.
 
 See **PHASE3_VST3_DIRTY_STATE_NOTIFICATION_AND_SAVE_TRIGGER_AUDIT.md**.
+
+## 20. Cross-domain Resource Coordinator ownership — 2026-11-29
+
+The cross-domain reservation contract is specified in [PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md](PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md).
+
+- One serialized non-RT ledger authority linearizes admission requests from loader, state-I/O, recording, Freeze, MIDI-device and device-configuration owners. The authority may be a coordinator context or serialized service; no OS thread or synchronization primitive is selected.
+- The coordinator owns reservation records and accounting identity, not decoded samples, recording payloads, snapshots, render graphs or queue storage. The domain preparer owns an unpublished candidate until successful bounded publication.
+- The audio thread and MIDI/device callbacks never call the coordinator, acquire its lock, wait for admission, mutate ledger state, allocate, resize or free. They consume only fully prepared bounded commands and immutable generation-tagged payloads.
+- A reservation remains charged through Reserved, Preparing, Prepared and PublishPending. Safe-point publication transfers lifecycle ownership without adding a second charge. Active/retiring bytes remain charged until all readers/callbacks/serializers release them and non-RT disposal completes.
+- Cancellation, supersession, stale-generation rejection and publication failure dispose unpublished candidates before reservation release. A published object requires a later safe-point transition and ordinary retirement; it cannot be freed by cancellation.
+- Retirement capacity must be available or structural replacement must be rejected before a swap can create an unretirable object. No final destruction is performed on render.
+
+RES-ADM-01…12 are planned validation fixtures, not executed tests. AC-AUD-028 remains an owner gate and is not resolved by this ownership contract.
