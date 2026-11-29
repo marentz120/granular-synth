@@ -63,7 +63,7 @@ Let D be the set of Standalone admission domains:
 
 For each domain d:
 
-- T_d = maximum simultaneously admitted root transactions in that domain.
+- A_d = maximum simultaneously admitted root transactions in that domain.
 - PM_d = maximum permit records retained per root, including terminal permit results that remain replayable.
 - I_d = maximum distinct idempotency/replay records retained per root across issue, claim, extension, revoke, cancellation, materialization and disposal operations.
 - W_d = maximum claimed attempts per root whose allocation result is in flight or unresolved.
@@ -84,16 +84,16 @@ Additional global maxima:
 
 The minimum separate-pool inequalities are:
 
-- RootSlots >= Σ(d in D) T_d.
-- PermitSlots >= Σ(d in D) (T_d × PM_d).
-- IdempotencySlots >= Σ(d in D) (T_d × I_d) + I_persist_max.
-- AttemptSlots >= Σ(d in D) (T_d × W_d).
-- PreReservedAllocationSlots >= Σ(d in D) (T_d × G_d).
-- MaterializationOutcomeSlots >= Σ(d in D) (T_d × Cmat_d).
-- ExtensionOutcomeSlots >= Σ(d in D) (T_d × Cext_d).
-- CancellationOutcomeSlots >= Σ(d in D) (T_d × Ccancel_d).
+- RootSlots >= Σ(d in D) A_d.
+- PermitSlots >= Σ(d in D) (A_d × PM_d).
+- IdempotencySlots >= Σ(d in D) (A_d × I_d) + I_persist_max.
+- AttemptSlots >= Σ(d in D) (A_d × W_d).
+- PreReservedAllocationSlots >= Σ(d in D) (A_d × G_d).
+- MaterializationOutcomeSlots >= Σ(d in D) (A_d × Cmat_d).
+- ExtensionOutcomeSlots >= Σ(d in D) (A_d × Cext_d).
+- CancellationOutcomeSlots >= Σ(d in D) (A_d × Ccancel_d).
 - AllocationRecordSlots >= A_live_max + PreReservedAllocationSlots.
-- DisposalCompletionSlots >= D_persist_max + Σ(d in D) (T_d × D_d).
+- DisposalCompletionSlots >= D_persist_max + Σ(d in D) (A_d × D_d).
 
 If completion classes share one physical pool and their lifetimes can overlap, the shared pool must cover the sum of the applicable materialization, extension, cancellation, disposal, publication, preparation and retirement completion maxima. The existing S_max, P_max, J_max, R_max and L_max obligations from the bounded-retirement proof remain in force. A shared pool may use a smaller bound only when a record-transfer/no-coexistence proof demonstrates that the same slot is safely reused; an assumed optimization is not a proof.
 
@@ -159,7 +159,7 @@ The multiple-open-document policy remains owner-gated. Until it is decided, no c
 
 | Domain / capacity | Required evidence source | Enforcement point | Current state |
 |---|---|---|---|
-| T_d — simultaneous roots | Approved document/session policy and bounded coordinator configuration | Root admission | OPEN |
+| A_d — simultaneous roots | Approved document/session policy and bounded coordinator configuration | Root admission | OPEN |
 | PM_d/G_d — permits and pre-reserved allocation records | Bounded decode/copy/chunk policy and per-operation allocation inventory | Permit issue/claim | OPEN |
 | I_d/I_persist_max — replay/idempotency retention | Bounded operation sequence or safe compaction watermark plus producer/worker generation fencing, including disposal identities after root transfer | Issue/terminal-result compaction and persistent-allocation disposal | OPEN |
 | W_d — claimed attempts | Bounded worker/attempt admission and allocator-call ownership | Permit claim | OPEN |
@@ -197,3 +197,10 @@ Before implementation readiness, every OPEN row in §9 needs an evidence-backed 
 DEC-025, DEC-042 and DEC-043 remain unchanged. AC-AUD-028 and multiple-open-document policy remain owner-gated. The 7/66 documentary readiness snapshot and 124/124 R1 acceptance/release-gate traceability are unchanged. No readiness gate is closed.
 
 No code, DSP, Plugin Shell, UI, AU/VST3 host research or implementation, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
+
+
+## 12. Capacity evidence and enforcement matrix — 2026-11-29
+
+The cross-domain source/evidence/enforcement mapping is maintained in [PHASE3_CAPACITY_EVIDENCE_AND_ENFORCEMENT_MATRIX.md](PHASE3_CAPACITY_EVIDENCE_AND_ENFORCEMENT_MATRIX.md). It maps each Standalone domain's symbolic maxima to the evidence class, pre-boundary enforcement point, fail-closed behavior and planned fixture.
+
+**Symbol reconciliation:** this proof now uses A_d, matching the Standalone Admission Concurrency Envelope. The former T_d label described the same maximum number of simultaneously admitted root transactions; it was not a separate capacity dimension and must not be counted or multiplied again. PM_d remains distinct from P_d (permit records versus publication-result records).
