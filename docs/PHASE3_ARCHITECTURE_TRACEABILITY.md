@@ -551,3 +551,17 @@ Worker-domain source: [PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRI
 RES-QUIESCE-01…15 are planned traceability links only. They add no acceptance IDs, executed tests or readiness-gate closure; the 124/124 R1 acceptance/release-gate link count is unchanged.
 
 Source: [PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md](PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md).
+## 26. Callback-context reclamation traceability — DEC-043 Standalone
+
+| Requirement / decision family | Architecture responsibility | Planned evidence |
+|---|---|---|
+| GS-ARC-006/007; GS-NFR-001/008 | Separate Dispatch Anchor from Payload Context; linearizable acquire-versus-seal; no payload dereference without a generation-bound permit | RES-CTX-01…04 |
+| GS-ARC-006/007; GS-MID-001…008 | Anchor is retained until external no-future-entry evidence and all prior invocations return; missing fence retains/quarantines it | RES-CTX-05…07/12 |
+| GS-MID-001…008; GS-NFR-001/005/008 | Producer callback/anchor drain is independent from audio-consumer queue drain and reader release | RES-CTX-08/09 |
+| GS-PRS-001…009; GS-SMG-001…021; GS-NFR-005/008 | Callback-created child work owns separate bounded identity, payload/reader lease and completion destination | RES-CTX-10 |
+| GS-NFR-005/008 | Stale generations and duplicate terminal events cannot access/release a reused context or ledger identity | RES-CTX-11/14 |
+| GS-NFR-001/005/008; GS-PRS-001…009 | Capacity saturation and unknown stop/fence outcomes fail closed without RT wait, allocation or premature release | RES-CTX-12/13 |
+
+RES-CTX-01…14 are planned traceability links only. They add no R1 acceptance IDs, executed tests or readiness-gate closure. The 124/124 R1 acceptance/release-gate link count is unchanged.
+
+Source: [PHASE3_CALLBACK_CONTEXT_RECLAMATION_PROTOCOL_AND_TEST_ORACLE.md](PHASE3_CALLBACK_CONTEXT_RECLAMATION_PROTOCOL_AND_TEST_ORACLE.md).
