@@ -64,7 +64,7 @@ Let D be the set of Standalone admission domains:
 For each domain d:
 
 - T_d = maximum simultaneously admitted root transactions in that domain.
-- P_d = maximum permit records retained per root, including terminal permit results that remain replayable.
+- PM_d = maximum permit records retained per root, including terminal permit results that remain replayable.
 - I_d = maximum distinct idempotency/replay records retained per root across issue, claim, extension, revoke, cancellation, materialization and disposal operations.
 - W_d = maximum claimed attempts per root whose allocation result is in flight or unresolved.
 - G_d = maximum pre-reserved allocation-record slots per root attached to permits that have not yet produced a definitive materialization/no-allocation result.
@@ -77,6 +77,7 @@ Additional global maxima:
 
 - A_live_max = maximum materialized allocation records simultaneously in Candidate, Prepared, PublishPending, Active, Retiring or DisposalPending states across all owners. It includes allocations that outlive the root transaction that created them.
 - D_persist_max = maximum concurrent disposal-completion obligations for long-lived allocations whose originating root has already closed.
+- I_persist_max = maximum replay/idempotency records for disposal/release operations on allocations whose originating root has closed but whose allocation lifecycle remains live.
 - RootMax = maximum admitted root transaction records across all domains.
 - ReplayMax = maximum replay/idempotency records retained across all admitted roots.
 - CompletionMax = maximum simultaneously outstanding completion records across all asynchronous boundaries.
@@ -84,8 +85,8 @@ Additional global maxima:
 The minimum separate-pool inequalities are:
 
 - RootSlots >= Σ(d in D) T_d.
-- PermitSlots >= Σ(d in D) (T_d × P_d).
-- IdempotencySlots >= Σ(d in D) (T_d × I_d).
+- PermitSlots >= Σ(d in D) (T_d × PM_d).
+- IdempotencySlots >= Σ(d in D) (T_d × I_d) + I_persist_max.
 - AttemptSlots >= Σ(d in D) (T_d × W_d).
 - PreReservedAllocationSlots >= Σ(d in D) (T_d × G_d).
 - MaterializationOutcomeSlots >= Σ(d in D) (T_d × Cmat_d).
@@ -127,7 +128,7 @@ If no finite operation-count or safe-compaction/fencing rule is established, the
 5. Materialization, extension, cancellation and disposal each write to a destination reserved before their asynchronous boundary. No result is dropped, overwritten or left dependent on an unbounded retry queue.
 6. The coordinator consumes the result once, transfers the relevant record/byte ownership, and retains replay data until the safe compaction condition is met.
 7. Disposal completion is consumed before allocation bytes/records and the corresponding disposal/idempotency state can be released.
-8. Root close seals new child work first. It cannot release the root record or replay state while any permit, attempt, unknown outcome, lease, allocation handoff, retirement ticket or completion remains live.
+8. Root close seals new child work first. Every materialized allocation must either remain explicitly root-owned (in which case the root cannot close) or be transferred to a durable domain owner with its allocation/disposal identity preserved. The root cannot release its record or replay state while any permit, attempt, unknown outcome, lease, untransferred allocation, retirement ticket or completion remains live. Replay records for transferred allocations' later disposal/release remain covered by I_persist_max.
 
 All ledger mutation and record compaction remain non-real-time responsibilities. Audio render and MIDI/device callbacks never claim permits, reserve records, wait for capacity, retry outcomes, compact tombstones, allocate or free.
 
@@ -159,8 +160,8 @@ The multiple-open-document policy remains owner-gated. Until it is decided, no c
 | Domain / capacity | Required evidence source | Enforcement point | Current state |
 |---|---|---|---|
 | T_d — simultaneous roots | Approved document/session policy and bounded coordinator configuration | Root admission | OPEN |
-| P_d/G_d — permits and pre-reserved allocation records | Bounded decode/copy/chunk policy and per-operation allocation inventory | Permit issue/claim | OPEN |
-| I_d — replay/idempotency retention | Bounded operation sequence or safe compaction watermark plus producer/worker generation fencing | Issue/terminal-result compaction | OPEN |
+| PM_d/G_d — permits and pre-reserved allocation records | Bounded decode/copy/chunk policy and per-operation allocation inventory | Permit issue/claim | OPEN |
+| I_d/I_persist_max — replay/idempotency retention | Bounded operation sequence or safe compaction watermark plus producer/worker generation fencing, including disposal identities after root transfer | Issue/terminal-result compaction and persistent-allocation disposal | OPEN |
 | W_d — claimed attempts | Bounded worker/attempt admission and allocator-call ownership | Permit claim | OPEN |
 | Cmat_d/Cext_d/Ccancel_d — outcome records | Enumerated async boundaries and maximum in-flight operations | Before each async boundary | OPEN |
 | A_live_max — live allocation records | Bounded asset, runtime, recording, Freeze, queue and render-generation inventories | Materialization admission and ownership transfer | OPEN; Q-T07/Q-T15/Q-T16 evidence applies |
