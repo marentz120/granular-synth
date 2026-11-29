@@ -356,3 +356,16 @@ The [Standalone Shutdown Dependency Graph and Status Propagation](PHASE3_STANDAL
 - RES-SHUT-01…18 are planned fixtures only; no Phase 5 execution or new R1 acceptance IDs are created.
 
 **Gate effect:** this is documentary integration only. SG-01 remains open; no SG criterion is marked complete. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124. Q-T01/Q-T03/Q-T15/Q-T16/Q-T17, AC-AUD-028 and all numeric close-scope/domain maxima remain OPEN.
+
+
+## 21. Close-scope capacity and pre-reservation evidence boundary — 2026-11-29
+
+The [Close-Scope Capacity Inventory and Pre-Reservation Proof](PHASE3_CLOSE_SCOPE_CAPACITY_INVENTORY_AND_PRE_RESERVATION_PROOF.md) refines SG-01/05/07/10 by mapping every shutdown node to an existing or explicitly pre-reserved capacity identity.
+
+- The close-scope lane is a reserved subset of the global Resource Coordinator pools, not an unbounded bypass or a second ledger.
+- Save, recording finalization, Freeze, callback/queue closure, readers, worker completion, retirement, disposal, quarantine and persistent-owner transfer must have capacity before their respective operation/registration/publication boundary.
+- SD-02 may proceed only when the accepted set and every reachable teardown obligation are represented in a shutdown reservation manifest. Missing capacity defers/rejects the seal on a non-RT owner; it is not repaired after the fact.
+- N_close_roots, all close-only maxima and all contributing domain/reader/worker/callback capacities remain OPEN. AC-AUD-028, Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17 and multiple-open-document policy remain open.
+- RES-CLOSE-01…12 are planned only; no implementation, test execution or numeric proof is claimed.
+
+**Gate effect:** documentary refinement only. SG-01 remains open; no SG criterion is marked complete. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124.
