@@ -729,3 +729,16 @@ The key correction is explicit: timeout, cancellation, stop/unregister/disconnec
 Added RES-QUAR-01…12 to the Phase 5 design backlog and cross-linked the state machine into Resource Coordinator, Threading/Ownership, Interface Contracts, Architecture Traceability, Readiness Gate and README. DECISIONS_LOG remains unchanged; DEC-025/028/039/040/042/043 and AC-AUD-028 are preserved. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124. No gate is closed.
 
 No code, DSP, Plugin Shell, UI, AU/VST3 host implementation/research, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
+
+
+## Standalone shutdown dependency graph and status propagation — 2026-11-29
+
+Added [PHASE3_STANDALONE_SHUTDOWN_DEPENDENCY_GRAPH_AND_STATUS_PROPAGATION.md](PHASE3_STANDALONE_SHUTDOWN_DEPENDENCY_GRAPH_AND_STATUS_PROPAGATION.md) after reconciling the application/device lifecycle, Resource Coordinator, worker/callback fence, persistence, Threading/Ownership and quarantine contracts.
+
+The new partial-order graph separates ordinary admission sealing from bounded pre-reserved close-scope work; freezes the accepted root/child set; and keeps external no-future-entry, in-flight callback return, audio/MIDI consumer drain, recording final watermark, Freeze terminal state, persistence commit, worker/side-effect/writer closure, source-reader release, retirement, disposal and ledger/root close as distinct prerequisites. Save/Discard/Cancel remains explicit. The application coordinator derives a status vector from domain-owned evidence and cannot report clean shutdown while any applicable obligation is pending or quarantined.
+
+Added RES-SHUT-01…18 to the Phase 5 design backlog as planned fixtures only. Integrated the graph into the Standalone device/app lifecycle, quarantine state machine, Resource Coordinator, Threading/Ownership, IF contracts, Architecture Traceability, Readiness Gate and docs README.
+
+Consistency review: DECISIONS_LOG remains byte-identical; DEC-025/039/040/042/043 and the Standalone-first DEC-043 boundary are unchanged. AC-AUD-028 remains owner-gated. Q-T01/Q-T03/Q-T15/Q-T16/Q-T17, process-exit behavior with an externally reachable callback anchor, and all close-scope/domain maxima remain OPEN. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124; no gate is closed.
+
+No code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
