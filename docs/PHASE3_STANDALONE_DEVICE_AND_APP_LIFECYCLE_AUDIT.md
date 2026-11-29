@@ -300,3 +300,13 @@ The aggregate dependency contract is [PHASE3_STANDALONE_SHUTDOWN_DEPENDENCY_GRAP
 - Process-exit/unload behavior with an externally reachable unresolved anchor remains open under Q-T01/Q-T17. No forced free, unload or clean-shutdown claim is authorized.
 
 This refinement adds no product behavior or readiness closure. AC-AUD-028 remains owner-gated; Q-T01/Q-T03/Q-T15/Q-T16/Q-T17 and all close-scope/domain maxima remain OPEN.
+
+## 15. Device and render-generation ownership transfer — 2026-11-29
+
+Normative cross-domain matrix: [Per-Domain Ownership Transfer and Persistent Resource Lifecycle Matrix](PHASE3_PER_DOMAIN_OWNERSHIP_TRANSFER_AND_PERSISTENT_RESOURCE_LIFECYCLE_MATRIX.md).
+
+- A device-configuration root owns its prepared candidate and all reservations until the device-generation activation boundary. Completion of candidate construction does not transfer ownership of the old device or render generation.
+- The active Device Runtime and Active Render Runtime are distinct domain owners even when one reconfiguration transaction prepares both. A single candidate publication must not erase either domain's callback, reader or disposal obligations.
+- The displaced IOProc/Render generation remains charged through external no-future-entry, in-flight callback return, audio-consumer drain and source-reader quiescence. Device Stop/Destroy alone is not a release predicate.
+- A device-loss path does not silently choose another input or output device. User-visible device selection/recovery remains governed by the existing lifecycle audit.
+- RES-DOMOWN-09/10 are planned fixtures only. Q-T17, Q-T01/Q-T03, callback maxima and device API evidence remain OPEN; no API or numeric capacity is selected.
