@@ -623,3 +623,14 @@ The refinement:
 DEC-025/042/043 and DECISIONS_LOG remain unchanged; AC-AUD-028 remains a separate owner gate. The 7/66 documentary readiness snapshot and 124/124 R1 acceptance/release-gate links are unchanged. No numeric capacity, allocator, token ABI, synchronization primitive or retry timeout was selected.
 
 No code, DSP, Plugin Shell, UI, AU/VST3 host research/implementation, benchmark, hardware test, Phase 5 execution, process-memory measurement or PR merge was performed.
+
+
+## Bounded permit and completion-record capacity proof — 2026-11-29
+
+Added [PHASE3_BOUNDED_PERMIT_AND_COMPLETION_RECORD_CAPACITY_PROOF.md](PHASE3_BOUNDED_PERMIT_AND_COMPLETION_RECORD_CAPACITY_PROOF.md) to connect the single-use permit state machine to the finite storage required for asynchronous outcomes.
+
+The proof separates root, permit, idempotency/replay, attempt, pre-reserved allocation, materialization/extension/cancellation outcome, live allocation and disposal-completion records. It identifies the key finite-storage condition missed by stable IDs alone: terminal replay results cannot be retained forever in a finite table, and cannot be evicted while an old producer/worker may still return. A bounded per-root operation sequence or safe compaction watermark with generation fencing is required.
+
+The model adds RES-MAT-18…27 to the planned test backlog and cross-links Resource Coordinator, Memory Admission, Threading/Ownership, Interface Contracts, Traceability, Readiness Gate and README. A consistency pass also removed duplicated SG-05 and SG-07 checklist lines.
+
+All maxima and record layouts remain OPEN. DECISIONS_LOG is unchanged; DEC-025/042/043 and AC-AUD-028 are preserved. The 7/66 documentary readiness snapshot and 124/124 R1 traceability links are unchanged. No code, DSP, Plugin Shell, AU/VST3 host work, benchmark, hardware test, Phase 5 execution or merge was performed.
