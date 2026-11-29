@@ -264,3 +264,15 @@ These public API references establish available platform interfaces, not a teste
 This audit does not approve a numeric grain count, maximum voice count, RAM/process budget, exact SRC filter, interpolation change, file-format bit-depth promise, minimum device buffer, universal device-rate support, project container bytes, or framework. It does not authorize benchmarks, hardware tests, Phase 5 execution, production code or AU/VST3 work.
 
 **Recommended disposition:** accept the logical Standalone contracts and fixture design as Phase 3 working recommendations; retain Q-T04/Q-T07/Q-T16/Q-T17 as conditional gates until the stated evidence exists.
+
+## 11. Cross-domain admission boundary — 2026-11-29
+
+The sample/render/grain reservations in this audit participate in the shared non-RT Resource Coordinator defined in [PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md](PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md).
+
+- Decode/replacement, device/render-generation, fixed grain/voice-pool and scratch requests are admitted against the same aggregate ledger as MIDI queues, recording retention, Freeze and state-I/O staging.
+- The coordinator reserves the whole request bundle before large allocations. It does not permit an independent sample or render budget to spend headroom already reserved by another domain.
+- Prepared actual payload sizes reconcile against the reservation before publication. An oversized candidate is rejected; the active sample/render generation remains valid.
+- New render generations are fully prepared off callback. The old generation and its memory remain charged until device callbacks/readers are quiescent and non-RT retirement completes.
+- No callback performs ledger access, allocation, resize, free or admission wait.
+
+The coordinator adds no numeric grain/voice cap, device matrix, sample limit or process-memory budget. Q-T07/Q-T17 remain evidence gates; no benchmark or hardware test was performed.
