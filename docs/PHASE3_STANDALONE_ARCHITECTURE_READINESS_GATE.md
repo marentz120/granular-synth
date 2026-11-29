@@ -225,10 +225,7 @@ The active architecture work now has complete R1 acceptance-link coverage (124/1
 3. Resolve active Standalone technical gates Q-T01/Q-T03/Q-T04/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 as detailed in the Closure Dossier.
 4. Obtain authorization for the reference-machine spike needed to set Q-T07 and validate Q-T04/Q-T16/Q-T17.
 5. Obtain owner approval for framework/licensing and macOS target decisions before any implementation.
-6. Keep implementation, benchmarks, hardware tests and Phase 5 execution blocked until explicitly authorized. Q-T08 worker activation and Q-T10/Q-T11 Spectral decisions are deferred outside active R1. Q-T01/Q-T03/Q-T04/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 as detailed in the Closure Dossier.
-3. Obtain authorization for the reference-machine spike needed to set Q-T07 and validate Q-T04/Q-T16/Q-T17.
-4. Obtain owner approval for framework/licensing and macOS target decisions before any implementation.
-5. Keep implementation, benchmarks, hardware tests and Phase 5 execution blocked until explicitly authorized. Q-T08 worker activation and Q-T10/Q-T11 Spectral decisions are deferred outside active R1.
+6. Keep implementation, benchmarks, hardware tests and Phase 5 execution blocked until explicitly authorized. Q-T08 worker activation and Q-T10/Q-T11 Spectral decisions are deferred outside active R1.
 
 **Recommended disposition:** use this gate matrix as the controlling Phase 3 Standalone exit checklist. It consolidates existing architecture work; it does not declare any technical gate closed, authorize implementation or claim test completion.
 
