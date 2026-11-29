@@ -623,3 +623,30 @@ Detailed contract: [PHASE3_PER_DOMAIN_COMPLETION_PRODUCER_CONSUMER_AND_CAPACITY_
 | RES-PCC-12 | GS-NFR-001/005/008; IF-01/11/12; DEC-043 | Disposal outlives root while shutdown includes a quarantined domain | Persistent identity remains charged; aggregate is non-clean; no timeout/process-exit release |
 
 Shared oracle: root/domain/operation/attempt/producer identities and generations; terminal digest; status revision; writer-fence source/scope; reader/consumer identity; reservation provenance; capacity class; ledger revision; exact-once transition count; physical allocation identity/bytes; lifecycle aggregate. These are design fixtures only, not formal AC IDs or executed tests.
+
+## 45. Completion record coexistence and shared-pool transfer fixtures — 2026-11-30
+
+Detailed contract: [PHASE3_COMPLETION_RECORD_LIFETIME_COEXISTENCE_AND_SHARED_POOL_TRANSFER_PROOF.md](PHASE3_COMPLETION_RECORD_LIFETIME_COEXISTENCE_AND_SHARED_POOL_TRANSFER_PROOF.md). Planning only; no fixture is authorized or executed by this section.
+
+| Fixture | Requirement / decision family | Stimulus | Required observable/assertion |
+|---|---|---|---|
+| RES-COEX-01 | GS-NFR-001/005/008; IF-03/11 | Permit, attempt, materialization result and allocation overlap | Every live fact is represented; no obligation is dropped; physical bytes are charged once |
+| RES-COEX-02 | GS-NFR-001/005/008; IF-01/03/11 | Queued job dequeues while another attempt remains active | J_d and X_d remain independently enforced; no unrelated job slot is overwritten |
+| RES-COEX-03 | GS-NFR-001/005/008; IF-03/11 | Worker returns while result consumption/fencing remains outstanding | Execution capacity and Cw destination release on their own predicates |
+| RES-COEX-04 | GS-NFR-001/005/008; IF-03/11 | Terminal outcome and writer fence arrive in either order | Destination remains reserved until both facts, result consumption and reconciliation hold |
+| RES-COEX-05 | GS-NFR-005/008; IF-01/11 | Coordinator receipt/acknowledgement is delayed or lost | Same-identity retry produces one ledger mutation; replay evidence remains bounded |
+| RES-COEX-06 | GS-NFR-005/008; IF-05/06/07/11 | Status revision arrives while terminal/quarantine facts are live | Status coalescing cannot overwrite terminal or quarantine identity |
+| RES-COEX-07 | GS-ARC-006/007; GS-NFR-001/005/008 | Structural command is consumed while publication result is produced | In-place handoff only after all command fields are consumed into a pre-reserved result destination |
+| RES-COEX-08 | GS-ARC-006/007; GS-SMG-001…021; IF-05/06/07 | Reader release request races reader quiescence and ledger acknowledgement | Lease remains charged until exact reader quiescence and reconciliation |
+| RES-COEX-09 | GS-ARC-006/007; GS-NFR-001/005/008 | Retirement ticket doubles as disposal result destination | Same ticket generation remains retained through collector fence and reconciliation |
+| RES-COEX-10 | GS-ARC-006/007; Q-T17; IF-05/06/07 | External callback fence arrives while an invocation remains active | Anchor remains unavailable until all admitted invocations return |
+| RES-COEX-11 | GS-ARC-006/007; Q-T17; IF-05/07/09 | Callback payload and dispatch anchor have different release times | Payload reuse cannot reclaim the still externally reachable anchor |
+| RES-COEX-12 | DEC-020/042; AC-AUD-028; GS-SMG-021; IF-07 | Four Global Freeze outcomes overlap root aggregation | Four outcomes remain represented; root envelope covers all participants; policy remains owner-gated |
+| RES-COEX-13 | DEC-025; Q-T15; GS-PRS-001…009; IF-12 | Serializer outcome overlaps file commit | Worker completion is not treated as durable commit |
+| RES-COEX-14 | DEC-025/042; GS-NFR-005/008; IF-01/11/12 | Live allocation survives root close/replay compaction | Persistent disposal identity transfers before root-local identity is reclaimed |
+| RES-COEX-15 | GS-NFR-005/008; IF-01/03/11 | OutcomeUnknown interrupts a composite or in-place transfer | Source/destination obligations remain charged; no timeout release |
+| RES-COEX-16 | GS-NFR-001/005/008; IF-01/03/11 | Shared pool reaches maximum feasible occupancy | New operation rejects before its boundary; no overwrite, fallback allocation or pool theft |
+| RES-COEX-17 | GS-NFR-001/005/008; IF-01/11 | Two bounded classes coexist in one feasible state | Capacity covers simultaneous occupancy, not max of isolated class maxima |
+| RES-COEX-18 | GS-NFR-001/005/008; IF-01/11/12 | Diagnostic/status flood overlaps accepted terminal and shutdown work | Diagnostic pressure cannot consume terminal/reconciliation/quarantine reservations |
+
+Shared oracle: logical obligation identity; physical slot identity/generation; composite schema and field ownership; producer/consumer identity; writer-fence source/scope; terminal digest; status revision; reader/consumer identity; reservation provenance; ledger revision; exact-once transition count; ResourceID/bytes; feasible overlap state; and aggregate lifecycle status. These are design fixtures only, not formal AC IDs or executed results.
