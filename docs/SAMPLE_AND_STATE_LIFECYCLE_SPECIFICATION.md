@@ -333,3 +333,14 @@ The Resource Coordinator contract is maintained in [PHASE3_RESOURCE_COORDINATOR_
 - A structural replacement also requires a retirement credit for the displaced generation before publication. The prior active source remains authoritative if that credit or its bounded destination is unavailable.
 
 No numeric memory envelope, page count, lease-record capacity, writable-page reserve, retirement-credit count, codec or implementation is selected by this refinement.
+
+## 17. Reader multiplicity and retirement-ticket accounting — 2026-11-29
+
+The shared bounded-capacity proof is in [PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md](PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md).
+
+- Sample replacement and state restore count distinct displaced sample/runtime generations, not references or layer aliases. Active voices, grains and Sampler heads are reader claims that delay one generation's release; they do not multiply its retirement-ticket count.
+- Freeze and recording capture readers hold generation-bound page/source leases. Each independent serializer, export or copy reader retains its own lease until it is quiescent and its staging is disposed. The recorder writer is a producer and uses separately admitted writable capacity; it is not counted as a reader.
+- A full restore or four-layer Freeze transaction must reserve for every distinct old generation it can displace before publication. Shared backing payloads are deduplicated by physical allocation identity, while independently retireable handles remain separately inventoried.
+- If a reader maximum, lease-record maximum or per-transaction displacement maximum is not finite and enforced, no finite retirement-capacity claim can be made. Admission must reject/defer before publication rather than infer a cap.
+
+No page algorithm, reader-count primitive, transaction concurrency cap or Global Freeze mixed-preparation policy is selected. AC-AUD-028 remains OPEN.
