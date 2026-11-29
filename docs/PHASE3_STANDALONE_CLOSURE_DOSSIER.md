@@ -105,3 +105,9 @@ This closes a documentation gap between symbolic maxima and required workflow ov
 The cross-lifecycle accounting and handoff contract is documented in [PHASE3_RESERVATION_TO_LEDGER_RECONCILIATION_AND_OWNERSHIP_TRANSFER_PROOF.md](PHASE3_RESERVATION_TO_LEDGER_RECONCILIATION_AND_OWNERSHIP_TRANSFER_PROOF.md).
 
 This improves documentary closure for permit conversion, allocation lifecycle, independent reader/worker/callback obligations and persistent-owner transfer. It does not close Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, approve a numeric capacity or implementation, resolve AC-AUD-028/multiple-open-document policy, or change the Standalone-only active scope under DEC-043. AU/VST3 engineering remains deferred; no benchmark or Phase 5 execution is authorized.
+
+## 10. Per-domain ownership-transfer disposition
+
+The [Per-Domain Ownership Transfer and Persistent Resource Lifecycle Matrix](PHASE3_PER_DOMAIN_OWNERSHIP_TRANSFER_AND_PERSISTENT_RESOURCE_LIFECYCLE_MATRIX.md) now connects the cross-lifecycle ledger proof to the Standalone sample, recording, Freeze, Save/Restore, device/render, MIDI, library-asset and shutdown owners.
+
+This closes the documentation gap between the generic TransferID/ledger protocol and each domain's actual commit boundary and independent release evidence. It does not close Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, choose a numeric maximum, resolve AC-AUD-028 or multiple-open-document policy, prove process-exit safety, or authorize implementation. DEC-043 continues to defer AU/VST3 engineering and host research. The 16 RES-DOMOWN fixtures are planned only; no benchmark or Phase 5 execution is authorized.
