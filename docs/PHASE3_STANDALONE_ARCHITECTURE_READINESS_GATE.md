@@ -220,9 +220,12 @@ The active architecture work now has complete R1 acceptance-link coverage (124/1
 
 ## 6. Next highest-value work
 
-1. Close the Resource Coordinator evidence loop by reviewing the generation-bound lease, writable-capacity, retirement-credit and status-ownership contract against the domain lifecycle documents; keep capacities symbolic until approved limits/evidence exist.
+1. Complete the Resource Coordinator evidence review against the recording, Freeze, state-I/O and replacement-generation protocols; keep all capacities symbolic until supported limits/evidence exist.
 2. Return to the 219-entry candidate inventory using `PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md` and `PHASE3_QT12_PERFORMANCE_POSITION_AND_SPATIAL_SCOPE_AUDIT.md`; resolve the Sampler Position owner question, remaining composite scope and semantic aliases, then reconcile final unique, expanded, modulatable and MIDI-mappable counts.
 3. Resolve active Standalone technical gates Q-T01/Q-T03/Q-T04/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 as detailed in the Closure Dossier.
+4. Obtain authorization for the reference-machine spike needed to set Q-T07 and validate Q-T04/Q-T16/Q-T17.
+5. Obtain owner approval for framework/licensing and macOS target decisions before any implementation.
+6. Keep implementation, benchmarks, hardware tests and Phase 5 execution blocked until explicitly authorized. Q-T08 worker activation and Q-T10/Q-T11 Spectral decisions are deferred outside active R1. Q-T01/Q-T03/Q-T04/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 as detailed in the Closure Dossier.
 3. Obtain authorization for the reference-machine spike needed to set Q-T07 and validate Q-T04/Q-T16/Q-T17.
 4. Obtain owner approval for framework/licensing and macOS target decisions before any implementation.
 5. Keep implementation, benchmarks, hardware tests and Phase 5 execution blocked until explicitly authorized. Q-T08 worker activation and Q-T10/Q-T11 Spectral decisions are deferred outside active R1.
