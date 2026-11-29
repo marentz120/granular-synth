@@ -78,11 +78,8 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 - [PHASE3_SHUTDOWN_RESERVATION_MANIFEST_AND_PRE_SEAL_GATE_CONTRACT.md](PHASE3_SHUTDOWN_RESERVATION_MANIFEST_AND_PRE_SEAL_GATE_CONTRACT.md) — generation-bound accepted-set/closure manifest, reservation-provenance and overlap validation, atomic SD-02 validate-and-seal gate, and 12 planned RES-MAN fixtures; no new pool, numeric maximum or gate closure.
 - [PHASE3_RESERVATION_TO_LEDGER_RECONCILIATION_AND_OWNERSHIP_TRANSFER_PROOF.md](PHASE3_RESERVATION_TO_LEDGER_RECONCILIATION_AND_OWNERSHIP_TRANSFER_PROOF.md) — cross-lifecycle identity and byte/non-byte conservation; generation-bound Prepare/Validate/Commit/Acknowledge handoff, permit/allocation conversion, independent lease/callback/worker lifetimes and persistent-owner transfer; RES-XFER-01…14 planned only.
 
+- [PHASE3_PER_DOMAIN_OWNERSHIP_TRANSFER_AND_PERSISTENT_RESOURCE_LIFECYCLE_MATRIX.md](PHASE3_PER_DOMAIN_OWNERSHIP_TRANSFER_AND_PERSISTENT_RESOURCE_LIFECYCLE_MATRIX.md) — applies the exact-once ResourceID/TransferID ledger proof to sample replacement, recording, Freeze, Save/Restore, device/render, MIDI, persistent assets and shutdown; RES-DOMOWN-01…16 planned only, no API/capacity/owner policy selected.
+
 ## Deferred under DEC-043 — retain as historical reference
 
 AU/VST3 host capability matrices, component/bus strategy, plugin host persistence, host-specific dirty-state notification, host prototypes and host certification are not active Phase 3 blockers until the owner-approved Standalone readiness gate. Existing documents remain available for later resumption; they do not authorize implementation or change DEC-004/DEC-026.
-
-
-
-
-
