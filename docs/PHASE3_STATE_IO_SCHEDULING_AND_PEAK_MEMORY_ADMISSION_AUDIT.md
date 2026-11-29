@@ -307,3 +307,14 @@ The complete reader inventory and symbolic capacity inequalities are in [PHASE3_
 - A stalled serializer/copy worker retains its lease and reservation. New work is rejected/deferred when job, lease or completion capacity is exhausted; the audio callback never waits for it.
 
 Concurrent save/export/restore worker maxima and lease multiplicities remain OPEN. RES-ADM-19…25 are planned only; no host callback, codec, transfer or memory limit is selected.
+
+## 17. Save/restore participation in the Standalone concurrency envelope — 2026-11-29
+
+See [PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md](PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md) for the full root-transaction and overlap register.
+
+- A save is an independent reader of the exact committed snapshot generation and source ranges it captures. Recording may advance after the watermark; a later document generation remains dirty and is not silently marked clean by the earlier save.
+- Freeze snapshots and recording pages use generation-bound leases. Each independent serializer/export/copy reader owns its own lease records; serializer completion does not release another reader's lease.
+- A restore is one root transaction. Sample decode, migration, graph preparation and render preparation are child work whose allocations are reconciled against the root envelope, not independently charged against the same headroom.
+- The current runtime remains authoritative until candidate validation and safe-point publication succeed. Candidate disposal precedes reservation release on failure.
+- Multiple simultaneously open documents remain an unresolved product policy; this section does not assume or authorize multi-document operation.
+- Save/export/restore job maxima, per-job source-range counts, lease multiplicities and completion capacities remain OPEN. RES-ADM-27/28/33/34 are planned only.
