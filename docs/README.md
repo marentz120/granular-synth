@@ -70,3 +70,6 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 ## Deferred under DEC-043 — retain as historical reference
 
 AU/VST3 host capability matrices, component/bus strategy, plugin host persistence, host-specific dirty-state notification, host prototypes and host certification are not active Phase 3 blockers until the owner-approved Standalone readiness gate. Existing documents remain available for later resumption; they do not authorize implementation or change DEC-004/DEC-026.
+
+
+- [PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md](PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md) — Standalone executor cancellation/drain and Core Audio/Core MIDI/AudioToolbox callback-quiescence evidence; API semantics are classified without selecting an executor or platform API; RES-QUIESCE-01…15 planned only.
