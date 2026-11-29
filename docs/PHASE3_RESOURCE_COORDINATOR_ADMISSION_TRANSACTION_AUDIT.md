@@ -522,3 +522,16 @@ Normative cross-lifecycle proof: [Reservation-to-Ledger Reconciliation and Owner
 - Root close requires all children/permits/results reconciled and every surviving allocation transferred to a bounded persistent owner before root-local capacity is released. Clean shutdown additionally requires domain-owner terminal evidence.
 
 RES-XFER-01…14 are planned fixtures only. No numeric maximum, token ABI, ledger revision encoding, synchronization primitive, persistence/crash-recovery semantics or implementation is selected. Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, AC-AUD-028 and multiple-open-document policy remain open; no gate is closed.
+
+## 26. Per-domain ownership-transfer admission and persistent lifecycle — 2026-11-29
+
+Normative matrix: [Per-Domain Ownership Transfer and Persistent Resource Lifecycle Matrix](PHASE3_PER_DOMAIN_OWNERSHIP_TRANSFER_AND_PERSISTENT_RESOURCE_LIFECYCLE_MATRIX.md).
+
+- Every domain transfer must name ResourceID/generation, root generation, TransferID, source/destination owner, reservation provenance and ledger revision. Address, path and reusable slot are not identity.
+- Destination metadata, reader, retirement, disposal and failure-retention capacity is reserved before Prepare/activation/publication. Source remains authoritative through Prepare and Validate.
+- A serialized Commit changes the owner exactly once. Physical bytes remain charged once per allocation identity; coexisting source/destination metadata records and independent leases/anchors/attempts/completion records remain charged by their own capacity class.
+- Sample publication, recording finalization, Freeze snapshot publication, Save file commit, Restore runtime publication, device/render generation swap, MIDI endpoint replacement and persistent asset collect are separate transfer kinds with separate domain evidence.
+- Reader release, callback no-future-entry/return, queue consumer drain, worker side-effect closure, file commit, retirement eligibility and disposal completion are never substituted for one another.
+- OutcomeUnknown is reconciled with the same TransferID. No timeout release, duplicate transfer, stale-generation mutation or RT ledger operation is permitted.
+- Root close requires every surviving recording/Freeze/document/library resource to have a committed persistent owner and every runtime resource to have completed its own retirement/disposal path.
+- RES-DOMOWN-01…16 are planned only. No domain maximum, record ABI, numeric capacity, transfer primitive, file durability or process-exit policy is selected.
