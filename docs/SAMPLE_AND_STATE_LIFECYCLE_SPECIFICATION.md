@@ -314,3 +314,16 @@ The active Standalone technical contract is detailed in [PHASE3_STANDALONE_AUDIO
 - Numeric grain-slot count, per-layer floor and deterministic reject/steal policy remain open under Q-T07 pending authorized reference-machine evidence.
 
 Q-T04/Q-T16/Q-T17 remain conditional until the relevant tests pass. This section does not approve a decoder bit-depth promise, device compatibility claim or memory cap.
+
+## 16. Cross-domain admission coordination — 2026-11-29
+
+The Resource Coordinator contract is maintained in [PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md](PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md). This section binds the existing sample/recording/Freeze/state lifecycle to the shared ledger without changing DEC-025 or DEC-042.
+
+- Sample replacement reserves decoded payload, guards/metadata, separately materialized analysis/conversion workspaces and any candidate-generation overlap before large allocation. The old sample and its reader-held generations remain charged until retirement.
+- Recording and rolling-source capture reserve both physical pool bytes and the separate retention/writable capacity needed while immutable readers hold pages. A lease on existing pages is not a second physical allocation; a copied snapshot is.
+- Freeze reserves its source-retention lease or actual copy pages plus separately allocated snapshot/workspace. The recorder continues in distinct writable capacity. Global Freeze's mixed-preparation publication policy remains blocked by AC-AUD-028.
+- Save reserves coherent snapshot leases and actual serializer staging; restore reserves old runtime + complete candidate runtime + decode/migration/transport staging. Required DEC-025 recordings and DEC-042 snapshots are never silently omitted to fit a reservation.
+- A failed reservation or preparation leaves the prior active sample/project/recording authoritative. Candidate allocations are disposed off RT before their reservation is released.
+- Standalone file replacement, host-owned state-stream completion and runtime safe-point publication remain three distinct commit boundaries.
+
+No numeric memory envelope, page count, codec or implementation is selected by this refinement.
