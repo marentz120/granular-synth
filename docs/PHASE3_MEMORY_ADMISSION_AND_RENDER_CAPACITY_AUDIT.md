@@ -351,3 +351,16 @@ No numeric `P_max`, `K_p`, `S_p`, MPSC overhead, queue burst threshold, process-
 | MIDI-MEM-04 | Overflow and narrowing boundaries in queue-set admission arithmetic | Checked multiplication/addition and `uint64_t`→`size_t` validation reject overflow/unrepresentable totals before allocation; no callback-time growth occurs |
 
 These fixtures extend the 27 existing Standalone MIDI/device/transport fixtures to 31 planned fixtures. They are design obligations only; no tests, hardware runs or measurements were executed.
+
+## 15. Cross-domain Resource Coordinator transaction — 2026-11-29
+
+The shared ledger now has a proposed cross-domain admission contract in [PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md](PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md). The coordinator is a serialized non-RT admission authority, not an audio service or payload owner.
+
+- Sample/decode, render-generation, MIDI-topology, recording, Freeze and state-I/O requests must reserve against one aggregate ledger; independent feature budgets cannot spend the same headroom.
+- A multi-category request is admitted completely or rejected without partial reservations. Physical bytes and non-byte retention/capacity reservations remain distinct.
+- Reserved-but-not-materialized bytes remain charged. Actual-size reconciliation cannot exceed the reservation; an oversized candidate is rejected before publication and may be resubmitted only as a new admission request.
+- Publication changes the lifecycle state of the same allocation identity; it does not create a second physical charge. Old generations remain charged through reader quiescence and non-RT destruction.
+- Save/file/host-stream completion is distinct from runtime graph publication. Existing standalone atomic-file and host-owned stream limitations remain unchanged.
+- AC-AUD-028 remains open; no mixed Global Freeze publication policy is selected.
+
+RES-ADM-01…12 are planned fixtures only. No numeric budget, coordinator implementation, lock-free primitive or measurement is introduced.
