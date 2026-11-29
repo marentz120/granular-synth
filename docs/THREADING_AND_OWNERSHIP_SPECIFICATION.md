@@ -682,3 +682,17 @@ Normative proposal: [PHASE3_STANDALONE_SHUTDOWN_DEPENDENCY_GRAPH_AND_STATUS_PROP
 - If a platform callback anchor remains externally reachable, retain it and its charge. Process-exit/unload behavior remains open; no force-free or RT cleanup is allowed.
 
 No executor, API, queue, synchronization primitive, numeric capacity, timeout or process-exit policy is selected. RES-SHUT-01…18 are planned only.
+
+
+## 35. Close-scope reservation and shutdown ownership — 2026-11-29
+
+Normative proposal: [Close-Scope Capacity Inventory and Pre-Reservation Proof](PHASE3_CLOSE_SCOPE_CAPACITY_INVENTORY_AND_PRE_RESERVATION_PROOF.md).
+
+- The application lifecycle coordinator owns one immutable shutdown identity per closing document/runtime generation and a bounded status vector; the maximum simultaneous closing-root count remains OPEN.
+- Resource Coordinator owns the admission seal, accepted-set snapshot, reservation provenance and exact-once ledger reconciliation. It does not manufacture callback fences, worker termination, reader release or disposal evidence.
+- Domain owners reserve teardown obligations at their own earlier boundary: callback/anchor/quarantine before registration; reader/release before reader exposure; recorder finalization before recording; Freeze participant/snapshot capacity before preparation; Save staging/readers/jobs before Save and before shutdown seal when Save is selected; retirement before publication; disposal result before dispatch.
+- Pre-seal accepted work retains its original J_d/X_d/Cw_d/replay/permit reservations. It is not re-admitted through a close-only lane.
+- Close-only jobs/results use only separately pre-reserved J_close,d/C_close_done,d capacity. A lifecycle record may transfer in place into Quarantined only if its identity/lifetime safely spans both states; otherwise quarantine storage is separately reserved.
+- Callbacks remain non-RT: no close-scope admission, fallback allocation, wait/join/drain, ledger access, file I/O or disposal from Audio/MIDI/device callback contexts.
+
+RES-CLOSE-01…12 are planned only. No executor, queue, synchronization primitive, numeric maximum, timeout or process-exit behavior is selected.
