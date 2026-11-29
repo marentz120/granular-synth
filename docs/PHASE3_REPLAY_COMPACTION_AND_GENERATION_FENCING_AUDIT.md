@@ -176,3 +176,17 @@ This proposal makes the replay-compaction prerequisite reviewable and ties it to
 DEC-025/028/042/043 and DECISIONS_LOG are unchanged. AC-AUD-028 and multiple-open-document policy remain owner-gated. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124. No readiness gate is closed.
 
 No code, DSP, Plugin Shell, UI, AU/VST3 host research or implementation, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
+
+
+## 12. Worker termination and completion-writer fencing — 2026-11-29
+
+The [Replay Namespace Capacity and Worker Termination Proof](PHASE3_REPLAY_NAMESPACE_CAPACITY_AND_WORKER_TERMINATION_PROOF.md) refines the worker-fence prerequisite.
+
+- Execution termination, side-effect-scope closure, terminal-result publication, completion-writer fencing, coordinator result consumption and producer retry closure are independent monotonic facts.
+- Cancellation, timeout, result visibility, result consumption, epoch increment and an apparently empty queue are not worker fences by themselves.
+- A completion destination is reusable only after its writer is fenced **and** its result is consumed/reconciled. A replay record remains until producer retry closure or safe epoch retirement also permits contiguous compaction.
+- A worker is bound before dispatch to one immutable attempt, permit/allocation identity and generation-bound completion destination. Stale results are rejected before ledger mutation; old destinations remain reserved until fenced.
+- Job (J_d), execution (X_d), worker-completion (Cw_d) and replay (I_d) capacities are distinct. All are reserved before dispatch/claim; saturation rejects/defer on the non-RT owner.
+- The selected executor's join/drain or final-writer-release guarantee, side-effect closure and all numeric maxima remain OPEN.
+
+RES-WORK-01…10 are planned only. No worker model, executor, synchronization primitive, timeout or numeric capacity is selected.
