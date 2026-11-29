@@ -373,3 +373,17 @@ The [Capacity Evidence and Enforcement Matrix](PHASE3_CAPACITY_EVIDENCE_AND_ENFO
 The coordinator remains the single serialized non-RT admission authority. Root/child requests reserve the aggregate byte and non-byte vector atomically; local owners enforce their declared limits before dispatch, permit claim, reader registration, callback/producer activation, publication or disposal dispatch. A child inherits its root reservation unless it introduces a distinct physical allocation/capacity claim. No domain may spend headroom already committed by another domain.
 
 The matrix uses A_d as the canonical admitted-root maximum, matching the concurrency envelope. Capacity exhaustion rejects/defer work before the relevant boundary and preserves the prior valid generation. No numeric maxima or implementation choices are added.
+
+
+## 15. Replay namespace admission and safe compaction — 2026-11-29
+
+The [Replay Compaction and Generation Fencing Audit](PHASE3_REPLAY_COMPACTION_AND_GENERATION_FENCING_AUDIT.md) defines the coordinator-owned replay protocol.
+
+- Root admission includes bounded replay-namespace slots and each namespace's retained operation window in the same aggregate non-byte envelope.
+- The coordinator reserves an idempotency record before accepting a side effect; a full window rejects/defer work before dispatch, claim or publication.
+- Identical retries return the recorded result; conflicting payload/kind/generation reuse is rejected without ledger mutation.
+- Watermarks advance only over a contiguous prefix after outcomes are consumed, retry closure/epoch retirement is established and old completion writers are fenced from reused storage.
+- Stale compacted sequences and retired epochs are rejected before any current-generation state is touched.
+- Root close transfers surviving allocation/disposal identities to the persistent owner namespace; `I_persist_max` remains charged until disposal completion is consumed.
+
+The coordinator owns compaction off RT. It never relies on TTL, cancellation alone, or process restart to release an unresolved record. `K_d`, `B_{d,k}`, acknowledgement and worker-fence evidence remain OPEN.
