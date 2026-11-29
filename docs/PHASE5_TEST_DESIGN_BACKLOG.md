@@ -272,3 +272,22 @@ See [PHASE3_CAPACITY_EVIDENCE_AND_ENFORCEMENT_MATRIX.md](PHASE3_CAPACITY_EVIDENC
 | RES-CAP-10 | Global Freeze has mixed preparation outcomes before AC-AUD-028 approval | Keep policy unresolved; do not assert successful-subset or all-or-nothing behavior | DEC-020/042; GS-SMG-021; AC-AUD-028 |
 
 No benchmark, hardware test, implementation or Phase 5 execution is authorized or claimed by this fixture list.
+
+
+## 30. Replay compaction and generation-fencing fixtures — 2026-11-29
+
+Detailed protocol: [PHASE3_REPLAY_COMPACTION_AND_GENERATION_FENCING_AUDIT.md](PHASE3_REPLAY_COMPACTION_AND_GENERATION_FENCING_AUDIT.md). These are planned design fixtures only; they are not formal AC IDs and do not authorize Phase 5 execution.
+
+| Fixture | Scenario | Required observable/assertion | Requirement linkage |
+|---|---|---|---|
+| RES-REPLAY-01 | Identical retry inside retained window | Return original result; one side effect and ledger transition | GS-NFR-005/008 |
+| RES-REPLAY-02 | Same identity with conflicting payload/kind | Reject conflict; preserve original record and accounting | GS-NFR-005/008 |
+| RES-REPLAY-03 | Out-of-order completion with lower unresolved gap | Watermark stops before gap; later result remains retained | GS-NFR-005/008 |
+| RES-REPLAY-04 | Result acknowledged while old worker can still write | Completion destination is not reused prematurely | GS-NFR-001/005/008 |
+| RES-REPLAY-05 | Delayed old sequence after compaction | Reject stale before permit/allocation/byte-ledger mutation | GS-NFR-005/008 |
+| RES-REPLAY-06 | Producer epoch retirement and sequence rollover | Fence old epoch before non-reused new epoch; no wrap or alias | GS-NFR-005/008 |
+| RES-REPLAY-07 | Root closes with live materialized allocation | Transfer allocation/disposal identity to persistent owner; retain `I_persist_max` | GS-SMG-001…021; GS-PRS-001…009 |
+| RES-REPLAY-08 | OutcomeUnknown races cancel/retry/compaction | No watermark advance or capacity release before definitive reconciliation | GS-NFR-001/005/008 |
+| RES-REPLAY-09 | Replay namespace/window reaches capacity | Reject before side effect; do not overwrite records or block callbacks | GS-NFR-001/005/008 |
+
+No test was executed; no replay window, timeout, benchmark, worker model or implementation is selected.
