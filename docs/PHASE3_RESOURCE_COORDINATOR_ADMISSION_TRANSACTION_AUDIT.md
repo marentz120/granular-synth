@@ -509,3 +509,16 @@ Normative proposal: [Shutdown Reservation Manifest and Pre-Seal Gate Contract](P
 - After seal, the inventory is immutable; only same-identity evidence/state may advance. Unexpected work remains charged on its owning lifecycle record and blocks clean reconciliation.
 
 RES-MAN-01…12 are planned fixtures only. No schema ABI, digest algorithm, primitive, numeric capacity or product policy is selected; AC-AUD-028 and N_close_roots remain open.
+
+## 25. Reservation-to-ledger reconciliation and ownership transfer — 2026-11-29
+
+Normative cross-lifecycle proof: [Reservation-to-Ledger Reconciliation and Ownership Transfer Proof](PHASE3_RESERVATION_TO_LEDGER_RECONCILIATION_AND_OWNERSHIP_TRANSFER_PROOF.md).
+
+- The proof distinguishes physical `ResourceID`/generation, reservation, permit, attempt, reader lease, completion destination and transfer identities. Addresses and reusable slots are not identities.
+- Physical bytes remain charged exactly once across Candidate → Active → Retiring → DisposalPending → Released and across root-local → persistent-owner handoff. A handoff changes owner, not physical allocation extent.
+- Non-byte record capacities remain separate. If source and destination records coexist, both slots are charged unless a safe in-place lifetime/ownership proof applies. Reader leases, callback anchors, worker attempts, completion destinations, retirement tickets and disposal completions are never silently folded into allocation bytes.
+- Transfer uses Prepare → Validate → serialized Commit → same-TransferID Acknowledge/Reconcile. Destination disposal/completion capacity is reserved before commit. Unknown commit acknowledgement retains conservative source/destination metadata capacity and the single physical-byte charge; timeout is not abort evidence.
+- Permit-to-allocation conversion, publication, reader release, worker-result consumption, callback reclamation, quarantine and persistent-owner transfer retain their distinct predicates. No one event substitutes for another.
+- Root close requires all children/permits/results reconciled and every surviving allocation transferred to a bounded persistent owner before root-local capacity is released. Clean shutdown additionally requires domain-owner terminal evidence.
+
+RES-XFER-01…14 are planned fixtures only. No numeric maximum, token ABI, ledger revision encoding, synchronization primitive, persistence/crash-recovery semantics or implementation is selected. Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, AC-AUD-028 and multiple-open-document policy remain open; no gate is closed.
