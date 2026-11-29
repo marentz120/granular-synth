@@ -32,7 +32,7 @@ A gate is **closed** only when its required state is explicitly achieved. “Doc
 | SG-02 | Audio device lifecycle | Prepare/publish/retire generation model; device loss/reconnect and sleep/wake audit | Select CoreAudio/device API details; verify actual device changes, permissions and recovery | Documented |
 | SG-03 | Render and audio-rate contract | Prepared maximum capacity B; actual frame count N; source-rate playback; latency distinction | Q-T04/Q-T17; approve supported device matrix and prove no over-capacity access | Decision-ready |
 | SG-04 | Decode and sample lifecycle | AudioToolbox primary candidate; WAV/AIFF/FLAC fixture plan; immutable sample lifecycle | Q-T16; prove real format/bit-depth compatibility on approved macOS targets; fallback decision | Decision-ready |
-| SG-05 | Grain and memory admission | Fixed preallocated pool direction; deterministic overload design; memory ledger; 26 planned fixtures | Q-T07; resolve max valid voice/grain demand, pool size, fairness/reclamation and measured memory/CPU evidence; owner must settle mixed global-Freeze preparation behavior (AC-AUD-028) | Decision-ready |
+| SG-05 | Grain and memory admission | Fixed preallocated pool direction; deterministic overload design; aggregate memory ledger, pre-materialization permits and replay-safe permit lifecycle; SA-GRN/SA-AUD and RES-ADM-01…35/RES-MAT-01…17 fixtures planned | Q-T07; resolve max valid voice/grain demand, pool size, fairness/reclamation and measured memory/CPU evidence; owner must settle mixed global-Freeze preparation behavior (AC-AUD-028) | Decision-ready |
 | SG-06 | MIDI devices and transport | Endpoint identity/generation, bounded ingress and queue-memory admission, single clock authority, DEC-039 timeout semantics; 31 planned fixtures | Choose CoreMIDI/device API and source-switch policy; set measured burst/clock limits; hardware evidence | Documented |
 | SG-07 | Project persistence and recovery | DEC-025/042 payload boundary; coherent snapshots, generations, atomic/recoverable commit proposal; failure matrix | Q-T15; choose exact container encoding/chunk codec and validate crash/power-loss behavior and migration | Decision-ready |
 | SG-08 | Parameter registry and state semantics | Immutable descriptor/runtime separation; family inventory; 219-entry candidate inventory (218 parameter candidates + 1 controller alias); PAR-01…15 and PREG-01…15 planned | Q-T12; resolve composite scope and aliases, complete metadata/eligibility/persistence, reconcile final counts and obtain owner approval | In progress |
@@ -257,7 +257,7 @@ This strengthens SG-05/06/07/10 but closes none of them. A_d/U_d, reader/worker/
 
 The [Reservation-Enforced Materialization Audit](PHASE3_RESERVATION_ENFORCED_MATERIALIZATION_AUDIT.md) strengthens SG-05, SG-07 and SG-10. It adds a pre-allocation permit requirement for project-owned sample, recording, Freeze, state and staging allocations; bounded growth/extension; old + new transient-peak accounting; and an explicit unknown-workspace boundary for platform decoders.
 
-RES-MAT-01…08 are planned only. No readiness gate is closed, no process-memory budget is claimed, and Q-T07/Q-T15/Q-T16 remain open. DEC-025/042/043 are unchanged.
+RES-MAT-01…17 are planned only. No readiness gate is closed, no process-memory budget is claimed, and Q-T07/Q-T15/Q-T16 remain open. DEC-025/042/043 are unchanged.
 
 
 ## 11. Materialization permit lifecycle evidence boundary — 2026-11-29
