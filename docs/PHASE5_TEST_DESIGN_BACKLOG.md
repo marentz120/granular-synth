@@ -403,3 +403,27 @@ Detailed proposal: [PHASE3_PER_DOMAIN_CALLBACK_ADMISSION_AND_SEAL_BOUNDARY_MATRI
 Shared oracle: generation-tagged registration/callback/active-call events; deterministic barriers around source stop, seal, queue drain and final return; same-generation payload permits; exact consumer/reader closure; exact-once non-RT ledger release; fail-closed retention on missing/unknown evidence; and RT trace rejection of wait/join/drain/allocation/free/ledger access/unbounded retry.
 
 No fixture was executed; no callback code, benchmark, hardware test or Phase 5 run was performed.
+
+
+## 36. Callback failure, timeout and quarantine-recovery fixtures — 2026-11-29
+
+Detailed proposal: [PHASE3_CALLBACK_FAILURE_TIMEOUT_AND_QUARANTINE_RECOVERY_STATE_MACHINE.md](PHASE3_CALLBACK_FAILURE_TIMEOUT_AND_QUARANTINE_RECOVERY_STATE_MACHINE.md). Planned design fixtures only; not formal R1 acceptance IDs and not authorization to execute Phase 5.
+
+| Fixture | Scenario | Required observable/assertion | Requirement linkage |
+|---|---|---|---|
+| RES-QUAR-01 | Core Audio stop/unregister returns failure | Anchor and payload remain charged; no false fence or release | GS-ARC-006/007; GS-NFR-001/008 |
+| RES-QUAR-02 | Stop is OutcomeUnknown, then late exact-generation evidence arrives | Timeout does not free; late evidence advances only the same identity | GS-ARC-006/007; GS-NFR-005/008 |
+| RES-QUAR-03 | Callback remains in flight beyond deadline | Anchor remains live; payload follows only its independent safe predicate | GS-NFR-001/008 |
+| RES-QUAR-04 | Property-listener queue drain times out after removal | Registration/anchor and queued-work records remain until no-later-enqueue plus exact queue drain | GS-ARC-006/007; GS-NFR-001/008 |
+| RES-QUAR-05 | MIDI producer is fenced but audio consumer does not drain | Old queue generation, consumer records and bytes remain charged | GS-MID-001…008; GS-NFR-001/005 |
+| RES-QUAR-06 | Decoder worker exits while AudioConverter fill/input callback remains active | Converter and supplied buffers are not disposed/freed | GS-SMG-001…006; GS-NFR-001/008 |
+| RES-QUAR-07 | Worker publishes failure but a deferred child writer remains possible | Completion destination and child identity remain quarantined | GS-PRS-001…009; GS-NFR-005/008 |
+| RES-QUAR-08 | Retirement disposal fails after readers quiesce | Allocation bytes and retirement credit remain charged until confirmed disposal | GS-ARC-006/007; GS-NFR-001/008 |
+| RES-QUAR-09 | Duplicate or contradictory late completion arrives after quarantine | Exact identity is reconciled once; stale/conflicting result cannot decrement a new generation | GS-NFR-005/008 |
+| RES-QUAR-10 | Quarantine/retirement capacity is full before new registration/replacement | New activation/publication is rejected/deferred; old valid generation remains authoritative | GS-NFR-001/005/008 |
+| RES-QUAR-11 | Exact fence and drain evidence arrives after timeout | Same quarantined identity may progress to disposal; no automatic reactivation or record reuse | GS-ARC-006/007; GS-MID-001…008; GS-NFR-005/008 |
+| RES-QUAR-12 | Shutdown deadline expires with one unresolved callback source and other domains drained | Unresolved anchor/context remains retained; no clean-retirement claim or unsafe unload | GS-PRS-001…009; GS-NFR-001/005/008 |
+
+Shared oracle: immutable identity/generation, owner, last confirmed evidence, unresolved obligation set and byte/non-byte charge are recorded at every transition. Assert no release on timeout/failure/unknown result; exact-generation late evidence only; no duplicate reconciliation or capacity overwrite; independent anchor/payload/producer/consumer/reader/active-call/worker/disposal predicates; and no RT wait/join/drain/allocation/free/coordinator access/unbounded retry.
+
+No fixture was executed; no callback code, benchmark, hardware test or Phase 5 run was performed.
