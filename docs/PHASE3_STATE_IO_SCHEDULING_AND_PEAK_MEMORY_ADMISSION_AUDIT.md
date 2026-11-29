@@ -277,3 +277,16 @@ The host dirty bit and the serialized component snapshot are related but distinc
 - If the optional interface is absent, the handler is disconnected, or setDirty returns non-success, preserve local pending generation and record the host compatibility outcome.
 
 Dirty notifications carry fixed-size metadata only; they do not duplicate audio chunks or alter the aggregate audio-state payload. No host callback, lock, wait, allocation or retry loop is permitted on the Audio Thread. See **PHASE3_VST3_DIRTY_STATE_NOTIFICATION_AND_SAVE_TRIGGER_AUDIT.md**.
+
+## 15. Resource Coordinator integration with state I/O — 2026-11-29
+
+State save and restore participate in the cross-domain admission transaction defined in [PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md](PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md).
+
+- Before acquiring long-lived recording/Freeze leases or materializing manifest/chunk/codec/digest/transfer staging, the save request reserves the aggregate known plug-in-owned requirements and retention capacity. Unknown host-owned buffering remains an evidence limitation, not a guessed multiplier.
+- The reservation covers the physical-allocation union with concurrent sample replacement, recording, Freeze, MIDI topology, render-generation and retirement activity. A per-state-I/O budget is not independently spendable.
+- Save cancellation keeps each lease until its reader/serializer is quiescent and its owned staging is disposed. Reservation release follows disposal; a cancelled save does not mutate active recording or Freeze state.
+- Restore admission includes old runtime, complete candidate runtime, embedded payload/decode/conversion/migration staging, manifest/transport staging and distinct pending retirement. No candidate graph is published until every required payload and generation is validated.
+- The coordinator reservation is not a persistence commit. Standalone temp-file replacement and host-owned stream completion-marker semantics remain separate. A successful state write is not proof that runtime restore was published.
+- Any pre-publication restore failure keeps the old runtime authoritative; candidate resources are disposed off-render before reservation release.
+
+No container encoding, chunk size, codec, callback deadline, host rollback guarantee or numeric budget is selected.
