@@ -754,3 +754,16 @@ A conditional overlap proof requires pre-reserved capacity to cover every feasib
 Added RES-CLOSE-01…12 to the Phase 5 design backlog as planned fixtures only. Readiness remains 7/66; R1 acceptance/release-gate traceability remains 124/124. DECISIONS_LOG is unchanged; DEC-025/028/039/040/042/043 and AC-AUD-028 are preserved. No gate is closed.
 
 No source code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution, release or PR merge was performed.
+
+
+## Shutdown reservation manifest and atomic pre-seal gate — 2026-11-29
+
+Added [PHASE3_SHUTDOWN_RESERVATION_MANIFEST_AND_PRE_SEAL_GATE_CONTRACT.md](PHASE3_SHUTDOWN_RESERVATION_MANIFEST_AND_PRE_SEAL_GATE_CONTRACT.md) to turn the close-scope inventory into an auditable, generation-bound admission gate.
+
+The manifest records the exact accepted root/child/attempt/writer set, reachable teardown obligations, domain owner, reservation provenance, feasible overlap set, terminal predicate and failure-retention path. It is a read-only projection of existing reservations, not a second ledger or a new capacity pool. Manifest control storage is covered by the root/control reservation before activation.
+
+The critical correction is atomicity: accepted-set and ledger revisions must be validated at the same serialized linearization point that freezes accepted work and seals ordinary admission at SD-02. A separate check-then-seal sequence would permit a TOCTOU race. Missing capacity, stale/duplicate identities, unknown maxima or a required unresolved owner gate block the seal; no late reservation or post-seal repair is allowed.
+
+Added RES-MAN-01…12 to the Phase 5 design backlog as planned fixtures only. DECISIONS_LOG remains byte-identical; DEC-025/028/039/040/042/043 and AC-AUD-028 are preserved. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124. No gate is closed.
+
+No source code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution, release or PR merge was performed.
