@@ -220,7 +220,7 @@ The active architecture work now has complete R1 acceptance-link coverage (124/1
 
 ## 6. Next highest-value work
 
-1. Complete the Resource Coordinator evidence review against the recording, Freeze, state-I/O and replacement-generation protocols; keep all capacities symbolic until supported limits/evidence exist.
+1. Use the Standalone Admission Concurrency Envelope to obtain evidence-backed finite maxima for each domain and reader class, identify the exact enforcement point for A_d/U_d/S_d/P_d/J_d/N_r/L_r, and keep values symbolic wherever selected API guarantees, bounded configuration or separately authorized measurements are still missing.
 2. Return to the 219-entry candidate inventory using `PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md` and `PHASE3_QT12_PERFORMANCE_POSITION_AND_SPATIAL_SCOPE_AUDIT.md`; resolve the Sampler Position owner question, remaining composite scope and semantic aliases, then reconcile final unique, expanded, modulatable and MIDI-mappable counts.
 3. Resolve active Standalone technical gates Q-T01/Q-T03/Q-T04/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 as detailed in the Closure Dossier.
 4. Obtain authorization for the reference-machine spike needed to set Q-T07 and validate Q-T04/Q-T16/Q-T17.
