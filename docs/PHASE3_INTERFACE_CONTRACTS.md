@@ -456,3 +456,18 @@ Normative evidence matrix: [Per-Domain Callback Admission and Seal Boundary Matr
 - No RT callback performs wait/join/drain, allocation/free, coordinator/ledger access or destruction of a context it may still reference.
 
 RES-DOMAIN-01…12 are planned only. No API, queue, synchronization primitive, fallback policy, ABI or numeric capacity is selected.
+
+
+## 7.15 Callback failure, timeout and quarantine propagation — IF-03/05/06/07/09/11, DEC-043 Standalone
+
+Normative proposal: [Callback Failure, Timeout and Quarantine Recovery State Machine](PHASE3_CALLBACK_FAILURE_TIMEOUT_AND_QUARANTINE_RECOVERY_STATE_MACHINE.md).
+
+- IF-05: decoder/converter failure or timeout does not release AudioConverter, input callback context or supplied buffers while an active conversion/fill call or source-buffer reader may remain.
+- IF-07: Core Audio stop/destroy failure, unknown fence or in-flight callback timeout retains the Dispatch Anchor and applicable render payload/queue/reader charges; timeout is not a callback fence.
+- IF-09: Core MIDI disconnect/dispose failure or producer/consumer drain timeout retains the old receive anchor, producer records, queue generation and independent consumer/reader obligations.
+- IF-03/06/11: worker cancellation, timeout, result publication or worker exit does not release a completion destination while a child writer/side effect may remain. Late completion is reconciled only against its immutable generation/operation identity.
+- `RetirementQuarantined` and `RecoveryPending` are proposed internal statuses, not public ABI values. Domain owners report the failure cause; the coordinator retains charges; the retirement collector reports disposal only after confirmed completion.
+- No automatic retry, host error mapping, UI message or process-exit behavior is defined. AU/VST3 host callback/error handling remains deferred under DEC-043.
+- No RT callback waits, retries, allocates quarantine records, accesses the coordinator/ledger or frees unresolved context. Required retention capacity is reserved before crossing the external boundary.
+
+RES-QUAR-01…12 are planned only. No API, executor, status ABI, retry policy, timeout, fallback or numeric capacity is selected.
