@@ -767,3 +767,15 @@ The critical correction is atomicity: accepted-set and ledger revisions must be 
 Added RES-MAN-01…12 to the Phase 5 design backlog as planned fixtures only. DECISIONS_LOG remains byte-identical; DEC-025/028/039/040/042/043 and AC-AUD-028 are preserved. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124. No gate is closed.
 
 No source code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution, release or PR merge was performed.
+
+## Reservation-to-ledger reconciliation and ownership transfer proof — 2026-11-29
+
+Added [PHASE3_RESERVATION_TO_LEDGER_RECONCILIATION_AND_OWNERSHIP_TRANSFER_PROOF.md](PHASE3_RESERVATION_TO_LEDGER_RECONCILIATION_AND_OWNERSHIP_TRANSFER_PROOF.md) after reviewing the current PR's reservation-enforced materialization, permit lifecycle, bounded record-capacity, shutdown manifest, Resource Coordinator and ownership contracts.
+
+The new proof separates physical allocation identity/bytes from non-byte record capacity and distinguishes permit conversion, publication/retirement, reader release, callback reclamation, worker-result handoff, quarantine and root-to-persistent-owner transfer. It defines a generation-bound Prepare/Validate/Commit/Acknowledge protocol, exact-once handling for unknown transfer outcomes, and root-close preconditions. Physical bytes remain charged once; coexisting source/destination metadata records remain separately charged unless a safe in-place record transfer is proven.
+
+Added RES-XFER-01…14 to the Phase 5 design backlog as planned fixtures only. Integrated the proof into Resource Coordinator §25, Threading/Ownership §37, Interface Contracts §7.19, Architecture Traceability §32, Readiness Gate §23 and docs README.
+
+DECISIONS_LOG remains unchanged. DEC-025/028/042/043, AC-AUD-028 and the multiple-open-document owner gate are preserved. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124; no gate is closed. No numeric capacity, transfer ABI, synchronization primitive, executor, persistence/crash-recovery behavior or owner policy is selected.
+
+No source code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution, release or merge was performed.
