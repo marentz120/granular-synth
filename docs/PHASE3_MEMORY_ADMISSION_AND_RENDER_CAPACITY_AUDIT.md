@@ -1,6 +1,6 @@
 # Phase 3 Memory Admission and Render Capacity Audit
 
-**Version:** 0.4 — Standalone MIDI ingress queue memory admission  
+**Version:** 0.5 — materialization permit lifecycle and idempotent accounting  
 **Status:** Proposed engineering contract; no numeric process-memory budget, host topology, framework, or implementation is approved.  
 **Baseline:** DEC-017/020/025/026/028/040; GS-ARC-006/007; AU/VST3 adapter contract; Q-T03/Q-T05/Q-T07/Q-T17.  
 **Scope:** Documentation-only audit. No code, host prototype, benchmark, or runtime measurement was performed.
@@ -406,3 +406,18 @@ The Resource Coordinator reservation is a ceiling only if every project-owned al
 - All permit, allocation, growth, disposal and reconciliation work remains non-RT. No callback allocates, resizes, frees or waits.
 
 RES-MAT-01…08 are planned fixtures only. This refinement adds no numeric memory budget, decoder choice, allocator API, benchmark, test execution or SG-gate closure. Q-T07/Q-T15/Q-T16 remain open.
+
+
+## 19. Materialization permit conservation and replay-safe accounting — 2026-11-29
+
+The [Materialization Permit Lifecycle and Idempotent Accounting Audit](PHASE3_MATERIALIZATION_PERMIT_LIFECYCLE_AND_IDEMPOTENT_ACCOUNTING_AUDIT.md) makes the byte-ledger transitions explicit:
+
+- A permit maximum is moved from the root's unissued remainder into one in-flight permit term; issuing/claiming it does not add a second charge.
+- On successful materialization, the permit maximum is replaced by the actual live allocation bytes and the unused difference returns to the root remainder once. A definitive no-allocation failure or unclaimed revocation returns the maximum once.
+- An ambiguous claimed allocation remains fully charged as OutcomeUnknown. A reported overshoot is recorded at actual observed size as a contract violation, never clamped to the permit.
+- Allocation bytes remain charged after permit completion and through Candidate/Active/Retiring/DisposalPending until confirmed non-RT disposal/reuse. Reader leases and retirement/completion capacities remain separate ledger dimensions.
+- Permit, allocation and completion record slots are bounded capacity claims and must be admitted before the worker can claim/allocate.
+- Duplicate issue/claim/materialization/failure/extension/cancel/release messages are replay-safe by operation identity; stale generations and conflicting payloads cannot decrement or expand the ledger twice.
+
+The compliant-path identity is: Committed = UnissuedRootRemainder + InFlightPermitMaximum + LiveMaterializedAllocationBytes + OtherCommittedReservations. This is a symbolic accounting identity, not a numeric process-memory budget. RES-MAT-09…17 are planned only; Q-T07/Q-T15/Q-T16 and finite capacities remain open.
+
