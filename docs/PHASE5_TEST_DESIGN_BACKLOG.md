@@ -480,3 +480,27 @@ Detailed contract: [PHASE3_CLOSE_SCOPE_CAPACITY_INVENTORY_AND_PRE_RESERVATION_PR
 Shared oracle: immutable shutdown/root/domain/resource identity, generation, owner, reservation provenance, overlap set, unresolved obligations and byte/non-byte charges. Assert no duplicate accounting, no capacity reuse before terminal evidence, no implicit Save/Discard/Cancel change, no RT work, no timeout-based release and no CleanShutdownEligible while any required predicate is pending/quarantined.
 
 No fixture was executed; no Phase 5 run, benchmark, hardware test or implementation was performed.
+
+
+## 39. Shutdown reservation manifest and pre-seal gate fixtures — 2026-11-29
+
+Detailed contract: [PHASE3_SHUTDOWN_RESERVATION_MANIFEST_AND_PRE_SEAL_GATE_CONTRACT.md](PHASE3_SHUTDOWN_RESERVATION_MANIFEST_AND_PRE_SEAL_GATE_CONTRACT.md). Design only; not formal R1 acceptance IDs, executed tests, Phase 5 authorization or pass results.
+
+| Fixture | Scenario | Required observable/assertion | Requirement linkage |
+|---|---|---|---|
+| RES-MAN-01 | Repeated shutdown intent for the same root generation | Same manifest identity and reservation references; no duplicate slot, root close or ledger decrement | GS-PRS-001…009; GS-NFR-005/008 |
+| RES-MAN-02 | Accepted child/attempt/final writer omitted from manifest | Accepted-set comparison fails; SD-02 does not seal | GS-PRS-001…009; GS-NFR-001/005/008 |
+| RES-MAN-03 | One reservation reference appears in simultaneous obligations | Duplicate charge rejected unless exact in-place identity-transfer proof applies | GS-NFR-001/005/008 |
+| RES-MAN-04 | Ledger/accepted-set revision changes between build and seal | Atomic gate detects stale revision and revalidates; no TOCTOU window | GS-NFR-001/005/008; IF-01 |
+| RES-MAN-05 | Close-only job/result/quarantine capacity is saturated | Earliest responsible boundary blocks; no fallback allocation or unbounded bypass | GS-NFR-001/005/008 |
+| RES-MAN-06 | Save selected but staging/reader/serializer/result reservation is missing | Manifest blocks; no SD-02 seal and no implicit Discard | DEC-025; GS-PRS-001…009 |
+| RES-MAN-07 | Callback registration lacks anchor/in-flight/failure-retention capacity | Registration/activation rejected before external visibility | GS-ARC-006/007; GS-MID-001…008 |
+| RES-MAN-08 | Published generation lacks retirement/disposal provenance | Publication gate fails before swap; shutdown cannot manufacture a ticket | GS-ARC-006/007; GS-NFR-001/008 |
+| RES-MAN-09 | Pending global Freeze depends on unresolved AC-AUD-028 | No mixed-result semantics inferred; dependent gate remains blocked | DEC-042; AC-AUD-028 |
+| RES-MAN-10 | Unexpected nested work appears after SD-02 | No new child admitted; existing owner record retains/quarantines it and clean status is denied | GS-NFR-005/008 |
+| RES-MAN-11 | One domain completes while another is quarantined | Completed domain reconciles once; aggregate remains non-clean with exact unresolved charges | GS-NFR-001/005/008 |
+| RES-MAN-12 | Duplicate/stale owner evidence is replayed | Exact-once reconciliation; stale generation cannot release or mutate a newer reservation | GS-NFR-005/008 |
+
+Shared oracle: exact shutdown/root/manifest/resource identity, generation, accepted-set and ledger revisions, owner, reservation provenance, feasible overlap set, required/reserved extent, predecessor evidence and unresolved charges. Assert atomic validate-and-seal, no double charge, no post-seal allocation/child admission, no implicit user-intent change, no timeout-based release and no clean status while any required entry is pending/quarantined.
+
+No fixture was executed; no Phase 5 run, benchmark, hardware test or implementation was performed.
