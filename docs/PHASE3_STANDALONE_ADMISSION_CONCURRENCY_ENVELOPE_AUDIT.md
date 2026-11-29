@@ -205,3 +205,16 @@ All new values remain OPEN. Four layers and four Global Freeze participants are 
 The [Capacity Evidence and Enforcement Matrix](PHASE3_CAPACITY_EVIDENCE_AND_ENFORCEMENT_MATRIX.md) is the cross-domain closure crosswalk for the maxima in §§3–5. It identifies whether each bound must come from approved product scope, a selected Standalone API guarantee, an enforced bounded configuration, authorized measurement or an owner policy; it also names the pre-boundary enforcement point and fail-closed outcome.
 
 A_d is the canonical maximum for simultaneously admitted root transactions. Product cardinalities (four layers, four Global Freeze participants and five logical recording targets) remain distinct from concurrency maxima. No numeric value is assigned, no API/configuration is selected, and AC-AUD-028 plus multiple-open-document policy remain owner-gated.
+
+
+## 14. Shutdown overlap and close-scope reservation envelope — 2026-11-29
+
+The [Close-Scope Capacity Inventory and Pre-Reservation Proof](PHASE3_CLOSE_SCOPE_CAPACITY_INVENTORY_AND_PRE_RESERVATION_PROOF.md) adds the shutdown dependency graph to the feasible-overlap set used by this audit.
+
+- Required overlaps include accepted pre-seal jobs with callback drain; recording finalization with Save and pending Freeze; Save/Freeze/export readers on shared immutable sources; device/MIDI source closure with queue consumers; and retirement/disposal with persistent-owner transfer.
+- A shutdown-triggered Save is a distinct admitted root before SD-02; it is not assumed to obtain staging, reader or worker capacity after ordinary admission is sealed.
+- Existing reservations are counted once by immutable identity. Distinct producer, consumer, collector and coordinator records count separately when they coexist.
+- N_close_roots remains OPEN because multiple-open-document policy is owner-gated. No one-document multiplier is assumed.
+- The global envelope must cover the maximum feasible concurrent obligation set, not the sum of every node in the partial-order graph.
+
+RES-CLOSE-01…12 are planned only. A_d/U_d, J_d/X_d/Cw_d, reader/producer/callback maxima and all close-only maxima remain OPEN.
