@@ -334,3 +334,16 @@ The [Close-Scope Capacity Inventory and Pre-Reservation Proof](PHASE3_CLOSE_SCOP
 - Missing capacity prevents the responsible boundary from being crossed; after a boundary, unresolved identities remain charged/quarantined. No timeout, callback stop request or empty queue is a release predicate.
 
 RES-CLOSE-01…12 are planned only. This refines the graph without changing its partial order, Save/Discard/Cancel branch, AC-AUD-028 gate or process-exit non-decision. SG-01 remains open.
+
+
+## 14. Shutdown reservation manifest and atomic SD-02 gate — 2026-11-29
+
+The [Shutdown Reservation Manifest and Pre-Seal Gate Contract](PHASE3_SHUTDOWN_RESERVATION_MANIFEST_AND_PRE_SEAL_GATE_CONTRACT.md) supplies the canonical inventory and race-free admission boundary for the close-scope proof.
+
+- One immutable manifest identity is scoped to the exact shutdown/root/root-generation. It references the accepted root/child set, externally exposed registrations/readers and every reachable teardown path.
+- Manifest storage is covered by the existing root/control reservation before activation; the manifest is not a second ledger or shutdown-time allocation.
+- The Resource Coordinator validates the accepted-set revision, ledger revision, reservation provenance, failure-retention paths and feasible overlap inequalities at the same serialized linearization point that freezes the accepted set and seals ordinary admission at SD-02.
+- A separate validate-then-seal sequence is prohibited. Stale revisions, missing/duplicate capacity, unknown maxima or a required unresolved owner gate block the seal; existing runtime ownership remains authoritative.
+- After SD-02, inventories are immutable; only same-generation evidence/state advances. Unexpected nested work remains charged/quarantined and blocks CleanShutdownEligible.
+
+RES-MAN-01…12 are planned only. This refines the graph without selecting a synchronization primitive, manifest encoding, numeric capacity, Save/Discard/Cancel policy or process-exit behavior. SG-01 remains open.
