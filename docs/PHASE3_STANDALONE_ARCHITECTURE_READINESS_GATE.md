@@ -317,3 +317,16 @@ The [Callback Context Reclamation Protocol and Test Oracle](PHASE3_CALLBACK_CONT
 - Q-T01/Q-T03/Q-T16/Q-T17, callback/anchor/consumer/reader maxima, safe per-domain post-seal fallback, AC-AUD-028 and multiple-open-document policy remain open.
 
 This evidence boundary closes no readiness gate. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124.
+
+
+## 18. Per-domain callback admission and seal evidence boundary — 2026-11-29
+
+The [Per-Domain Callback Admission and Seal Boundary Matrix](PHASE3_PER_DOMAIN_CALLBACK_ADMISSION_AND_SEAL_BOUNDARY_MATRIX.md) applies the callback-context reclamation contract separately to Core Audio IOProc, Core Audio property listeners, Core MIDI receive blocks and AudioConverter input callbacks.
+
+- IOProc Stop/DestroyIOProcID does not, in the reviewed evidence, establish the return of every in-flight callback; old render payload also waits for audio-consumer and reader drain.
+- Property-listener removal is distinct from draining blocks already queued/executing. A queue barrier is conditional on exact no-later-enqueue and queue-generation evidence.
+- MIDI disconnect/dispose is distinct from producer callback return and audio-consumer drain; callback serialization and in-flight maxima remain open.
+- AudioConverter disposal is distinct from active conversion-call closure and input-buffer reader release.
+- RES-DOMAIN-01…12 are planned only. No API, executor, queue, fallback, numeric maximum or implementation is selected.
+
+This strengthens SG-01/02/04/05/06/11 and IF-05/07/09/11 but closes no gate. Q-T01/Q-T03/Q-T16/Q-T17, callback/registration/queue/reader maxima, post-seal fallback behavior, AC-AUD-028 and multiple-open-document policy remain open. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124.
