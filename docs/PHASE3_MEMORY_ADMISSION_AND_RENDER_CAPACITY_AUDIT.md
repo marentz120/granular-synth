@@ -391,3 +391,18 @@ Non-byte capacity is calculated independently for each dimension: voice/grain/qu
 The required peak is the maximum across scenarios after combining scenarios that the approved workflow permits to overlap. In particular, the envelope must include recording with per-layer Freeze, recording with project save, Freeze snapshot reads during save, old sample readers during replacement, old render callbacks during device reconfiguration and old MIDI producers/consumer during reconnect.
 
 The five recording targets (four layers plus stereo master) and four layers are product cardinalities only. They do not set simultaneous recording, worker, callback, voice or grain maxima. Q-T07, callback/producer counts, reader multiplicities and all A_d/U_d values remain OPEN. No process-memory budget or numeric capacity is claimed.
+
+
+## 18. Reservation-enforced materialization — 2026-11-29
+
+The Resource Coordinator reservation is a ceiling only if every project-owned allocation is constrained before it occurs. The [Reservation-Enforced Materialization Audit](PHASE3_RESERVATION_ENFORCED_MATERIALIZATION_AUDIT.md) adds this missing enforcement boundary.
+
+- Every sample, recording, Freeze, state, render and control-storage allocation consumes a bounded materialization permit derived from an already admitted root transaction.
+- A permit is a sub-allocation of the root reservation, not a second ledger charge. Reserved bytes transition to materialized allocation identities without double-counting.
+- Variable-size decoder/serializer output must be chunk-bounded or otherwise have a reliable maximum. Any reservation extension is admitted before the next allocation; denial aborts the unpublished candidate.
+- Moving buffer growth includes old + new + workspace in the transient peak. An in-place realloc guarantee is not assumed.
+- Known alignment/guard/allocator overhead is included. Opaque platform/library-owned workspace remains an explicit evidence gap; no complete process-RSS bound is claimed while it is unknown.
+- For corrupt or compressed project chunks, declared and expanded sizes are checked before allocation. Required DEC-025 recording and DEC-042 Freeze payloads are never silently omitted to fit a candidate.
+- All permit, allocation, growth, disposal and reconciliation work remains non-RT. No callback allocates, resizes, frees or waits.
+
+RES-MAT-01…08 are planned fixtures only. This refinement adds no numeric memory budget, decoder choice, allocator API, benchmark, test execution or SG-gate closure. Q-T07/Q-T15/Q-T16 remain open.
