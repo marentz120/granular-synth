@@ -286,3 +286,10 @@ RES-CAP-01…10 are planned only. A_d/U_d, callback/producer/reader/worker limit
 The [Replay Compaction and Generation Fencing Audit](PHASE3_REPLAY_COMPACTION_AND_GENERATION_FENCING_AUDIT.md) strengthens SG-05/07/10 with a bounded replay namespace/window, contiguous acknowledgement watermark, non-reused producer epochs and persistent disposal handoff.
 
 RES-REPLAY-01…09 are planned only. `K_d`, `B_{d,k}`, `I_control_d`, producer acknowledgement semantics, worker-fence guarantees and persistent-owner maxima remain OPEN. A gap, OutcomeUnknown, unconsumed result or live completion writer blocks compaction; TTL is not sufficient. No readiness gate is closed: the documentary snapshot remains 7/66 and R1 traceability remains 124/124. DEC-025/042/043 and AC-AUD-028 are unchanged.
+
+
+## 15. Worker-boundary inventory and fence evidence boundary — 2026-11-29
+
+The [Worker Boundary Inventory and Fence Evidence Matrix](PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md) maps each Standalone worker domain, callback producer, reader and retirement operation to its owner, pre-dispatch reservation, completion destination and applicable quiescence/fence evidence.
+
+This strengthens SG-01/02/05/06/07/10 and IF-03/05/06/07/09/11 but closes no gate. Execution termination, side-effect closure, completion-writer fencing, result consumption, producer retry closure, source-reader quiescence, callback-producer quiescence and audio-consumer quiescence remain distinct. Executor/API semantics and J_d/X_d/Cw_d plus producer/reader/callback maxima remain OPEN. RES-FENCE-01…13 are planned only. DEC-025/028/039/040/042/043 and AC-AUD-028 are unchanged; documentary readiness remains 7/66 and R1 traceability remains 124/124.
