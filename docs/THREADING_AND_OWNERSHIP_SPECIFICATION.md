@@ -597,3 +597,16 @@ See [PHASE3_REPLAY_NAMESPACE_CAPACITY_AND_WORKER_TERMINATION_PROOF.md](PHASE3_RE
 - Join/drain/fence work is non-RT. Audio render, MIDI and device callbacks never wait, join, cancel, allocate fallback completion storage or reclaim worker-owned state.
 
 RES-WORK-01…10 are planned only. Executor model, synchronization primitive and capacities remain OPEN.
+
+
+## 29. Standalone worker-boundary inventory and callback quiescence — 2026-11-29
+
+The domain-by-domain inventory is maintained in [PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md](PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md).
+
+- Treat loader/decode, optional analysis, restore/migration, save/serialization, Freeze/export copy, device-configuration preparation and retirement/disposal as separately accountable non-RT attempt classes where they can execute independently. This does not require a dedicated thread per class.
+- Treat MIDI/device callbacks as producer streams and the audio callback as a real-time consumer; neither is a worker that may join, drain, cancel, wait for admission or reconcile completion.
+- A device-configuration builder's task termination does not prove the old render callback is quiescent. A MIDI unregister request does not prove an old callback has returned unless the selected API guarantees it.
+- Every worker attempt has a root-inherited reservation, immutable attempt identity, side-effect scope and pre-reserved completion destination. Source readers hold independent leases. Completion, reader and callback-quiescence evidence remain separate.
+- Application close/shutdown seals admission and dispatch on a non-RT lifecycle path. It cannot equate process exit, cancellation or executor idleness with save success, task termination or disposal.
+
+RES-FENCE-01…13 are planned only. Executor/API semantics and all worker/producer/reader/callback maxima remain OPEN; no implementation or test is authorized.
