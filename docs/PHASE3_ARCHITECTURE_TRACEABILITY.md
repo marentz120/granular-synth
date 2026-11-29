@@ -463,3 +463,16 @@ The single-use permit state machine and root-envelope conservation rules are mai
 
 RES-MAT-09…17 are planned validation links only. They do not add acceptance IDs, test results or a readiness-gate closure. The 124/124 R1 acceptance/release-gate link count is unchanged.
 
+
+
+## 20. Bounded permit and completion-record capacity traceability — DEC-043
+
+| Requirement / decision | Architecture responsibility | Planned evidence |
+|---|---|---|
+| GS-NFR-001 | Root/child admission, permit claim, worker result and disposal completion remain bounded non-RT operations; capacity exhaustion rejects before callback-visible publication | RES-MAT-19/20/27; RT-safety fixtures |
+| GS-NFR-005/008 | Permit, idempotency, attempt and completion records have finite enforced retention; duplicate/stale replay cannot double-spend, double-release or resurrect a generation | RES-MAT-18/21…25 |
+| GS-ARC-006/007; DEC-017/019/042 | Four-layer and Global Freeze overlap is included in the resource envelope without converting product cardinality into a concurrency cap or choosing AC-AUD-028 behavior | RES-MAT-21/25 |
+| GS-SMG-001…021; DEC-028/042 | Materialized sample, recording, Freeze, queue and render allocations retain one accounting identity across root close and disposal | RES-MAT-19/22/26/27 |
+| GS-PRS-001…009; DEC-025 | Save/restore child work, required payload allocations and terminal outcomes remain represented until disposal/quiescence and safe replay compaction | RES-MAT-20/22…26 |
+
+RES-MAT-18…27 are planned validation links only. They do not add acceptance IDs, test results or a readiness-gate closure. The 124/124 R1 acceptance/release-gate link count is unchanged.
