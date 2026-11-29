@@ -45,6 +45,7 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 ## Supporting Phase 3 architecture and evidence
 
 - [PHASE3_MEMORY_ADMISSION_AND_RENDER_CAPACITY_AUDIT.md](PHASE3_MEMORY_ADMISSION_AND_RENDER_CAPACITY_AUDIT.md) — memory admission for prepared render capacity, state-I/O peaks and Standalone MIDI ingress queues; numeric budgets and benchmarks remain open.
+- [PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md](PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md) — proposed serialized non-RT admission authority, atomic multi-category reservations, publication/retirement accounting, rollback order and RES-ADM-01…12; no implementation or numeric budget.
 - [PHASE3_INTERFACE_CONTRACTS.md](PHASE3_INTERFACE_CONTRACTS.md) — cross-module IF-01…IF-12 contracts.
 - [PHASE3_API_AND_SIGNAL_FLOW_SPECIFICATION.md](PHASE3_API_AND_SIGNAL_FLOW_SPECIFICATION.md) — framework-independent service boundaries, candidate APIs and signal-flow proposal.
 - [SAMPLE_AND_STATE_LIFECYCLE_SPECIFICATION.md](SAMPLE_AND_STATE_LIFECYCLE_SPECIFICATION.md) — sample, recording, Freeze and generic state lifecycle; host-specific addenda are historical/deferred for active Standalone execution.
