@@ -296,3 +296,14 @@ State save and restore participate in the cross-domain admission transaction def
 - State capture/replacement that can displace a runtime generation also reserves retirement capacity before publication. RetirementPending remains charged until all readers release and the collector completes non-RT disposal.
 
 No container encoding, chunk size, codec, callback deadline, host rollback guarantee, lease algorithm or numeric budget is selected.
+
+## 16. Serializer/copy reader and completion-capacity bound — 2026-11-29
+
+The complete reader inventory and symbolic capacity inequalities are in [PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md](PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md).
+
+- Every independent save, export, Freeze-copy or restore-staging reader must have a bounded job slot, lease-record capacity for each retained source range, and a durable completion/release path. Serializer completion alone is not reader quiescence if a copy worker or another serializer still owns a lease.
+- Let N_r be the maximum concurrent readers of class r and L_r the maximum lease/release records per reader. The required reader-record bound is L_max = Σ(N_r × L_r). Save/restore admission must reserve these records together with retention, writable-page and physical staging requirements.
+- Preparation and persistence results remain owned by state I/O; publication results by the runtime completion path; retirement results by the non-RT collector. If these channels share storage, capacity must cover all independently outstanding records, not just the number of currently executing workers.
+- A stalled serializer/copy worker retains its lease and reservation. New work is rejected/deferred when job, lease or completion capacity is exhausted; the audio callback never waits for it.
+
+Concurrent save/export/restore worker maxima and lease multiplicities remain OPEN. RES-ADM-19…25 are planned only; no host callback, codec, transfer or memory limit is selected.
