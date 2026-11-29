@@ -700,3 +700,21 @@ The proposal separates a stable Dispatch Anchor from the Payload Context. Callba
 Added RES-CTX-01…14 to the Phase 5 design backlog and linked the protocol through Threading/Ownership, Resource Coordinator, Interface Contracts, worker-boundary inventory, executor/callback evidence, Architecture Traceability, Readiness Gate and README. These are planned fixtures only. No callback API, synchronization primitive, object layout, fallback behavior or numeric capacity was selected. DECISIONS_LOG remains byte-identical (blob SHA 967a29083b3760f34bb5e46d15dcb659d4c2194e); DEC-025/028/039/040/042/043 and AC-AUD-028 are preserved. Documentary readiness remains 7/66 and R1 traceability remains 124/124. No gate is closed.
 
 No source code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
+
+
+## Per-domain callback admission and seal boundary matrix — 2026-11-29
+
+Added [PHASE3_PER_DOMAIN_CALLBACK_ADMISSION_AND_SEAL_BOUNDARY_MATRIX.md](PHASE3_PER_DOMAIN_CALLBACK_ADMISSION_AND_SEAL_BOUNDARY_MATRIX.md) after cross-reading the current callback reclamation protocol, executor/API evidence gate, Standalone device/app lifecycle, Standalone MIDI lifecycle, Resource Coordinator, Interface Contracts and Threading/Ownership.
+
+The matrix separates four callback domains rather than applying one generic stop rule:
+
+- Core Audio IOProc: stop and destroy are not promoted to an in-flight callback drain; render payload also waits for audio-consumer and reader quiescence.
+- Core Audio property listener: unregister and dispatch-queue drain are separate; a queue barrier is conditional on exact no-later-enqueue and queue-generation evidence.
+- Core MIDI receive: disconnect/dispose, callback return/serialization and audio-consumer drain are independent; endpoint, producer-stream and in-flight callback counts remain distinct.
+- AudioConverter input callback: converter disposal is separate from active conversion-call closure and supplied-buffer reader release.
+
+Added RES-DOMAIN-01…12 as planned fixtures and cross-linked the matrix into the device/MIDI lifecycle, executor evidence, Resource Coordinator, Threading/Ownership, Interface Contracts, Architecture Traceability, Readiness Gate, Phase 5 backlog and README.
+
+Consistency review: DEC-025/028/039/040/042/043 and the approved Standalone/R1 behavior remain unchanged. AC-AUD-028 and multiple-open-document policy remain owner-gated. Q-T01/Q-T03/Q-T16/Q-T17, exact API fences, post-seal fallbacks and all callback/queue/reader maxima remain OPEN. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124. No gate is closed.
+
+No source code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
