@@ -353,3 +353,14 @@ See [PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md](PHASE3_WORKE
 - No callback joins, waits for a worker, allocates a replacement queue, or performs queue-set retirement. Queue-set admission and retirement remain non-RT operations.
 
 RES-FENCE-09 is planned only. Endpoint/producer-stream maxima, callback concurrency and unregister semantics remain OPEN; no MIDI API or hardware test is selected.
+
+## 16. Core MIDI disconnect/dispose evidence and callback quiescence — 2026-11-29
+
+See [PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md](PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md).
+
+- MIDIInputPortCreateWithProtocol documents a receive block running on a separate high-priority Core MIDI thread. MIDIPortDisconnectSource closes the source-to-input connection; MIDIPortDispose disposes the port.
+- The reviewed references do not state that disconnect or dispose waits for an already-entered receive block to return. Endpoint generation invalidation rejects stale events but does not prove callback-context or queue-storage lifetime safety.
+- Keep the old receive-block context/refCon and queue generation charged until producer callback-entry closure and in-flight return are proven; then separately drain the audio consumer before queue storage is reclaimed.
+- Endpoint count, producer-stream count and simultaneous in-flight callback count remain separate open dimensions. No endpoint serialization or multi-producer guarantee is inferred from the high-priority-thread statement.
+
+RES-QUIESCE-10/11/14 are planned only. Core MIDI API selection, callback concurrency and numeric maxima remain open.
