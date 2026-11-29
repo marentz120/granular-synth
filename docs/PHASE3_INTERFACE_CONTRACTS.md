@@ -547,3 +547,17 @@ Normative matrix: [Per-Domain Ownership Transfer and Persistent Resource Lifecyc
 - DEC-043 remains controlling: no AU/VST3 host transfer contract is added by this Standalone matrix.
 
 No public ABI, schema, synchronization primitive, executor, numeric capacity or crash-durability claim is selected.
+
+## 7.21 Cross-domain wait-for and progress contract — IF-01/03/05/06/07/09/11/12, DEC-043 Standalone
+
+Normative analysis: [Cross-Domain Wait-For Ordering and Deadlock Analysis](PHASE3_CROSS_DOMAIN_WAIT_FOR_ORDERING_AND_DEADLOCK_ANALYSIS.md).
+
+- IF-01 serializes only bounded ledger transitions and never holds its serialized authority while waiting for external work or domain evidence.
+- IF-03 carries root/child and pre-reserved completion/materialization provenance; a bounded worker cannot hold a slot while blocking on child work in the same exhausted pool.
+- IF-05/06/07 preserve candidate publication, reader leases, callback fences, consumer drain and retirement as independent prerequisites; no owner waits while holding the resource needed by its predecessor.
+- IF-09 keeps MIDI producer callback return independent from audio-consumer drain; callback ingress never waits for queue capacity or coordinator reconciliation.
+- IF-11 receives terminal outcomes through pre-reserved destinations and reconciles execution termination, writer fencing, result consumption and retry closure separately.
+- IF-12 preserves the current runtime during candidate Restore and keeps file commit separate from runtime publication. Save/recording and Freeze/recording overlap without requiring recording stop.
+- Prerequisite edges are not wait-for edges. Capacity deadlock in bounded worker/completion pools is reviewed separately from lock cycles.
+- RES-WFG-01…16 are planned only. No lock, executor, scheduler, queue, numeric capacity, host behavior or liveness guarantee is selected; DEC-043 remains controlling.
+
