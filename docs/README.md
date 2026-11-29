@@ -75,6 +75,7 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 - [PHASE3_STANDALONE_SHUTDOWN_DEPENDENCY_GRAPH_AND_STATUS_PROPAGATION.md](PHASE3_STANDALONE_SHUTDOWN_DEPENDENCY_GRAPH_AND_STATUS_PROPAGATION.md) — aggregate Standalone shutdown DAG across admission, accepted work, Audio/MIDI callback fences, recording/Freeze, DEC-025/042 persistence, readers, retirement and ledger close; bounded close-scope capacity and owner-reported status vector; 18 planned RES-SHUT fixtures only, process-exit policy remains open.
 
 - [PHASE3_CLOSE_SCOPE_CAPACITY_INVENTORY_AND_PRE_RESERVATION_PROOF.md](PHASE3_CLOSE_SCOPE_CAPACITY_INVENTORY_AND_PRE_RESERVATION_PROOF.md) — SD-00…SD-16 close-scope inventory, pre-reservation/overlap inequalities, fail-closed saturation rules and 12 planned RES-CLOSE fixtures; no numeric maxima or gate closure.
+- [PHASE3_SHUTDOWN_RESERVATION_MANIFEST_AND_PRE_SEAL_GATE_CONTRACT.md](PHASE3_SHUTDOWN_RESERVATION_MANIFEST_AND_PRE_SEAL_GATE_CONTRACT.md) — generation-bound accepted-set/closure manifest, reservation-provenance and overlap validation, atomic SD-02 validate-and-seal gate, and 12 planned RES-MAN fixtures; no new pool, numeric maximum or gate closure.
 
 ## Deferred under DEC-043 — retain as historical reference
 
