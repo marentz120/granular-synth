@@ -105,7 +105,7 @@ Shutdown intent
           |-> Cancel: abort/recovery path; not clean shutdown
                     |
                     v
-       All remaining source readers and close-scope workers reconciled
+       All remaining source readers and pre-retirement worker obligations reconciled
                     |
                     v
        Runtime/resource retirement eligible
@@ -133,9 +133,9 @@ Shutdown intent
 | SD-09 — Persistence outcome | Save branch has a coherent immutable snapshot; Discard branch has explicit authorization; Cancel enters abort/recovery | Document/persistence owner |
 | SD-10 — Save commit verified | For Save: serializer/copy work is terminal, snapshot readers are released, required chunks are complete and integrity-checked, and the exact snapshot generation is committed | Persistence owner |
 | SD-11 — Remaining readers closed | Sample, recording-page, Freeze, export, decoder, state-I/O and other source-generation leases are released or transferred to an explicit persistent owner | Each reader owner |
-| SD-12 — Worker obligations reconciled | Exact accepted and close-scope task sets are terminal; nested side effects closed; final writers fenced; results consumed once | Executor + operation owners + coordinator |
+| SD-12 — Pre-retirement worker obligations reconciled | Exact pre-existing and persistence/capture task sets that can affect runtime or saved state are terminal; nested side effects closed; final writers fenced; results consumed once. Disposal tasks are tracked separately at SD-14. | Executor + operation owners + coordinator |
 | SD-13 — Retirement eligible | All applicable callback, consumer, reader, worker and side-effect obligations for the exact allocation generation are closed | Domain owner + retirement collector |
-| SD-14 — Disposal confirmed | Exact non-RT disposal completed; allocation and retirement identities reconciled once | Retirement collector |
+| SD-14 — Disposal confirmed | Exact non-RT disposal tasks completed; each disposal completion was consumed once; allocation and retirement identities remain charged until this evidence | Retirement collector + coordinator |
 | SD-15 — Root close eligible | No child/completion/permit obligation remains; every live allocation was disposed or transferred with an explicit persistent owner and capacity | Resource Coordinator |
 | SD-16 — Clean shutdown eligible | Persistence disposition is valid and every applicable source, worker, consumer, reader, retirement, disposal and ledger predicate is proven | Application coordinator derives; it does not author evidence |
 
@@ -244,7 +244,7 @@ These are proposed internal statuses, not UI text, public ABI values, AU/VST3 re
 - The ordinary-admission seal freezes user work but does not invalidate pre-reserved teardown obligations.
 - Accepted ordinary operations cannot create unbounded child work after the seal. Any continuation must be an already reserved child or a permitted close-scope operation.
 - The executor's accepted-task set is explicit; detached tasks are not included in an "idle" snapshot and are not permitted to outlive their owner without a separately bounded persistent owner.
-- All joins, waits, drains, unregisters, file operations, ledger mutations and disposal are non-real-time.
+- All joins, waits, drains, unregisters, file operations, ledger mutations and disposal are non-real-time. A disposal worker cannot be required to finish before the allocation becomes retirement-eligible; conversely, retirement eligibility does not release bytes until the disposal result is terminal and consumed.
 - Audio, MIDI and device callbacks never coordinate shutdown, wait for a dependency, allocate fallback records, perform file I/O, access the ledger or free their own context.
 - A stalled domain may remain quarantined while independent domains continue. No deadline converts a pending predicate into a completed one.
 - No finite liveness guarantee is claimed until executor/API behavior, domain maxima, close-scope capacity and process-exit policy are selected and verified.
