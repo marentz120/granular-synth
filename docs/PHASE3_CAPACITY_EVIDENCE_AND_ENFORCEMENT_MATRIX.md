@@ -126,3 +126,15 @@ The [Per-Domain Completion Producer/Consumer and Capacity Reconciliation Matrix]
 The crosswalk retains A_d/J_d/X_d/Cw_d and the typed permit/disposal outcomes as the canonical admission/execution/worker-result dimensions; S_max/P_max, R_max/RetireDoneSlots and L_max remain command/publication/retirement/reader dimensions. Cap_term,d, Cap_recon,d, Cap_status,d and Cap_life,d are logical record classes reconciled against those existing identities, not additive pools by assumption. CompletionMax is the aggregate over feasible overlap sets. Any in-place record transfer requires a lifetime/no-coexistence proof.
 
 No maximum is closed by this crosswalk. API/executor evidence, finite domain/reader/producer maxima, status/quarantine storage and coordinator service policy remain OPEN. RES-PCC-01…12 are planned only.
+
+## 11. Shared-pool coexistence and slot-transfer evidence — 2026-11-30
+
+The [Completion Record Lifetime Coexistence and Shared-Pool Transfer Proof](PHASE3_COMPLETION_RECORD_LIFETIME_COEXISTENCE_AND_SHARED_POOL_TRANSFER_PROOF.md) defines the evidence required before symbolic maxima can be reduced by physical slot sharing.
+
+- Every feasible overlap state must admit a complete mapping from live logical obligations to pre-reserved physical slots or disjoint fields in a proven composite envelope.
+- Pool capacity is the maximum simultaneous occupied-slot count over feasible states. It is neither the sum of all independent class maxima nor the largest class maximum in isolation.
+- A shared slot requires schema/field capacity, exact slot-generation ownership, bounded writers/consumers, failure retention and a release predicate covering every represented obligation.
+- In-place transfer requires old-role consumption, writer fencing, retry/replay closure, destination reservation and a single serialized commit. OutcomeUnknown retains conservative source/destination charges.
+- Physical allocation bytes, metadata bytes, slot counts, execution slots, reader leases, callback anchors and replay identities remain separate accounting dimensions.
+
+RES-COEX-01…18 are planned evidence fixtures only. All numeric maxima and implementation enforcement remain OPEN; no readiness gate is closed.
