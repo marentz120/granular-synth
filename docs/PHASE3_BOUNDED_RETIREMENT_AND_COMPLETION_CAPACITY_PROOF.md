@@ -170,3 +170,10 @@ The symbolic maxima in §§5–7 are now operationalized by [PHASE3_STANDALONE_A
 - RES-ADM-26…35 extend the planned backlog with overlap, child-reservation, restore rollback and superseded-candidate cases.
 
 No A_d, U_d, reader/worker maximum or numeric capacity is assigned. The audit closes no SG gate and does not change the conditional nature of this proof.
+
+
+## 11. Permit-record capacity integration — 2026-11-29
+
+The permit lifecycle adds record classes that are distinct from retirement tickets and reader leases: permit records, idempotency/replay results, claimed-attempt records, pre-reserved allocation records, materialization/extension/cancellation outcomes and disposal completions. Their symbolic maxima and inequalities are defined in [PHASE3_BOUNDED_PERMIT_AND_COMPLETION_RECORD_CAPACITY_PROOF.md](PHASE3_BOUNDED_PERMIT_AND_COMPLETION_RECORD_CAPACITY_PROOF.md).
+
+The existing R_max/S_max/P_max/J_max/L_max proof remains in force. The new record capacities are added to the shared completion envelope only where their records can coexist; a smaller shared pool requires a demonstrated record-transfer/no-coexistence proof. RES-MAT-18…27 are planned only. No numeric maxima or queue topology is selected, and this extension closes no readiness gate.
