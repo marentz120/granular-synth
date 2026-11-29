@@ -1,0 +1,157 @@
+# Phase 3 Bounded Retirement and Completion Capacity Proof
+
+**Version:** 0.1 — symbolic capacity dependency proof (2026-11-29)  
+**Status:** Conditional architecture proof; finite numeric capacities and implementation remain OPEN.  
+**Scope:** macOS Standalone R1 only under DEC-043. AU/VST3 callback and host-reader inventories remain deferred until the Standalone readiness gate.  
+**Authority:** DEC-017/020/025/028/042/043; GS-ARC-006/007; GS-MID-001…006; GS-SMG-001…021; GS-PRS-001…009; GS-NFR-001/005/008; IF-01/03/05/06/07/09/11.  
+**Related contracts:** Resource Coordinator Admission Transaction Audit; Threading and Ownership; Sample and State Lifecycle; State I/O Scheduling; Memory Admission and Render Capacity.
+
+## 1. Finding and proof boundary
+
+The current architecture requires a retirement credit before a structural swap, generation-bound reader leases, a bounded non-RT collector and boundary-specific completion ownership. The remaining gap is that the documents do not yet connect the concrete Standalone producer/reader classes to a finite number of simultaneously outstanding retirement tickets and completion records.
+
+This document supplies that missing **symbolic dependency model**. It proves the safety invariant conditionally:
+
+> If every credit-bearing operation has finite enforced admission and displacement bounds, and the complete retirement/reader/completion capacity bundle is reserved before publication, then no successful publication can create an old generation without a reserved reclaim destination. Capacity exhaustion rejects a later publication before its swap.
+
+It does **not** prove a finite numeric bound today. Several maxima are not specified or evidenced (see §7). It also does not prove liveness: a reader may remain active indefinitely. In that case its ticket remains occupied and later structural work is backpressured; the system preserves safety rather than reclaiming early.
+
+## 2. Terms that must not be conflated
+
+- **Retirement unit:** one distinct displaced object/allocation generation that requires deferred destruction or safe reuse. Count by generation/ownership identity, not by aliases or readers.
+- **Reader claim:** one bounded owner that may still access a generation. Multiple reader claims can delay one retirement unit; they do not create multiple retirement units.
+- **Retirement credit:** a pre-publication reservation bound to the exact expected old generation and its reclaim destination.
+- **Completion record:** a bounded, durable observation of one asynchronous boundary (preparation, publication, reader release, retirement or persistence). It cannot be dropped or overwritten while its owner still relies on it.
+- **Producer stream:** one callback execution context proven serialized with respect to itself, as already defined for MIDI ingress. A device label alone is not a producer-count proof.
+
+A rolling-recording page lease remains a retention-capacity claim, not automatically a structural retirement unit. The page's physical bytes are counted once; each independent reader consumes its own lease metadata; the page becomes writable only after its final valid lease is released.
+
+## 3. Standalone producer and retirement-unit inventory
+
+The inventory below is the set of producer classes evidenced by the current architecture documents. “One generation” means one distinct old object-generation, not one pointer alias. The per-operation maximum remains a variable until the implementation boundary and admission policy establish it.
+
+| Domain / operation | Non-RT request owner and publication producer | Retirement unit to count | Readers or quiescence conditions |
+|---|---|---|---|
+| Sample load/replacement | Loader/analysis owner prepares; loader publishes a structural command | Each distinct old sample asset generation displaced by the accepted slot/graph change | Active voices, grains and Sampler playback heads retaining the old asset; any documented analysis/copy worker retaining a published handle |
+| Runtime graph / FX / patch replacement | Message/UI request is marshalled to the structural-update owner; prepared graph producer publishes | Each distinct old graph or independently owned FX/patch allocation generation actually displaced | Audio render; voices/grains or effect tails only where they retain that object; any explicit non-RT reader |
+| Device / render reconfiguration | Device-configuration owner prepares a complete render generation | Old render configuration, scratch/workspace and rate-dependent allocation generations that are distinct physical objects | Any in-flight callback or render worker that can still reference the old generation; initial R1 optional RT workers are disabled |
+| MIDI topology / reconnect | MIDI-device service prepares a complete producer-queue set and publishes topology | Each distinct old queue-set generation retained across disconnect/reconnect | Old endpoint producer callbacks must be quiescent and the audio consumer must have finished reading, draining or rejecting old-generation records |
+| State restore | State-I/O/restore owner prepares a complete candidate graph and publishes one safe-point transaction | Every distinct old runtime/sample/recording/Freeze object generation actually displaced by the restore; shared allocations are deduplicated by identity | Audio render, voices/grains/Sampler heads, any callback still using the old render generation, and any serializer/copy reader holding a separate lease |
+| Freeze source switch | Freeze capture coordinator prepares immutable snapshots and publishes one bounded transaction | Each distinct old per-layer source/snapshot object generation displaced; a four-layer transaction must count every distinct displaced generation, while shared physical payloads remain deduplicated | Voices/grains using the prior source, capture/copy readers and state serializers holding source leases; AC-AUD-028 still controls mixed-preparation behavior |
+| Recording pool / page-generation rotation | Recorder owns the writer and capture-generation transition | Page/segment generations are primarily retention/writable-capacity units; count a retirement ticket only when a distinct backing object is actually displaced | Freeze, export, save and copy readers holding generation-bound leases; the recorder writer is a producer, not a reader |
+| Grain/voice/render-pool replacement | Render/device preparation owner publishes a prepared pool generation | Each distinct old fixed pool/table/workspace generation displaced | Audio render and any voice/grain reference that can outlive the swap; numeric pool cardinalities remain Q-T07 evidence gates |
+
+The active Standalone thread inventory also identifies Message/UI, Loader/analysis, Housekeeping/state-I/O, MIDI/device callbacks and Audio render. Those names do not by themselves establish concurrency maxima. The actual admission limits must be enforced at the operation/worker boundary, not inferred from a thread label.
+
+## 4. Reader-class inventory
+
+| Reader class | Protected object classes | Release evidence required | Current bound |
+|---|---|---|---|
+| Active voices, grains and Sampler heads | Sample assets, runtime graph nodes, Freeze/source generations, grain/voice pools | Voice/grain/head lifecycle completion observed by the owning render generation | OPEN: maximum voices/grains and simultaneous asset references depend on Q-T07 and runtime pool design |
+| Audio render callback(s) | Active graph, render generation, scratch and runtime pools | Callback has relinquished the old generation; callback overlap semantics must be evidenced for the selected Standalone API | OPEN: maximum overlapping callbacks/in-flight readers not documented |
+| MIDI producer callbacks | Old MIDI queue-set generation | Every callback using the old queue set is quiescent | OPEN: finite producer-stream count and API callback-concurrency guarantee |
+| Audio MIDI consumer | Old queue-set records and queue storage | Old-generation records have been consumed or rejected and no further read is possible | Bounded drain is specified; maximum queue-set/transition cardinality is OPEN |
+| Freeze/capture/copy readers | Rolling recording pages, source ranges and immutable snapshot staging | Reader is quiescent, owned staging disposed and exact generation-bound lease released | OPEN: concurrent capture/copy count and page/lease capacities |
+| State serializer / export / state-copy workers | Recording/Freeze pages, immutable assets and state staging | Every independent reader token released after transfer/copy and staging disposal | OPEN: concurrent job count and maximum lease records per job |
+| Loader/analysis worker retaining an already published asset | Source asset generation | Worker releases its immutable handle | Conditional: candidate-owned preparation is not an old-generation reader; only retained published handles count |
+| Optional RT worker | Any graph/sample/render object it reads | Worker has joined/relinquished the generation | Disabled for initial R1; enabling later adds a reader class and a finite worker bound |
+
+UI presentation is not a runtime reader under the current contract: UI must not retain raw pointers into voices, grains or FX internals. Any future feature that introduces such a pointer/handle must add a reader class before implementation. AU/VST3 host callbacks are not included in this active Standalone inventory under DEC-043; a later host-specific inventory must add their callback and state-stream readers before host work resumes.
+
+## 5. Symbolic capacity model
+
+Let the set of credit-bearing structural domains be:
+
+D = {sample, graph/FX, render/device, MIDI topology, state restore, Freeze, recording-generation replacement, grain/voice pool}.
+
+For each domain d:
+
+- A_d = maximum number of simultaneously outstanding **credit-bearing operations** admitted by the coordinator. This includes prepared, published and not-yet-retired work; it is not merely the number of workers currently preparing.
+- U_d = maximum number of distinct old retirement units one such operation can displace after allocation-identity deduplication.
+- P_d = maximum publication-result records one operation can leave outstanding.
+- J_d = maximum preparation jobs one operation can leave outstanding.
+
+Then the global maxima required by the current model are:
+
+R_max = Σ(d in D) (A_d × U_d) — distinct outstanding retirement units/tickets.
+
+P_max = Σ(d in D) (A_d × P_d) — outstanding publication-result records.
+
+J_max = Σ(d in D) (A_d × J_d) — outstanding preparation-job/completion records.
+
+For each reader class r:
+
+- N_r = maximum concurrently registered reader instances in that class.
+- L_r = maximum independent lease/release records one such reader instance can hold at once.
+
+L_max = Σ(r) (N_r × L_r) — maximum simultaneous reader/lease records, where a reader can span multiple pages or source generations.
+
+These equations are finite only when every contributing maximum is finite and enforced. A shared asset referenced by four layers contributes one physical allocation and one retirement unit for that allocation generation, but may have several reader claims. Conversely, one restore transaction may displace several distinct generations and must reserve one ticket per distinct retirement unit.
+
+## 6. Required reservation inequalities and transaction invariant
+
+Before a structural publication is allowed to displace an old generation, its non-RT owner must reserve the complete bundle for every unit in U_d:
+
+1. **Retirement ticket capacity:** TicketSlots >= R_max.
+2. **Audio-to-collector handoff capacity:** at least one reserved destination per outstanding retirement unit (HandoffSlots >= R_max), unless the exact ticket record itself is the reserved destination and ownership is transferred in place.
+3. **Collector ownership capacity:** enough durable records for all tickets the collector may own or be processing (CollectorSlots >= R_max), unless the same ticket storage is transferred without duplication.
+4. **Retirement completion capacity:** one durable terminal completion destination per outstanding retirement unit (RetireDoneSlots >= R_max), or an equivalent per-ticket status cell that cannot be overwritten before the coordinator observes terminal disposal/reuse.
+5. **Structural command capacity:** StructuralCommandSlots >= P_max for the publication commands that can be simultaneously outstanding.
+6. **Publication completion capacity:** PublishDoneSlots >= P_max; a rejected/stale/full-queue command must return ownership to its producer without losing the result.
+7. **Preparation capacity:** worker and preparation-completion slots must cover J_max; a candidate cannot begin if its completion/ownership record has no reserved destination.
+8. **Reader release capacity:** explicit lease/release records must cover L_max, or the selected per-generation counter/token design must provide equivalent bounded storage and stale/duplicate-release protection.
+
+If channels are separate, each channel must meet its own inequality. If a shared completion pool is used and all record classes can coexist, its capacity must cover the sum of the simultaneously outstanding independent records (at least J_max + P_max + R_max + L_max for the fully shared case). A term may be omitted only when the same record identity is demonstrably transferred/reused and the two states cannot coexist; this is a no-double-count proof, not an assumed optimization. Every separately allocated ticket, queue slot, status cell and metadata block is charged by physical allocation identity in the global byte ledger.
+
+**Pre-publication invariant:** no safe-point swap is enqueued unless the transaction owns its structural command slot, all required retirement tickets/destinations, publication completion path and reader-release tracking. A missing slot or stale ticket rejects/defer the operation while the old generation remains authoritative.
+
+**Post-publication invariant:** the audio thread performs only the bounded transfer into the already reserved destination. The ticket remains occupied through reader quiescence, non-RT destruction/safe reuse and terminal completion observation. The collector never overwrites an outstanding record; the coordinator never releases the accounting merely because a handoff was enqueued.
+
+If one ticket record is transferred through states rather than copied between queues, it is counted once physically and its ownership state is advanced. If separate handoff, collector and completion queues are selected, each needs its own reserved slot. The architecture does not choose which topology or primitive is implemented.
+
+## 7. Conditional safety proof and unresolved maxima
+
+Given finite enforced A_d, U_d, P_d, J_d, N_r and L_r, and capacities satisfying §6:
+
+1. Every admitted operation reserves its full displacement count before publication.
+2. Therefore the number of live retirement units cannot exceed R_max.
+3. Every displaced generation has a unique reserved ticket and reclaim destination before the swap.
+4. A reader can delay ticket release but cannot create a second retirement unit for the same allocation generation.
+5. If a reader or collector stalls, its ticket remains occupied. The admission cap then prevents another operation from consuming that ticket; later replacements are rejected/deferred before publication.
+6. Since each asynchronous boundary has a reserved completion destination, completion saturation cannot force render to block, overwrite an outstanding record or lose ownership status.
+
+This establishes bounded **safety**, conditional on the maxima and reservation implementation. It does not establish a maximum retirement latency or guaranteed forward progress. A non-quiescent reader may hold a credit indefinitely; the safe response is backpressure, not early destruction.
+
+The current documents do not yet provide the following maxima/evidence:
+
+- A_d: concurrent credit-bearing sample replacements, graph/FX changes, device reconfigurations, MIDI topology changes, state restores, Freeze operations and recording/pool generation changes.
+- U_d: maximum distinct old generations displaced by each operation, especially a full state restore and the four-layer Freeze transaction.
+- N_r/L_r: maximum voices/grains/Sampler heads, overlapping audio callbacks, MIDI producer streams, capture/export readers and concurrent serializers/copy workers.
+- P_d/J_d: maximum structural commands, preparation jobs and independent completion records per admitted operation.
+- Finite MIDI producer-stream maximum and selected API callback-concurrency guarantees.
+- Finite recorder page/segment, lease-record and writable-page capacities.
+- Collector scheduling/worker bound and the concrete handoff/completion storage layout.
+- Q-T07 measured grain/voice capacity and minimum-target resource evidence.
+- AC-AUD-028 owner decision for mixed Global Freeze preparation. This affects the approved transaction outcome and cannot be inferred here.
+
+No numeric cap, worker count, endpoint maximum, queue primitive, allocator, synchronization primitive or memory budget is invented. Until the missing maxima are evidenced and enforced, a finite numeric retirement/completion-capacity proof remains OPEN.
+
+## 8. Planned validation fixtures — not executed
+
+| Fixture | Scenario | Required assertion |
+|---|---|---|
+| RES-ADM-19 | Audit every Standalone publication producer and reader class against the inventory | No retirement-capable producer or reader is omitted; every class has an owner, release event and explicit finite-bound status |
+| RES-ADM-20 | Admit operations at each declared A_d and U_d maximum | Observed outstanding retirement units never exceed R_max; the next request is rejected/deferred before publication |
+| RES-ADM-21 | Exhaust one retirement/handoff/collector/completion destination before a structural swap | No swap occurs; prior active generation remains authoritative; no callback blocks or overwrites a ticket |
+| RES-ADM-22 | One shared allocation has multiple aliases/readers while a transaction displaces several distinct allocations | Retirement tickets follow distinct allocation generations; reader records follow independent readers; byte accounting has no double count |
+| RES-ADM-23 | Saturate preparation, publication, reader-release and retirement completion channels independently and together | Every admitted operation retains a durable owner/status record; no completion is lost; no release/reuse occurs before terminal acknowledgement |
+| RES-ADM-24 | Hold a reader or collector beyond the normal operation window while new replacements arrive | Ticket remains charged; subsequent admission is backpressured before swap; no premature destruction, queue overwrite or render wait |
+| RES-ADM-25 | State restore and four-layer Freeze overlap sample, MIDI and render-generation retirement | Aggregate peak uses the union of distinct generations and capacity records; AC-AUD-028 outcome is not inferred |
+
+These fixtures are design obligations only. No code, software test, benchmark, hardware run or Phase 5 execution was performed.
+
+## 9. Disposition
+
+The architecture now has a conditional bounded-safety proof and a concrete inventory to close. The next implementation-readiness task is to obtain/define enforceable maxima for each admission domain and reader/worker class, then instantiate the inequalities without assuming callback serialization, job concurrency or numeric capacity.
+
+DEC-025, DEC-042 and DEC-043 remain unchanged. AC-AUD-028 remains OPEN. SG-05/06/07/10 remain open; this proof closes no readiness gate. No DSP, Plugin Shell, AU/VST3 implementation, benchmark, hardware test, Phase 5 execution or PR merge is authorized.
