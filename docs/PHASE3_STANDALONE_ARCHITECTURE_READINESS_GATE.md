@@ -432,3 +432,17 @@ The [Bounded Completion Channels, Status Propagation and Starvation Analysis](PH
 - RES-COMP-01…16 are planned only. No test execution, numeric capacity, scheduler policy or liveness claim is added.
 
 **Gate effect:** documentary refinement only. No SG criterion is marked complete. SG-01/05/07/10 and all relevant Q-T evidence remain open; documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124.
+
+## 27. Shared-pool and completion-record coexistence evidence boundary — 2026-11-30
+
+The [Completion Record Lifetime Coexistence and Shared-Pool Transfer Proof](PHASE3_COMPLETION_RECORD_LIFETIME_COEXISTENCE_AND_SHARED_POOL_TRANSFER_PROOF.md) defines the evidence needed before any completion/metadata pool can be reduced through composite storage or in-place transfer.
+
+- Every feasible overlap state must represent all live logical obligations in reserved slots or disjoint fields of a proven composite record.
+- A physical slot may change role only after exact consumer release, writer fencing, retry/replay closure, destination reservation and serialized transfer. OutcomeUnknown retains conservative charges.
+- Terminal result, writer fence, reconciliation, replay, status, quarantine, reader lease, callback anchor, retirement and disposal remain separate obligations unless their exact lifetime relation is proved.
+- RES-COEX-01…18 are planned only; no record-layout or capacity test has run.
+- Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, finite maxima, executor/API evidence, service fairness, AC-AUD-028, multiple-open-document policy and process-exit behavior remain open.
+- DEC-025/028/039/040/042/043 remain unchanged. AU/VST3 host engineering remains deferred under DEC-043.
+- R1 traceability remains 124/124. Documentary readiness remains 7/66; no SG criterion is marked complete.
+
+**Gate effect:** documentary proof refinement only. No readiness gate is closed.
