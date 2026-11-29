@@ -634,3 +634,12 @@ The proof separates root, permit, idempotency/replay, attempt, pre-reserved allo
 The model adds RES-MAT-18…27 to the planned test backlog and cross-links Resource Coordinator, Memory Admission, Threading/Ownership, Interface Contracts, Traceability, Readiness Gate and README. A consistency pass also removed duplicated SG-05 and SG-07 checklist lines.
 
 All maxima and record layouts remain OPEN. DECISIONS_LOG is unchanged; DEC-025/042/043 and AC-AUD-028 are preserved. The 7/66 documentary readiness snapshot and 124/124 R1 traceability links are unchanged. No code, DSP, Plugin Shell, AU/VST3 host work, benchmark, hardware test, Phase 5 execution or merge was performed.
+
+
+## Capacity evidence and enforcement matrix — 2026-11-29
+
+Added [PHASE3_CAPACITY_EVIDENCE_AND_ENFORCEMENT_MATRIX.md](PHASE3_CAPACITY_EVIDENCE_AND_ENFORCEMENT_MATRIX.md) to connect the Standalone capacity proofs to their evidence source, exact enforcement boundary, fail-closed behavior and planned validation oracle. The matrix covers root/document transactions, sample/decode, restore/migration, recording/Freeze, device/render generations, MIDI producer topology, voice/grain pools, permit/retirement/completion metadata and the aggregate cross-domain peak.
+
+A consistency review found a duplicate symbol: the bounded permit proof used T_d for the maximum admitted root transactions, while the concurrency envelope used A_d for the same quantity. The permit proof now uses A_d; T_d is not an additional pool or multiplier. PM_d (permit records) remains distinct from P_d (publication results).
+
+Added RES-CAP-01…10 to the planned test backlog and linked them through Resource Coordinator, Memory Admission, Threading/Ownership, IF contracts, Architecture Traceability, Readiness Gate and README. AC-AUD-028 and multiple-open-document policy remain owner-gated; Q-T07/Q-T15/Q-T16/Q-T17 remain evidence gates. The 7/66 documentary snapshot and 124/124 R1 traceability links are unchanged. No decision record, numeric maximum, framework/API, allocator, code, DSP, Plugin Shell, benchmark, hardware test or Phase 5 execution was added.
