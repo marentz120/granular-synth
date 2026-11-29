@@ -77,3 +77,5 @@ AU/VST3 host capability matrices, component/bus strategy, plugin host persistenc
 
 
 - [PHASE3_PER_DOMAIN_CALLBACK_ADMISSION_AND_SEAL_BOUNDARY_MATRIX.md](PHASE3_PER_DOMAIN_CALLBACK_ADMISSION_AND_SEAL_BOUNDARY_MATRIX.md) — DEC-043 Standalone matrix for Core Audio IOProc, Core Audio property listeners, Core MIDI receive blocks and AudioConverter input callbacks; separates source stop, external no-future-entry, in-flight return, consumer/reader drain and active-call closure; RES-DOMAIN-01…12 planned only, no API/fallback/capacity selected.
+
+- [PHASE3_CALLBACK_FAILURE_TIMEOUT_AND_QUARANTINE_RECOVERY_STATE_MACHINE.md](PHASE3_CALLBACK_FAILURE_TIMEOUT_AND_QUARANTINE_RECOVERY_STATE_MACHINE.md) — Standalone fail-closed lifecycle for stop/fence/drain/worker/disposal failures; timeout is not release evidence, same-generation late evidence only, pre-reserved quarantine retention and 12 planned RES-QUAR fixtures; no retry policy or numeric capacity selected.
