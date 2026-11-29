@@ -304,3 +304,16 @@ The concrete Standalone producer/reader inventory and conditional capacity proof
 - A stalled reader/collector holds its credit indefinitely. This preserves safety but may stop later structural updates; no maximum reclamation latency or liveness guarantee is claimed.
 
 The proof is conditional, not numeric. A_d, U_d, callback/producer maxima, worker/job maxima and reader/lease maxima remain open. RES-ADM-19…25 are planned fixtures only. SG-05/06/07/10 remain open; no implementation or product decision is approved.
+
+## 11. Admission concurrency envelope and root/child ownership — 2026-11-29
+
+The domain and reader maxima are organized in [PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md](PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md).
+
+- The coordinator admits root transactions. Child decode, analysis, render preparation and serialization work inherits the root reservation unless it creates a separately owned physical allocation or independent capacity claim.
+- Each root transaction declares A_d, U_d, S_d, P_d, J_d and its reader/lease envelope before preparation. These remain symbolic until their owner and enforcement point are evidenced.
+- Required overlap scenarios are explicit; no per-feature sub-ledger may spend the same headroom independently.
+- Product cardinality is not concurrency: four layers, four global-Freeze participants and five recording targets do not establish worker, reader or simultaneous-session maxima.
+- A global Freeze remains one four-participant root transaction. Reservation admission can be complete without choosing the product-level mixed-preparation outcome; AC-AUD-028 remains open.
+- Superseded candidates retain their reservation until candidate disposal and reader quiescence. Cancellation invalidates publication but is not a release event.
+
+No framework, thread, queue, allocator, endpoint cap, worker count or numeric envelope is selected. RES-ADM-26…35 are planned only.
