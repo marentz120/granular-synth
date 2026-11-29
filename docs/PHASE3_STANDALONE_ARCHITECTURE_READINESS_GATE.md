@@ -233,3 +233,9 @@ The active architecture work now has complete R1 acceptance-link coverage (124/1
 ## 7. Resource-coordinator evidence boundary — 2026-11-29
 
 The cross-domain reservation model is documented in [PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md](PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md). The 2026-11-29 refinement adds generation-bound per-reader leases, distinct pinned-page/lease-record/writable-page dimensions, pre-publication retirement credits and status ownership; it strengthens SG-05/07/10 but closes no gate. The coordinator is not implemented, capacities remain symbolic, and RES-ADM-01…18 have not been executed. AC-AUD-028 remains an owner decision. The current 7/66 documentary checklist snapshot is unchanged.
+
+## 8. Bounded retirement-capacity evidence boundary — 2026-11-29
+
+The conditional symbolic proof is documented in [PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md](PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md). It inventories Standalone publication producers and reader classes and derives R_max, P_max, J_max and L_max from enforced per-domain maxima.
+
+This strengthens SG-05/06/07/10 but closes none of them. Finite A_d/U_d transaction bounds, callback/producer counts, reader/lease counts, worker/completion capacities, concrete record layouts and Q-T07 resource evidence remain open. A stalled reader retains its ticket and causes admission backpressure; the document claims safety only, not bounded reclamation latency or liveness. RES-ADM-19…25 are planned, not executed. AC-AUD-028 remains an owner gate; the documentary readiness snapshot remains 7/66.
