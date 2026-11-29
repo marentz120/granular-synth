@@ -751,3 +751,16 @@ Normative analysis: [Cross-Domain Wait-For Ordering and Deadlock Analysis](PHASE
 - Shutdown uses the existing pre-seal manifest and reserved close-scope lane. After seal, no ordinary admission/extension is assumed; missing capacity fails closed and unresolved work remains quarantined.
 - RES-WFG-01…16 are planned only. No lock order, executor, scheduler fairness, numeric maximum or liveness claim is selected; AC-AUD-028 and multiple-open-document policy remain open.
 
+## 40. Bounded completion channels, status propagation and starvation — 2026-11-29
+
+Normative proposal: [Bounded Completion Channels, Status Propagation and Starvation Analysis](PHASE3_BOUNDED_COMPLETION_CHANNELS_STATUS_PROPAGATION_AND_STARVATION_ANALYSIS.md).
+
+- Terminal outcomes are immutable, exact-identity records; domain status is a revisioned projection; coordinator reconciliation is a separate exact-once ledger fact; diagnostics are non-authoritative and may be lossy.
+- Every accepted attempt reserves terminal, writer/replay, status/lifecycle, reconciliation and failure-retention destinations before dispatch/activation. Terminal results are never coalesced; only a newer status snapshot for the same immutable identity may replace an older snapshot.
+- Terminal consumption and writer fencing may arrive in either order. The destination remains charged until both required facts are established; neither result visibility nor writer fence alone permits reuse.
+- Status facets keep execution, side-effect closure, terminal publication/consumption, writer fence, readers/consumers, persistence, ledger reconciliation and retention separate. A revision gap requires an authoritative non-RT snapshot; UI polling is not a correctness condition.
+- Capacity exhaustion rejects new work before its boundary. An unexpected post-acceptance destination failure is an invariant violation: retain/quarantine the exact identity, never overwrite, allocate fallback or release on timeout.
+- A bounded service/fairness argument is distinct from reservation safety. No domain may starve another domain's finite accepted terminal/reconciliation work; status traffic cannot consume terminal/control reservations. The selected scheduler/fairness policy and numeric maxima remain OPEN.
+- Real-time callbacks do not allocate, wait, retry, log, touch the coordinator or create completion storage; only explicitly pre-reserved non-blocking evidence may cross their boundary.
+
+RES-COMP-01…16 are planned fixtures only. No queue, executor, scheduler, fairness policy, synchronization primitive, numeric capacity or liveness claim is selected.
