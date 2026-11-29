@@ -158,3 +158,15 @@ These fixtures are design obligations only. No code, software test, benchmark, h
 The architecture now has a conditional bounded-safety proof and a concrete inventory to close. The next implementation-readiness task is to obtain/define enforceable maxima for each admission domain and reader/worker class, then instantiate the inequalities without assuming callback serialization, job concurrency or numeric capacity.
 
 DEC-025, DEC-042 and DEC-043 remain unchanged. AC-AUD-028 remains OPEN. SG-05/06/07/10 remain open; this proof closes no readiness gate. No DSP, Plugin Shell, AU/VST3 implementation, benchmark, hardware test, Phase 5 execution or PR merge is authorized.
+
+## 10. Admission concurrency envelope — 2026-11-29
+
+The symbolic maxima in §§5–7 are now operationalized by [PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md](PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md).
+
+- The new audit separates approved product cardinality, required simultaneous lifecycle overlap and finite enforced concurrency maxima.
+- It defines root transactions versus child operations so document restore does not double-reserve sample decode/render preparation already covered by its root envelope.
+- It records eight required Standalone overlap scenarios: recording/Freeze, recording/save, Freeze/save, sample replacement/old readers, device reconfiguration/old callback, MIDI reconnect/old producer-consumer, restore/current runtime and global Freeze's four layer participants.
+- A global Freeze is one root transaction with four layer participants at one logical boundary. AC-AUD-028 still controls the mixed-preparation outcome.
+- RES-ADM-26…35 extend the planned backlog with overlap, child-reservation, restore rollback and superseded-candidate cases.
+
+No A_d, U_d, reader/worker maximum or numeric capacity is assigned. The audit closes no SG gate and does not change the conditional nature of this proof.
