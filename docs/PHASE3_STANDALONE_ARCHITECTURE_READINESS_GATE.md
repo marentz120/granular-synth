@@ -104,6 +104,9 @@ Close when:
 - [ ] Global grain pool capacity and per-layer fairness/reclamation policy are numerically defined from authorized measurements.
 - [ ] Overload decisions and tie-breaking are deterministic across callback partitioning and replay.
 - [ ] Every memory owner has a byte ledger, admission point, retirement rule and failure behavior.
+- [ ] Rolling-source capture reserves distinct pinned-page capacity, per-reader lease records and recorder writable-page headroom; multi-range acquisition is all-or-none and cancellation waits for reader quiescence.
+- [ ] Every structural replacement reserves a generation-bound retirement credit before publication; retirement saturation rejects/defer before swap, and credits/bytes remain charged until all readers quiesce and non-RT disposal completes.
+- [ ] Admission, preparation, publication, retirement and persistence status have one authoritative owner and bounded completion path.
 - [ ] Four-layer worst-case coexistence, replacement, Freeze, recording and save staging fit the approved memory envelope or reject safely before publication.
 - [ ] Sample/decode, render-generation, MIDI, recording, Freeze and state-I/O requests reserve against one serialized aggregate ledger; a multi-category bundle is admitted completely or rejected without partial charges.
 - [ ] Reserved, materialized, active and retiring allocations retain one accounting identity through publication; old generations remain charged until reader quiescence and non-RT disposal.
@@ -134,6 +137,7 @@ Close when:
 - [ ] Every persisted field has an owner and a Patch/Multi/Pattern/Project/preferences/runtime scope.
 - [ ] DEC-025 unsaved recordings and DEC-042 Freeze snapshots are included in one coherent project transaction.
 - [ ] Snapshot capture uses committed-frame watermarks and retained source generations; no torn recording/Freeze payload is possible.
+- [ ] Each serializer/copy reader holds a generation-bound lease until quiescence; multiple readers cannot release a page prematurely, and stale/duplicate release cannot affect a reused page generation.
 - [ ] Save/restore staging and retention leases are admitted through the shared coordinator; cancellation releases reservations only after readers and serializers are quiescent and owned staging is disposed.
 - [ ] Persistence completion (Standalone file replacement or host-stream completion marker) remains distinct from runtime safe-point publication.
 - [ ] Save commit is atomic or demonstrably recoverable under interruption; durability claims match actual filesystem evidence.
@@ -174,6 +178,7 @@ Close when:
 - [x] Every R1 requirement has a direct acceptance-table link or explicit release-gate link; 124/124 are now linked (121 direct AC rows + 3 release-gate-only NFRs), zero unlinked.
 - [x] API/service symbols map to requirements without treating candidate signatures as approved public ABI.
 - [ ] Cross-domain IF-01/03/05/06/07/09/11 admission and ownership rules are reconciled to one serialized ledger; no conflicting per-feature budget or premature reservation release remains.
+- [ ] Lease capacity, recorder writable capacity, retirement credits and bounded completion/status capacity are separate ledger dimensions with explicit owners and release conditions.
 - [ ] Conflicting assumptions across audio, MIDI, state, parameter and signal-flow documents are resolved.
 
 Evidence: Interface Contracts; API and Signal-Flow Specification; Architecture Traceability; Phase 5 backlog; [Resource Coordinator Admission Transaction Audit](PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md).
@@ -191,7 +196,7 @@ Evidence: Phase 5 backlog; framework/macOS target brief; RT-safety specification
 
 ## 4. Current readiness snapshot
 
-The active architecture work now has complete R1 acceptance-link coverage (124/124), consolidated Standalone exit criteria and a proposed cross-domain resource-admission transaction. Documentation coverage is complete for the requirement-to-acceptance link dimension. The remaining gaps are technical decision closure, a complete generated parameter descriptor manifest, owner approvals, implementation and verification evidence.
+The active architecture work now has complete R1 acceptance-link coverage (124/124), consolidated Standalone exit criteria and a proposed cross-domain resource-admission transaction refined with generation-bound retention leases, recorder writable headroom, pre-publication retirement credits and status ownership. Documentation coverage is complete for the requirement-to-acceptance link dimension. The remaining gaps are technical decision closure, a complete generated parameter descriptor manifest, owner approvals, implementation and verification evidence.
 
 | Readiness dimension | Current position |
 |---|---|
@@ -215,8 +220,9 @@ The active architecture work now has complete R1 acceptance-link coverage (124/1
 
 ## 6. Next highest-value work
 
-1. Review the 219-entry candidate inventory using `PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md` and `PHASE3_QT12_PERFORMANCE_POSITION_AND_SPATIAL_SCOPE_AUDIT.md`; resolve the Sampler Position owner question, remaining composite scope and semantic aliases, then reconcile final unique, expanded, modulatable and MIDI-mappable counts.
-2. Resolve active Standalone technical gates Q-T01/Q-T03/Q-T04/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 as detailed in the Closure Dossier.
+1. Close the Resource Coordinator evidence loop by reviewing the generation-bound lease, writable-capacity, retirement-credit and status-ownership contract against the domain lifecycle documents; keep capacities symbolic until approved limits/evidence exist.
+2. Return to the 219-entry candidate inventory using `PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md` and `PHASE3_QT12_PERFORMANCE_POSITION_AND_SPATIAL_SCOPE_AUDIT.md`; resolve the Sampler Position owner question, remaining composite scope and semantic aliases, then reconcile final unique, expanded, modulatable and MIDI-mappable counts.
+3. Resolve active Standalone technical gates Q-T01/Q-T03/Q-T04/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 as detailed in the Closure Dossier.
 3. Obtain authorization for the reference-machine spike needed to set Q-T07 and validate Q-T04/Q-T16/Q-T17.
 4. Obtain owner approval for framework/licensing and macOS target decisions before any implementation.
 5. Keep implementation, benchmarks, hardware tests and Phase 5 execution blocked until explicitly authorized. Q-T08 worker activation and Q-T10/Q-T11 Spectral decisions are deferred outside active R1.
@@ -226,4 +232,4 @@ The active architecture work now has complete R1 acceptance-link coverage (124/1
 
 ## 7. Resource-coordinator evidence boundary — 2026-11-29
 
-The cross-domain reservation model is documented in [PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md](PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md). It strengthens SG-05/06/07/10 closure criteria but closes no gate: the coordinator is not implemented, the numeric memory envelope and concurrency capacities remain open, and RES-ADM-01…12 have not been executed. AC-AUD-028 remains an owner decision. The current 7/66 documentary checklist snapshot is unchanged.
+The cross-domain reservation model is documented in [PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md](PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md). The 2026-11-29 refinement adds generation-bound per-reader leases, distinct pinned-page/lease-record/writable-page dimensions, pre-publication retirement credits and status ownership; it strengthens SG-05/07/10 but closes no gate. The coordinator is not implemented, capacities remain symbolic, and RES-ADM-01…18 have not been executed. AC-AUD-028 remains an owner decision. The current 7/66 documentary checklist snapshot is unchanged.
