@@ -194,3 +194,21 @@ Detailed scenarios and resource oracles are in [PHASE3_STANDALONE_ADMISSION_CONC
 | RES-ADM-35 | GS-NFR-001/005/008; GS-SMG-001…021; GS-PRS-001…009 | Candidate is superseded while old readers/retirement work remain outstanding | Stale candidate cannot publish; bytes/credits remain charged until disposal/quiescence; next request is rejected/deferred at the enforced cap |
 
 No numeric threshold, concurrency maximum, test result or owner policy is assigned. These fixtures remain unexecuted.
+
+
+## 26. Reservation-enforced materialization fixtures — 2026-11-29
+
+Detailed contract and failure semantics: [PHASE3_RESERVATION_ENFORCED_MATERIALIZATION_AUDIT.md](PHASE3_RESERVATION_ENFORCED_MATERIALIZATION_AUDIT.md). These fixtures are planned only and do not authorize Phase 5 execution.
+
+| Fixture | Requirement linkage | Scenario | Required oracle |
+|---|---|---|---|
+| RES-MAT-01 | GS-NFR-005/008; GS-SMG-001…006 | Exact-size sample allocation | Full extent/known overhead is admitted before allocation; reserved bytes transition to materialized bytes without a second charge |
+| RES-MAT-02 | GS-NFR-005/008; GS-SMG-001…006 | Variable-size or chunked decode | Every output chunk has a permit before materialization; cumulative output stays within the root envelope |
+| RES-MAT-03 | GS-NFR-001/005; GS-SMG-001…006 | Decoder needs capacity beyond the current permit | Extension is admitted before the next allocation; denial aborts the unpublished candidate and preserves the active sample |
+| RES-MAT-04 | GS-NFR-005/008; GS-SMG-001…021 | Buffer growth may move the allocation | Peak includes old + new + workspace until old storage is disposed |
+| RES-MAT-05 | GS-NFR-001/005/008; GS-PRS-001…009 | Mid-decode/migration failure or cancellation | Partial candidate blocks remain charged until off-RT disposal; stale completion cannot publish |
+| RES-MAT-06 | GS-NFR-008; GS-SMG-001…006 | Decoder-private workspace is opaque | Unknown workspace is explicit; no complete process-memory-bound claim or Q-T16 closure |
+| RES-MAT-07 | GS-NFR-001/005/008; GS-PRS-001…009; DEC-025/042 | Corrupt/compressed chunk declares excessive expanded output | Checked arithmetic and bounded output reject before oversized materialization; prior runtime and required payloads remain intact |
+| RES-MAT-08 | GS-NFR-001; GS-MID-001…006 | Allocation/growth is attempted from render or MIDI callback context | Guard reports violation; no coordinator call, allocation, resize, free or blocking wait occurs |
+
+No numeric threshold, allocator/decoder choice, test execution, benchmark or owner policy is assigned.
