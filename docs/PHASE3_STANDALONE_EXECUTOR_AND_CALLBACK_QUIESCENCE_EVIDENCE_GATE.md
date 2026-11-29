@@ -203,3 +203,14 @@ The following official Apple references were reviewed on 2026-11-29. The observa
 12. [AudioConverterComplexInputDataProc](https://developer.apple.com/documentation/audiotoolbox/audioconvertercomplexinputdataproc) — converter input-callback and buffer-lifetime behavior.
 
 No framework, executor, callback API, queue primitive, synchronization algorithm, timeout, numeric maximum, implementation or product decision is selected by this document.
+## 10. Callback-context reclamation protocol crosswalk — 2026-11-29
+
+The normative lifecycle and deterministic oracle are maintained in [PHASE3_CALLBACK_CONTEXT_RECLAMATION_PROTOCOL_AND_TEST_ORACLE.md](PHASE3_CALLBACK_CONTEXT_RECLAMATION_PROTOCOL_AND_TEST_ORACLE.md).
+
+- Separate the stable externally registered Dispatch Anchor from the Payload Context that an admitted callback may dereference. If this separation cannot be guaranteed by the eventual representation, retain the combined object until the full external dispatch fence.
+- Require a linearizable acquire-versus-seal result. A callback that wins admission is counted until its final payload access; one that loses must reject before payload dereference. A pre-seal zero count is not stable.
+- Anchor reclamation requires both exact ExternalNoFutureEntry evidence and return of every invocation that could have reached the anchor. Payload reclamation separately requires sealed admission, admitted-use drain, consumer drain, reader quiescence and deferred-side-effect closure.
+- A platform stop/unregister return is not upgraded into a universal fence. Missing/failed/unknown external evidence retains the anchor and its charge.
+- Added RES-CTX-01…14 as planned fixtures only. They cover entry/seal races, late callbacks, independent anchor/payload drains, consumer/producer skew, child work, stale generations, saturation and OutcomeUnknown.
+
+This crosswalk selects no callback API, synchronization primitive, object layout, per-domain fallback or numeric capacity. DEC-025/028/039/040/042/043 and AC-AUD-028 remain unchanged; no readiness gate closes.
