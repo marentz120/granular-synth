@@ -501,3 +501,16 @@ Normative proposal: [Close-Scope Capacity Inventory and Pre-Reservation Proof](P
 - The aggregate close status is derived from owner evidence and cannot be made clean by a coordinator timeout or by an empty queue.
 
 RES-CLOSE-01…12 are planned only. No public ABI, host error mapping, AU/VST3 shutdown contract, executor, queue or numeric capacity is selected; DEC-043 keeps active work Standalone-only.
+
+### 7.17 Close-scope admission, pre-reservation and shutdown completion — IF-01/03/05/06/07/09/11
+
+Normative proposal: [Close-Scope Capacity Inventory and Pre-Reservation Proof](PHASE3_CLOSE_SCOPE_CAPACITY_INVENTORY_AND_PRE_RESERVATION_PROOF.md).
+
+- IF-01: Resource Coordinator exposes no new ordinary admission after the generation-bound seal; close-only work consumes only a pre-reserved subset of existing global pools.
+- IF-03/11: accepted jobs retain their original attempt, replay, writer-fence and terminal-result destinations. A close-only job reserves its own bounded identity/result before dispatch.
+- IF-05/06: recording finalization, Freeze, Save and source-reader obligations are reserved before their writer/capture/persistence boundaries. DEC-025/042 payloads and explicit Save/Discard/Cancel semantics remain authoritative.
+- IF-07/09: callback anchors, producer/consumer generations, in-flight and quarantine records exist before registration/activation; producer stop is not consumer drain.
+- Retirement/disposal: retirement/handoff capacity is reserved before publication; disposal attempt/result before dispatch; persistent-owner identity before root transfer.
+- Aggregate close status is derived from owner evidence and cannot be made clean by timeout or an empty queue.
+
+RES-CLOSE-01…12 are planned only. No public ABI, host error mapping, AU/VST3 shutdown contract, executor, queue or numeric capacity is selected; DEC-043 keeps active work Standalone-only.
