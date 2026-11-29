@@ -82,6 +82,8 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 
 - [PHASE3_CROSS_DOMAIN_WAIT_FOR_ORDERING_AND_DEADLOCK_ANALYSIS.md](PHASE3_CROSS_DOMAIN_WAIT_FOR_ORDERING_AND_DEADLOCK_ANALYSIS.md) — Standalone wait-for graph semantics, no-hold-and-wait ordering, cross-domain overlap/deadlock review and 16 planned RES-WFG fixtures; structural proposal only, no executor/lock/capacity or liveness claim selected.
 
+- [PHASE3_BOUNDED_COMPLETION_CHANNELS_STATUS_PROPAGATION_AND_STARVATION_ANALYSIS.md](PHASE3_BOUNDED_COMPLETION_CHANNELS_STATUS_PROPAGATION_AND_STARVATION_ANALYSIS.md) — separates immutable terminal outcomes, writer fences, revisioned domain status, exact-once coordinator reconciliation and diagnostic telemetry; defines pre-reserved bounded destinations, fail-closed saturation and starvation evidence; RES-COMP-01…16 planned only, no scheduler/capacity/liveness claim selected.
+
 ## Deferred under DEC-043 — retain as historical reference
 
 AU/VST3 host capability matrices, component/bus strategy, plugin host persistence, host-specific dirty-state notification, host prototypes and host certification are not active Phase 3 blockers until the owner-approved Standalone readiness gate. Existing documents remain available for later resumption; they do not authorize implementation or change DEC-004/DEC-026.
