@@ -501,3 +501,18 @@ Normative proposal: [Close-Scope Capacity Inventory and Pre-Reservation Proof](P
 - The aggregate close status is derived from owner evidence and cannot be made clean by a coordinator timeout or by an empty queue.
 
 RES-CLOSE-01…12 are planned only. No public ABI, host error mapping, AU/VST3 shutdown contract, executor, queue or numeric capacity is selected; DEC-043 keeps active work Standalone-only.
+
+
+## 7.18 Shutdown reservation manifest and atomic pre-seal gate — IF-01/03/05/06/07/09/11
+
+Normative proposal: [Shutdown Reservation Manifest and Pre-Seal Gate Contract](PHASE3_SHUTDOWN_RESERVATION_MANIFEST_AND_PRE_SEAL_GATE_CONTRACT.md).
+
+- IF-01: the manifest is a read-only projection of existing reservation identities; it does not add a second ledger or admission lane.
+- IF-03/11: every accepted root/child/attempt/final writer is present exactly once with its original job, replay, permit, side-effect and terminal-result provenance.
+- IF-05/06: recording, Freeze and explicit Save/Discard/Cancel branches include their generation, reader, staging and terminal-outcome obligations; AC-AUD-028 is represented as unresolved, never inferred.
+- IF-07/09: each exposed callback/source registration includes its anchor, in-flight, consumer, fence and failure-retention path before activation.
+- Publication/retirement/disposal: each displaced generation references pre-publication retirement and pre-dispatch disposal/completion capacity.
+- SD-02 is allowed only by one serialized validate-and-seal transition that checks accepted-set and ledger revisions at the same linearization point. Missing capacity, duplicate charge, stale revision or unresolved required owner gate blocks the seal.
+- Post-seal manifest inventories are immutable; unexpected work remains owned/charged and prevents clean status. The coordinator derives status from domain-owner evidence.
+
+RES-MAN-01…12 are planned only. No public ABI, serialization, primitive, executor, numeric capacity or AU/VST3 host shutdown behavior is selected; DEC-043 remains authoritative.
