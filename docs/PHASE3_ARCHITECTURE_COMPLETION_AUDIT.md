@@ -805,3 +805,16 @@ Added [PHASE3_CROSS_DOMAIN_WAIT_FOR_ORDERING_AND_DEADLOCK_ANALYSIS.md](PHASE3_CR
 
 No source code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution, release or PR merge was performed.
 
+## Bounded completion channels, status propagation and starvation analysis — 2026-11-29
+
+Added [PHASE3_BOUNDED_COMPLETION_CHANNELS_STATUS_PROPAGATION_AND_STARVATION_ANALYSIS.md](PHASE3_BOUNDED_COMPLETION_CHANNELS_STATUS_PROPAGATION_AND_STARVATION_ANALYSIS.md) after reviewing the current PR's bounded permit/completion-record proof, replay/worker termination contract, worker-boundary inventory, callback-quiescence evidence, Resource Coordinator, Threading/Ownership, shutdown and cross-domain wait-for analysis.
+
+The new contract separates immutable terminal outcomes, exact writer-fence evidence, revisioned domain status snapshots, coordinator reconciliation receipts, lifecycle aggregate status and lossy diagnostics. Every accepted attempt must have its terminal/replay/writer, status/lifecycle, reconciliation and failure-retention destinations reserved before dispatch. Terminal outcomes cannot be coalesced; only a newer status snapshot for the same immutable generation may replace an older snapshot. Result consumption and writer fencing are independent and may arrive in either order; storage remains charged until both required predicates are satisfied.
+
+It also separates bounded-capacity safety from service fairness/liveness. Status traffic cannot consume terminal/reconciliation capacity; a domain's finite accepted result must not be starved by another domain's continuous updates; close-scope control work has reserved capacity without erasing accepted obligations. The concrete scheduler/fairness policy and numeric maxima remain open.
+
+Added RES-COMP-01…16 to the Phase 5 design backlog and cross-linked the contract into Resource Coordinator §28, Threading/Ownership §40, Interface Contracts §7.22, Architecture Traceability §35, Readiness Gate §26 and docs README. All fixtures are planned only.
+
+DECISIONS_LOG was not modified; DEC-025/028/039/040/042/043 and AC-AUD-028 remain unchanged. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124. No readiness gate is closed.
+
+No source code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
