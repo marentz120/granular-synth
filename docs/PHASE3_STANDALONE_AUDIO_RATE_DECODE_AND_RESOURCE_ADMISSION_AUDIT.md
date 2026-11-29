@@ -276,3 +276,12 @@ The sample/render/grain reservations in this audit participate in the shared non
 - No callback performs ledger access, allocation, resize, free or admission wait.
 
 The coordinator adds no numeric grain/voice cap, device matrix, sample limit or process-memory budget. Q-T07/Q-T17 remain evidence gates; no benchmark or hardware test was performed.
+
+## 12. Render/device participation in the admission concurrency envelope — 2026-11-29
+
+See [PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md](PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md).
+
+- Device/render reconfiguration is admitted as a complete root generation. The active generation remains authoritative while candidate buffers/scratch are prepared; old callback readers keep the retiring generation charged until quiescence.
+- The four-layer global grain pool remains one bounded pool with per-layer admission/fairness requirements. Four layers do not determine voice/grain slots, and the theoretical 5,000-overlapping-grains-per-voice case does not establish a product-valid polyphony maximum.
+- Q-T08's initial single-render-thread planning boundary does not prove platform callback serialization or a maximum number of in-flight callbacks.
+- Q-T07 voice/grain maxima, device callback overlap, candidate reconfiguration count and render-generation displacement count remain OPEN. No benchmark or hardware test is authorized or performed.
