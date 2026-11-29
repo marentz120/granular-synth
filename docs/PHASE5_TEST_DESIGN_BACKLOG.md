@@ -175,3 +175,22 @@ Detailed inventory, equations and safety proof: [PHASE3_BOUNDED_RETIREMENT_AND_C
 | RES-ADM-25 | GS-SMG-007…021; GS-MID-001…006; GS-ARC-006/007; GS-PRS-001…009; DEC-042 | State restore and four-layer Freeze overlap sample, MIDI and render retirement | Aggregate capacity covers the union of distinct generations/records; AC-AUD-028 outcome is not inferred |
 
 No numeric threshold, capacity, callback guarantee or test result is assigned. These fixtures do not authorize Phase 5 execution.
+
+## 25. Standalone admission concurrency-envelope fixtures — 2026-11-29
+
+Detailed scenarios and resource oracles are in [PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md](PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md). All fixtures below are planned only and do not authorize Phase 5 execution.
+
+| Fixture | Requirement / decision trace | Scenario | Required oracle |
+|---|---|---|---|
+| RES-ADM-26 | DEC-020/042; GS-SMG-007…021; GS-NFR-001/005/008 | Per-layer Freeze while recording continues | Recorder remains independent; leases, snapshot staging and writable capacity coexist; no leased-page overwrite or RT wait |
+| RES-ADM-27 | DEC-025; GS-PRS-001…009; GS-SMG-009/017/020 | Save captures generation N while recording advances to N+1 | Committed-frame watermark is stable; N+1 remains dirty; writer and serializer reservations/completions remain distinct |
+| RES-ADM-28 | DEC-025/042; GS-PRS-001…009; GS-SMG-021 | Save reads a Freeze snapshot while a later document mutation occurs | Exact snapshot generation remains valid until all independent readers release their leases |
+| RES-ADM-29 | DEC-020/042; GS-SMG-021; AC-AUD-028 | Global Freeze across four layer participants | One root transaction, four participants, one logical boundary; mixed-preparation outcome is not inferred |
+| RES-ADM-30 | GS-SMG-001…006; GS-GRN-001…020; GS-SMP-001…004; GS-NFR-001/005 | Sample replacement while old voices/grains/Sampler heads retain the prior sample | Active/candidate/retiring allocations are charged; old sample is not reclaimed before quiescence |
+| RES-ADM-31 | DEC-043; GS-PLT-001…004; GS-NFR-001/005/008 | Device reconfiguration while an old render callback is in flight | Complete candidate generation is admitted; old generation remains valid through callback quiescence; no half-publish or RT resize/free |
+| RES-ADM-32 | DEC-043; GS-MID-001…006; GS-NFR-001/005 | MIDI reconnect while old producers and the audio consumer retain the old queue set | Active/candidate/retiring queue sets are accounted; stale generation rejected; no concurrent SPSC writers or lost completion |
+| RES-ADM-33 | DEC-025/042; GS-PRS-001…009; GS-NFR-001/005 | Restore candidate fails while current runtime remains active | Candidate is disposed before reservation release; prior runtime remains authoritative; no multi-document policy is assumed |
+| RES-ADM-34 | GS-NFR-001/005/008; GS-SMG-001…021; GS-PRS-001…009 | Root restore launches sample/decode/render child work while other domains request admission | One serialized ledger prevents double spending; child work inherits root reservation; aggregate peak remains within envelope |
+| RES-ADM-35 | GS-NFR-001/005/008; GS-SMG-001…021; GS-PRS-001…009 | Candidate is superseded while old readers/retirement work remain outstanding | Stale candidate cannot publish; bytes/credits remain charged until disposal/quiescence; next request is rejected/deferred at the enforced cap |
+
+No numeric threshold, concurrency maximum, test result or owner policy is assigned. These fixtures remain unexecuted.
