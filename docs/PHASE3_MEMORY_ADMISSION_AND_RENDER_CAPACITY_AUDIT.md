@@ -430,3 +430,12 @@ Permit, idempotency, attempt, allocation-accounting and completion records consu
 The symbolic metadata-byte envelope is the checked sum of each admitted record capacity multiplied by its implementation-derived stride, alignment and allocator/bookkeeping allowance. No stride or byte total is assumed. If a record is embedded in a preallocated owner object or transferred in place, its storage is counted once; separate simultaneously live records are counted separately. Capacity slots and bytes are not double-charged, but both constraints must pass admission before work starts.
 
 No metadata allocation may be deferred until after permit claim or worker dispatch. The byte reservation for record storage is itself part of coordinator initialization/admission; if that storage cannot be materialized within the admitted envelope, the associated operation is rejected before crossing its asynchronous boundary.
+
+
+## 18. Capacity evidence and enforcement crosswalk — 2026-11-29
+
+The [Capacity Evidence and Enforcement Matrix](PHASE3_CAPACITY_EVIDENCE_AND_ENFORCEMENT_MATRIX.md) connects each Standalone domain's byte and non-byte capacity terms to its evidence source and exact enforcement point.
+
+The global byte ledger counts distinct physical allocation identities, including record-pool backing storage, staging, old/new generations and known workspace. Non-byte limits (queue slots, reader/lease records, pinned/writable pages, permit/attempt/completion slots, retirement credits and pool slots) remain separate dimensions. Shared immutable payload bytes are deduplicated by allocation identity; independent reader leases are not. Every domain's candidate/child work must fit the same root/global envelope before materialization or publication.
+
+Q-T07 measurements remain separately authorized; Q-T16 opaque decoder-private workspace is not treated as zero; Q-T15 container/migration peak remains open; Q-T17 device/callback bounds remain dependent on selected API evidence. This crosswalk assigns no numeric budget and closes no gate.
