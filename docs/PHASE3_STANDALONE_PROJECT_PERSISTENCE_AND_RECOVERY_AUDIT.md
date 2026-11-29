@@ -228,3 +228,15 @@ Host-specific AU/VST3 callbacks, IBStream, host save triggers, plugin dirty-stat
 - IF-06/IF-07/IF-11/IF-12 validation obligations remain applicable; this document narrows the active delivery context to Standalone.
 
 This document is a Phase 3 architecture proposal and acceptance-design artifact. It is not implementation authorization, a test report, a selected binary ABI or a final file-format decision.
+
+## 12. Persistent ownership handoff across Save, Restore and Collect — 2026-11-29
+
+Normative cross-domain matrix: [Per-Domain Ownership Transfer and Persistent Resource Lifecycle Matrix](PHASE3_PER_DOMAIN_OWNERSHIP_TRANSFER_AND_PERSISTENT_RESOURCE_LIFECYCLE_MATRIX.md).
+
+- A Save root owns its immutable snapshot descriptor and staging candidate. The Project File Store becomes owner only after all required chunks are written, validated and the selected replacement transaction is verified. Runtime recording, Freeze and sample allocations retain their existing owners.
+- Each serializer, copy and export reader holds an independent generation-bound lease. Save completion, cancellation or a later document generation does not release another reader or mark a newer generation clean.
+- Restore/migration leaves the source file and current runtime authoritative while a root-owned candidate is decoded, migrated and validated. Only complete safe-point publication transfers the candidate to Active Project Runtime; failure disposes the candidate after child/reader quiescence and leaves the prior runtime/source file unchanged.
+- Collect creates a separate candidate copy. The project reference changes only after copied content is verified; the original library source is not moved or mutated. Relink uses stable identity/content evidence, not path equality alone.
+- A root closing with a retained recording/Freeze/project payload must commit its persistent-owner handoff before root-local allocation/disposal identity is released. File durability and crash-recovery semantics remain Q-T15.
+- The Standalone persistence audit continues to require its document payload; this section does not broaden the DAW-specific DEC-025 wording or choose a container/codec.
+- RES-DOMOWN-07/08/12…15 are planned fixtures only. No file format, migration ABI, durability guarantee or numeric peak-disk bound is selected.
