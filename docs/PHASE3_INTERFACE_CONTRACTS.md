@@ -376,3 +376,16 @@ The [Capacity Evidence and Enforcement Matrix](PHASE3_CAPACITY_EVIDENCE_AND_ENFO
 - IF-11 status/completion capacity must exist before an operation can create an asynchronous obligation; callbacks never wait or allocate fallback records.
 
 RES-CAP-01…10 are planned fixtures only. No numeric capacity, API, queue, allocator or synchronization primitive is selected.
+
+
+## 7.9 Replay identity, acknowledgement and compaction contract — IF-01/03/06/07/11
+
+The normative proposal is [PHASE3_REPLAY_COMPACTION_AND_GENERATION_FENCING_AUDIT.md](PHASE3_REPLAY_COMPACTION_AND_GENERATION_FENCING_AUDIT.md).
+
+- IF-06 operation identity includes root generation, bounded producer slot/epoch, monotonic sequence, operation kind and payload digest; same-identity/same-payload retries return one result, while conflicting reuse is rejected.
+- IF-03/IF-06 admission reserves replay storage before the operation crosses a side-effecting boundary. A full per-namespace window rejects/defer work; it never evicts a replayable result.
+- IF-11 result consumption/acknowledgement is distinct from worker completion. Compaction requires a contiguous terminal-and-consumed prefix plus retry closure or retired-epoch fencing and no writer capable of touching reused completion storage.
+- IF-05/IF-07 preserve persistent allocation/disposal identity across root close. Root replay compaction does not release live allocation bytes or persistent disposal records.
+- Stale compacted sequences and retired epochs are rejected before ledger mutation. TTL-only retention and sequence wrap are forbidden.
+
+RES-REPLAY-01…09 are planned only; no public ABI or implementation is selected.
