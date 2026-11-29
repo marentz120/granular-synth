@@ -715,3 +715,18 @@ The [Per-Domain Completion Producer/Consumer and Capacity Reconciliation Matrix]
 | GS-NFR-001/005/008; IF-01/11/12; DEC-043 | Persistent disposal and shutdown aggregate preserve unresolved identities; no timeout/process-exit release | RES-PCC-10…12 |
 
 RES-PCC-01…12 are planned traceability links only, not formal acceptance IDs or executed results. The 124/124 R1 traceability baseline is unchanged.
+
+## 37. Completion record coexistence and shared-pool transfer traceability — DEC-043 Standalone
+
+The [Completion Record Lifetime Coexistence and Shared-Pool Transfer Proof](PHASE3_COMPLETION_RECORD_LIFETIME_COEXISTENCE_AND_SHARED_POOL_TRANSFER_PROOF.md) refines existing capacity/ownership obligations. It adds no R1 requirement or acceptance ID.
+
+| Requirement / decision family | Architectural obligation | Planned fixtures |
+|---|---|---|
+| GS-NFR-001/005/008; IF-01/03/11 | Map every live logical obligation to pre-reserved physical slots/composite fields; exact writer, consumer, replay and ledger predicates before reuse | RES-COEX-01…05/15…17 |
+| GS-ARC-006/007; GS-SMG-001…021; IF-05/06/07 | Preserve independent reader, callback-anchor, payload, consumer, retirement and disposal lifetimes; permit only proved ticket/result transfer | RES-COEX-08…11/16 |
+| GS-PRS-001…009; DEC-025; Q-T15; IF-03/06/11/12 | Keep serializer outcome, durable commit, root-local replay and persistent disposal identity distinct until safe transfer | RES-COEX-13/14 |
+| DEC-020/042; AC-AUD-028; GS-SMG-021; IF-07 | Represent four Global Freeze participant outcomes plus root aggregate; preserve unresolved mixed-result owner gate | RES-COEX-12 |
+| GS-MID-001…008; Q-T17; IF-07/09 | Keep MIDI/device callback input queues separate from non-RT completion slots | RES-COEX-18 |
+| GS-NFR-001/005/008; IF-01/11/12; DEC-043 | Isolate diagnostics/status pressure from terminal, reconciliation and quarantine capacity; fail closed on unproved sharing | RES-COEX-06/16/18 |
+
+RES-COEX-01…18 are planned traceability links only, not formal AC IDs or executed results. The 124/124 R1 traceability baseline is unchanged.
