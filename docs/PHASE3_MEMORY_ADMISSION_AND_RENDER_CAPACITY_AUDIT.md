@@ -368,3 +368,14 @@ The resource vector now explicitly distinguishes physical bytes, distinct pinned
 Before any publication that can displace a live generation, the owner must reserve a retirement credit tied to the expected old generation. Retirement queue/fallback saturation rejects or defers the replacement before swap. The credit and old allocation remain charged until all readers quiesce and non-RT destruction/reuse completes. These are capacity obligations, not numeric limits.
 
 RES-ADM-01…18 are planned fixtures only. No numeric budget, coordinator implementation, lock-free primitive or measurement is introduced.
+
+## 16. Bounded retirement and completion storage accounting — 2026-11-29
+
+The symbolic proof and Standalone reader/producer inventory are in [PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md](PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md).
+
+Let R_max = Σ(A_d × U_d) be the maximum outstanding distinct retirement units, P_max the maximum outstanding publication results, J_max the maximum preparation jobs/completions and L_max the maximum reader/lease records. The control-memory ledger must include the actual ticket, handoff, collector, command, worker, lease and completion storage required by the chosen topology.
+
+- Separate channels require capacity at least equal to their own simultaneous outstanding maximum. A shared completion pool must cover all independently outstanding record classes that can coexist.
+- One ticket record transferred in place is charged once; separate queue slots/status cells are separate physical allocations and are charged separately. No assumed coalescing or host-owned memory multiplier is allowed.
+- Capacity is admitted before publication. If any required ticket, command, reader or completion capacity is unavailable, reject/defer before swap. A stalled reader/collector keeps the ticket and its bytes charged; backpressure is safe, early release is not.
+- Numeric sizes require the concrete record layouts and finite enforced A_d, U_d, P_d, J_d, N_r and L_r. These maxima remain open, so no numeric control-memory or process-memory budget is claimed.
