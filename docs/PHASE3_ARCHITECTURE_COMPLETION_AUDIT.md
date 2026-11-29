@@ -579,3 +579,14 @@ The proposed contract was refined without selecting a page-pinning algorithm, qu
 Consistency review preserves DEC-025 recording persistence, DEC-042 Source Snapshot behavior, DEC-043 Standalone-first scope and AC-AUD-028 as an unresolved owner gate. No decision was made about page/segment implementation, maximum reader count, writable-page reserve, retirement queue/fallback capacity, collector scheduling or status UX. The documentary readiness snapshot remains 7/66; no gate is closed by a proposal.
 
 All six new RES-ADM fixtures are planned only. No source code, DSP, Plugin Shell, AU/VST3 implementation, benchmark, hardware test or Phase 5 execution was performed.
+
+
+## Bounded retirement and completion capacity proof — 2026-11-29
+
+A follow-up audit connected the existing retirement-credit contract to the concrete Standalone publication-producer and reader classes. The new `PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md` distinguishes retirement units from reader claims, lists sample/graph/render/MIDI/state-restore/Freeze/recording/pool producers, and records the quiescence obligations for voices/grains, render callbacks, MIDI callbacks/consumer, capture readers and state-I/O workers.
+
+The symbolic model defines R_max = Σ(A_d × U_d) for outstanding distinct retirement units, P_max for publication-result records, J_max for preparation jobs and L_max for reader/lease records. It requires each transaction to reserve its ticket, handoff destination, collector/terminal-completion path and command/result capacity before publication. It explicitly proves safety only conditionally: stalled readers retain tickets and trigger pre-publication backpressure; no liveness or maximum reclamation latency is claimed.
+
+The contract is cross-linked from Resource Coordinator §10, Threading §21, Sample/State Lifecycle §17, State I/O §16, Memory Admission §16, Interface Contracts §7.3, Readiness Gate §8 and Architecture Traceability §16. Phase 5 backlog §24 adds RES-ADM-19…25 as planned fixtures.
+
+The finite maxima remain open: outstanding operations and displacement per domain, reader/lease multiplicity, callback/producer concurrency, worker/completion capacity and concrete record sizes. Q-T07 and AC-AUD-028 remain gates. DECISIONS_LOG was not changed; DEC-025/042/043 are preserved. The 7/66 documentary readiness snapshot is unchanged. No code, DSP, Plugin Shell, AU/VST3 implementation, benchmark, hardware test or Phase 5 execution was performed.
