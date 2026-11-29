@@ -561,3 +561,16 @@ Normative analysis: [Cross-Domain Wait-For Ordering and Deadlock Analysis](PHASE
 - Prerequisite edges are not wait-for edges. Capacity deadlock in bounded worker/completion pools is reviewed separately from lock cycles.
 - RES-WFG-01…16 are planned only. No lock, executor, scheduler, queue, numeric capacity, host behavior or liveness guarantee is selected; DEC-043 remains controlling.
 
+## 7.22 Bounded completion, status and reconciliation channels — IF-01/03/05/06/07/09/11/12, DEC-043 Standalone
+
+Normative proposal: [Bounded Completion Channels, Status Propagation and Starvation Analysis](PHASE3_BOUNDED_COMPLETION_CHANNELS_STATUS_PROPAGATION_AND_STARVATION_ANALYSIS.md).
+
+- IF-03/11 identify each accepted attempt and its pre-reserved terminal-result, replay/writer-fence and reconciliation destination. IF-01 consumes evidence and commits the ledger transition exactly once; it does not own domain completion truth.
+- IF-05/06/07/09 domain owners publish their own immutable terminal evidence and revisioned status snapshots. Terminal results are non-coalescible; status coalescing is limited to the same immutable entity/root generation and a newer revision.
+- Result consumption and writer fencing are independent and may arrive in either order. Completion storage is reusable only after both applicable predicates are satisfied.
+- IF-12/application lifecycle derives aggregate status from owner facts. UI and diagnostics are observers; missed status revisions require an authoritative non-RT snapshot, not inferred success.
+- Every channel has an explicit producer, consumer, capacity class, backpressure point, failure-retention path and release predicate. Capacity shortage rejects before the operation crosses its boundary; unexpected post-acceptance failure retains/quarantines the same identity.
+- Callback contexts remain non-blocking and do not allocate, wait, touch the ledger or invent fallback destinations. The concrete bounded handoff and memory-order proof remain implementation evidence.
+- The selected coordinator/executor must later demonstrate service fairness under a finite admitted workload. Reservation capacity alone is not a liveness proof.
+
+RES-COMP-01…16 are planned only. No wire ABI, queue primitive, scheduler, fairness policy, numeric maximum or host-specific AU/VST3 behavior is selected. AU/VST3 remains deferred under DEC-043.
