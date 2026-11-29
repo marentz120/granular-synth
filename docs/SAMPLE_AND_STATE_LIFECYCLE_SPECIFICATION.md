@@ -326,4 +326,10 @@ The Resource Coordinator contract is maintained in [PHASE3_RESOURCE_COORDINATOR_
 - A failed reservation or preparation leaves the prior active sample/project/recording authoritative. Candidate allocations are disposed off RT before their reservation is released.
 - Standalone file replacement, host-owned state-stream completion and runtime safe-point publication remain three distinct commit boundaries.
 
-No numeric memory envelope, page count, codec or implementation is selected by this refinement.
+- Each retained source range is represented by generation-checked lease tokens that bind an exact source generation, page/segment generation and frame range. A lease is not a copy or a second physical allocation.
+- When several serializers/copy readers need the same page, each independent reader has a bounded lease record; the distinct page's physical bytes and pinned-page capacity are counted once. A page becomes writable/reusable only after its final valid lease is released.
+- Capture admission covers both the complete pinned-page/lease-record set and separately reserved writable pages for the recorder. Partial multi-range acquisition rolls back off-render and publishes no snapshot descriptor.
+- Cancellation does not release a lease while a reader can still access it. The source generation remains charged/protected through reader quiescence; stale or duplicate release tokens cannot affect a later page incarnation.
+- A structural replacement also requires a retirement credit for the displaced generation before publication. The prior active source remains authoritative if that credit or its bounded destination is unavailable.
+
+No numeric memory envelope, page count, lease-record capacity, writable-page reserve, retirement-credit count, codec or implementation is selected by this refinement.
