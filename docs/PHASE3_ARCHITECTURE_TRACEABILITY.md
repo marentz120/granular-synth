@@ -489,4 +489,8 @@ RES-MAT-18…27 are planned validation links only. They do not add acceptance ID
 | GS-NFR-001/005/008 | Permit, replay, attempt, allocation, retirement and completion-record capacity with fail-closed boundary behavior | RES-CAP-08 |
 | DEC-020/042; GS-SMG-021 | Preserve Global Freeze's four-participant resource envelope without choosing mixed-preparation publication policy | RES-CAP-10; AC-AUD-028 remains owner-gated |
 
+
+
+The cross-domain source is [PHASE3_CAPACITY_EVIDENCE_AND_ENFORCEMENT_MATRIX.md](PHASE3_CAPACITY_EVIDENCE_AND_ENFORCEMENT_MATRIX.md); RES-CAP-01…10 are planned validation links only.
+
 The matrix is a crosswalk, not a numeric-cap source. RES-CAP-01…10 are planned validation links only; they add no acceptance IDs, executed tests or readiness-gate closure. The 124/124 R1 acceptance/release-gate link count is unchanged.
