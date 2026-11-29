@@ -292,3 +292,15 @@ Still open:
 - AC-AUD-028 owner decision and all other technical gates in the Standalone closure dossier.
 
 This audit does not select a framework, thread, mutex, lock-free algorithm, allocator, endpoint count, queue capacity, byte budget, sample limit, state codec, AU/VST3 host behavior or Freeze policy. It does not authorize code, DSP, Plugin Shell, benchmarks, hardware tests, Phase 5 execution or AU/VST3 implementation.
+
+## 10. Bounded retirement and completion capacity proof — 2026-11-29
+
+The concrete Standalone producer/reader inventory and conditional capacity proof are maintained in [PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md](PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md).
+
+- Count one retirement unit per distinct displaced object/allocation generation, not per layer alias or reader. Reader multiplicity is accounted separately through bounded lease/release metadata.
+- For each domain, define A_d as the maximum simultaneously outstanding credit-bearing operations and U_d as the maximum distinct old generations displaced by one operation. The required outstanding retirement bound is R_max = Σ(A_d × U_d).
+- Before publication, reserve one complete ticket/reclaim destination and durable terminal completion path for every unit in U_d, plus the structural-command and publication-result capacity. A ticket remains occupied through reader quiescence, collector disposal/reuse and terminal completion observation.
+- Preparation jobs, publication results, reader-release records and retirement completions each require a finite enforced capacity. A shared pool must cover the sum of independently outstanding records; storage may be counted once only where one record is transferred in place and states cannot coexist.
+- A stalled reader/collector holds its credit indefinitely. This preserves safety but may stop later structural updates; no maximum reclamation latency or liveness guarantee is claimed.
+
+The proof is conditional, not numeric. A_d, U_d, callback/producer maxima, worker/job maxima and reader/lease maxima remain open. RES-ADM-19…25 are planned fixtures only. SG-05/06/07/10 remain open; no implementation or product decision is approved.
