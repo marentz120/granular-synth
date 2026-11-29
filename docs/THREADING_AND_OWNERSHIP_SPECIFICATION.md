@@ -610,3 +610,17 @@ The domain-by-domain inventory is maintained in [PHASE3_WORKER_BOUNDARY_INVENTOR
 - Application close/shutdown seals admission and dispatch on a non-RT lifecycle path. It cannot equate process exit, cancellation or executor idleness with save success, task termination or disposal.
 
 RES-FENCE-01…13 are planned only. Executor/API semantics and all worker/producer/reader/callback maxima remain OPEN; no implementation or test is authorized.
+
+## 30. Executor close/drain and callback-entry quiescence — 2026-11-29
+
+The normative evidence register is [PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md](PHASE3_STANDALONE_EXECUTOR_AND_CALLBACK_QUIESCENCE_EVIDENCE_GATE.md).
+
+- Seal admission before draining. Every accepted task, nested/deferred continuation, callback registration and reader lease must already have a bounded identity and owner.
+- Cancellation is cooperative. Execution termination, side-effect closure, completion-writer fencing and coordinator result consumption remain separate unless the selected executor contract proves otherwise.
+- A callback generation is reclaimable only after no new invocation can enter its context and every invocation that entered earlier has returned. Generation invalidation alone is not a memory fence.
+- Core Audio stop/destroy, Core MIDI disconnect/dispose, property-listener removal and AudioConverter disposal are not treated as universal in-flight drains based on the reviewed public references.
+- Producer callback quiescence, audio-consumer queue drain and source-reader quiescence are independent. Old queue/configuration/sample/converter state remains charged until all applicable barriers are proven.
+- Join/drain/fence work is non-RT. Audio render, MIDI and device callbacks never wait, join, cancel, drain, block for quiescence or free callback-owned context.
+- A simple in-flight counter is insufficient unless the protocol also closes callback entry and proves the final zero cannot race a new invocation. No atomic layout, hazard scheme, queue primitive or executor is selected.
+
+RES-QUIESCE-01…15 are planned only. Executor/API semantics and callback/worker/reader maxima remain OPEN.
