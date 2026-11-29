@@ -1,6 +1,6 @@
 # Phase 3 Reservation-Enforced Materialization Audit
 
-**Version:** 0.1 — pre-allocation permit and bounded materialization contract (2026-11-29)  
+**Version:** 0.2 — permit lifecycle and replay-safe accounting contract (2026-11-29)  
 **Status:** Proposed architecture contract; no allocator API, decoder, codec, framework, numeric memory budget or implementation is approved.  
 **Scope:** macOS Standalone R1 under DEC-043. AU/VST3 host work remains deferred and is not reopened by this audit.  
 **Authority:** DEC-025/028/042/043; GS-SMG-001…021; GS-PRS-001…009; GS-NFR-001/005/008; IF-03/05/06/07/11.  
@@ -142,3 +142,18 @@ The contract strengthens SG-05, SG-07 and SG-10 but closes none of them. Q-T07/Q
 ## 9. Explicit non-claims
 
 No code, DSP, Plugin Shell, UI, AU/VST3 host research or implementation, benchmark, hardware test, Phase 5 execution, process-memory measurement, allocator selection or PR merge was performed or authorized by this audit.
+
+
+## 10. Permit lifecycle and idempotent accounting — 2026-11-29
+
+The [Materialization Permit Lifecycle and Idempotent Accounting Audit](PHASE3_MATERIALIZATION_PERMIT_LIFECYCLE_AND_IDEMPOTENT_ACCOUNTING_AUDIT.md) closes the lifecycle gap left by the pre-allocation rule:
+
+- A permit authorizes one physical allocation identity or one bounded chunk; it is single-use and generation-bound.
+- Issue, claim, materialization result, no-allocation failure, extension, cancellation and disposal/release carry stable operation identities. Identical retries return the recorded result; conflicting or stale replays cannot spend or release capacity again.
+- The permit maximum remains charged while a claimed allocator call is in flight or its outcome is unknown. Only a definitive no-block result returns the unused extent to the root.
+- Materialization converts the permit maximum to the actual allocation record; it does not release the allocation or add a second charge. Allocation disposal is a separate lifecycle that ends only after reader quiescence and confirmed non-RT disposal/reuse.
+- Permit/allocation/completion record capacity is reserved before claim, so a successful allocator call can always be represented without callback-time or emergency bookkeeping allocation.
+- Cancellation of a claimed attempt is not revocation. Published allocations use ordinary retirement; unpublished candidates use Aborting → DisposalPending → Released.
+
+RES-MAT-09…17 are planned only. The contract does not select a token ABI, allocator, synchronization primitive, queue, retry timeout or numeric capacity. No readiness gate is closed.
+
