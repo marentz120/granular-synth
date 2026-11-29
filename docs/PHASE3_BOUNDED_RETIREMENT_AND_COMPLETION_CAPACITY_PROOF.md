@@ -74,7 +74,7 @@ For each domain d:
 
 Then the global maxima required by the current model are:
 
-R_max = Σ(d in D) (A_d × U_d) — distinct outstanding retirement units/tickets.
+R_max = |union of distinct retirement identities reserved across D|, with R_max <= Σ(d in D) (A_d × U_d) when every operation has at most U_d distinct displaced generations and each generation has one canonical retirement owner.
 
 S_max = Σ(d in D) (A_d × S_d) — outstanding structural-command records.
 
