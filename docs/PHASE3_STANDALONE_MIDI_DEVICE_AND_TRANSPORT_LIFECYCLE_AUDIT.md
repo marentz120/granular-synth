@@ -331,3 +331,13 @@ Admission rules:
 - A finite aggregate reservation requires a finite producer-stream bound. Endpoint count, endpoint merge policy and API concurrency guarantees remain OPEN; no `P_max`, queue capacity or byte stride is invented.
 
 Planned memory-admission fixtures (not executed): MIDI-MEM-01 ledger reconciliation/no double-counting; MIDI-MEM-02 admission rejection before callback activation; MIDI-MEM-03 active/candidate/retiring generation overlap; MIDI-MEM-04 checked arithmetic and narrowing rejection. These extend the existing 27 MIDI/device/transport fixtures to 31 planned fixtures.
+
+## 14. MIDI producer topology in the Standalone concurrency envelope — 2026-11-29
+
+The cross-domain register is in [PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md](PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md).
+
+- Endpoint count is not producer-stream count. Each SPSC queue requires one producer callback execution context proven serialized with respect to itself; concurrent callbacks require separate queues or a reviewed bounded multi-producer/serialization design.
+- Reconnect may require active, candidate and retiring queue-set generations to coexist while old producer callbacks become quiescent and the audio consumer drains/rejects old-generation records.
+- Queue-set bytes, per-stream slots/metadata, parser/recovery storage, producer quiescence and consumer drain are included in the same root admission envelope.
+- The endpoint/stream ceiling, callback concurrency guarantee, A_midi/U_midi, queue capacities and transition-job maximum remain OPEN until the Standalone API is selected and its contract is verified.
+- RES-ADM-32 is a planned cross-domain fixture; the existing MIDI-MEM-01…04 remain planned only. No API or hardware test is claimed.
