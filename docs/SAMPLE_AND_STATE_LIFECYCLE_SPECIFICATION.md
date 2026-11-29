@@ -344,3 +344,14 @@ The shared bounded-capacity proof is in [PHASE3_BOUNDED_RETIREMENT_AND_COMPLETIO
 - If a reader maximum, lease-record maximum or per-transaction displacement maximum is not finite and enforced, no finite retirement-capacity claim can be made. Admission must reject/defer before publication rather than infer a cap.
 
 No page algorithm, reader-count primitive, transaction concurrency cap or Global Freeze mixed-preparation policy is selected. AC-AUD-028 remains OPEN.
+
+## 18. Standalone concurrency-envelope integration — 2026-11-29
+
+The required overlap scenarios and root/child transaction rules are maintained in [PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md](PHASE3_STANDALONE_ADMISSION_CONCURRENCY_ENVELOPE_AUDIT.md).
+
+- DEC-042 requires independent recording to continue during Freeze. The memory envelope therefore includes the recorder writer, retained source/page leases, snapshot staging and any old source generation that remains reader-held.
+- DEC-025/042 persistence requires save readers to retain the exact recording/Freeze generations they serialize. Each independent reader owns its own lease record; backing page/sample bytes are still counted once by physical identity.
+- Sample replacement must include old voices/grains/Sampler heads as readers while the candidate sample is prepared and published.
+- A restore is a root transaction; sample decode and render preparation performed for that restore are child operations unless they create separately owned allocations.
+- Four layers and five recording targets do not define simultaneous recording sessions, reader counts or worker counts. Multiple-open-document behavior remains unresolved.
+- No page algorithm, worker cap, transaction maximum, reader maximum or mixed Global Freeze policy is selected. AC-AUD-028 remains OPEN.
