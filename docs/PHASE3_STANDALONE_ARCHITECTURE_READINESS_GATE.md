@@ -561,3 +561,15 @@ The [Failure-Cut Evidence Provenance and Recovery-Capacity Matrix](PHASE3_FAILUR
 - RES-FCE-01…16 are planned only. This addendum closes no SG criterion. Documentary readiness remains 7/66 and R1 traceability remains 124/124.
 
 Q-T07/Q-T15/Q-T16/Q-T17, AC-AUD-028 and multiple-open-document policy remain open. No benchmark, hardware test, Phase 5 execution or implementation evidence is added.
+
+## 36. Per-operation failure-cut reachability and incremental recovery-vector evidence boundary — 2026-11-30
+
+The [Per-Operation Failure-Cut Reachability and Incremental Recovery-Vector Audit](PHASE3_PER_OPERATION_FAILURE_CUT_REACHABILITY_AND_INCREMENTAL_RECOVERY_VECTOR_AUDIT.md) maps Restore, Save, device/render, MIDI, recording, Global Freeze, shutdown and persistent ownership transfer across FC-0…FC-6.
+
+- Each operation has an explicit reachable/conditional/not-applicable cut classification; N/A is limited to a cut that is not a distinct state under the current transaction class and is not a general impossibility claim.
+- Incremental vectors are identity-aware views over existing reservations and ledgers. They do not create a second recovery pool or double-charge a shared ResourceID.
+- Terminal, reconciliation, abort/disposal, quarantine and declared recovery capacity must be reserved before the irreversible boundary. Child operations inherit root-covered capacity unless a separately admitted extension is required.
+- Device, MIDI and recording partial states retain committed authority and block dependent activation. Global Freeze mixed preparation remains blocked by AC-AUD-028. Shutdown partial drains do not imply clean status.
+- RES-OPFC-01…18 are planned only. This addendum closes no SG criterion.
+
+Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, AC-AUD-028 and multiple-open-document policy remain open. Documentary readiness remains 7/66 and R1 traceability remains 124/124. No benchmark, hardware test, Phase 5 execution or implementation evidence is added.
