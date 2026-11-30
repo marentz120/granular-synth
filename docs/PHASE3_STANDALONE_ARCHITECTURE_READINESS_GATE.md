@@ -536,3 +536,14 @@ The [Cross-Namespace Transaction Commit, Partial Activation & Recovery Proof](PH
 - Global Freeze's four-layer logical boundary remains DEC-042; AC-AUD-028 still blocks selection of mixed-result preparation behavior.
 - Save/Restore/Collect, device/render, MIDI and shutdown partial states have domain-specific recovery oracles; no fallback, forced rollback or clean-shutdown policy is inferred.
 - RES-XACT-01…18 are planned only. This addendum closes no SG criterion. Documentary readiness remains 7/66 and R1 traceability remains 124/124.
+
+## 34. Cross-domain transaction dependency and failure-cut evidence boundary — 2026-11-30
+
+The [Cross-Domain Transaction Dependency Graph and Failure-Cut Analysis](PHASE3_CROSS_DOMAIN_TRANSACTION_DEPENDENCY_GRAPH_AND_FAILURE_CUT_ANALYSIS.md) strengthens SG-01/02/03/05/06/07/10/11 by mapping operation-specific prerequisite DAGs, commit authority, failure cuts, dependent closures and retained obligations.
+
+- Restore and Save cuts preserve the prior source/runtime/destination until their exact commit boundary; OutcomeUnknown reconciles the same external operation identity.
+- Device/render and MIDI transitions retain independent participant generations and platform/consumer fences; Q-T17 evidence remains open.
+- Recording finalization separates writer/side-effect closure, committed watermark, page publication and reader acquisition.
+- Global Freeze retains the four participant identities and DEC-042 logical boundary; AC-AUD-028 remains unresolved and no mixed-result policy is selected.
+- Shutdown includes partial/OutcomeUnknown transactions in the exact accepted set; unresolved obligations prevent clean status.
+- RES-CUT-01…18 are planned only. This addendum closes no SG criterion; documentary readiness remains 7/66 and R1 traceability remains 124/124.
