@@ -627,3 +627,17 @@ Normative crosswalk: [Pre-Boundary Enforcement Contract Audit](PHASE3_PRE_BOUNDA
 - RT callbacks perform only pre-admitted bounded local operations; they never call the coordinator, allocate fallback storage, block or release memory.
 
 RES-PRE-01…14 are planned only. No coordinator implementation, method signature, numeric maximum or gate closure is selected.
+
+## 34. Cross-domain reservation identity propagation — DEC-043 Standalone
+
+Normative crosswalk: [Cross-Domain Reservation Identity Propagation Audit](PHASE3_CROSS_DOMAIN_RESERVATION_IDENTITY_PROPAGATION_AUDIT.md).
+
+- Every side-effecting coordinator request resolves to one immutable canonical operation tuple (domain, owner namespace, root ID/generation, producer slot/epoch, sequence, operation kind and payload digest). An optional RequestID is only a stable lookup/correlation handle; it is not a second replay key.
+- Root, reservation, permit, attempt, completion destination, writer capability, terminal outcome, allocation, reader lease, producer/queue, callback/anchor, retirement/disposal, transfer and shutdown-manifest identities remain distinct classes with explicit parent links.
+- ReservationID/Generation persists through permit conversion, materialization, publication, retirement and reconciliation; LedgerRevision validates the observed ledger state and is not a resource identity.
+- CompletionDestinationID/DestinationGeneration identifies writable storage. AttemptID/WriterGeneration identifies the writer capability. Destination reuse requires both WriterFenced and ResultConsumed/reconciled.
+- ResourceID/ResourceGeneration is the byte-deduplication key. A lease, alias, pointer or reused slot does not create or identify a new allocation.
+- Stale generation, conflicting payload digest, duplicate release, ambiguous transfer and OutcomeUnknown are rejected/quarantined before current-generation ledger mutation. Exact original identities are retained for reconciliation.
+- The shutdown manifest references these identities and their owner evidence; it does not mint replacement identities or duplicate ledger charges.
+
+The identity crosswalk and 14 PRE-BND mappings are documentary proposals. No token ABI, sequence width, numeric capacity, executor, platform fence or implementation is selected; all existing owner/evidence gates remain open.
