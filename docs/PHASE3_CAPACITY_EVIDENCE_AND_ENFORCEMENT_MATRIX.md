@@ -138,3 +138,14 @@ The [Completion Record Lifetime Coexistence and Shared-Pool Transfer Proof](PHAS
 - Physical allocation bytes, metadata bytes, slot counts, execution slots, reader leases, callback anchors and replay identities remain separate accounting dimensions.
 
 RES-COEX-01…18 are planned evidence fixtures only. All numeric maxima and implementation enforcement remain OPEN; no readiness gate is closed.
+
+## 12. Feasible-state global vector crosswalk — 2026-11-30
+
+The [Feasible-State Capacity Enumeration and Global Reservation Vector Proof](PHASE3_FEASIBLE_STATE_CAPACITY_ENUMERATION_AND_GLOBAL_RESERVATION_VECTOR_PROOF.md) supplies the system-level state set and reservation vector over the existing matrix dimensions.
+
+- The global byte dimension uses distinct ResourceID/allocation-generation identities plus committed unmaterialized extents and known workspace; Q-T16 opaque decoder workspace remains unknown.
+- The non-byte vector preserves A_d/U_d, S_d/P_d/J_d, N_r/L_r, permit/replay/attempt/allocation/typed outcomes, X_d/Cw_d/D_d, pinned/writable pages, producer/callback/queue, render-pool, retirement/disposal and lifecycle/quarantine dimensions.
+- Cap_term/Cap_recon/Cap_status/Cap_life and CompletionMax are logical/derived views mapped to underlying physical records; they are not blindly added as extra pools.
+- The feasible set combines required overlaps and all additional combinations permitted by the enforced policy. Only a pre-boundary enforceable rule can exclude a combination.
+- The Resource Coordinator reserves the entire incremental vector atomically. Any exhausted or unbounded dimension rejects before the operation boundary with no partial charge.
+- RES-GVEC-01…18 extend RES-CAP/RES-COEX and remain planned only. No numeric maximum, process-memory bound or readiness gate is closed.
