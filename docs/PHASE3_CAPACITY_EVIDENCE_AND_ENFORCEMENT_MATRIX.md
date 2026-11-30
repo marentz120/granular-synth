@@ -176,3 +176,14 @@ The [Pre-Boundary Enforcement Contract Audit](PHASE3_PRE_BOUNDARY_ENFORCEMENT_CO
 - Opaque decoder workspace, callback/executor fences, all concurrency maxima, AC-AUD-028 and multiple-open-document policy remain OPEN.
 
 DECISIONS_LOG is unchanged. DEC-004/026 product-format approval and DEC-043 Standalone-first execution remain intact.
+
+ 
+## 15. Failure-cut evidence provenance and recovery-capacity closure — 2026-11-30
+
+The [Failure-Cut Evidence Provenance and Recovery-Capacity Matrix](PHASE3_FAILURE_CUT_EVIDENCE_PROVENANCE_AND_RECOVERY_CAPACITY_MATRIX.md) binds FC-0…FC-6 to canonical evidence classes, reservation identities, ledger revisions, capacity dimensions and release predicates.
+
+- Recovery capacity is a derived view over existing pools, not a new additive pool. Physical bytes are deduplicated by ResourceID/allocation generation; non-byte obligations retain their own identities.
+- Every admitted transaction records source provenance, unit/lifetime, enforcement boundary, reservation identity, expected ledger/domain revision, terminal destination and declared post-cut disposition.
+- RES-FCE-01…16 are planned only. Q-T16 opaque decoder workspace remains unknown; Q-T07/Q-T15/Q-T17, AC-AUD-028 and multiple-open-document policy remain open.
+
+No numeric maximum, API, allocator, executor, recovery algorithm, benchmark or gate closure is selected.

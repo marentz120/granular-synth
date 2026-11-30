@@ -697,3 +697,16 @@ Normative companion: [Cross-Domain Transaction Dependency Graph and Failure-Cut 
 - Exact participant/transaction states remain in the shutdown accepted set and manifest; unresolved cuts prevent clean status where applicable.
 
 RES-CUT-01…18 are planned only. No DAG executor, compensation algorithm, numeric capacity, timeout, scheduler or implementation is selected.
+
+ 
+## 39. Failure-cut evidence provenance and recovery-capacity reservation — 2026-11-30
+
+Normative companion: [Failure-Cut Evidence Provenance and Recovery-Capacity Matrix](PHASE3_FAILURE_CUT_EVIDENCE_PROVENANCE_AND_RECOVERY_CAPACITY_MATRIX.md).
+
+- The immutable admission envelope records source class/reference/revision, unit/lifetime, local enforcement owner/boundary, ReservationID/Generation, expected LedgerRevision/domain revision, terminal destination and declared post-cut disposition.
+- For every feasible state and reachable FC-0…FC-6 cut, admission proves the union of live and incremental post-cut obligations fits the existing byte/non-byte vector. This derived view does not create a second ledger or add Cap_term/Cap_recon/Cap_status/Cap_life as separate pools.
+- Recovery/compensation may start only when its exact job, destination, terminal, reconciliation and disposal/quarantine capacity was reserved before the original irreversible boundary; otherwise retain/quarantine without a recovery side effect.
+- Stale revisions reject before mutation. OutcomeUnknown reconciles the original TransactionID/ParticipantID/ReservationID/external identity without a second charge.
+- Shutdown manifest references canonical reservations; validate-and-seal rechecks the exact accepted set and LedgerRevision.
+
+RES-FCE-01…16 are planned only. No finite maximum, scheduler, recovery algorithm, timeout, API or implementation is selected.

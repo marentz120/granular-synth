@@ -878,3 +878,16 @@ Normative companion: [Cross-Domain Transaction Dependency Graph and Failure-Cut 
 - Shutdown accounts the exact participant vector; unresolved/OutcomeUnknown/quarantined obligations prevent clean status while safe independent drains may continue.
 
 No executor, scheduler, lock order, atomic primitive, compensation policy or liveness bound is selected. RES-CUT-01…18 are planned only.
+
+ 
+## 49. Failure-cut recovery ownership and evidence provenance — 2026-11-30
+
+Normative companion: [Failure-Cut Evidence Provenance and Recovery-Capacity Matrix](PHASE3_FAILURE_CUT_EVIDENCE_PROVENANCE_AND_RECOVERY_CAPACITY_MATRIX.md).
+
+- The transaction owner freezes source provenance, participant/dependency set, generations, expected domain/ledger revisions, reservation identity, terminal destination and post-cut disposition before dispatch.
+- Domain owners supply prepare/commit/fence/release evidence; the Resource Coordinator alone reconciles the shared ledger. Status cannot substitute for an owner receipt.
+- FC-1/FC-2 cleanup waits for exact writer/reader/consumer evidence. FC-3 preserves committed authority and blocks dependent closure. FC-4 retains same identities/charges. FC-5 retains old anchors/payloads/pages/queues until independent fences. FC-6 withholds clean status while accepted obligations remain unresolved.
+- Audio/device/MIDI callback contexts never allocate recovery metadata, reserve capacity, traverse the graph, wait, compensate, reconcile or release memory.
+- Timeout is not reclamation evidence. Quarantine preserves ownership/capacity and is not successful completion.
+
+RES-FCE-01…16 are planned only. No scheduler, primitive, executor topology, liveness bound or recovery implementation is selected.

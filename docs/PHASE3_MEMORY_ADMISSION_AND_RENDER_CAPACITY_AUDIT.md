@@ -491,3 +491,16 @@ Normative crosswalk: [Pre-Boundary Enforcement Contract Audit](PHASE3_PRE_BOUNDA
 - RES-PRE-01…14 are planned boundary oracles only; no allocation guard, process-memory measurement, benchmark or runtime test was performed.
 
 No numeric budget or capacity is closed.
+
+ 
+## 23. Failure-cut recovery occupancy and byte-provenance closure — 2026-11-30
+
+The [Failure-Cut Evidence Provenance and Recovery-Capacity Matrix](PHASE3_FAILURE_CUT_EVIDENCE_PROVENANCE_AND_RECOVERY_CAPACITY_MATRIX.md) adds a cut-indexed view of the existing byte/non-byte envelope.
+
+- Known byte occupancy includes distinct live ResourceID/allocation-generation extents, committed unmaterialized reservations, old + candidate + staging/workspace coexistence and bounded metadata backing allocations.
+- Reservation-to-allocation transfer preserves one physical-byte charge. Retry, OutcomeUnknown, quarantine and ownership transfer do not double-charge the same ResourceID; distinct source/destination metadata slots coexist when lifetimes overlap.
+- Recovery capacity is not an emergency heap. Incremental recovery, compensation, disposal, terminal-result or quarantine obligations must be covered by the original vector or a separately admitted operation before its side effect.
+- Leases, callback/producer registrations, attempts, completion/replay records, retirement/disposal slots and manifest control remain independent non-byte dimensions.
+- Decoder/library-private workspace remains unknown under Q-T16; no complete process-memory bound or Q-T07 measurement is claimed.
+
+RES-FCE-01…16 are planned only. No benchmark, process-memory measurement or Phase 5 execution was performed.

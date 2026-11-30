@@ -868,3 +868,31 @@ Contract: [Cross-Domain Transaction Dependency Graph and Failure-Cut Analysis](P
 **Shared oracle:** immutable transaction class/participant/dependency set; edge type and authority; exact owner/generation/domain revision; commit receipts; reservation/ledger provenance and revision; participant state vector; failed-node descendant closure; old/new byte and non-byte occupancy; callback/worker/writer/producer/reader/consumer evidence; OutcomeUnknown/quarantine state; same-identity recovery; exact release predicate.
 
 No fixture has been executed. No benchmark, hardware test, numeric threshold or readiness-gate closure is claimed.
+
+ 
+## 28. Failure-cut evidence provenance and recovery-capacity fixtures — 2026-11-30
+
+Contract: [Failure-Cut Evidence Provenance and Recovery-Capacity Matrix](PHASE3_FAILURE_CUT_EVIDENCE_PROVENANCE_AND_RECOVERY_CAPACITY_MATRIX.md). These are planned deterministic design oracles only; they are not formal acceptance IDs and do not authorize Phase 5 execution.
+
+| Fixture | Requirement / decision linkage | Stimulus | Required observable / oracle |
+|---|---|---|---|
+| RES-FCE-01 | IF-01/03/11; GS-NFR-005/008 | Atomic admission lacks one required terminal/reconciliation/quarantine dimension | Reject whole bundle before side effects; no partial ledger charge |
+| RES-FCE-02 | Q-T07/Q-T16; GS-NFR-001/005/008 | Capacity source is unknown/unbounded or lacks pre-boundary enforcement | Report exact gap and reject affected admission; never assume zero or infer a cap |
+| RES-FCE-03 | IF-01/03/11; GS-NFR-005/008 | Prepare worker fails after candidate materialization but before commit | Candidate bytes, attempt, result destination and abort/disposal obligations remain charged until exact fences and disposal completion |
+| RES-FCE-04 | DEC-025/042; Q-T15; GS-PRS-001…009 | Restore/Save candidate and predecessor/staging overlap reaches admitted peak | Count distinct old/candidate/staging allocations and readers; preserve predecessor; reject before overshoot |
+| RES-FCE-05 | IF-03/05/07/11; GS-ARC-006/007 | Commit validation sees stale LedgerRevision or domain revision | Reject before mutation; retain candidate for exact safe disposition |
+| RES-FCE-06 | IF-03/05/06/07/09/11 | Class C transaction partially commits, then required participant fails | Preserve committed authority; block dependent closure; use only pre-reserved forward recovery or quarantine |
+| RES-FCE-07 | IF-01/03/11; GS-NFR-005/008 | Compensation requested without separate operation/reservation/terminal destination | No compensation side effect or post-failure allocation; retain/quarantine affected closure |
+| RES-FCE-08 | IF-01/03/11; GS-NFR-005/008 | Commit/side-effect acknowledgement becomes OutcomeUnknown | Retry uses same TransactionID, ParticipantID, ReservationID and external identity; no duplicate charge/side effect |
+| RES-FCE-09 | GS-SMG-001…021; GS-PRS-001…009; Q-T07 | Permit maximum converts to smaller materialized allocation while recovery records remain live | One ResourceID byte charge; unused extent returns once; non-byte records remain until consumed/compacted safely |
+| RES-FCE-10 | Q-T17; GS-ARC-006/007; IF-05/07/11 | Callback stop/unregister returns without no-future-entry/in-flight-return evidence | Old anchor, payload and render resources remain charged/quarantined; no physical reuse |
+| RES-FCE-11 | DEC-025/042; GS-SMG-001…021; IF-03/05/07/11 | Reader, writer, producer and consumer fences arrive independently/out of order | Each identity releases only on its own predicate; one fence cannot release another owner's obligation |
+| RES-FCE-12 | GS-PRS-001…009; IF-03/11/12 | Shutdown pre-seal sees changed accepted set or LedgerRevision | Validate-and-seal fails; manifest is re-snapshotted/reconciled; no clean status |
+| RES-FCE-13 | GS-PRS-001…009; Q-T17; GS-NFR-005/008 | Shutdown begins with unresolved callback/worker/quarantine obligations | Exact identities and existing reservations appear in manifest; clean status withheld; no duplicate close-scope charge |
+| RES-FCE-14 | DEC-025/042; GS-SMG-001…021; Q-T07 | Recording + Freeze + Save overlap while failure cut is reachable | Feasible-state union covers pages, writable headroom, leases, staging, completion, disposal and quarantine without double-counting shared bytes |
+| RES-FCE-15 | DEC-025/042; IF-03/11/12 | Persistent transfer is OutcomeUnknown during root close and replay compaction | Same TransferID/ResourceID/ReservationID reconciles; one byte charge and destination disposal identity remain |
+| RES-FCE-16 | Q-T16; Q-T07; GS-NFR-001/005/008 | Decoder-private workspace is not bounded by selected API evidence | Complete process-memory claim remains OPEN; no zero-byte assumption, benchmark or fallback |
+
+**Shared oracle:** immutable transaction/participant/dependency identities; evidence class/source revision; reservation and ledger/domain revisions; byte/non-byte vector; terminal/reconciliation/disposal/quarantine destination; commit receipts; independent fence evidence; same-identity recovery; accepted-set/manifest revision; exact physical-reuse decision.
+
+No fixture has been executed. No benchmark, hardware test, numeric threshold, formal acceptance ID or readiness-gate closure is claimed.

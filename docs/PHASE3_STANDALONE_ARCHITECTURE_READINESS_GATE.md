@@ -547,3 +547,17 @@ The [Cross-Domain Transaction Dependency Graph and Failure-Cut Analysis](PHASE3_
 - Global Freeze retains the four participant identities and DEC-042 logical boundary; AC-AUD-028 remains unresolved and no mixed-result policy is selected.
 - Shutdown includes partial/OutcomeUnknown transactions in the exact accepted set; unresolved obligations prevent clean status.
 - RES-CUT-01…18 are planned only. This addendum closes no SG criterion; documentary readiness remains 7/66 and R1 traceability remains 124/124.
+
+ 
+## 35. Failure-cut evidence provenance and recovery-capacity evidence boundary — 2026-11-30
+
+The [Failure-Cut Evidence Provenance and Recovery-Capacity Matrix](PHASE3_FAILURE_CUT_EVIDENCE_PROVENANCE_AND_RECOVERY_CAPACITY_MATRIX.md) strengthens SG-01/02/03/05/06/07/10/11 by tying every failure cut to source evidence, reservation/ledger revision, bounded terminal/recovery destination and exact release predicate.
+
+- FC-0 requires atomic admission of the full feasible vector before side effects; missing or unknown dimensions reject without partial charge.
+- FC-1/FC-2 retain candidate and predecessor obligations until exact disposition evidence; stale revisions reject before mutation.
+- FC-3/FC-4 preserve committed authority and same-identity OutcomeUnknown accounting; recovery/compensation cannot start without pre-reserved capacity.
+- FC-5 requires independent callback/producer/writer/reader/consumer fences; quarantine remains charged.
+- FC-6 revalidates the exact accepted set and ledger revision at shutdown pre-seal; the manifest references canonical reservations and does not duplicate them.
+- RES-FCE-01…16 are planned only. This addendum closes no SG criterion. Documentary readiness remains 7/66 and R1 traceability remains 124/124.
+
+Q-T07/Q-T15/Q-T16/Q-T17, AC-AUD-028 and multiple-open-document policy remain open. No benchmark, hardware test, Phase 5 execution or implementation evidence is added.

@@ -880,3 +880,17 @@ Added [PHASE3_CROSS_DOMAIN_TRANSACTION_DEPENDENCY_GRAPH_AND_FAILURE_CUT_ANALYSIS
 - DECISIONS_LOG remains byte-identical (blob SHA `967a29083b3760f34bb5e46d15dcb659d4c2194e`). DEC-025/028/039/040/042/043 are preserved; AC-AUD-028 and multiple-open-document policy remain owner-gated. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124.
 
 No transaction manager, DAG executor, compensation algorithm, lock order, scheduler, numeric capacity, timeout, API/ABI or liveness guarantee was selected. No code, DSP, Plugin Shell, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
+
+ 
+## Failure-cut evidence provenance and recovery-capacity closure — 2026-11-30
+
+Added [PHASE3_FAILURE_CUT_EVIDENCE_PROVENANCE_AND_RECOVERY_CAPACITY_MATRIX.md](PHASE3_FAILURE_CUT_EVIDENCE_PROVENANCE_AND_RECOVERY_CAPACITY_MATRIX.md) to close the documentary crosswalk between FC-0…FC-6 and the existing Standalone capacity/evidence contracts.
+
+- Defined a provenance tuple for each admitted transaction: source class/reference/revision, unit/lifetime, enforcement boundary, ReservationID/Generation, expected LedgerRevision/domain revision, terminal destination and declared post-cut disposition.
+- Added a cut-indexed recovery view over existing pools, using identity-deduplicated physical bytes and independent non-byte capacities; it is not a second ledger or additive emergency pool.
+- Mapped FC-0…FC-6 to retained obligations, evidence sources, fail-closed behavior and exact recovery/release predicates.
+- Added operation-level recovery-capacity mapping for Restore, Save, device/render, MIDI, recording/Freeze, shutdown and persistent transfer.
+- Added RES-FCE-01…16 as planned fixtures and cross-linked the Capacity Matrix, Resource Coordinator, Memory Admission, Threading/Ownership, Traceability, Phase 5 backlog, Readiness Gate and README.
+- DECISIONS_LOG remains unchanged. DEC-004/026 product-format approval and DEC-043 Standalone-first execution are preserved; AC-AUD-028 and multiple-open-document policy remain owner-gated. Documentary readiness remains 7/66 and R1 traceability remains 124/124.
+
+No numeric capacity, API/ABI, executor, recovery algorithm, callback guarantee or liveness bound was selected. No code, DSP, Plugin Shell, AU/VST3 host work, benchmark, hardware test, process-memory measurement or Phase 5 execution was performed.

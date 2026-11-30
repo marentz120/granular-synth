@@ -871,3 +871,20 @@ The [Cross-Domain Transaction Dependency Graph and Failure-Cut Analysis](PHASE3_
 | DEC-004/026/043 | AU/VST3 remain approved product formats; active engineering and this graph remain Standalone-only | No host fixture added |
 
 RES-CUT-01…18 are planned design fixtures only. They add no formal acceptance IDs or executed results. The 124/124 R1 acceptance/release-gate links remain documentary; no readiness gate is closed.
+
+ 
+## 46. Failure-cut evidence provenance and recovery-capacity traceability — DEC-043 Standalone
+
+The [Failure-Cut Evidence Provenance and Recovery-Capacity Matrix](PHASE3_FAILURE_CUT_EVIDENCE_PROVENANCE_AND_RECOVERY_CAPACITY_MATRIX.md) links FC-0…FC-6 to evidence provenance, canonical capacity dimensions, reservation/ledger revisions and release predicates.
+
+| Requirement / decision family | Traceability obligation | Planned fixtures |
+|---|---|---|
+| IF-01/03/11; GS-NFR-005/008 | Admission has bounded terminal/reconciliation/failure destinations and rejects atomically when any dimension is missing | RES-FCE-01/02 |
+| DEC-025/042; GS-PRS-001…009; Q-T15 | Restore/Save retain predecessor, candidate, staging and reader obligations through prepare/commit/recovery | RES-FCE-03…05 |
+| IF-03/05/06/07/09/11 | Partial activation preserves committed authority and uses pre-reserved forward recovery or separately admitted compensation | RES-FCE-06/07 |
+| IF-01/03/11; GS-NFR-005/008 | OutcomeUnknown reconciles the same operation/reservation/external identity without duplicate charge | RES-FCE-08/09/15 |
+| GS-ARC-006/007; Q-T17; IF-05/07/11 | Callback/producer/reader/writer/consumer fences independently gate retention and physical reuse | RES-FCE-10/11 |
+| GS-PRS-001…009; IF-03/11/12 | Shutdown validate-and-seal binds exact accepted set and ledger revision; unresolved obligations block clean status | RES-FCE-12/13 |
+| DEC-025/042; GS-SMG-001…021; Q-T07/Q-T16 | Feasible byte/non-byte recovery envelope covers required overlaps without claiming unknown decoder workspace is zero | RES-FCE-14/16 |
+
+RES-FCE-01…16 are planned only. They add no formal acceptance IDs or executed results. The 124/124 R1 acceptance/release-gate links remain documentary; no readiness gate is closed.
