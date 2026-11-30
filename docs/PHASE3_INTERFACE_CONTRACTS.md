@@ -695,3 +695,23 @@ Every operation spanning more than one semantic namespace must preserve, concept
 **Owner-gated exception:** DEC-042 requires Global Freeze at one logical boundary across four layers. AC-AUD-028 remains unresolved for mixed preparation results; this contract deliberately authorizes neither subset activation nor an all-or-nothing policy choice.
 
 No API method, public type, ABI, transaction manager, atomic primitive, lock, executor or numeric capacity is selected. AU/VST3 host-specific mappings remain deferred under DEC-043.
+
+## 7.30 Cross-domain transaction dependency and failure-cut contract — IF-01/03/05/06/07/09/11/12, DEC-043 Standalone
+
+Normative companion: [Cross-Domain Transaction Dependency Graph and Failure-Cut Analysis](PHASE3_CROSS_DOMAIN_TRANSACTION_DEPENDENCY_GRAPH_AND_FAILURE_CUT_ANALYSIS.md).
+
+Every multi-namespace operation must preserve, conceptually:
+
+- Separate prerequisite, commit-authority, ownership/retention, completion-delivery and recovery edges; a prerequisite DAG is not a synchronous wait-for graph.
+- An immutable admitted participant/dependency set, transaction class, exact generations/revisions and reservation provenance.
+- A declared failure cut for admission, prepare, commit validation, partial activation, OutcomeUnknown, fence/reclamation and shutdown seal.
+- The dependent closure blocked by a failed participant, while independent work proceeds only when resource and authority independence is established.
+- A participant state vector and exact owner receipts; no aggregate success/rollback inference from one participant or callback.
+- Pre-reserved terminal, reconciliation, abort/disposal, quarantine and any declared recovery/compensation destinations.
+- Same-identity reconciliation after ambiguous commit; separately admitted compensation; otherwise exact closure quarantine.
+
+**Real-time boundary:** callbacks do not traverse the transaction graph, wait for participants, acquire the coordinator, allocate recovery records, reconcile or compensate. They observe only bounded pre-published state.
+
+**Owner-gated boundary:** DEC-042's four-layer Global Freeze logical boundary is preserved. AC-AUD-028 remains unresolved; this contract authorizes neither successful-subset activation nor an all-or-nothing policy choice.
+
+No DAG executor, transaction API/ABI, compensation algorithm, lock order, scheduler, numeric capacity or liveness guarantee is selected. AU/VST3 host-specific graphs remain deferred under DEC-043.
