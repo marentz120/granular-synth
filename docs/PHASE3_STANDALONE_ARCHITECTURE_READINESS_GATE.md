@@ -612,3 +612,18 @@ The [Conditional Cell Prerequisite and Evidence-Gate Matrix](PHASE3_CONDITIONAL_
 - The 96 RES-CELL subcases and 18 RES-FSC fixtures remain planned only.
 
 **Gate effect:** documentary prerequisite mapping only. No SG criterion or Q-T gate is closed. Documentary readiness remains 7/66 and R1 traceability remains 124/124.
+
+## 40. Conditional-cell descriptor and result-evidence boundary — 2026-11-30
+
+The [Conditional-Cell Execution Descriptor and Result Taxonomy](PHASE3_CONDITIONAL_CELL_EXECUTION_DESCRIPTOR_AND_RESULT_TAXONOMY.md) defines claim-level preparation and result provenance for the existing 96 R/C cell subcases.
+
+- Existing `RES-CELL-xx/FC-y` keys are reused; no fixture, acceptance ID or readiness criterion is added.
+- Each descriptor records its exact trigger, identities/generations, domain/ledger revisions, applicable gates, validation scope, fault-injection point, reservation footprint, owner oracle, release predicate and source provenance.
+- A descriptor may contain separate claims with different gates. A deterministic MODEL claim may be eligible while PLATFORM, DURABILITY, CAPACITY, LIVENESS or OWNER claims remain blocked; no scenario-level PASS may conceal a blocked claim.
+- NOT_APPLICABLE means the trigger is absent, not Passed. BLOCKED identifies unmet evidence/policy prerequisites. ELIGIBLE is not execution. PASS/FAIL requires an actual run at the declared scope; INCONCLUSIVE preserves unresolved evidence and obligations.
+- Lower-scope results do not close higher-scope gates. Model/core evidence cannot substitute for Core Audio/Core MIDI, persistence durability, finite enforced capacity, decoder workspace, fairness/liveness, hardware or separately authorized measurement.
+- Result records pin exact source/test commits, environment, identities/generations, revisions, reservation occupancy, schedule/fault trace, owner receipts and artifact hashes. Reruns use a new attempt identity.
+- Teardown cannot release resources without the same exact writer/producer/callback/consumer/reader/disposal predicates required by the architecture contracts. Unresolved obligations remain charged/quarantined.
+- No claim is executed and no readiness criterion is closed by this descriptor. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124.
+
+Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, AC-AUD-028 and multiple-open-document policy remain open as applicable. No benchmark, hardware test, Phase 5 execution or implementation evidence is added.
