@@ -227,3 +227,15 @@ The [Per-Domain Callback Admission and Seal Boundary Matrix](PHASE3_PER_DOMAIN_C
 - The matrix adds RES-DOMAIN-01…12 as planned fixtures and keeps source stop, external no-future-entry, in-flight return, consumer drain, reader quiescence and active-call closure distinct.
 
 No new API guarantee is inferred. Q-T01/Q-T03/Q-T16/Q-T17, all callback and queue maxima, and domain-specific fallback policies remain open. No readiness gate closes.
+
+
+## 12. External API source authority and revision limits — 2026-11-30
+
+Normative source map: [Evidence Artifact Source, Authority & Revision Crosswalk](PHASE3_EVIDENCE_ARTIFACT_SOURCE_AUTHORITY_AND_REVISION_CROSSWALK.md) §5.
+
+- The current Apple pages for AudioDeviceStop, AudioDeviceDestroyIOProcID, MIDIInputPortCreateWithProtocol, MIDIPortDisconnectSource, MIDIPortDispose, AudioObjectRemovePropertyListenerBlock, AudioConverterDispose and AudioConverterComplexInputDataProc were rechecked on 2026-11-30.
+- Their documented semantics remain limited to stop/destroy, receive-thread description, connection close, port disposal, listener unregister, converter disposal and input-buffer lifetime respectively. No page reviewed here explicitly supplies a universal in-flight callback-return fence for the relevant Standalone callback contexts.
+- OperationQueue cancellation remains cooperative. A barrier/wait covers only the selected queue's represented operations; unrelated producers and detached child work require separate admission/ownership accounting. A wait is off-real-time only.
+- Apple web pages are mutable and do not pin a target SDK by themselves. Future platform closure requires the selected macOS/SDK version, exact headers/interface, archived source snapshot/hash and target-specific lifecycle evidence.
+
+No E-A guarantee, API selection, executor, queue primitive, synchronization algorithm or numeric maximum is added. Q-T01/Q-T03/Q-T16/Q-T17 and callback/producer/worker maxima remain open. No readiness gate closes.
