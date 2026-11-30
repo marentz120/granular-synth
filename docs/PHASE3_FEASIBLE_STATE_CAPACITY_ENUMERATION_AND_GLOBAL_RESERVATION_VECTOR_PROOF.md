@@ -128,25 +128,25 @@ For bytes, the mapping is by distinct ResourceID/allocation generation, not poin
 B_known(s) = sum(bytes(a) for a in A(s)) + sum(extent(r) for r in R(s)) + sum(bytes(w) for w in W(s))
 ```
 
-The feasible-state occupancy vector is:
+The complete feasible-state occupancy vector is a grouped tuple. Each term denotes the live occupancy of the named logical dimension in state s; the physical slot mapping M_p(s) may combine obligations only under the explicit coexistence/transfer proof.
 
-```text
-B_known(s) = sum(bytes(a) for a in A(s)) + sum(extent(r) for r in R(s)) + sum(bytes(w) for w in W(s))
-```
+V(s) = (
+  B_known(s), B_opaque(s);
+  A_d(s), U_d(s);
+  S_d(s), P_d(s), J_d(s);
+  N_r(s), L_r(s);
+  PM_d(s), I_d(s), W_d(s), G_d(s), A_live(s), I_persist(s);
+  Cmat_d(s), Cext_d(s), Ccancel_d(s), X_d(s), Cw_d(s), Cw_persist(s), D_d(s), D_persist(s);
+  retirement_units(s), RetireDoneSlots(s);
+  Cap_term,d(s), Cap_recon,d(s), Cap_status,d(s), Cap_life,d(s);
+  pinned_pages(s), writable_pages(s);
+  producer_streams(s), callback_anchors(s), in_flight_callbacks(s);
+  queue_set_slots(s), event_queue_slots(s), consumer_backlog(s);
+  voice_grain_slots(s), render_generation_retention(s);
+  close_scope_manifest(s), quarantine_identities(s)
+)
 
-The labels after B_known(s) are the existing canonical capacity dimensions in §2; they are not a new scalar pool. The exact vector schema must preserve every dimension whose exhaustion can invalidate a workflow.
-
-For each dimension (k), the conservative component-wise reservation envelope is:
-
-```text
-C*_k >= max(V_k(s) for s in F)
-```
-
-The exact feasible occupancy set and its nondominated (Pareto-maximal) vectors must also be retained:
-
-```text
-V(s) = (B_known, B_opaque, pinned pages, writable pages, reader instances, lease records, producer streams, callback anchors, in-flight callbacks, queue slots, render-pool slots, worker jobs, execution slots, completion slots, replay slots, retirement slots, disposal slots, lifecycle slots)
-```
+The vector preserves the component families in §2.2. A symbol may be a logical obligation mapped to a physical slot rather than a dedicated pool; absence of a dedicated pool does not remove the dimension from admission. Conversely, listing a logical class does not create an additive pool. The aggregate views RootMax, ReplayMax, S_max, P_max, J_max, L_max, R_max and CompletionMax are calculated from this occupancy set after exact identity and slot mapping; they are not appended as extra charges.
 
 The component-wise envelope is safe but may over-reserve when different dimensions peak in mutually exclusive states. The Pareto frontier records those correlations; it does not authorize a pool to operate below any required state vector. An implementation may provision independent per-dimension maxima or a proven shared-pool mapping, but it may not use the largest isolated class maximum as a substitute for simultaneous occupancy.
 
@@ -244,6 +244,16 @@ These extend existing RES-ADM, RES-CAP, RES-COEX, RES-CLOSE, RES-MAN, RES-WORK, 
 | RES-GVEC-17 | Cross-domain bundle exhausts one non-byte dimension while other dimensions have headroom | Whole bundle is rejected atomically before its boundary; no partial charge or pool theft |
 | RES-GVEC-18 | Multiple-document or mixed Global Freeze state is encountered while owner policy remains open | No undocumented state is assumed; the applicable owner gate remains explicit and no policy is inferred |
 
+
+| RES-GVEC-19 | Root/displacement and structural pipeline completeness | A_d/U_d/S_d/P_d/J_d appear once; child inheritance and aggregate bounds are derived without duplicate root/command/job charges. |
+| RES-GVEC-20 | Permit/replay/attempt/allocation completeness | PM_d/I_d/W_d/G_d/A_live_max/I_persist_max are represented; permit, replay, attempt and allocation identities are not conflated. |
+| RES-GVEC-21 | Typed outcome and execution completeness | Cmat_d/Cext_d/Ccancel_d/X_d/Cw_d/D_d and persistent variants retain separate lifetimes and exact release predicates. |
+| RES-GVEC-22 | Reader/retirement independence | N_r/L_r/R_max/RetireDoneSlots remain independently occupied when one retirement is delayed by multiple readers. |
+| RES-GVEC-23 | Completion/status/lifecycle mapping | Cap_term/Cap_recon/Cap_status/Cap_life map to physical records; CompletionMax is derived and not added again. |
+| RES-GVEC-24 | Recording and device/MIDI dimension completeness | Pinned/writable pages, producer streams, callback anchors/in-flight callbacks, queue sets, event slots and consumer backlog remain distinct. |
+| RES-GVEC-25 | Render, shutdown, quarantine and persistent closure | Voice/grain and render-generation retention, close manifest, quarantine, I_persist_max and D_persist_max remain visible through root close. |
+| RES-GVEC-26 | Byte/metadata/aggregate no-double-count | ResourceID bytes and record backing bytes are counted once; B_opaque stays separate; aggregate maxima and logical classes are not added as new pools. |
+
 **Shared oracle:** root/domain/operation/generation identities; distinct ResourceID and extents; reserved/materialized byte transition; reader/lease/page identities; producer/callback/consumer identities; worker/attempt/completion/replay identities; physical slot and SlotGeneration; reservation provenance; feasible-state ID; ledger revision; exact-once transition count; and lifecycle/quarantine aggregate.
 
 ## 9. Integration, traceability and disposition
@@ -282,3 +292,16 @@ No numeric capacity, pool, API, executor, synchronization primitive, recovery po
 - `J_d/J_max` count queued/dispatched preparation-job records through safe job closure. `X_d` counts executing attempts; `Cw_d` counts worker completion destinations retained through exact writer fencing and result consumption/reconciliation. These are independent dimensions and must not be substituted for one another.
 - The bounded-retirement, concurrency-envelope, capacity-evidence and Memory Admission references are reconciled to these meanings. Existing fixture IDs are reused; RES-GVEC-16 now explicitly checks the separate `B_opaque` dimension.
 - This is a terminology/accounting correction only. No maximum, pool, API, executor, owner policy or measurement is selected. Q-T07/Q-T16 and all finite maxima remain open; readiness remains 7/66 and R1 traceability 124/124. No tests, benchmark, implementation or Phase 5 execution was performed.
+
+
+## 12. Global vector component completeness and no-double-count reconciliation — 2026-11-30
+
+Normative audit: [Global Vector Component Completeness and No-Double-Count Audit](PHASE3_GLOBAL_VECTOR_COMPONENT_COMPLETENESS_AND_NO_DOUBLE_COUNT_AUDIT.md).
+
+- The §4 projection now explicitly carries every independently exhaustible family already defined in §2.2 and the capacity/ownership source registers: roots/displacement, command/publication/jobs, readers/leases, permit/replay/attempt/allocation, typed outcomes/execution, retirement identity and completion destination, completion/status/lifecycle, recording pages, device/MIDI ingress, render retention, shutdown/quarantine and persistent outliving-root obligations.
+- The previous scalar B_known formula under the vector heading was replaced by the grouped V(s) projection. Physical bytes remain deduplicated by ResourceID/allocation generation; record/queue/manifest backing bytes are included once in B_known while slot/lease/stream counts remain separate dimensions.
+- RootMax, ReplayMax, S_max, P_max, J_max, L_max, R_max and CompletionMax remain derived views, not additive pools. Logical Cap_* classes are mapped to physical slots under the existing coexistence proof.
+- Added RES-GVEC-19…26 as planned schema-completeness/no-double-count fixtures. No fixture was executed.
+- B_opaque remains a separate unresolved Q-T16 evidence component; B_total remains unknown. Q-T07 and all finite maxima remain open. Readiness remains 7/66 and R1 traceability remains 124/124.
+
+No API, allocator, executor, queue, synchronization primitive, numeric maximum, owner policy, measurement or implementation is selected. No Phase 5 execution, benchmark, DSP, Plugin Shell, AU/VST3 host work or merge was performed.
