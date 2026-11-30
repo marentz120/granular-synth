@@ -654,3 +654,22 @@ Normative companion: [Generation Rollover and Stale-Message Rejection Proof](PHA
 - Callback stale rejection occurs before payload dereference. An invocation admitted before the seal drains against its original payload/anchor generation.
 
 No public signature, token encoding, sequence width, API guarantee or ABI is selected. RES-GEN-01…16 are planned design fixtures only; AU/VST3 host-specific mappings remain deferred under DEC-043.
+
+## 7.28 Per-namespace rollover linearization and reuse-gate contract — IF-01/03/05/06/07/09/11/12, DEC-043 Standalone
+Normative companion: [Per-Namespace Rollover Linearization and Reuse-Gate Matrix](PHASE3_PER_NAMESPACE_ROLLOVER_LINEARIZATION_AND_REUSE_GATE_MATRIX.md).
+
+Every generation-sensitive interface must expose or preserve, conceptually, the following contract facts without committing to a public signature or ABI:
+
+- Stable namespace/object identity, owner, predecessor generation and proposed successor generation.
+- Parent Root/Operation identity, reservation provenance and exact expected ledger/domain revision.
+- Prepare result that remains non-authoritative until the owning commit.
+- One documented linearization point for successor authority in that namespace.
+- Old-message classification: reject stale new work; reconcile accepted late reports only to the original destination; close only exact old obligations.
+- Independent release predicates and a typed reuse decision for the exact storage class.
+- Fail-closed behavior on stale revision, missing coexistence capacity, unknown fence or generation exhaustion.
+
+A generic generation comparison is insufficient. Resource/page, reader lease, writer capability, completion destination, callback registration/anchor/payload, MIDI producer/queue, render, root, shutdown and persistent disposal identities remain distinct.
+
+**Real-time boundary:** render/device/MIDI callbacks may perform only bounded local admission/generation checks against pre-published state. They do not perform rollover commits, coordinator ledger mutations, allocation, reclamation, blocking, logging or fallback-record creation.
+
+No API method name, parameter type, token encoding, atomic primitive, memory order or host ABI is selected. AU/VST3 host-specific contracts remain deferred under DEC-043.
