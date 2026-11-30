@@ -839,3 +839,32 @@ Contract: [Cross-Namespace Transaction Commit, Partial Activation & Recovery Pro
 **Shared oracle:** immutable transaction class/policy and participant set; exact parent/participant namespace identities and generations; expected domain/ledger revisions; reservation provenance and byte/non-byte deltas; prepare/commit receipts; externally visible state; same-ID retry/reconciliation; recovery/compensation identity; independent writer/reader/callback/consumer fences; quarantine and final physical-reuse decision.
 
 No fixture has been executed. No benchmark, hardware test, numeric threshold or readiness-gate closure is claimed.
+
+## 27. Cross-domain transaction dependency and failure-cut fixtures — 2026-11-30
+
+Contract: [Cross-Domain Transaction Dependency Graph and Failure-Cut Analysis](PHASE3_CROSS_DOMAIN_TRANSACTION_DEPENDENCY_GRAPH_AND_FAILURE_CUT_ANALYSIS.md). These are planned design oracles only; they are not formal AC IDs or executed Phase 5 tests.
+
+| Fixture | Requirement / decision linkage | Stimulus | Required observable / oracle |
+|---|---|---|---|
+| RES-CUT-01 | IF-01/03/11; GS-NFR-005/008 | Participant/dependency set changes after admission | Reject graph mutation; immutable envelope and original reservation remain authoritative |
+| RES-CUT-02 | DEC-025; GS-PRS-001…009; Q-T15 | Restore decode/migration child fails before candidate validation | Current runtime/source remains authoritative; exact child/reader/candidate obligations retained or safely disposed |
+| RES-CUT-03 | IF-03/05/07/11; GS-ARC-006/007 | Restore candidate validates but commit sees stale runtime/ledger revision | Reject before publication; no partial ledger mutation; predecessor remains authoritative |
+| RES-CUT-04 | DEC-025/042; Q-T15 | Save staging or verification fails before external replacement | Previous destination/project references remain authoritative; candidate cleanup waits for exact writer/reader evidence |
+| RES-CUT-05 | DEC-025; Q-T15; GS-NFR-005/008 | External Save replacement may have committed but acknowledgement is lost | OutcomeUnknown; same save/transaction identity inspected and reconciled exactly once |
+| RES-CUT-06 | Q-T17; IF-05/07/11 | Device candidate commits while dependent render/callback participant fails | Preserve committed participant; block dependent activation; retain old/new resources; no fictional rollback |
+| RES-CUT-07 | Q-T17; GS-ARC-006/007 | Device stop/destroy returns without authoritative no-future-entry/in-flight-return proof | Old anchor/payload/render resources remain charged or quarantined; no reuse |
+| RES-CUT-08 | DEC-039; GS-MID-001…008; IF-09 | MIDI endpoint is available but successor queue-set admission fails | No successor routing/activation; no event retagging; old topology remains under exact identity |
+| RES-CUT-09 | GS-MID-001…008; Q-T17 | Successor queue-set commits while old producer callback is in flight | Old queue/anchor remains retained; successor events use only successor generation |
+| RES-CUT-10 | DEC-025/042; GS-SMG-001…021 | Recording finalization races writer closure, watermark, page publication and reader acquisition | No uncommitted frame exposed; fences/receipts separate; exact lease/page generation retained |
+| RES-CUT-11 | DEC-042; AC-AUD-028; GS-SMG-021 | Global Freeze has mixed or OutcomeUnknown participant preparations | No subset activation and no inferred all-or-nothing policy; four identities/reservations remain visible |
+| RES-CUT-12 | IF-03/05/06/07/09/11 | Class C prerequisite commits and required dependent participant fails | Dependency closure stays blocked; committed participant remains authoritative; aggregate Partial/Recovering or Quarantined |
+| RES-CUT-13 | IF-01/03/11; GS-NFR-005/008 | Failure requires compensation but no compensation reservation/receipt destination was admitted | No compensation side effect begins; affected closure remains retained/quarantined |
+| RES-CUT-14 | IF-01/03/11; GS-NFR-005/008 | Delayed participant receipt arrives after expected generation/revision is superseded | Reject stale mutation; reconcile only exact original identity where permitted |
+| RES-CUT-15 | IF-01/03/11; GS-NFR-005/008 | Recovery retry follows OutcomeUnknown | Same TransactionID/ParticipantID/external identity; no duplicate side effect or ledger charge |
+| RES-CUT-16 | Q-T07; GS-NFR-001/005/008 | Quarantine/failure-retention capacity exhausted at admission | Reject before side effect; existing quarantined obligations are not overwritten or borrowed |
+| RES-CUT-17 | GS-PRS-001…009; IF-03/11/12; Q-T17 | Shutdown begins with partial transaction and unresolved callback fence | Exact participants appear in manifest; seal/clean status withheld; safe independent drains may continue |
+| RES-CUT-18 | DEC-025/042; IF-03/11/12 | Persistent transfer acknowledgement lost while root close/compaction begins | Same TransferID/ResourceID reconciles; no root-local compaction, double charge or ownership gap |
+
+**Shared oracle:** immutable transaction class/participant/dependency set; edge type and authority; exact owner/generation/domain revision; commit receipts; reservation/ledger provenance and revision; participant state vector; failed-node descendant closure; old/new byte and non-byte occupancy; callback/worker/writer/producer/reader/consumer evidence; OutcomeUnknown/quarantine state; same-identity recovery; exact release predicate.
+
+No fixture has been executed. No benchmark, hardware test, numeric threshold or readiness-gate closure is claimed.
