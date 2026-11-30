@@ -907,3 +907,16 @@ Added [PHASE3_PER_OPERATION_FAILURE_CUT_REACHABILITY_AND_INCREMENTAL_RECOVERY_VE
 - DECISIONS_LOG remains unchanged (blob SHA 967a29083b3760f34bb5e46d15dcb659d4c2194e). DEC-025/028/039/040/042/043 are preserved. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124.
 
 No numeric capacity, owner policy, API/ABI, executor, recovery algorithm, benchmark, hardware test, Phase 5 execution, source code, DSP, Plugin Shell, AU/VST3 host work or PR merge was performed.
+
+
+## Feasible-state × failure-cut cross-product coverage — 2026-11-30
+
+Added [PHASE3_FEASIBLE_STATE_FAILURE_CUT_CROSS_PRODUCT_COVERAGE_AUDIT.md](PHASE3_FEASIBLE_STATE_FAILURE_CUT_CROSS_PRODUCT_COVERAGE_AUDIT.md).
+
+- Classified all 14 existing feasible states against FC-0…FC-6 (98 documentary state/cut cells) without changing state definitions or operation transaction classes.
+- Identified cross-domain overlaps where operation-local audits were insufficient by themselves: Recording+Freeze+Save; sample replacement+device/render; device callback+MIDI producer; Restore+Save; Global Freeze+recording+Save; shutdown+active callbacks/readers; quarantine+persistent disposal.
+- Preserved identity-unioned physical bytes and separate lease, page, writer, callback, producer, queue, worker, completion, retirement, disposal and manifest dimensions. No recovery pool or numeric maximum was added.
+- Added RES-FSC-01…18 as planned cross-product fixtures and linked the audit into the feasible-state proof, operation/failure-cut audits, Resource Coordinator, Threading/Ownership, Memory Admission, Interface Contracts, Traceability, Readiness Gate, Phase 5 backlog and README.
+- DECISIONS_LOG remains unchanged. DEC-025/028/039/040/042/043 and the 7/66 documentary readiness / 124/124 R1 acceptance-link baseline are preserved. AC-AUD-028 and other owner/platform gates remain open.
+
+No source code, DSP, Plugin Shell, UI, AU/VST3 host implementation/research, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
