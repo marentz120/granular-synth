@@ -747,3 +747,13 @@ This section is a consistency constraint on the existing framework-independent c
 - RES-FSC-01…18 are planned only and do not define method names, public types, ABI, synchronization primitives or host-specific interfaces.
 
 DEC-043 keeps this contract Standalone-only. AU/VST3 remain approved R1 product formats, but their host-specific engineering remains deferred. No implementation or Phase 5 execution is authorized.
+
+## 7.33 Conditional state/cut preconditions and evidence-gate contract — DEC-043 Standalone
+
+The [Conditional Cell Prerequisite and Evidence-Gate Matrix](PHASE3_CONDITIONAL_CELL_PREREQUISITE_AND_EVIDENCE_GATE_MATRIX.md) defines when a conditional oracle may be instantiated and which external evidence remains necessary.
+
+- The cell key remains RES-CELL-xx/FC-y; the state/cut classification is immutable for this audit revision.
+- A missing scenario prerequisite yields Not Applicable for that execution, never an implicit pass.
+- Deterministic fault injection may exercise identity, revision, participant and ledger invariants without claiming external platform/durable behavior.
+- Q-T07 capacity, Q-T15 persistence, Q-T16 decoder, Q-T01/Q-T03/Q-T17 platform evidence and AC-AUD-028 owner policy remain independent gates.
+- No API/ABI, status code, callback primitive, numeric capacity or AU/VST3 host contract is selected. DEC-043 keeps this active workstream Standalone-only.
