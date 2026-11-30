@@ -835,3 +835,16 @@ Normative crosswalk: [Generation Rollover and Stale-Message Rejection Proof](PHA
 - Sequence/epoch wrap and reuse are forbidden; a namespace that cannot issue a unique successor fails closed. Concrete width and rollover implementation remain open.
 
 RES-GEN-01…16 are planned only. No executor, synchronization primitive, callback algorithm, platform fence or liveness claim is selected.
+
+## 46. Per-namespace linearization and physical-reuse ownership — 2026-11-30
+The [Per-Namespace Rollover Linearization and Reuse-Gate Matrix](PHASE3_PER_NAMESPACE_ROLLOVER_LINEARIZATION_AND_REUSE_GATE_MATRIX.md) assigns authority and reuse to the owning execution domain rather than a global generation counter.
+
+- Root/document and replay/producer admission changes are serialized by their owning non-RT lifecycle/admission gates.
+- Worker-slot assignment is committed before execution; reassignment waits for execution termination, side-effect closure, exact writer fencing and result reconciliation/consumption.
+- Completion destination and writer capability are separate identities. Result visibility, task completion or timeout does not permit destination reuse.
+- Runtime/render activation occurs at the owning audio safe-point; old render storage remains retained until consumer and voice/grain references are gone.
+- Callback local admission seal/activation is distinct from platform no-future-entry and in-flight callback return. Callback code performs only pre-admitted bounded checks and never waits, allocates, frees, logs or calls the coordinator.
+- MIDI QueueSetGeneration changes at the ingress/routing authority gate; old producer callback and consumer-drain evidence remain separate.
+- Shutdown validate-and-seal and persistent ownership transfer are non-RT serialized commits. They do not release unresolved callbacks, readers, writers or disposal obligations.
+
+No primitive, memory order, executor topology, callback API guarantee or liveness bound is selected. RES-RLG-01…18 are planned only.
