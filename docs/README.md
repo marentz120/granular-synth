@@ -98,3 +98,6 @@ AU/VST3 host capability matrices, component/bus strategy, plugin host persistenc
 - [PHASE3_PRE_BOUNDARY_ENFORCEMENT_CONTRACT_AUDIT.md](PHASE3_PRE_BOUNDARY_ENFORCEMENT_CONTRACT_AUDIT.md) — Standalone first-side-effect boundary map: atomic global reservation, domain-local pre-boundary claims, fail-closed behavior and 14 planned RES-PRE fixtures; documentary only, no API/implementation or capacity closure.
 
 - [PHASE3_CROSS_DOMAIN_RESERVATION_IDENTITY_PROPAGATION_AUDIT.md](PHASE3_CROSS_DOMAIN_RESERVATION_IDENTITY_PROPAGATION_AUDIT.md) — DEC-043 Standalone crosswalk for canonical operation, reservation, permit, attempt, completion destination/writer, allocation, reader, producer/queue, callback, retirement/disposal, transfer and shutdown identities across all 14 pre-boundary operations; RES-IDP-01…18 planned only, no ABI/capacity/gate closure.
+
+
+- [PHASE3_GENERATION_ROLLOVER_AND_STALE_MESSAGE_REJECTION_PROOF.md](PHASE3_GENERATION_ROLLOVER_AND_STALE_MESSAGE_REJECTION_PROOF.md) — Standalone successor-generation linearization, stale-new-work rejection versus late accepted-work reconciliation, independent producer/writer/callback/consumer/reader fences, replay/sequence exhaustion behavior and 16 planned RES-GEN fixtures; documentary only, no token ABI, capacity or gate closure.
