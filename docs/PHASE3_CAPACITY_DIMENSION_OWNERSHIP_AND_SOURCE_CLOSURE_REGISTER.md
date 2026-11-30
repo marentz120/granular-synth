@@ -171,3 +171,16 @@ Normative index: [Claim Evidence Artifact Manifest](PHASE3_CLAIM_EVIDENCE_ARTIFA
 - A closure record without authorized evidence class, source/blob revision, pre-boundary enforcement, exact identities or the correct release receipt remains OPEN.
 
 No numeric maximum, sub-ledger, pool, allocator, API or synchronization primitive is added. Q-T05/Q-T07/Q-T15/Q-T16/Q-T17 remain open.
+
+
+## 12. Source authority and current revision reconciliation — 2026-11-30
+
+Normative source map: [Evidence Artifact Source, Authority & Revision Crosswalk](PHASE3_EVIDENCE_ARTIFACT_SOURCE_AUTHORITY_AND_REVISION_CROSSWALK.md).
+
+- Each dimension's source must be classified P/A/C/M/O independently from the identity of the file/page used.
+- The current source crosswalk pins the ownership register and its companion capacity matrix at PR head 300dc81f26456d8896928c8b8b3c20daf9e9a031. The manifest's earlier blob hash for this register is a historical creation-time revision, not the current source pin.
+- A symbolic vector or planned fixture is not C evidence. C requires an exact finite maximum, unit/lifetime, overlap scope, pre-boundary enforcement, saturation behavior and validation result.
+- M remains separate and requires explicit authorization. This PR authorizes no CPU, process-memory, hardware or benchmark measurement.
+- The Resource Coordinator remains the sole shared-ledger authority; domain owners retain semantic ownership and their own release receipts. No source crosswalk changes that division.
+
+No numeric maximum, new pool, local sub-ledger or implementation is selected. Q-T05/Q-T07/Q-T15/Q-T16/Q-T17 remain open.
