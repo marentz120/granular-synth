@@ -62,9 +62,12 @@ The following symbols are views over existing Resource Coordinator dimensions, n
 | **ΔJ** | Bounded child-job, worker-attempt or close-scope job records. Child work inherits root-covered headroom; it is not a second root reservation. |
 | **ΔT** | Bounded terminal/completion destination records, including exact participant outcomes. |
 | **ΔR** | Reconciliation/status records and same-identity outcome accounting. |
-| **ΔL** | Independent reader-lease records plus any separately constrained pinned-page identities. Lease records are not physical bytes. |
-| **ΔW** | Writer capability, final-writer fence and recording-attempt records. |
-| **ΔA** | Callback/producer anchors, callback-entry/in-flight records and their exact generation identities. |
+| **ΔL** | Independent reader-lease records. Lease records are not physical bytes. |
+| **ΔPin** | Distinct pinned page/segment identities retained against reuse. |
+| **ΔW_page** | Recorder writable page/segment headroom unavailable while pages are retained. |
+| **ΔF_writer** | Writer capability, final-writer fence and recording-attempt records. |
+| **ΔA_cb** | Callback anchors and callback-entry/in-flight records with exact generations. |
+| **ΔP_prod** | Producer anchors/epochs and producer callback in-flight records. This is distinct from audio/device callback capacity. |
 | **ΔQ** | Fixed queue slots, queue-generation metadata and consumer backlog obligations. |
 | **ΔRet** | Retirement tickets/credits for distinct displaced generations. |
 | **ΔD** | Disposal-completion and persistent ownership/disposal identities. |
@@ -122,12 +125,12 @@ Interpretation constraints:
 
 | Cut | Incremental obligations not already covered by the root/live envelope |
 |---|---|
-| FC-0 | ΔJ for snapshot/copy/serializer/file-commit work; ΔL per independent reader/source range; ΔB for distinct serializer/staging extents; ΔT/ΔR; ΔD for candidate disposal and destination reconciliation. |
-| FC-1 | Retain the exact snapshot leases, staging extents, writer/attempt and completion destination: ΔL/ΔB/ΔJ/ΔT. Cancellation does not release a reader before quiescence and owned staging disposal. |
+| FC-0 | ΔJ for snapshot/copy/serializer/file-commit work; ΔL per independent reader/source range; ΔPin for page-backed retained ranges; ΔB for distinct serializer/staging extents; ΔT/ΔR; ΔD for candidate disposal and destination reconciliation. |
+| FC-1 | Retain the exact snapshot leases, staging extents, writer/attempt and completion destination: ΔL/ΔPin/ΔB/ΔJ/ΔT. Cancellation does not release a reader before quiescence and owned staging disposal. |
 | FC-2 | ΔT/ΔR for bounded rejection and ΔD for candidate cleanup. A stale snapshot or dirty generation cannot be rebound to a newer document revision. |
 | FC-3 | C only if the selected Q-T15 persistence design exposes multiple independently committed durable participants. Reserve ΔX/ΔT/ΔR per declared participant before the first durable side effect. If the selected design is one replacement boundary, no separate FC-3 state is claimed. |
 | FC-4 | ΔT/ΔR/ΔD for same-operation verification/reconciliation of the staged candidate and destination identity. No second save identity or second writer is created. |
-| FC-5 | ΔL/ΔD for every independent serializer/copy reader and staged allocation; serializer completion is not another reader's quiescence. |
+| FC-5 | ΔL/ΔPin/ΔD for every independent serializer/copy reader and staged allocation; serializer completion is not another reader's quiescence. |
 | FC-6 | ΔM plus incremental close-scope ΔJ/ΔT/ΔR and any still-open reader/writer obligations. Existing save reservations are referenced, not duplicated. |
 
 **Release predicate:** each lease releases only after its exact reader is quiescent; staged bytes release only after the owning writer is closed/fenced and disposal is complete; persistence status is emitted by state I/O. File replacement durability remains Q-T15 evidence, not a memory-ledger inference.
@@ -138,12 +141,12 @@ Interpretation constraints:
 
 | Cut | Incremental obligations not already covered by the root/live envelope |
 |---|---|
-| FC-0 | ΔB for candidate device/render buffers and known scratch; ΔJ; ΔT/ΔR; ΔA for candidate callback anchor/payload; ΔRet for displaced generations. |
-| FC-1 | Candidate bytes plus ΔJ/ΔT/ΔA/ΔRet for prepared participants and bounded failure/disposal outcomes. The active predecessor remains authoritative. |
+| FC-0 | ΔB for candidate device/render buffers and known scratch; ΔJ; ΔT/ΔR; ΔA_cb for candidate callback anchor/payload; ΔRet for displaced generations. |
+| FC-1 | Candidate bytes plus ΔJ/ΔT/ΔA_cb/ΔRet for prepared participants and bounded failure/disposal outcomes. The active predecessor remains authoritative. |
 | FC-2 | ΔT/ΔR for stale device/render/ledger validation; ΔD for candidate disposal. Reject before domain or ledger mutation. |
-| FC-3 | ΔT/ΔR for participant receipts; ΔA/ΔRet for old and successor callback/render identities; ΔX only for a declared, pre-reserved forward-recovery path. A committed device participant stays authoritative while dependent render activation is blocked. |
-| FC-4 | ΔT/ΔR/ΔA for same-identity reconciliation when device commit or callback state is ambiguous. Keep old/new generations charged. |
-| FC-5 | ΔA/ΔRet/ΔD plus independent audio-consumer and source-reader obligations. Stop/destroy return or timeout is not callback no-future-entry or in-flight-return proof. |
+| FC-3 | ΔT/ΔR for participant receipts; ΔA_cb/ΔRet for old and successor callback/render identities; ΔX only for a declared, pre-reserved forward-recovery path. A committed device participant stays authoritative while dependent render activation is blocked. |
+| FC-4 | ΔT/ΔR/ΔA_cb for same-identity reconciliation when device commit or callback state is ambiguous. Keep old/new generations charged. |
+| FC-5 | ΔA_cb/ΔRet/ΔD plus independent audio-consumer and source-reader obligations. Stop/destroy return or timeout is not callback no-future-entry or in-flight-return proof. |
 | FC-6 | ΔM plus unresolved callback/reader/retirement/disposal identities and only incremental close-scope work. |
 
 **Release predicate:** old callback anchor/payload and render resources require the selected platform's no-future-entry evidence, in-flight callback return, audio-consumer drain, source-reader quiescence and non-RT disposal as applicable. Q-T17 remains open; no Core Audio stop/destroy guarantee is inferred.
@@ -154,12 +157,12 @@ Interpretation constraints:
 
 | Cut | Incremental obligations not already covered by the root/live envelope |
 |---|---|
-| FC-0 | ΔB for the complete successor queue set; ΔA for producer anchors/epochs; ΔQ for fixed slots, metadata and consumer backlog; ΔJ/ΔT/ΔR for preparation and outcome. |
-| FC-1 | ΔA/ΔQ/ΔJ/ΔT for candidate producer/queue identities; candidate remains unavailable until complete topology admission and preparation. |
+| FC-0 | ΔB for the complete successor queue set; ΔP_prod for producer anchors/epochs; ΔQ for fixed slots, metadata and consumer backlog; ΔJ/ΔT/ΔR for preparation and outcome. |
+| FC-1 | ΔP_prod/ΔQ/ΔJ/ΔT for candidate producer/queue identities; candidate remains unavailable until complete topology admission and preparation. |
 | FC-2 | ΔT/ΔR/ΔQ for stale endpoint/queue-generation validation and safe candidate disposition. |
-| FC-3 | ΔA/ΔQ/ΔRet/ΔR for successor routing plus retained old producer/queue/consumer obligations. No old event is retagged to the new queue generation. |
-| FC-4 | ΔT/ΔR/ΔA for same-identity routing/endpoint reconciliation if acknowledgement is unknown. |
-| FC-5 | ΔA/ΔQ/ΔRet/ΔD for old producer callback closure, consumer drain/rejection and off-RT queue disposal. These predicates are independent. |
+| FC-3 | ΔP_prod/ΔQ/ΔRet/ΔR for successor routing plus retained old producer/queue/consumer obligations. No old event is retagged to the new queue generation. |
+| FC-4 | ΔT/ΔR/ΔP_prod for same-identity routing/endpoint reconciliation if acknowledgement is unknown. |
+| FC-5 | ΔP_prod/ΔQ/ΔRet/ΔD for old producer callback closure, consumer drain/rejection and off-RT queue disposal. These predicates are independent. |
 | FC-6 | ΔM plus unresolved producer/queue/consumer/retirement identities and incremental close-scope results. |
 
 **Release predicate:** old anchor/refCon requires callback-entry closure and in-flight producer return; old queue storage additionally requires consumer disposition/drain. Disconnect/dispose, generation invalidation and queue emptiness alone do not prove both. Endpoint/producer maxima and Core MIDI callback guarantees remain open.
@@ -170,12 +173,12 @@ Interpretation constraints:
 
 | Cut | Incremental obligations not already covered by the root/live envelope |
 |---|---|
-| FC-0 | ΔB for writable-page headroom and any distinct staging; ΔW; ΔT/ΔR; ΔL; ΔRet/ΔD for publication, reader and abort/disposal paths. |
-| FC-1 | ΔW/ΔT/ΔL/ΔRet for the active writer attempt, pre-reserved completion destination, readers and displaced page generations. |
+| FC-0 | ΔW_page for writable-page headroom; ΔPin for retained page identities; ΔB for distinct staging; ΔF_writer; ΔT/ΔR; ΔL; ΔRet/ΔD for publication, reader and abort/disposal paths. |
+| FC-1 | ΔF_writer/ΔT/ΔL/ΔPin/ΔW_page/ΔRet for the active writer attempt, pre-reserved completion destination, readers and displaced page generations. |
 | FC-2 | ΔT/ΔR for stale watermark/page-generation validation; no page descriptor or reader-visible range is published. |
-| FC-3 | ΔB for distinct private/published page extents; ΔW/ΔT/ΔL/ΔRet for the state where watermark is committed but publication/reader acquisition is not yet authoritative. The range remains private/retained. |
+| FC-3 | ΔB for distinct private/published page extents; ΔPin/ΔW_page/ΔF_writer/ΔT/ΔL/ΔRet for the state where watermark is committed but publication/reader acquisition is not yet authoritative. The range remains private/retained. |
 | FC-4 | ΔT/ΔR/ΔL for same-identity publication/reader reconciliation. Do not expose an unleased range or count an uncommitted frame. |
-| FC-5 | ΔW/ΔL/ΔRet/ΔD for writer side-effect closure, independent reader release, pinned-page retirement and non-RT disposal. |
+| FC-5 | ΔF_writer/ΔL/ΔPin/ΔW_page/ΔRet/ΔD for writer side-effect closure, independent reader release, pinned-page retirement and non-RT disposal. |
 | FC-6 | ΔM plus outstanding writer, watermark, lease, page, completion and retirement identities; close-scope work is already reserved. |
 
 **Release predicate:** final writer side-effect closure precedes the committed watermark; publication receipt precedes reader visibility; each reader releases its own lease; pinned pages and writable headroom release only under the recording/page owner and collector predicates. A new recording generation needs its own admitted writable and completion capacity.
@@ -186,12 +189,12 @@ Interpretation constraints:
 
 | Cut | Incremental obligations not already covered by the root/live envelope |
 |---|---|
-| FC-0 | ΔB for four candidate snapshots and known copy workspace; ΔL for source ranges; four participant ΔT outcomes plus one aggregate ΔT; ΔJ/ΔR/ΔRet. |
-| FC-1 | Retain all exact source/candidate identities, per-participant attempts and completion destinations: ΔB/ΔL/ΔJ/ΔT/ΔR/ΔRet. No participant is silently omitted. |
+| FC-0 | ΔB for four candidate snapshots and known copy workspace; ΔL for source ranges; ΔPin for page-backed source ranges; four participant ΔT outcomes plus one aggregate ΔT; ΔJ/ΔR/ΔRet. |
+| FC-1 | Retain all exact source/candidate identities, per-participant attempts and completion destinations: ΔB/ΔL/ΔPin/ΔJ/ΔT/ΔR/ΔRet. No participant is silently omitted. |
 | FC-2 | ΔT/ΔR for exact participant/domain/ledger revision validation; stale evidence rejects before the logical boundary. |
 | FC-3 | C and owner-gated. Retain all four participant outcomes, sources, candidates and leases. Reserve only the recovery envelope explicitly declared by the owner-approved policy; until then do not publish a subset and do not infer all-or-nothing abort. |
 | FC-4 | ΔT/ΔR for same-identity reconciliation of each unknown participant and the aggregate result; all affected leases/candidates remain charged. |
-| FC-5 | ΔL/ΔRet/ΔD for each source lease, snapshot generation, reader/consumer and disposal obligation. |
+| FC-5 | ΔL/ΔPin/ΔRet/ΔD for each source lease, snapshot generation, reader/consumer and disposal obligation. |
 | FC-6 | ΔM plus four participant outcomes, aggregate status and outstanding source/snapshot/retirement identities. |
 
 **Release predicate:** the owner-approved Global Freeze policy must first define the mixed-preparation outcome. DEC-042's one logical boundary remains invariant. AC-AUD-028 is not resolved by this audit; no implementation may turn a status count into subset publication or an inferred abort policy.
@@ -207,7 +210,7 @@ Interpretation constraints:
 | FC-2 | ΔM/ΔR for accepted-set and LedgerRevision revalidation. Withhold seal on mismatch; do not omit or rebind an entry. |
 | FC-3 | N/A as an activation cut. Partial safe drains are expected lifecycle progress and remain represented as per-owner obligations; they do not authorize clean status. |
 | FC-4 | ΔM/ΔR for same-manifest/same-revision reconciliation when seal or close acknowledgement is unknown. |
-| FC-5 | ΔA/ΔQ/ΔL/ΔRet/ΔD for unresolved callback, producer, consumer, reader, worker, retirement and disposal identities. Retain existing charges; no cross-owner release. |
+| FC-5 | ΔA_cb/ΔP_prod/ΔQ/ΔL/ΔPin/ΔW_page/ΔF_writer/ΔRet/ΔD for unresolved callback, producer, consumer, reader, worker, retirement and disposal identities. Retain existing charges; no cross-owner release. |
 | FC-6 | ΔM plus only outstanding close-scope ΔJ/ΔT/ΔR. Clean status requires every accepted obligation to have its exact owner terminal/fence/release evidence. |
 
 **Release predicate:** validate-and-seal binds the exact accepted set and ledger revision. Safe independent drains may continue, but unresolved callback anchors, readers, workers, persistence, recording, Freeze, retirement or disposal prevent CleanShutdownEligible. Process-exit/unload with an externally reachable unresolved anchor remains open under Q-T01/Q-T17.
@@ -231,7 +234,7 @@ Interpretation constraints:
 ## 6. Cross-operation invariants
 
 1. **No post-cut allocation dependency.** Every terminal, reconciliation, abort, disposal, quarantine and declared recovery destination needed after an irreversible boundary is reserved before that boundary.
-2. **No duplicate physical-byte charge.** A shared ResourceID/allocation generation is counted once even when multiple operations retain it; independent lease, attempt, completion, producer, callback, retirement and disposal records remain separate.
+2. **No duplicate physical-byte charge.** A shared ResourceID/allocation generation is counted once even when multiple operations retain it; independent lease, pinned-page, writable-page, attempt, completion, producer, callback, retirement and disposal dimensions remain separate.
 3. **No root/child double reservation.** Child jobs consume the already admitted root envelope unless a separately declared extension is atomically admitted before further materialization.
 4. **No cross-owner fence substitution.** WriterFenced does not prove ReaderQuiescent; producer return does not prove consumer drain; callback unregister does not prove no-future-entry; serializer completion does not release another reader's lease.
 5. **No status-as-authority.** Telemetry, timeout, queue emptiness and a generic done flag cannot authorize commit, release or clean shutdown.
@@ -264,7 +267,7 @@ For each operation/cut fixture, capture before stimulus, at the cut and after ea
 - Immutable participant/dependency set, transaction class and expected domain/LedgerRevision.
 - Source class/reference/revision, bound unit/lifetime and enforcement point for each finite dimension.
 - Distinct ResourceID/allocation-generation extents, reserved-but-unmaterialized bytes, staging/workspace and quarantine bytes.
-- Independent occupancy for jobs/attempts, terminal destinations, reconciliation/status, leases, writable/pinned pages, writer fences, callback/producer anchors, queue slots, retirement tickets, disposal identities and manifest entries.
+- Independent occupancy for jobs/attempts, terminal destinations, reconciliation/status, leases, pinned pages, writable-page headroom, writer fences, callback anchors, producer anchors/epochs, queue slots, retirement tickets, disposal identities and manifest entries.
 - Exact owner commit receipts, external-effect identity and same-ID retry/reconciliation state.
 - Independent WriterFenced, ProducerQuiescent, CallbackNoFutureEntry, CallbackReturned, ConsumerDrained, ReaderQuiescent and DisposalComplete evidence, where applicable.
 - Final visible authority, dependent closure, user-visible status, physical-reuse decision and CleanShutdownEligible decision.
