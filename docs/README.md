@@ -133,3 +133,6 @@ AU/VST3 host capability matrices, component/bus strategy, plugin host persistenc
 
 
 - [PHASE3_CLAIM_EVIDENCE_ARTIFACT_MANIFEST_AND_CLOSURE_CHECKLIST.md](PHASE3_CLAIM_EVIDENCE_ARTIFACT_MANIFEST_AND_CLOSURE_CHECKLIST.md) — artifact-level closure index for SG-00…SG-11 and active Standalone Q-T claims; maps owner/legal, platform/API, enforced-capacity, measurement and implementation/test evidence, provenance and closure predicates. No tests or readiness closure are claimed.
+
+
+- [PHASE3_EVIDENCE_ARTIFACT_SOURCE_AUTHORITY_AND_REVISION_CROSSWALK.md](PHASE3_EVIDENCE_ARTIFACT_SOURCE_AUTHORITY_AND_REVISION_CROSSWALK.md) — current PR-head source/blob pinning for all 30 EVID labels; separates P/A/C/M/O authority, records mutable Apple API source limits and reconciles the manifest's historical revision drift. Documentation only; no gate closure.
