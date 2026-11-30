@@ -322,3 +322,14 @@ Normative companion: [Cross-Namespace Transaction Commit, Partial Activation & R
 - Partial activation is represented as an owner-reported participant state vector. Independent safe drains may continue; a dependent participant cannot be marked active from another participant's success.
 
 No device fallback, MIDI reconnect UX, callback API guarantee, compensation algorithm or numeric capacity is selected. Q-T01/Q-T03/Q-T17 and producer/callback maxima remain open.
+
+## 17. Operation-indexed device and shutdown failure-cut obligations — 2026-11-30
+
+Normative companion: [Per-Operation Failure-Cut Reachability and Incremental Recovery-Vector Audit](PHASE3_PER_OPERATION_FAILURE_CUT_REACHABILITY_AND_INCREMENTAL_RECOVERY_VECTOR_AUDIT.md).
+
+- Device reconfiguration is admitted as one root envelope covering candidate device/render bytes, callback anchor/payload, completion and retirement capacity. Device commit does not by itself activate a dependent render generation.
+- A partial Class C result preserves the committed device participant and blocks dependent render activation. Only declared, pre-reserved forward recovery or quarantine is permitted.
+- Old IOProc/anchor/payload and render resources remain charged until platform no-future-entry, in-flight callback return, audio-consumer drain, source-reader quiescence and non-RT disposal are independently evidenced.
+- If shutdown overlaps device reconfiguration, the manifest references the existing operation/participant reservations; unresolved callback or retirement obligations prevent clean status. No duplicate byte charge or timeout-based release is allowed.
+
+RES-OPFC-05…07/13/14 are planned only. Q-T01/Q-T03/Q-T17 and callback/reconfiguration maxima remain OPEN. No Core Audio API, device fallback or process-exit policy is selected.
