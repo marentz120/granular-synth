@@ -51,6 +51,12 @@ if(BUILD_TESTING AND GS_BUILD_TESTS)
     target_link_libraries(gs_audio_bus_view_tests PRIVATE GranularSynth::Core)
     add_test(NAME gs.audio_bus_views COMMAND gs_audio_bus_view_tests)
 
+    add_executable(gs_render_capacity_tests
+        tests/render_capacity_tests.cpp
+    )
+    target_link_libraries(gs_render_capacity_tests PRIVATE GranularSynth::Core)
+    add_test(NAME gs.render_capacity COMMAND gs_render_capacity_tests)
+
     add_executable(gs_process_block_view_tests
         tests/process_block_view_tests.cpp
     )
