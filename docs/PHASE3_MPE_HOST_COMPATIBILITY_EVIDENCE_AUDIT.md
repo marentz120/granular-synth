@@ -1,5 +1,7 @@
 # Phase 3 MPE Host Compatibility Evidence Audit
 
+> **DEC-043 execution-scope notice (2026-11-30):** This document is retained as historical/future-format reference only. AU/VST3 host-specific research, prototypes, implementation, tests and certification are deferred until the owner approves the Standalone readiness gate. Do not treat the planned host fixtures or open host-evidence rows here as active Standalone Phase 3 work. DEC-004/DEC-026 product-format scope remains approved and unchanged.
+
 **Date:** 2026-11-28  
 **Version:** 0.1  
 **Status:** Official-documentation evidence map only. No host/format cell is certified; no plug-in prototype, product compatibility promise, or implementation is approved.  
