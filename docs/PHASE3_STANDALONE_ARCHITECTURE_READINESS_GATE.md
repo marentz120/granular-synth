@@ -513,3 +513,15 @@ The [Generation Rollover and Stale-Message Rejection Proof](PHASE3_GENERATION_RO
 - Sequence/epoch width, platform callback guarantees, executor fencing, finite maxima and safe namespace exhaustion handling remain open.
 
 RES-GEN-01…16 are planned only. This addendum closes no SG criterion; documentary readiness remains 7/66 and R1 traceability remains 124/124. AC-AUD-028, multiple-open-document policy and Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17 remain open.
+
+## 32. Per-namespace rollover and physical-reuse evidence boundary — 2026-11-30
+The [Per-Namespace Rollover Linearization and Reuse-Gate Matrix](PHASE3_PER_NAMESPACE_ROLLOVER_LINEARIZATION_AND_REUSE_GATE_MATRIX.md) strengthens SG-01/02/03/04/05/06/07/10/11 by separating authority rollover from old-obligation closure and physical storage reuse.
+
+- SG-01/07: Root successor commit validates RootGeneration and exact reservation/ledger revision; old accepted children/readers/resources remain under the predecessor until reconciled or transferred.
+- SG-05/10: worker slot, writer capability, completion destination and replay record have separate reuse gates. Destination reuse needs WriterFenced plus ResultConsumed/Reconciled; replay compaction additionally needs retry closure and a contiguous watermark.
+- SG-03/04: resource/page and render generations change at their owning publication/safe-point commit; old readers, voices/grains and retirement obligations retain old storage until exact quiescence/disposal.
+- SG-02/06: local callback/producer admission seals do not imply platform no-future-entry or in-flight return; MIDI queue-set authority changes independently from producer and consumer closure.
+- SG-01/11: shutdown validate-and-seal and persistent transfer retain exact Root/Manifest/Ledger/Transfer identities; unresolved external callback anchors remain a process-exit evidence gap.
+- Namespace/sequence exhaustion remains fail-closed; no wrap, reset or unsafe reuse is allowed.
+
+RES-RLG-01…18 are planned only. This addendum closes no SG criterion; documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124. AC-AUD-028, multiple-open-document policy and Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17 remain open.
