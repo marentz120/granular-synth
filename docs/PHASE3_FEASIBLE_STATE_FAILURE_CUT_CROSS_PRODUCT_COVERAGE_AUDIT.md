@@ -210,3 +210,14 @@ No owner decision is newly required to record these boundaries. If a future impl
 - DECISIONS_LOG.md is not modified. DEC-017/019/020/025/028/039/040/042/043 remain authoritative. DEC-043 keeps active engineering Standalone-only without changing approved AU/VST3 R1 product scope.
 
 No source code, DSP, Plugin Shell, UI, AU/VST3 host implementation/research, benchmark, hardware test, process-memory measurement, Phase 5 execution, release or PR merge was performed.
+
+
+## 10. Cell-level oracle companion — 2026-11-30
+
+The [State/Cut Cell-to-Oracle Traceability and Residual Coverage Audit](PHASE3_STATE_CUT_CELL_TO_ORACLE_TRACEABILITY_AND_RESIDUAL_COVERAGE_AUDIT.md) assigns a stable planned oracle key to every R/C cell in this audit's 14 × 7 matrix.
+
+- 98 cells remain classified as 57 R, 39 C and 2 N/A.
+- The 96 non-N/A cells map to RES-CELL-00…13 with subcase keys RES-CELL-xx/FC-y.
+- The two N/A cells remain FS-08 × FC-3 (Restore Class A single publication) and FS-10 × FC-3 (shutdown partial drain is not activation).
+- RES-FSC-01…18 continue to cover selected composite cross-state intersections; they are not conflated with the 96 cell-isolation subcases.
+- All RES-CELL fixtures are planned only. This companion adds no formal acceptance IDs, executed results, numeric capacity or readiness-gate closure.
