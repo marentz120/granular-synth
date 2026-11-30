@@ -141,3 +141,6 @@ AU/VST3 host capability matrices, component/bus strategy, plugin host persistenc
 
 
 - [PHASE3_SOURCE_AUTHORITY_CONFLICT_AND_SUPERSESSION_AUDIT.md](PHASE3_SOURCE_AUTHORITY_CONFLICT_AND_SUPERSESSION_AUDIT.md) — reconciles DEC-001…DEC-043 against older DSP/framework, AU/VST3, Freeze, persistence and parameter proposals; identifies superseded decisions, deferred host references, active owner/technical gates and stale summaries. Documentation only; no decision or readiness gate closed.
+
+
+- [PHASE3_GLOBAL_VECTOR_TO_PRE_BOUNDARY_ADMISSION_COVERAGE_MATRIX.md](PHASE3_GLOBAL_VECTOR_TO_PRE_BOUNDARY_ADMISSION_COVERAGE_MATRIX.md) — maps source-defined Standalone admission boundaries to the complete global-vector dimensions, pre-side-effect reservation obligations, fail-closed behavior and evidence families; records that a canonical 14-item PRE-BND inventory was not found and avoids inventing IDs or claiming enforcement.
