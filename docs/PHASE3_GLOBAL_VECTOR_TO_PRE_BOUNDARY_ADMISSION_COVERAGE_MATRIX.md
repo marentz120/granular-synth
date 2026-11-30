@@ -72,8 +72,46 @@ For an operation with request set R and feasible state s, admission is all-or-no
 
 Locate and reconcile the exact PRE-BND symbols and their source definitions across the Resource Coordinator, reservation-enforced materialization, bounded permit/completion, retirement and domain admission documents. Once the canonical inventory is identified, replace the family-level rows with a one-to-one symbol-to-vector-to-oracle matrix. Do not claim “14/14” coverage until the source inventory proves the denominator.
 
-## 8. Verification record
+## 9. Canonical PRE-BND inventory reconciliation — 2026-12-01
 
-- Documentation-only review against the current Phase 3 branch sources.
-- Decision log was read and remains authoritative; no decision entry was changed.
-- No DSP, Plugin Shell, AU/VST3 host implementation, benchmark, hardware measurement or Phase 5 execution.
+**Correction to §1, §5 and §7:** the earlier statement that no canonical 14-operation inventory was found is superseded. The authoritative inventory is §4 of [PHASE3_PRE_BOUNDARY_ENFORCEMENT_CONTRACT_AUDIT.md](PHASE3_PRE_BOUNDARY_ENFORCEMENT_CONTRACT_AUDIT.md), which defines PRE-BND-01…PRE-BND-14. The count is source-grounded. The inventory describes abstract side-effect boundaries, not implemented C++ symbols or verified runtime enforcement.
+
+### 9.1 One-to-one boundary crosswalk
+
+| ID | Canonical boundary / primary local enforcement owner | Minimum vector families to reserve before boundary (conditional on use) | Oracle / source evidence | Current proof state |
+|---|---|---|---|---|
+| PRE-BND-01 | Root/document creation — application/document lifecycle owner | A_d, U_d, child S_d/P_d/J_d, root-close/status/lifecycle and known candidate bytes | RES-CAP-01; RES-ADM-01/02; multiple-document owner policy; Q-T15 | Contract defined; root maximum and policy open |
+| PRE-BND-02 | Sample decode/materialization — asset/decode owner, permit claim immediately before each allocation/chunk/growth | Root-inherited B_known, PM_d/G_d, Cmat_d, J_d/X_d/Cw_d, replay and failure/quarantine; B_opaque separate | RES-CAP-02; RES-MAT-01…27; Q-T16/Q-T07 | Permit contract documented; decoder-private workspace and maxima open |
+| PRE-BND-03 | Restore/migration — project/state-I/O owner before parser expansion/materialization | A_d/U_d, old+candidate+staging B_known, PM_d/G_d, Cmat_d, jobs/results, persistent allocation/disposal | RES-CAP-03; Q-T15; DEC-025/042 | Schema/codec/migration and finite peak evidence open |
+| PRE-BND-04 | Save/export/recovery reader exposure — state-I/O owner before source-range exposure | N_r/L_r, exact page/source generations, staging B_known, J_d/X_d/Cw_d, writer/result/replay and file-commit status | RES-ADM-13…18; Q-T15; DEC-025/042 | Lease contract documented; durability and maxima open |
+| PRE-BND-05 | Recording writer/session activation — recorder owner before activation/next page use | Session/writer slots, pinned-page and writable-page capacities, B_known, terminal/failure/quarantine destinations | RES-CAP-04; DEC-020/025; GS-SMG-007…021 | Contract documented; page/session maxima open |
+| PRE-BND-06 | Freeze lease/descriptor/publication — Freeze coordinator before descriptor exposure | One root transaction; four participant records; N_r/L_r; snapshot and writable-page B_known; S_d/P_d/R_max and completion/status | RES-CAP-10; DEC-042; AC-AUD-028 | Resource admission contract documented; mixed-result policy owner-gated |
+| PRE-BND-07 | Structural replacement — structural-command producer before enqueue/publication | S_d/P_d, immutable payload B_known, PM_d/G_d where materialized, X_d/Cw_d, R_max/RetireDoneSlots, reader leases | RES-ADM-07/08/16/21; IF-03/05 | Contract documented; finite queues/credits and runtime enforcement open |
+| PRE-BND-08 | Worker/executor dispatch — non-RT dispatcher before submit/enqueue | J_d/X_d/Cw_d, side-effect scope, replay identity, writer/result/reconciliation and failure/quarantine capacity | RES-WORK-01…10; bounded permit/completion proof | Executor topology/fence and all finite maxima open |
+| PRE-BND-09 | Device/render callback registration or generation activation — device lifecycle owner | Anchor/in-flight/payload-use capacity, render scratch/pool B_known, N_r/L_r, generation and retirement/completion capacity | RES-CAP-05; RES-QUIESCE-08/09; Q-T01/Q-T03/Q-T17 | Selected API, callback concurrency and quiescence evidence open |
+| PRE-BND-10 | MIDI producer callback/queue-set enable — MIDI endpoint owner | Producer streams, anchors/in-flight callbacks, queue/event slots and bytes, consumer drain and old/candidate generation overlap | RES-CAP-06; MIDI-MEM-01…04; RES-QUIESCE-10/11; IF-09 | API serialization, producer maximum and queue topology open |
+| PRE-BND-11 | Voice/grain slot admission — render owner using prepared fixed storage | Preallocated pool B_known, voice/grain slot maxima and generation retention; no callback-side coordinator reservation | RES-CAP-07; DEC-017/018/028; Q-T07 | Product cardinality known; numeric pool/CPU/fairness evidence open |
+| PRE-BND-12 | Retirement/disposal dispatch — domain/collector owner before creating retirement/disposal obligation | R_max/RetireDoneSlots, disposal job/result, persistent identity, quarantine and required bytes | RES-ADM-19…25; bounded retirement proof; release-predicate crosswalk | Conditional proof only; finite maxima and disposal fence open |
+| PRE-BND-13 | Callback-context registration/payload-use admission — registration owner before external registration and payload dereference | Stable anchor, invocation/use accounting, payload B_known, quarantine, applicable readers/consumers and completion | RES-CTX-01…14; RES-DOMAIN-01…12; RES-QUIESCE-07…15 | Seal/reclamation contract documented; selected API fence and maxima open |
+| PRE-BND-14 | Shutdown admission seal/close-only dispatch — application lifecycle owner | Close manifest, close-only jobs/results, anchors/in-flight, readers/leases, retirement, persistent disposal and quarantine | RES-MAN-01…12; RES-CLOSE-01…12; shutdown dependency graph | Contract documented; complete platform quiescence and finite close envelope open |
+
+The vector families above are a minimum conditional projection, not an instruction to charge every dimension on every operation. The owner must record not-applicable with a reason when a dimension cannot be consumed. Byte backing for metadata is counted once in B_known; independently exhaustible slots remain non-byte dimensions. B_opaque is never treated as zero.
+
+### 9.2 What is and is not a canonical symbol
+
+- **Canonical identifiers:** PRE-BND-01…14 are stable documentary boundary IDs defined by the Pre-Boundary Enforcement Contract Audit.
+- **Not yet canonical/available:** concrete C++ method names, class symbols, allocator calls, queue operations and SDK entry points. No implementation has been selected, and inventing these names would falsely imply code exists.
+- **Enforcement handoff record:** each future implementation evidence row must connect PRE-BND ID → domain owner → coordinator reservation identity/revision → local claim/permit/lease/queue/attempt identity → first side effect → failure destination → release predicate → fixture revision/result.
+- **Authority split:** Resource Coordinator owns the shared ledger and atomic reservation only. The primary domain owner enforces the local claim at the actual boundary and supplies semantic release evidence.
+
+### 9.3 Corrected audit conclusion
+
+The documentary inventory is **14/14 IDs present in the canonical source and mapped here**. This is identifier/mapping coverage only—not implementation coverage, not finite-capacity closure, not test execution and not a Phase 3 readiness-gate closure. The previous inventory-not-found conclusion in §§1/5/7 is retained as historical audit context but is superseded by this reconciliation.
+
+## 10. Verification record — canonical inventory reconciliation
+
+- Source inventory read from PHASE3_PRE_BOUNDARY_ENFORCEMENT_CONTRACT_AUDIT.md §4: PRE-BND-01…PRE-BND-14.
+- Crosswalk rows: 14; IDs unique and contiguous; each row has a domain enforcement owner, conditional vector families, oracle/source family and explicit open proof state.
+- Resource Coordinator remains sole shared-ledger authority; domain owners retain local enforcement and semantic release ownership.
+- DEC-043 Standalone-first remains in force. DEC-004/026 AU/VST3 product-format approval is not changed; host work remains deferred.
+- DECISIONS_LOG was not modified. No fixture, acceptance, readiness or product decision was added; no test, benchmark, hardware measurement or implementation was performed.
