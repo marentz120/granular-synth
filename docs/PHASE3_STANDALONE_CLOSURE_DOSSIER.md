@@ -120,3 +120,12 @@ The [Claim Evidence Artifact Manifest and Closure Checklist](PHASE3_CLAIM_EVIDEN
 EVID labels are documentary tracking references only. No fixture, Acceptance Criteria or readiness ID is added. Q-T01/Q-T03/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17, AC-AUD-028 and multiple-open-document policy remain open as applicable. Q-T10/Q-T11 and AU/VST3 host work remain deferred. No framework selection, spike, benchmark, process-memory measurement, hardware test, Phase 5 execution or implementation is authorized.
 
 No SG criterion is closed. Readiness remains 7/66 and R1 traceability 124/124.
+
+
+## 12. Evidence source authority and revision crosswalk — 2026-11-30
+
+The [Evidence Artifact Source, Authority & Revision Crosswalk](PHASE3_EVIDENCE_ARTIFACT_SOURCE_AUTHORITY_AND_REVISION_CROSSWALK.md) is the current PR-head source map for the 30 EVID labels in the Claim Evidence Artifact Manifest.
+
+It distinguishes approved product decisions from proposed architecture, mutable Apple API pages, future enforced-configuration evidence, separately authorized measurements and explicit owner/legal receipts. It also reconciles the manifest's historical creation-time source hashes against the current branch blob SHAs without rewriting that historical record.
+
+This update creates no approval, test result, fixture, Acceptance Criteria or readiness criterion. Q-T01/Q-T03/Q-T04/Q-T05/Q-T06/Q-T07/Q-T08/Q-T09/Q-T12/Q-T13/Q-T14/Q-T15/Q-T16/Q-T17, AC-AUD-028, multiple-open-document policy and applicable legal/owner gates remain open or deferred as recorded. Readiness remains 7/66 and R1 traceability 124/124.
