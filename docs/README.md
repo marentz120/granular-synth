@@ -90,6 +90,6 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 
 - [PHASE3_FEASIBLE_STATE_CAPACITY_ENUMERATION_AND_GLOBAL_RESERVATION_VECTOR_PROOF.md](PHASE3_FEASIBLE_STATE_CAPACITY_ENUMERATION_AND_GLOBAL_RESERVATION_VECTOR_PROOF.md) — feasible Standalone overlap-state set and global byte/non-byte reservation vector; component-wise and Pareto peak accounting, atomic fail-closed admission, and RES-GVEC-01…18 planned only; all maxima remain open.
 
-## Deferred under DEC-043 — retain as historical reference
+- [PHASE3_CAPACITY_DIMENSION_OWNERSHIP_AND_SOURCE_CLOSURE_REGISTER.md](PHASE3_CAPACITY_DIMENSION_OWNERSHIP_AND_SOURCE_CLOSURE_REGISTER.md) — assigns one primary domain contract owner, the shared Resource Coordinator, evidence class, pre-boundary enforcement and release predicate to each Standalone capacity dimension; adds 12 planned RES-CAPOWN fixtures only, with all numeric maxima and owner/API/measurement gates remaining open.\n\n## Deferred under DEC-043 — retain as historical reference
 
 AU/VST3 host capability matrices, component/bus strategy, plugin host persistence, host-specific dirty-state notification, host prototypes and host certification are not active Phase 3 blockers until the owner-approved Standalone readiness gate. Existing documents remain available for later resumption; they do not authorize implementation or change DEC-004/DEC-026.
