@@ -464,3 +464,16 @@ The [Completion Record Lifetime Coexistence and Shared-Pool Transfer Proof](PHAS
 - No metadata-pool reduction is permitted from per-class maxima alone; the feasible simultaneous overlap set must be evaluated after exact composite/transfer proofs.
 
 RES-COEX-01…18 are planned only. No numeric byte budget, record layout or process-memory claim is added; Q-T07/Q-T15/Q-T16 remain open.
+
+## 21. Feasible-state global byte and non-byte peak vector — 2026-11-30
+
+The [Feasible-State Capacity Enumeration and Global Reservation Vector Proof](PHASE3_FEASIBLE_STATE_CAPACITY_ENUMERATION_AND_GLOBAL_RESERVATION_VECTOR_PROOF.md) consolidates the memory and non-byte capacity envelope across the Standalone domains.
+
+- Known bytes are the sum of distinct materialized ResourceID/allocation-generation extents, committed-but-unmaterialized reservations and separately allocated known workspace. A reservation-to-allocation transition preserves one charge; aliases do not duplicate immutable payload bytes.
+- Moving growth remains old + new + separate workspace until old disposal. Record-pool backing bytes are included; slot counts remain a separate non-byte dimension.
+- (B_{opaque}) for decoder/library-private workspace remains unknown under Q-T16 and is not zero. No complete process-memory bound is claimed.
+- Pinned recording pages, writable-page headroom, reader/lease records, producer/callback/queue obligations, render-pool slots, permit/attempt/replay/completion records, retirement/disposal and lifecycle/quarantine remain independent dimensions.
+- Required peak is evaluated over feasible simultaneous states, including Recording + Freeze + Save and the old/new generation overlaps. A combination is excluded only by an approved, pre-boundary enforced admission rule.
+- The coordinator reserves the full incremental vector atomically; any unknown/unbounded or exhausted dimension rejects before materialization/reader exposure/activation/publication. Child work inherits its root reservation.
+
+RES-GVEC-01…18 are planned fixtures only. Q-T07/Q-T15/Q-T16/Q-T17 and all numeric byte/non-byte maxima remain open; no benchmark, process-memory measurement or readiness gate closure is claimed.
