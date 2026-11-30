@@ -167,3 +167,15 @@ The manifest is authored against PR #6 head a6cfb05ab1c9678775cec602d2af53768b3e
 | Framework/macOS Target Brief | 52151ba41dc10a6c686b396f37b0e0b4ba9e4a84 |
 
 Future evidence must pin its own actual source/test commit and artifact revisions rather than reusing this baseline label.
+
+
+## 11. Current source revision reconciliation — 2026-11-30
+
+Normative current-source map: [Evidence Artifact Source, Authority & Revision Crosswalk](PHASE3_EVIDENCE_ARTIFACT_SOURCE_AUTHORITY_AND_REVISION_CROSSWALK.md).
+
+- Section 10 above remains the historical creation-time snapshot against PR head a6cfb05ab1c9678775cec602d2af53768b3e6050; its historical blob SHAs are intentionally not rewritten.
+- The current reviewed PR head is 300dc81f26456d8896928c8b8b3c20daf9e9a031. Seven of the eleven principal input blobs in the historical table have since changed; the current per-file blob SHAs are pinned in the crosswalk.
+- Four principal inputs remain byte-identical. Hash drift alone does not establish a semantic conflict; future evidence must cite the exact current content it actually used.
+- Apple API pages are mutable pointers, not immutable evidence artifacts. A future A-class closure must capture the exact page/SDK/header revision and target OS/SDK scope.
+
+No EVID state, fixture, acceptance ID, owner decision or readiness criterion changes. Documentary readiness remains 7/66; R1 traceability remains 124/124.
