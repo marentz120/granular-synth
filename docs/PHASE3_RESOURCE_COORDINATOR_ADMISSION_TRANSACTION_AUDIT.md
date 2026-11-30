@@ -683,3 +683,17 @@ Normative companion: [Cross-Namespace Transaction Commit, Partial Activation & R
 - Shutdown manifest references the exact transaction and participant identities; partial or OutcomeUnknown transactions remain in the accepted set and prevent CleanShutdownEligible where applicable.
 
 RES-XACT-01…18 are planned only. No global transaction manager, compensation policy, API, numeric capacity or implementation is selected. Readiness remains 7/66 and R1 traceability remains 124/124.
+
+## 38. Cross-domain transaction dependency and failure-cut admission — 2026-11-30
+
+Normative companion: [Cross-Domain Transaction Dependency Graph and Failure-Cut Analysis](PHASE3_CROSS_DOMAIN_TRANSACTION_DEPENDENCY_GRAPH_AND_FAILURE_CUT_ANALYSIS.md).
+
+- Admission freezes the transaction class, participant/dependency set, namespace generations, expected domain revisions, reservation provenance and declared recovery disposition. The coordinator validates shared ledger capacity/revision; it does not become semantic commit owner for participants.
+- The graph distinguishes prerequisite DAG edges from synchronous wait-for edges, ownership retention and completion delivery. It must not infer deadlock from a prerequisite dependency alone.
+- Before the first irreversible/visible participant effect, reserve the feasible union of candidate/predecessor coexistence, terminal/reconciliation, abort/disposal, quarantine and any declared forward-recovery/compensation path.
+- A participant failure blocks its declared dependent closure. Independent work may proceed only if the admitted graph and ownership map establish disjoint resource and authority dependencies.
+- Class C partial activation retains committed participant authority; the coordinator does not synthesize rollback. Same-identity OutcomeUnknown is reconciled without issuing a second logical operation.
+- If failure-retention/quarantine capacity is unavailable, reject before side effects. Existing quarantined obligations cannot be overwritten, borrowed or released by timeout.
+- Exact participant/transaction states remain in the shutdown accepted set and manifest; unresolved cuts prevent clean status where applicable.
+
+RES-CUT-01…18 are planned only. No DAG executor, compensation algorithm, numeric capacity, timeout, scheduler or implementation is selected.
