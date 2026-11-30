@@ -1021,3 +1021,17 @@ Normative crosswalk: [Evidence Artifact Source, Authority & Revision Crosswalk](
 - AU/VST3 product scope remains approved, while host-specific engineering/research stays deferred under DEC-043.
 
 No EVID, fixture, Acceptance Criteria or readiness ID is added. No test or gate closure is claimed; readiness remains 7/66 and R1 traceability 124/124.
+
+
+## 58. Source authority conflict and supersession traceability — 2026-11-30
+
+Normative audit: [Source Authority Conflict & Supersession Audit](PHASE3_SOURCE_AUTHORITY_CONFLICT_AND_SUPERSESSION_AUDIT.md).
+
+- Maps the approved DEC hierarchy against candidate DSP/framework proposals, historical AU/VST3 research, Freeze, persistence and parameter documents.
+- Confirms that DEC-008/009/010 are superseded by DEC-017/018/019/020; DEC-004/026 product formats remain approved while DEC-043 defers host work.
+- Preserves DEC-042 Source Snapshot semantics and AC-AUD-028's unresolved mixed-result owner policy.
+- Separates DEC-025/042 payload requirements from Q-T15's unapproved Standalone container encoding/durability.
+- Separates Standalone canonical string IDs from deferred AU/VST3 numeric host IDs and host exposure under Q-T12/DEC-043.
+- Marks host-specific AU/VST3/MPE/persistence fixtures as future references, not active Standalone work or executed tests.
+
+No R1 requirement, AC, fixture, EVID or readiness ID is added. The 124/124 traceability baseline is unchanged; no test or gate closure is claimed.
