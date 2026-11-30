@@ -805,3 +805,18 @@ Normative crosswalk: [Pre-Boundary Enforcement Contract Audit](PHASE3_PRE_BOUNDA
 - Writer fencing, worker termination, external callback no-future-entry, in-flight callback return, consumer drain, source-reader quiescence, persistence commit and disposal completion remain independent.
 
 RES-PRE-01…14 are planned only. No executor, lock order, atomic primitive, callback algorithm, numeric maximum or liveness guarantee is selected.
+
+## 44. Cross-domain identity and generation ownership — 2026-11-30
+
+Normative crosswalk: [Cross-Domain Reservation Identity Propagation Audit](PHASE3_CROSS_DOMAIN_RESERVATION_IDENTITY_PROPAGATION_AUDIT.md).
+
+- Every asynchronous child carries its canonical operation identity and exact RootID/RootGeneration; retries preserve the original tuple and payload digest.
+- A worker receives one immutable AttemptID/WorkerSlotGeneration, its side-effect scope, optional permit/allocation identity, and one pre-reserved CompletionDestinationID/DestinationGeneration plus WriterGeneration. It cannot redirect writes to a later destination generation.
+- Execution termination, side-effect closure, terminal-result publication, writer fencing, result consumption and producer retry closure remain independent facts.
+- A reader carries its own LeaseID/ReaderGeneration and exact source/page generations. Reader completion cannot release a different lease or a reused page.
+- MIDI producer epoch, queue-set generation, device callback registration generation, stable anchor and payload generation are separate; incrementing one does not fence the others.
+- Resource publication preserves ResourceID/ResourceGeneration while changing lifecycle ownership. Retirement tickets and disposal operations bind to that exact generation.
+- A root may relinquish only root-local records after all surviving resource/worker/lease/callback obligations have been reconciled or transferred with the same TransferID and persistent identity.
+- Shutdown manifest entries are references to accepted canonical identities, not alternate owners or replacement IDs.
+
+No pointer, queue index, endpoint label, timeout or generic “done” bit is a generation fence. RES-IDP-01…18 are planned only; no executor or platform fence is selected.
