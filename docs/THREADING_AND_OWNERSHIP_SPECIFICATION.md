@@ -919,3 +919,14 @@ Normative companion: [Feasible-State × Failure-Cut Cross-Product Coverage Audit
 - RES-FSC-01…18 are planned only. They add no scheduler, lock, atomic primitive, executor topology or liveness guarantee.
 
 DEC-043 remains Standalone-first; AU/VST3 host-specific engineering remains deferred. No Phase 5 execution is authorized.
+
+## 52. Conditional-cell activation, callback ownership and evidence gates — 2026-11-30
+
+The [Conditional Cell Prerequisite and Evidence-Gate Matrix](PHASE3_CONDITIONAL_CELL_PREREQUISITE_AND_EVIDENCE_GATE_MATRIX.md) is the activation contract for the 39 conditional state/cut subcases.
+
+- A C-cell test may be instantiated only after its overlap, accepted participant set, revision race or ambiguous-result precondition is explicitly present.
+- Model fault injection must preserve canonical operation/participant/resource IDs and generations. A synthetic OutcomeUnknown does not imply an OS callback, writer or durable file actually committed.
+- Device/MIDI producer anchors, in-flight callback returns, audio-consumer drain, source-reader leases and worker termination remain separate ownership obligations. Q-T17 evidence is required before claiming a platform fence.
+- Save/Restore/Collect/persistent transfer outcomes require Q-T15 evidence; decoder-private workspace and active-call closure require Q-T16; finite queue/reader/worker/callback/retirement maxima require Q-T07.
+- For FS-09 Global Freeze, retain all four participant identities and aggregate state, but do not publish or test a policy-dependent mixed result until AC-AUD-028 is resolved.
+- Missing prerequisites are Not Applicable, not Passed. No conditional key changes and no Phase 5 execution is authorized.
