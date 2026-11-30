@@ -101,3 +101,5 @@ AU/VST3 host capability matrices, component/bus strategy, plugin host persistenc
 
 
 - [PHASE3_GENERATION_ROLLOVER_AND_STALE_MESSAGE_REJECTION_PROOF.md](PHASE3_GENERATION_ROLLOVER_AND_STALE_MESSAGE_REJECTION_PROOF.md) — Standalone successor-generation linearization, stale-new-work rejection versus late accepted-work reconciliation, independent producer/writer/callback/consumer/reader fences, replay/sequence exhaustion behavior and 16 planned RES-GEN fixtures; documentary only, no token ABI, capacity or gate closure.
+
+- [PHASE3_PER_NAMESPACE_ROLLOVER_LINEARIZATION_AND_REUSE_GATE_MATRIX.md](PHASE3_PER_NAMESPACE_ROLLOVER_LINEARIZATION_AND_REUSE_GATE_MATRIX.md) — Standalone matrix for 12 independent namespaces: owner-specific authority linearization, stale-message disposition, old-obligation closure and physical reuse gates; 18 planned RES-RLG fixtures only, no token ABI, API, capacity, fence or gate closure.
