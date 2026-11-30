@@ -148,3 +148,13 @@ For each capacity dimension, the closure record must now identify the canonical 
 - The identity audit adds no numeric maximum or evidence class. Missing executor/platform proof remains OPEN.
 
 RES-IDP-01…18 are planned only; no capacity, API, owner policy or gate is closed.
+
+
+## 10. Conditional-cell claim-owner and release-predicate handoff — 2026-11-30
+
+Normative crosswalk: [Conditional Claim Oracle Ownership and Release-Predicate Crosswalk](PHASE3_CONDITIONAL_CLAIM_ORACLE_OWNERSHIP_AND_RELEASE_PREDICATE_CROSSWALK.md).
+
+- The 39 conditional cell descriptors now resolve to the existing primary dimension/domain owner, local enforcement owner and the claim-specific receipt required for release.
+- The Resource Coordinator is not promoted to semantic owner: it remains the sole shared-ledger authority. Domain owners supply operation, writer, reader, callback, producer, persistence and disposal evidence.
+- A capacity closure record must preserve the exact ResourceID/Generation and ReservationID/Generation/LedgerRevision, while non-byte identities (lease, writer, anchor, queue, attempt, completion, retirement, disposal and transfer) retain independent lifetimes.
+- This handoff adds no maximum and closes no evidence source. Q-T07/Q-T15/Q-T16/Q-T17, platform target/API and owner-policy evidence remain open.
