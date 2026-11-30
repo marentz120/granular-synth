@@ -738,3 +738,14 @@ Normative companion: [Feasible-State × Failure-Cut Cross-Product Coverage Audit
 - RES-FSC-01…18 are planned only. They add state/cut combinations, not numeric maxima or a new pool.
 
 Q-T07/Q-T16 and all platform/owner gates remain open. No executor, allocator, API, recovery algorithm, capacity number, benchmark or liveness guarantee is selected.
+
+## 42. Conditional-cell prerequisites and evidence-gated admission — 2026-11-30
+
+The [Conditional Cell Prerequisite and Evidence-Gate Matrix](PHASE3_CONDITIONAL_CELL_PREREQUISITE_AND_EVIDENCE_GATE_MATRIX.md) maps every conditional state/cut to the exact admission/ledger condition required to instantiate it.
+
+- FC-0/FC-1 saturation scenarios require the retained quarantine/reader/page/queue/terminal dimensions to be present before the new request; a missing capacity maximum remains Q-T07, not an assumed zero.
+- FC-2 scenarios inject a stale captured ledger/domain revision and must reject before mutation.
+- FC-3 scenarios require an immutable multi-participant set with a known committed subset and an explicit failing dependent participant.
+- FC-4 scenarios inject an ambiguous outcome against the original operation/destination identity; participant-specific Q-T15/Q-T16/Q-T17 evidence remains separate.
+- FC-6 scenarios bind shutdown to the exact accepted set and ledger revision; unresolved capacity, callback, reader, writer, persistence or disposal obligations remain charged.
+- No new pool, numeric cap, transaction policy or second root is introduced. AC-AUD-028 remains owner-gated.
