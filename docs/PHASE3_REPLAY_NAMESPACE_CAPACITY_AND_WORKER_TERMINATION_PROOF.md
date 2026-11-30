@@ -201,3 +201,17 @@ No code, DSP, Plugin Shell, UI, AU/VST3 host research or implementation, benchma
 The concrete Standalone operation inventory is maintained in [PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md](PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md). This proof remains the canonical per-attempt worker capability/fence contract; the matrix adds domain ownership and callback/reader distinctions without changing its independent barrier model.
 
 In particular, device-builder termination is not audio-consumer quiescence, MIDI control-plane completion is not callback-producer quiescence, serializer completion is not reader quiescence, and a retirement request is not disposal completion. All associated capacity remains charged until the exact applicable fence and consumer/reader release are established.
+
+## 8. Completion destination versus writer capability identity — 2026-11-30
+
+Crosswalk: [Cross-Domain Reservation Identity Propagation Audit](PHASE3_CROSS_DOMAIN_RESERVATION_IDENTITY_PROPAGATION_AUDIT.md).
+
+The worker is assigned a CompletionDestinationID/DestinationGeneration as writable storage and an AttemptID/WriterGeneration as the capability to write to that destination. These identities are linked by the pre-dispatch record but are not the same identity.
+
+- The destination generation protects storage reuse.
+- The writer generation protects the exact attempt's write authority.
+- TerminalOutcome identifies the immutable result, not the storage or writer.
+- Destination reuse requires WriterFenced and ResultConsumed/reconciled; ProducerRetryClosed additionally governs replay compaction.
+- A stale writer cannot target a newer destination generation even if a slot or address is reused.
+
+No executor, writer-fence mechanism, ABI or capacity is selected.
