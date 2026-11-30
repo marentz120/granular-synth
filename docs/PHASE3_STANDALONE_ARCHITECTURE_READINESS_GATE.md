@@ -525,3 +525,14 @@ The [Per-Namespace Rollover Linearization and Reuse-Gate Matrix](PHASE3_PER_NAME
 - Namespace/sequence exhaustion remains fail-closed; no wrap, reset or unsafe reuse is allowed.
 
 RES-RLG-01…18 are planned only. This addendum closes no SG criterion; documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124. AC-AUD-028, multiple-open-document policy and Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17 remain open.
+
+
+## 33. Cross-namespace transaction and recovery evidence boundary — 2026-11-30
+
+The [Cross-Namespace Transaction Commit, Partial Activation & Recovery Proof](PHASE3_CROSS_NAMESPACE_TRANSACTION_COMMIT_AND_PARTIAL_ACTIVATION_RECOVERY_PROOF.md) refines SG-01/02/03/05/06/07/10/11 by making participant-level prepare, commit, OutcomeUnknown and recovery states explicit.
+
+- A proposed transaction contract is not implementation or proof of atomicity. Each participant still requires owner-specific domain/API evidence and exact generation/revision validation.
+- Class A/B single-boundary behavior, Class C dependency-ordered activation and Class D durable/external commit remain distinct. No transaction class may be downgraded after a failure.
+- Global Freeze's four-layer logical boundary remains DEC-042; AC-AUD-028 still blocks selection of mixed-result preparation behavior.
+- Save/Restore/Collect, device/render, MIDI and shutdown partial states have domain-specific recovery oracles; no fallback, forced rollback or clean-shutdown policy is inferred.
+- RES-XACT-01…18 are planned only. This addendum closes no SG criterion. Documentary readiness remains 7/66 and R1 traceability remains 124/124.
