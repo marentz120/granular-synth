@@ -1060,3 +1060,15 @@ Normative rule: [Standalone Gate Dependency & Owner-Decision Sequencing Matrix](
 - This staged interpretation prevents circular documentary prerequisites while preserving all final evidence and owner gates.
 
 No R1 requirement, Acceptance Criteria, fixture, EVID or readiness ID is added. No gate closes; readiness remains 7/66 and R1 traceability 124/124.
+
+
+## 61. Feasible-state global reservation vector and capacity-dimension reconciliation — 2026-11-30
+
+Normative proof: [Feasible-State Capacity Enumeration and Global Reservation Vector Proof](PHASE3_FEASIBLE_STATE_CAPACITY_ENUMERATION_AND_GLOBAL_RESERVATION_VECTOR_PROOF.md).
+
+- The global byte model distinguishes coordinator-accounted project-owned `B_known` from decoder/library-private `B_opaque`; `B_total = B_known + B_opaque` remains unknown while Q-T16 has no finite authoritative workspace bound.
+- The non-byte vector preserves `J_d` preparation-job records, `X_d` executing attempts and `Cw_d` worker-completion destinations as independent capacities; `J_max` is not a completion-record maximum.
+- RES-GVEC-16 is the existing planned oracle for unknown `B_opaque`; no new fixture or Acceptance Criteria ID is introduced.
+- The 14-state feasible set, 98 state/cut cells, DEC-025/042/043 and the Standalone-only work boundary remain unchanged. Q-T07/Q-T16, finite maxima and owner/platform gates remain open.
+
+No test, benchmark, process-memory measurement, implementation or Phase 5 execution was performed. Readiness remains 7/66; R1 traceability remains 124/124.
