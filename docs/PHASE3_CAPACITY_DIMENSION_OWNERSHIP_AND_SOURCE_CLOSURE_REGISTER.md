@@ -120,3 +120,16 @@ The register assigns documentary ownership; it closes no technical evidence gate
 **Disposition:** use this register as the owner/source crosswalk for the existing Capacity Evidence Matrix. Next closure work must fill evidence records from approved sources or explicitly retain OPEN; it must not guess a number or promote a planned fixture to a pass.
 
 No product decision, framework/API, numeric maximum, memory budget, allocator, synchronization primitive, executor, scheduler, benchmark, hardware test, implementation or Phase 5 execution is selected or authorized.
+
+
+## 8. Pre-boundary operation identity and enforcement handoff — 2026-11-30
+
+Normative crosswalk: [Pre-Boundary Enforcement Contract Audit](PHASE3_PRE_BOUNDARY_ENFORCEMENT_CONTRACT_AUDIT.md).
+
+- The primary domain contract owner identifies the first side-effect boundary and enforces the local slot/lease/stream/pool claim there.
+- The Resource Coordinator atomically reserves the shared incremental vector and returns a reservation identity/revision; it does not replace the domain's local check or manufacture platform/worker/callback evidence.
+- The operation record must connect root/generation, reservation, permit/lease/queue/attempt/command/retirement/disposal identity, boundary ID (PRE-BND-01…14), terminal/failure destination and independent release predicate.
+- A missing, unknown or unbounded dimension remains OPEN and causes rejection/defer before the relevant boundary. No local sub-ledger may spend shared headroom.
+- Closure evidence must identify the exact source commit, target/configuration, enforcement artifact, fixture revision/result and approval authority. A document cross-link is not an implemented enforcement point.
+
+RES-PRE-01…14 are planned only. This section selects no method signature, API, executor, allocator, synchronization primitive or numeric capacity.
