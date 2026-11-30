@@ -1047,3 +1047,16 @@ Normative index: [Claim Evidence Artifact Manifest](PHASE3_CLAIM_EVIDENCE_ARTIFA
 - A model/core PASS cannot close a higher-scope claim or gate.
 
 No test, benchmark, hardware run, process-memory measurement or Phase 5 execution is authorized or claimed. No fixture, acceptance ID or readiness criterion is added.
+
+
+## 37. Evidence source authority and immutable revision prerequisites — 2026-11-30
+
+Normative crosswalk: [Evidence Artifact Source, Authority & Revision Crosswalk](PHASE3_EVIDENCE_ARTIFACT_SOURCE_AUTHORITY_AND_REVISION_CROSSWALK.md).
+
+- Every future result must pin the exact PR/source commit, per-file blob SHA, external API/source revision, target OS/SDK, toolchain, fixture descriptor and immutable ResultAttemptID.
+- A Git blob SHA proves source-byte identity only; it is not an authority receipt, implementation result or test hash.
+- API pages support only their documented semantics. Stop/unregister/dispose/cancel is not a callback/worker drain unless the exact API contract proves the required scope.
+- C claims require enforced finite maxima and pre-boundary rejection; M claims require separate authorization; O/legal claims require explicit receipts.
+- Seven principal input blobs in the manifest's historical §10 baseline have drifted; future acquisition must use the current crosswalk revisions, not historical hashes.
+
+No fixture or Acceptance Criteria is added. No test, benchmark, hardware run, process-memory measurement or Phase 5 execution is authorized or claimed.
