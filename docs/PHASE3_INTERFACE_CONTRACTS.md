@@ -715,3 +715,19 @@ Every multi-namespace operation must preserve, conceptually:
 **Owner-gated boundary:** DEC-042's four-layer Global Freeze logical boundary is preserved. AC-AUD-028 remains unresolved; this contract authorizes neither successful-subset activation nor an all-or-nothing policy choice.
 
 No DAG executor, transaction API/ABI, compensation algorithm, lock order, scheduler, numeric capacity or liveness guarantee is selected. AU/VST3 host-specific graphs remain deferred under DEC-043.
+
+## 7.31 Per-operation failure-cut reachability and incremental recovery-vector contract — IF-01/03/05/06/07/09/11/12, DEC-043 Standalone
+
+Normative companion: [Per-Operation Failure-Cut Reachability and Incremental Recovery-Vector Audit](PHASE3_PER_OPERATION_FAILURE_CUT_REACHABILITY_AND_INCREMENTAL_RECOVERY_VECTOR_AUDIT.md).
+
+Each admitted Standalone operation must be reviewable across FC-0…FC-6 with:
+
+- A reachability classification grounded in its current transaction class; N/A may be used only when the cut is not a distinct operation-level state under that contract.
+- An identity-aware incremental vector over canonical root reservations, ResourceIDs, terminal/reconciliation destinations, leases, attempts, producer/callback anchors, queue slots, retirement and disposal records.
+- Explicit distinction between already-covered live/root obligations and incremental post-cut obligations. No child operation double-reserves root-covered headroom.
+- Pre-reserved terminal, reconciliation, abort/disposal, quarantine and any declared forward-recovery/compensation destination before the irreversible boundary.
+- Exact owner-specific release predicates; status, timeout, queue emptiness and one generic completion flag are not substitutes.
+- Same-identity reconciliation for OutcomeUnknown and no new side effect or second byte charge on retry.
+- No callback-side graph traversal, admission, allocation, free, wait, reconciliation or compensation.
+
+DEC-042's four-layer logical Global Freeze boundary remains unchanged; AC-AUD-028 remains owner-gated. DEC-043 keeps this contract Standalone-only. No numeric capacity, transaction API/ABI, executor, recovery algorithm or liveness guarantee is selected. RES-OPFC-01…18 are planned only.
