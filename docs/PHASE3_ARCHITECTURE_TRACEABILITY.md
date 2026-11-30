@@ -925,3 +925,21 @@ RES-OPFC-01…18 are planned only and add no formal acceptance IDs or executed r
 The 14-state × 7-cut matrix contains 98 documentary classifications. RES-FSC-01…18 are planned design fixtures only; they add no formal R1 acceptance IDs or executed results. The existing 124/124 acceptance/release-gate links are unchanged.
 
 Normative cross-product source: [PHASE3_FEASIBLE_STATE_FAILURE_CUT_CROSS_PRODUCT_COVERAGE_AUDIT.md](PHASE3_FEASIBLE_STATE_FAILURE_CUT_CROSS_PRODUCT_COVERAGE_AUDIT.md). It classifies 14 feasible states against FC-0…FC-6 (98 documentary cells) and adds RES-FSC-01…18 as planned simultaneous-state fixtures only.
+
+
+## 49. State/cut cell-to-oracle traceability — DEC-043 Standalone
+
+The [State/Cut Cell-to-Oracle Traceability and Residual Coverage Audit](PHASE3_STATE_CUT_CELL_TO_ORACLE_TRACEABILITY_AND_RESIDUAL_COVERAGE_AUDIT.md) maps every cell in the 14-state × FC-0…FC-6 matrix to a stable planned cell-subcase key.
+
+| State family | Traceability obligation | Planned cell fixtures |
+|---|---|---|
+| FS-00 / FS-13 | Stable runtime and cross-domain bundle preserve root/child ownership, global vector, atomic admission and exact committed authority | RES-CELL-00; RES-CELL-13 |
+| FS-01…04 | Recording, per-layer/global Freeze and Save preserve writer/watermark, immutable snapshot, pinned/writable pages, independent leases, staging and completion lifetimes | RES-CELL-01…04 |
+| FS-05…07 | Sample replacement, device/render reconfiguration and MIDI reconnect preserve old readers/callbacks/producers/queues/consumers through independent fences | RES-CELL-05…07 |
+| FS-08…09 | Restore Class A retains predecessor until one publication; Global Freeze retains four participants and one logical boundary with AC-AUD-028 unresolved | RES-CELL-08/09 |
+| FS-10…12 | Shutdown accepted-set seal, partial quarantine and persistent disposal retain exact manifest, TransferID/ResourceID and unresolved obligations | RES-CELL-10…12 |
+| DEC-004/026/043 | AU/VST3 remain approved R1 product formats; active cell audit is Standalone-only | No host-specific fixture added |
+
+The cell key RES-CELL-xx/FC-y maps every R/C cell; the 2 N/A cells (FS-08 × FC-3 and FS-10 × FC-3) retain their Class A / shutdown-contract rationale and have no subcase. Total: 98 classified cells, 96 planned subcases (57 R, 39 C), 14 fixture families. RES-FSC-01…18 remain additional composite cross-state fixtures and are not counted as single-cell coverage.
+
+These are planned traceability links only, not formal AC IDs, executed results or pass evidence. The 124/124 R1 acceptance/release-gate links remain documentary; no SG criterion or Q-T gate is closed.
