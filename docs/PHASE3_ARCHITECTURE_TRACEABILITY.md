@@ -764,3 +764,24 @@ The [Capacity Dimension Ownership and Source Closure Register](PHASE3_CAPACITY_D
 | GS-ARC-006/007; GS-SMG-001…021; GS-PRS-001…009; DEC-043 | One global Resource Coordinator admits the feasible-state vector atomically; no local sub-ledger spends shared headroom | RES-CAPOWN-10 |
 
 RES-CAPOWN-01…12 are planned register-completeness fixtures, not formal AC IDs or executed tests. The 124/124 R1 acceptance/release-gate links remain unchanged; no readiness gate is closed.
+
+
+## 40. Pre-boundary enforcement contract traceability — DEC-043 Standalone
+
+The [Pre-Boundary Enforcement Contract Audit](PHASE3_PRE_BOUNDARY_ENFORCEMENT_CONTRACT_AUDIT.md) maps each resource-bearing obligation to its first side-effect boundary, global reservation, local enforcement owner, failure disposition and independent release evidence.
+
+| Requirement / decision family | Boundary obligation | Planned fixtures |
+|---|---|---|
+| GS-PRS-001…009; SG-01 | Root admission and child dispatch occur only after root/child envelope reservation; prior document remains authoritative on rejection | RES-PRE-01/03/14 |
+| GS-SMG-001…006; Q-T16; IF-05 | Every project-owned decode allocation/chunk/growth is preceded by a permit; opaque decoder workspace remains OPEN | RES-PRE-02 |
+| DEC-025/042; GS-PRS-001…009; IF-06/11 | Reader lease precedes source-range exposure; Save/Export staging and completion capacity precede work | RES-PRE-03/04 |
+| DEC-025/042; GS-SMG-007…021; IF-06/07 | Recording writer and Freeze snapshot claims precede activation/descriptor publication; AC-AUD-028 remains owner-gated | RES-PRE-05/06 |
+| GS-SMG-003/004/020/021; IF-03 | Command, publication result and retirement credit precede structural enqueue/swap | RES-PRE-07 |
+| GS-NFR-001/005/008; IF-03/05/06/07/09/11 | Worker attempt, side-effect, writer-fence, terminal/replay and failure destinations precede dispatch | RES-PRE-08/13 |
+| GS-ARC-006/007; Q-T17; IF-01 | Callback anchor/in-flight/payload/consumer/reader capacity precedes device registration and generation activation | RES-PRE-09 |
+| GS-MID-001…008; IF-09 | Queue-set/producer/anchor capacity precedes MIDI callback enable; endpoint count is not producer concurrency | RES-PRE-10 |
+| DEC-017/028; Q-T07; IF-01/10 | Fixed pool is prepared/accounted; note/grain admission is local and bounded on render | RES-PRE-11 |
+| GS-NFR-001/005/008; DEC-025/042 | Disposal job/result/persistent identity precedes dispatch; bytes release only after independent disposal evidence | RES-PRE-12 |
+| GS-PRS-001…009; GS-NFR-001/005/008 | Shutdown manifest and ledger revision are validated/sealed at one serialized point | RES-PRE-14 |
+
+RES-PRE-01…14 are planned only. They add no formal acceptance IDs and are not executed tests. No readiness gate is closed.
