@@ -136,3 +136,6 @@ AU/VST3 host capability matrices, component/bus strategy, plugin host persistenc
 
 
 - [PHASE3_EVIDENCE_ARTIFACT_SOURCE_AUTHORITY_AND_REVISION_CROSSWALK.md](PHASE3_EVIDENCE_ARTIFACT_SOURCE_AUTHORITY_AND_REVISION_CROSSWALK.md) — current PR-head source/blob pinning for all 30 EVID labels; separates P/A/C/M/O authority, records mutable Apple API source limits and reconciles the manifest's historical revision drift. Documentation only; no gate closure.
+
+
+- [PHASE3_SOURCE_AUTHORITY_CONFLICT_AND_SUPERSESSION_AUDIT.md](PHASE3_SOURCE_AUTHORITY_CONFLICT_AND_SUPERSESSION_AUDIT.md) — reconciles DEC-001…DEC-043 against older DSP/framework, AU/VST3, Freeze, persistence and parameter proposals; identifies superseded decisions, deferred host references, active owner/technical gates and stale summaries. Documentation only; no decision or readiness gate closed.
