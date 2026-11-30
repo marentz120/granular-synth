@@ -133,3 +133,18 @@ Normative crosswalk: [Pre-Boundary Enforcement Contract Audit](PHASE3_PRE_BOUNDA
 - Closure evidence must identify the exact source commit, target/configuration, enforcement artifact, fixture revision/result and approval authority. A document cross-link is not an implemented enforcement point.
 
 RES-PRE-01…14 are planned only. This section selects no method signature, API, executor, allocator, synchronization primitive or numeric capacity.
+
+## 9. Identity propagation evidence crosswalk — 2026-11-30
+
+Normative audit: [Cross-Domain Reservation Identity Propagation Audit](PHASE3_CROSS_DOMAIN_RESERVATION_IDENTITY_PROPAGATION_AUDIT.md).
+
+For each capacity dimension, the closure record must now identify the canonical operation tuple and the applicable parent/child RootID/Generation; ReservationID/Generation and LedgerRevision; local PermitID/LeaseID/AttemptID/CompletionDestinationID/ResourceID/ProducerEpoch/RegistrationID/RetirementTicketID/DisposalOperationID/TransferID; the exact generation scope of each; and the independent terminal, fence, reconciliation and release predicates.
+
+- A capacity claim is not closed by naming a local slot or API handle; it must show how that identity is created before the boundary, propagated to every reader/writer/consumer and rejected when stale.
+- A local RequestID may correlate an operation but cannot replace the canonical replay tuple or change on retry.
+- Completion destination storage and writer capability are distinct capacity/lifetime dimensions.
+- A shared ResourceID is byte-charged once per exact ResourceGeneration; independent leases, queue generations, attempts, callback anchors, replay and disposal records remain separately bounded.
+- Manifest entries reference existing identities and ledger provenance; they are not extra resource identities.
+- The identity audit adds no numeric maximum or evidence class. Missing executor/platform proof remains OPEN.
+
+RES-IDP-01…18 are planned only; no capacity, API, owner policy or gate is closed.
