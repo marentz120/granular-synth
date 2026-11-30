@@ -1077,3 +1077,23 @@ No fixture ID, Acceptance Criterion or pass result is added. No test was run.
 ### Global-vector semantic reconciliation — 2026-11-30
 
 RES-GVEC-16 explicitly covers the separate `B_opaque` decoder/library workspace component. `J_d` remains preparation-job capacity; `X_d` and `Cw_d` remain separate execution and worker-completion capacities. These are planned oracles only; no fixture was executed and no readiness gate is closed.
+
+
+## 47. Global-vector component completeness and no-double-count fixtures — 2026-11-30
+
+Detailed contract: [Global Vector Component Completeness and No-Double-Count Audit](PHASE3_GLOBAL_VECTOR_COMPONENT_COMPLETENESS_AND_NO_DOUBLE_COUNT_AUDIT.md). The fixtures below are planned design oracles only; none is authorized or executed by this section.
+
+| Fixture | Requirement / decision linkage | Stimulus | Required observable/assertion |
+|---|---|---|---|
+| RES-GVEC-19 | GS-NFR-001/005/008; IF-01/11 | Enumerate root/displacement and command/job occupancy | A_d/U_d/S_d/P_d/J_d are represented once; child inheritance and aggregate bounds do not duplicate charges. |
+| RES-GVEC-20 | GS-SMG-001…021; IF-01/03/11 | Overlap permit, replay, claimed attempt and allocation records | PM_d/I_d/W_d/G_d/A_live_max/I_persist_max remain distinct where lifetimes coexist. |
+| RES-GVEC-21 | GS-NFR-001/005/008; IF-05/06/07/11 | Delay typed outcomes, execution and disposal completion independently | Cmat/Cext/Ccancel/X/Cw/D and persistent variants retain their own release predicates. |
+| RES-GVEC-22 | GS-SMG-001…021; IF-05/11 | One retirement waits on multiple readers and delayed disposal result | N_r/L_r/R_max/RetireDoneSlots remain independently occupied; no reader or completion slot is inferred free. |
+| RES-GVEC-23 | GS-NFR-001/005/008; IF-01/11 | Keep terminal, reconciliation, status and quarantine facts live together | Cap_term/Cap_recon/Cap_status/Cap_life map to physical records; CompletionMax is derived, not added again. |
+| RES-GVEC-24 | GS-MID-001…008; GS-SMG-001…021; Q-T17 | Overlap recording retention, device/MIDI producers and consumer backlog | Pinned/writable pages, producer streams, callback anchors/in-flight callbacks, queue sets, event slots and backlog remain distinct. |
+| RES-GVEC-25 | GS-ARC-006/007; GS-NFR-001/005/008; DEC-025/042 | Keep render generation, close manifest, quarantine and persistent disposal live across root close | Voice/grain and generation retention, close-scope, quarantine, I_persist_max and D_persist_max remain represented until their own release. |
+| RES-GVEC-26 | GS-NFR-001/005/008; IF-01/11/12; Q-T16 | Compare byte ledger, metadata backing storage and aggregate views | ResourceID bytes and record backing bytes are counted once; B_opaque stays separate; aggregate maxima and logical classes are not additive pools. |
+
+Shared oracle: exact root/child/domain/operation/generation and ResourceID identities; per-dimension occupancy; ReservationID and LedgerRevision; slot generation and logical-to-physical mapping; writer/consumer/fence/lease/transfer receipts; and exact-once charge/release transitions. These are design fixtures only, not formal AC IDs or executed results.
+
+No test, benchmark, hardware run, process-memory measurement or Phase 5 execution is authorized or claimed.
