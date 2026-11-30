@@ -258,3 +258,17 @@ These extend existing RES-ADM, RES-CAP, RES-COEX, RES-CLOSE, RES-MAN, RES-WORK, 
 DECISIONS_LOG.md is not modified. DEC-017/019/020/025/028/039/040/042/043 remain authoritative. DEC-043 keeps active engineering work Standalone-only without changing approved R1 AU/VST3 product scope. AC-AUD-028 and multiple-open-document policy remain owner-gated. The documented readiness snapshot remains 7/66 and R1 acceptance/release-gate traceability remains 124/124.
 
 No numeric maximum, byte budget, framework, decoder, device/MIDI API, allocator, queue, synchronization primitive, executor, scheduler, retry/timeout, record ABI or product policy is selected. No source code, DSP, Plugin Shell, UI, AU/VST3 host research/implementation, benchmark, hardware test, process-memory measurement, Phase 5 execution, release or PR merge was performed.
+
+
+## 10. Feasible-state × failure-cut cross-product closure — 2026-11-30
+
+Normative companion: [Feasible-State × Failure-Cut Cross-Product Coverage Audit](PHASE3_FEASIBLE_STATE_FAILURE_CUT_CROSS_PRODUCT_COVERAGE_AUDIT.md).
+
+- The 14 existing feasible states FS-00…FS-13 are classified against FC-0…FC-6, producing 98 explicit state/cut cells. State definitions and global vector dimensions are unchanged.
+- Reachable, conditional and not-a-distinct-state classifications are state-envelope judgments; they do not claim implementation, numeric sufficiency or a selected recovery algorithm.
+- The cross-product adds no recovery pool. It evaluates each state/cut using identity-unioned ResourceID/allocation-generation bytes and the existing separate non-byte dimensions.
+- High-risk overlaps include Recording+Freeze+Save, sample replacement+device/render, device callback+MIDI producer, Restore+Save, Global Freeze+recording+Save, shutdown+active readers/callbacks, and quarantine+persistent disposal.
+- RES-FSC-01…18 are planned cross-product fixtures only. They supplement RES-GVEC and operation/cut families; they are not executed tests.
+- Q-T07/Q-T16/Q-T17/Q-T15, AC-AUD-028, multiple-open-document policy and process-exit callback policy remain open. No state is excluded by an unapproved concurrency assumption.
+
+No numeric capacity, pool, API, executor, synchronization primitive, recovery policy, benchmark, Phase 5 execution or readiness-gate closure is selected.
