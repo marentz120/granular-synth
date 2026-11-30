@@ -822,3 +822,18 @@ The [Generation Rollover and Stale-Message Rejection Proof](PHASE3_GENERATION_RO
 | DEC-043 | Active work remains Standalone; AU/VST3 host-specific generation mapping remains deferred | No host fixture added |
 
 RES-GEN-01…16 are planned design fixtures only. They add no formal acceptance IDs or executed results and close no readiness criterion. Existing 124/124 R1 acceptance/release-gate links remain a documentary baseline, not test evidence.
+
+## 43. Per-namespace rollover linearization and reuse-gate traceability — DEC-043 Standalone
+The [Per-Namespace Rollover Linearization and Reuse-Gate Matrix](PHASE3_PER_NAMESPACE_ROLLOVER_LINEARIZATION_AND_REUSE_GATE_MATRIX.md) decomposes the generation-safety proof into authority, old-obligation and physical-reuse gates.
+
+| Requirement / decision family | Traceability obligation | Planned fixtures |
+|---|---|---|
+| GS-PRS-001…009; DEC-025; IF-03/06/11/12 | Root successor commit, accepted-child closure, exact shutdown seal and persistent transfer retain their own identities/revisions | RES-RLG-01/02/15/16 |
+| GS-NFR-001/005/008; IF-01/03/11 | Worker slot, AttemptID, writer capability, completion destination and replay record have separate commit/reuse conditions | RES-RLG-05…08/17 |
+| GS-SMG-001…021; DEC-025/028/042; IF-05/06/07 | Resource/page publication, reader lease and render retirement cannot reclaim storage while exact old references remain | RES-RLG-09…11 |
+| GS-ARC-006/007; Q-T17; IF-05/07 | Callback local seal, platform no-future-entry, admitted-use return, consumer drain and anchor/payload disposal remain distinct | RES-RLG-12/13/18 |
+| GS-MID-001…008; DEC-039; IF-09 | Producer epoch and queue-set authority switch without retagging old events or reusing an undrained queue | RES-RLG-03/04/14 |
+| DEC-042; AC-AUD-028 | Four Freeze participant identities remain separate; no mixed-result policy is inferred | No policy change |
+| DEC-004/026/043 | Approved AU/VST3 product scope is preserved while active engineering remains Standalone-only | No host fixture |
+
+RES-RLG-01…18 are planned design oracles only. They add no formal acceptance IDs or executed results. The 124/124 R1 acceptance/release-gate links remain a documentary baseline; no SG criterion is closed.
