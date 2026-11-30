@@ -925,3 +925,33 @@ Contract: [Per-Operation Failure-Cut Reachability and Incremental Recovery-Vecto
 **Shared oracle:** immutable operation/transaction/participant/reservation identities and generations; source evidence revision; expected/current ledger and domain revisions; identity-deduplicated physical bytes; separate job, terminal, reconciliation, lease, writer, callback/producer, queue, retirement, disposal and manifest occupancy; owner receipts; independent fence evidence; same-identity recovery; exact physical-reuse and clean-shutdown decisions.
 
 No fixture has been executed. No benchmark, hardware test, numeric threshold, formal acceptance ID or readiness-gate closure is claimed.
+
+
+## 30. Feasible-state × failure-cut cross-product fixtures — 2026-11-30
+
+Contract: [Feasible-State × Failure-Cut Cross-Product Coverage Audit](PHASE3_FEASIBLE_STATE_FAILURE_CUT_CROSS_PRODUCT_COVERAGE_AUDIT.md). These are planned deterministic design oracles only. They are not formal acceptance IDs and do not authorize Phase 5 execution.
+
+| Fixture | Requirement / decision linkage | Stimulus | Required observable / oracle |
+|---|---|---|---|
+| RES-FSC-01 | DEC-025/042; Q-T07; IF-01/03/11 | Recording + Freeze + Save admission lacks one required non-byte dimension | Reject the complete bundle before side effects; no partial lease/page/serializer charge |
+| RES-FSC-02 | DEC-025/042; GS-SMG-001…021; IF-03/05/07/11 | One preparation/materialization fails after other participants prepare | Preserve accepted identities; exact candidate disposal; no peer lease/shared payload release |
+| RES-FSC-03 | IF-01/03/11; GS-NFR-005/008 | Ledger or domain revision changes between capture and validation | Reject before mutation; no stale capture rebound to a newer generation |
+| RES-FSC-04 | DEC-025/042; Q-T15; IF-03/11/12 | Save/Freeze acknowledgement is lost after possible commit while recording continues | Same TransactionID/ParticipantID/ResourceID reconciliation; no duplicate charge or side effect |
+| RES-FSC-05 | Q-T07/Q-T17; IF-01/03/05/07/11 | Sample replacement and device/render successor overlap old readers/callbacks | Atomic cross-domain union or whole-bundle rejection; no local double-spend |
+| RES-FSC-06 | GS-ARC-006/007; Q-T17; IF-05/07/11 | Device participant commits while dependent render/sample successor is not authoritative | Preserve committed authority; block dependent activation; pre-reserved recovery or quarantine |
+| RES-FSC-07 | DEC-016/021/039; Q-T07/Q-T17; IF-01/09/11 | Device callback and MIDI producer/queue successor admission overlap | Distinct callback and producer capacities; reject whole declared bundle if either dimension fails |
+| RES-FSC-08 | DEC-016/021/034/039; Q-T17; IF-09/11 | Device callback return and MIDI producer return/consumer drain complete out of order | Each anchor/queue releases only on its own exact fence/consumer predicate |
+| RES-FSC-09 | DEC-025/042; Q-T15/Q-T16; IF-03/11 | Restore decode/migration overlaps Save readers and serializer staging | Child inherits root reservation; Save leases/staging remain independent and charged |
+| RES-FSC-10 | DEC-025/042; Q-T15; IF-03/11/12 | Restore publication or Save durable acknowledgement becomes OutcomeUnknown during the other operation | Same original destination/operation identity; no cross-rebinding between candidate, predecessor and Save snapshot |
+| RES-FSC-11 | DEC-042; AC-AUD-028; DEC-025; IF-03/05/07/11 | Four-participant Global Freeze overlaps recording and Save | Reserve four outcomes/aggregate plus recording/Save dimensions; preserve owner gate |
+| RES-FSC-12 | DEC-042; AC-AUD-028; GS-SMG-021 | One Freeze participant fails/becomes unknown while recording/Save continue | Retain four identities and aggregate; no subset or all-or-nothing policy inferred |
+| RES-FSC-13 | GS-PRS-001…009; DEC-025/042; IF-03/11/12 | Shutdown overlaps recording, Freeze and Save obligations | Exact accepted set/participant revisions in manifest; withhold clean status until required predicates resolve |
+| RES-FSC-14 | GS-PRS-001…009; Q-T17; GS-NFR-005/008 | Shutdown overlaps old device callback with unknown platform fence | Preserve anchor/payload/render charge; stop/destroy/timeout cannot authorize reuse or clean exit |
+| RES-FSC-15 | IF-01/03/11/12; GS-NFR-005/008 | Quarantined resource outlives root while persistent transfer/disposal is OutcomeUnknown | One physical ResourceID charge; exact metadata identities; no capacity borrowing; same TransferID |
+| RES-FSC-16 | IF-01/03/05/06/07/09/11/12 | Multi-domain bundle partially commits and one participant fails | Immutable participant graph; committed authority preserved; dependent closure blocked |
+| RES-FSC-17 | Q-T17; GS-SMG-001…021; IF-05/07/11 | Callback, producer, reader, consumer, writer and disposal fences complete out of order | No generic Done bit; physical reuse waits for every predicate applicable to that resource |
+| RES-FSC-18 | GS-PRS-001…009; IF-01/03/11/12 | Shutdown starts before all multi-domain participants are terminal/reconciled | Manifest references every accepted participant/reservation revision; seal fails on set drift; clean status false |
+
+**Shared oracle:** feasible-state ID and cut ID; immutable operation/transaction/participant/dependency identities and generations; expected/current domain and ledger revisions; identity-unioned ResourceID bytes; separate lease/page/writer/callback/producer/queue/job/terminal/reconciliation/retirement/disposal/quarantine/manifest occupancy; exact owner receipts; independent fence evidence; same-identity OutcomeUnknown reconciliation; exact physical-reuse and clean-shutdown decisions.
+
+No fixture has been executed. No benchmark, hardware test, numeric threshold, formal acceptance ID or readiness-gate closure is claimed.
