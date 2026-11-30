@@ -754,3 +754,31 @@ Contract: [Cross-Domain Reservation Identity Propagation Audit](PHASE3_CROSS_DOM
 Shared oracle: canonical operation tuple/digest; root and parent-child generations; reservation/ledger revision; local IDs and their generation scopes; current authoritative runtime/document generation; stale/conflict/unknown disposition; exact-once transition count; independent writer/producer/callback/consumer/reader fences; terminal/quarantine/transfer state; byte and non-byte deltas; release predicate.
 
 No fixture has been executed. No benchmark, hardware test, numeric threshold or gate closure is claimed.
+
+
+## 24. Generation rollover and stale-message rejection fixtures — not executed
+
+Contract: [Generation Rollover and Stale-Message Rejection Proof](PHASE3_GENERATION_ROLLOVER_AND_STALE_MESSAGE_REJECTION_PROOF.md). These are additional design oracles; they do not replace RES-IDP/RES-REPLAY/RES-WORK/RES-FENCE/RES-MAN, add formal acceptance IDs or authorize Phase 5 execution.
+
+| Fixture | Requirement / decision linkage | Stimulus | Required observable / oracle |
+|---|---|---|---|
+| RES-GEN-01 | GS-PRS-001…009; IF-03/11 | Prepare successor while predecessor is current | Predecessor remains authoritative until one commit; candidate side effects stay hidden |
+| RES-GEN-02 | GS-NFR-005/008; IF-01/03 | Expected predecessor generation changes before commit | Atomic commit rejection; no partial ledger mutation; candidate remains owned for disposal |
+| RES-GEN-03 | GS-PRS-001…009; IF-03/11 | Delayed child arrives after root rollover | Stale child rejected before dispatch, permit claim or ledger mutation |
+| RES-GEN-04 | GS-NFR-001/005/008; IF-03/11 | Late accepted worker completion arrives after successor root activation | Original destination may reconcile; successor state and ledger generation remain unchanged |
+| RES-GEN-05 | GS-NFR-001/005/008; IF-01/11 | Completion destination proposed for reuse before WriterFenced | Reuse denied; old destination remains charged/quarantined |
+| RES-GEN-06 | GS-NFR-001/005/008; IF-01/11 | WriterFenced arrives before result consumption | Writer closes; destination remains unavailable until result reconciliation |
+| RES-GEN-07 | GS-NFR-001/005/008; IF-01/11 | Result consumed before WriterFenced | Result reconciles once; destination remains unavailable until writer fence |
+| RES-GEN-08 | GS-ARC-006/007; Q-T17; IF-05 | Callback races registration admission seal | Pre-seal invocation drains on old context or post-seal invocation is denied before payload dereference |
+| RES-GEN-09 | GS-MID-001…008; DEC-039; IF-09 | Old MIDI event arrives after QueueSetGeneration rollover | Event rejected before successor routing; old queue waits for producer fence and consumer disposition |
+| RES-GEN-10 | GS-SMG-001…021; DEC-025; IF-06 | Old reader releases after page-slot reuse | Only exact old LeaseID/PageGeneration closes; successor page accounting is unchanged |
+| RES-GEN-11 | GS-ARC-006/007; GS-SMG-001…021; IF-05 | Old render generation retains voice/grain or consumer references | Retirement/reclamation waits for exact old references and consumer drain |
+| RES-GEN-12 | GS-NFR-005/008; IF-03/11 | Compaction requested while retry remains possible or writer is unfenced | Compaction floor does not advance; old identity remains addressable |
+| RES-GEN-13 | GS-NFR-005/008; IF-03/11 | Sequence/epoch reaches configured exhaustion boundary | Identity issuance fails closed; no wrap, reuse or alias |
+| RES-GEN-14 | DEC-025/042; GS-SMG-001…021; IF-11 | Root-local replay compaction with live persistent allocation | Resource/disposal identity remains reachable and charged in persistent namespace |
+| RES-GEN-15 | GS-NFR-001/005/008; GS-SMG-001…021; IF-01/05/11 | Disposal completion targets reused ResourceID slot | Stale completion cannot release successor bytes or retirement records |
+| RES-GEN-16 | GS-PRS-001…009; IF-03/11 | Manifest revision changes between validation and seal | Seal withheld; same accepted-set snapshot is revalidated without rebinding identities |
+
+**Shared oracle:** canonical tuple/digest; namespace owner; predecessor/successor generation; exact original destination/writer/lease/resource/queue/anchor identity; rollover linearization result; ledger revision and exact-once mutation count; stale/duplicate/conflict/OutcomeUnknown disposition; independent producer/callback/writer/consumer/reader fences; byte/non-byte deltas; retained/quarantine state; release predicate.
+
+No fixture has been executed. No benchmark, hardware test, numeric threshold or readiness-gate closure is claimed.
