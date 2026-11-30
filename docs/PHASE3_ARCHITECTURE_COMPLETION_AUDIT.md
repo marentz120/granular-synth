@@ -920,3 +920,15 @@ Added [PHASE3_FEASIBLE_STATE_FAILURE_CUT_CROSS_PRODUCT_COVERAGE_AUDIT.md](PHASE3
 - DECISIONS_LOG remains unchanged. DEC-025/028/039/040/042/043 and the 7/66 documentary readiness / 124/124 R1 acceptance-link baseline are preserved. AC-AUD-028 and other owner/platform gates remain open.
 
 No source code, DSP, Plugin Shell, UI, AU/VST3 host implementation/research, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
+
+
+## State/cut cell-to-oracle traceability — 2026-11-30
+
+Added [PHASE3_STATE_CUT_CELL_TO_ORACLE_TRACEABILITY_AND_RESIDUAL_COVERAGE_AUDIT.md](PHASE3_STATE_CUT_CELL_TO_ORACLE_TRACEABILITY_AND_RESIDUAL_COVERAGE_AUDIT.md) to close the cell-level mapping gap left by the 14-state × FC-0…FC-6 cross-product.
+
+- Assigned stable RES-CELL-xx/FC-y keys to all 96 R/C cells; retained the two explicit N/A cells under Restore Class A and shutdown partial-drain semantics.
+- Added 14 parameterized fixture families, RES-CELL-00…13, with 96 planned subcases and state-specific invariants composed with the cut-level oracle.
+- Preserved RES-FSC-01…18 as separate composite cross-state fixtures; they are not counted as single-cell tests.
+- Cross-linked the audit into Phase 5 Test Design Backlog §31, Architecture Traceability §49, Readiness Gate §38, the cross-product audit and README.
+- DECISIONS_LOG remains byte-identical (blob SHA 967a29083b3760f34bb5e46d15dcb659d4c2194e). Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124. No gate is closed.
+- No owner policy, API/ABI, executor, numeric capacity, recovery algorithm, benchmark, hardware test, Phase 5 execution, source code, DSP, Plugin Shell or AU/VST3 host work was selected or performed.
