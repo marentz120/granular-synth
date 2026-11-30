@@ -932,3 +932,14 @@ Added [PHASE3_STATE_CUT_CELL_TO_ORACLE_TRACEABILITY_AND_RESIDUAL_COVERAGE_AUDIT.
 - Cross-linked the audit into Phase 5 Test Design Backlog §31, Architecture Traceability §49, Readiness Gate §38, the cross-product audit and README.
 - DECISIONS_LOG remains byte-identical (blob SHA 967a29083b3760f34bb5e46d15dcb659d4c2194e). Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124. No gate is closed.
 - No owner policy, API/ABI, executor, numeric capacity, recovery algorithm, benchmark, hardware test, Phase 5 execution, source code, DSP, Plugin Shell or AU/VST3 host work was selected or performed.
+
+## Conditional state/cut prerequisite and evidence-gate audit — 2026-11-30
+
+Added [PHASE3_CONDITIONAL_CELL_PREREQUISITE_AND_EVIDENCE_GATE_MATRIX.md](PHASE3_CONDITIONAL_CELL_PREREQUISITE_AND_EVIDENCE_GATE_MATRIX.md).
+
+- Expanded all 39 conditional cells in the 14-state × FC-0…FC-6 register into explicit scenario prerequisites, gate unions and policy-neutral deterministic model assertions.
+- Separated scenario injection from Q-T07 finite capacity, Q-T15 durability, Q-T16 decoder, Q-T01/Q-T03/Q-T17 platform evidence and AC-AUD-028 owner policy.
+- Specified that an absent prerequisite is Not Applicable, never Passed; model eligibility does not prove real OS callback behavior, durable commit, finite capacity or liveness.
+- Kept FS-09 × FC-3/FC-4/FC-6 owner-gated; preserved Restore/Shutdown N/A cells, 96 RES-CELL subcases and RES-FSC-01…18.
+- DECISIONS_LOG remains byte-identical (blob SHA 967a29083b3760f34bb5e46d15dcb659d4c2194e); DEC-025/042/043 and DEC-004/026 are preserved. Readiness remains 7/66 and R1 traceability 124/124.
+- No gate is closed; no API, capacity, executor, product policy or host work is selected.
