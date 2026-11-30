@@ -373,12 +373,12 @@ RES-ADM-01…18 are planned fixtures only. No numeric budget, coordinator implem
 
 The symbolic proof and Standalone reader/producer inventory are in [PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md](PHASE3_BOUNDED_RETIREMENT_AND_COMPLETION_CAPACITY_PROOF.md).
 
-Let R_max be the maximum cardinality of distinct outstanding retirement identities (bounded conservatively by Σ(A_d × U_d) when identities have one canonical owner), S_max the maximum outstanding structural-command records, P_max the maximum publication results, J_max the maximum preparation jobs/completions and L_max the maximum reader/lease records. The control-memory ledger must include the actual ticket, handoff, collector, command, worker, lease and completion storage required by the chosen topology.
+Let R_max be the maximum cardinality of distinct outstanding retirement identities (bounded conservatively by Σ(A_d × U_d) when identities have one canonical owner), S_max the maximum outstanding structural-command records, P_max the maximum publication results, J_max the maximum preparation-job records and L_max the maximum reader/lease records. Execution-attempt slots X_d and worker-completion destinations Cw_d are separate capacities and must be included in the control-memory ledger whenever their storage is distinct or their lifetimes coexist. The ledger must include the actual ticket, handoff, collector, command, job, attempt, lease and completion storage required by the chosen topology.
 
 - Separate channels require capacity at least equal to their own simultaneous outstanding maximum. A shared completion pool must cover all independently outstanding record classes that can coexist.
 - One ticket record transferred in place is charged once; separate queue slots/status cells are separate physical allocations and are charged separately. No assumed coalescing or host-owned memory multiplier is allowed.
 - Capacity is admitted before publication. If any required ticket, command, reader or completion capacity is unavailable, reject/defer before swap. A stalled reader/collector keeps the ticket and its bytes charged; backpressure is safe, early release is not.
-- Numeric sizes require the concrete record layouts and finite enforced A_d, U_d, P_d, J_d, N_r and L_r. These maxima remain open, so no numeric control-memory or process-memory budget is claimed.
+- Numeric sizes require the concrete record layouts and finite enforced A_d, U_d, S_d, P_d, J_d, X_d, Cw_d, N_r and L_r. These maxima remain open, so no numeric control-memory or process-memory budget is claimed.
 
 ## 17. Scenario-based Standalone concurrency envelope — 2026-11-29
 
@@ -518,3 +518,8 @@ Companion: [Feasible-State × Failure-Cut Cross-Product Coverage Audit](PHASE3_F
 - Opaque decoder/private platform workspace remains unknown under Q-T16/Q-T03. No complete process-memory bound is claimed.
 
 RES-FSC-01…18 are planned only. No numeric capacity, benchmark, process-memory measurement, Phase 5 execution or gate closure is claimed.
+
+
+## 21. Canonical asynchronous-record dimensions — 2026-11-30
+
+For control-memory accounting, `J_d` is preparation-job storage, `X_d` is executing-attempt storage, and `Cw_d` is the retained worker-completion destination. They are separate dimensions; a shared physical pool may back more than one only under an explicit coexistence/in-place-transfer proof. `B_opaque` for decoder/library-private workspace remains outside the project-owned `B_known` ledger and blocks a complete process-memory bound while Q-T16 is open.
