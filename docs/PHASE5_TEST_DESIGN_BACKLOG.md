@@ -1008,3 +1008,17 @@ Contract: [Conditional-Cell Execution Descriptor and Result Taxonomy](PHASE3_CON
 - Teardown follows the same release predicates as the architecture contract. OutcomeUnknown, missing fence or uncertain reader/writer/callback state retains the exact identity/charge; test teardown is not a release authority.
 - Worked claim splits cover FS-09/FC-3 (AC-AUD-028), FS-06/FC-6 (Q-T03/Q-T17/Q-T07) and FS-02/FC-4 (Q-T15/Q-T07).
 - This is test-design documentation only. No test, benchmark, hardware run, Phase 5 execution, implementation or readiness-gate closure is claimed. The 98-cell matrix (57 R/39 C/2 N/A), 96 R/C subcases, 7/66 documentary readiness and 124/124 R1 traceability remain unchanged.
+
+
+## 34. Conditional-cell descriptor catalog and claim-gate mapping — 2026-11-30
+
+The [Conditional-Cell Descriptor Catalog and Claim-Gate Mapping](PHASE3_CONDITIONAL_CELL_DESCRIPTOR_CATALOG_AND_CLAIM_GATE_MAPPING.md) expands all 39 existing C cells into one catalog row per `RES-CELL-xx/FC-y` key.
+
+- Reuses all existing keys; adds no fixture IDs, acceptance IDs, state/cut cells or readiness criteria. RES-FSC-01…18 remain separate composite fixtures.
+- Each row binds the exact trigger, state/cut, evidence-gate condition, deterministic model oracle and claim families. State-specific identity envelopes and cut-specific revision/identity envelopes complete the logical descriptor without inventing a runtime schema.
+- Claim families are split into MODEL, CAPACITY/Q-T07, DURABILITY/Q-T15, DECODER/Q-T16, PLATFORM/Q-T01/Q-T03/Q-T17, OWNER/AC-AUD-028, ROOT-OWNER and LIVENESS only when the instantiated path requires them. “Participant-specific” and “only if” gate conditions remain conditional.
+- The catalog preserves the distinction between a specified model claim and a future ELIGIBLE result. No claim is executed; no PASS/FAIL, finite capacity, platform fence, durability or liveness evidence is asserted.
+- DECISIONS_LOG remains unchanged; DEC-025/042/043 and DEC-004/026 format scope are preserved. AC-AUD-028, multiple-open-document policy and Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17 remain open.
+- Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124. No gate is closed.
+
+No code, DSP, Plugin Shell, AU/VST3 host implementation, benchmark, hardware test, Phase 5 execution or merge was performed.
