@@ -499,3 +499,17 @@ The [Cross-Domain Reservation Identity Propagation Audit](PHASE3_CROSS_DOMAIN_RE
 - SG-10/11: CompletionDestinationID/DestinationGeneration is distinct from AttemptID/WriterGeneration and TerminalOutcome; exact-once replay, transfer and manifest identities are linked to planned RES-IDP-01…18 fixtures only.
 
 This addendum is documentary consistency evidence, not implementation or test evidence. The readiness snapshot remains 7/66, R1 traceability remains 124/124, and no SG criterion is closed. AC-AUD-028 and multiple-open-document policy remain owner-gated; all finite maxima and Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17 remain open.
+
+
+## 31. Generation rollover and stale-message evidence boundary — 2026-11-30
+
+The [Generation Rollover and Stale-Message Rejection Proof](PHASE3_GENERATION_ROLLOVER_AND_STALE_MESSAGE_REJECTION_PROOF.md) defines the authority transition and old-obligation closure required across Standalone domains.
+
+- SG-01/07: successor RootID/Generation is reserved and prepared before commit; old accepted child/worker/reader obligations remain under the old root until reconciled or transferred.
+- SG-03/04: runtime/resource/page generation changes cannot release old reader, voice/grain, callback or retirement references.
+- SG-05/10: completion destination reuse requires the exact writer fence and result reconciliation; replay compaction additionally requires producer retry closure.
+- SG-02/06: device/MIDI registration and queue generations are independent from payload/render/consumer generations; stale callbacks/events are rejected before payload access or successor routing.
+- SG-10/11: shutdown manifest and ledger revisions are revalidated at one atomic seal; persistent disposal identities survive root-local compaction.
+- Sequence/epoch width, platform callback guarantees, executor fencing, finite maxima and safe namespace exhaustion handling remain open.
+
+RES-GEN-01…16 are planned only. This addendum closes no SG criterion; documentary readiness remains 7/66 and R1 traceability remains 124/124. AC-AUD-028, multiple-open-document policy and Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17 remain open.
