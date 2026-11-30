@@ -1,5 +1,7 @@
 # Phase 3 AU Non-Parameter Dirty-State Notification Feasibility Audit
 
+> **DEC-043 execution-scope notice (2026-11-30):** This document is retained as historical/future-format reference only. AU/VST3 host-specific research, prototypes, implementation, tests and certification are deferred until the owner approves the Standalone readiness gate. Do not treat the planned host fixtures or open host-evidence rows here as active Standalone Phase 3 work. DEC-004/DEC-026 product-format scope remains approved and unchanged.
+
 **Version:** 0.1 — AU non-parameter persistence-change notification, 2026-11-28  
 **Status:** Documentation and future host-test design only. No AU host is certified; no AU subtype/generation, notification mechanism, callback dispatcher, parameter workaround, host minimum version, implementation or host prototype is approved. No benchmark or Phase 5 test execution was performed.  
 **Authority:** DEC-025, DEC-042, DEC-026, GS-SMG-019…021, GS-NFR-001/008, Q-T15, Q-P09; companion AU failure protocol, VST3 dirty-state audit and Threading/Ownership specification.  
