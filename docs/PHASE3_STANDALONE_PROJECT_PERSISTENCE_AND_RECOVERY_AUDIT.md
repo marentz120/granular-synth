@@ -240,3 +240,16 @@ Normative cross-domain matrix: [Per-Domain Ownership Transfer and Persistent Res
 - A root closing with a retained recording/Freeze/project payload must commit its persistent-owner handoff before root-local allocation/disposal identity is released. File durability and crash-recovery semantics remain Q-T15.
 - The Standalone persistence audit continues to require its document payload; this section does not broaden the DAW-specific DEC-025 wording or choose a container/codec.
 - RES-DOMOWN-07/08/12…15 are planned fixtures only. No file format, migration ABI, durability guarantee or numeric peak-disk bound is selected.
+
+
+## 13. Cross-namespace save/restore/collect transaction boundary — 2026-11-30
+
+Normative companion: [Cross-Namespace Transaction Commit, Partial Activation & Recovery Proof](PHASE3_CROSS_NAMESPACE_TRANSACTION_COMMIT_AND_PARTIAL_ACTIVATION_RECOVERY_PROOF.md).
+
+- Save/Autosave is a durable/external-commit transaction: immutable snapshot generation, independent serializer leases, staged candidate, required-payload verification, replacement outcome and dirty-generation reconciliation remain distinct participants.
+- An ambiguous replacement acknowledgement is OutcomeUnknown. Recovery inspects/reconciles the same save identity and exact candidate/destination; it does not create a second logical save or mark a newer document generation clean.
+- Restore/migration remains a single-authority atomic publication: the source file and current runtime remain authoritative until the complete candidate, required assets and migrated state validate and publish together. Partial decode/preparation is never active-project state.
+- Collect keeps the original library source and project references unchanged until the copied candidate verifies; project-reference update is a separate exact commit. A partial copy remains a candidate, not a completed collect.
+- Persistent ownership transfer retains the same TransferID/ResourceID/Generation across OutcomeUnknown and root close; root-local replay compaction cannot precede validated transfer.
+
+This section does not select a container/codec, filesystem durability guarantee, maximum project size, recovery UX or host persistence behavior. Q-T15 remains open; AU/VST3 host state work remains deferred under DEC-043.
