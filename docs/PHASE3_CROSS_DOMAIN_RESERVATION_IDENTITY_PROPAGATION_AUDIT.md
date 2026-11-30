@@ -189,3 +189,16 @@ These fixtures add no formal acceptance IDs and are planned only. They do not au
 - The 7/66 documentary readiness snapshot and 124/124 R1 acceptance/release-gate traceability baseline are unchanged. No SG criterion is closed.
 
 **Disposition:** use this audit as the identity crosswalk for the 14 PRE-BND operations. Before implementation, reconcile the two terminology seams in §1/§6 and prove each local identity mapping against the selected executor/platform contracts. No code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement or Phase 5 execution is performed by this document.
+
+
+## 10. Generation rollover composition — 2026-11-30
+
+Normative companion: [Generation Rollover and Stale-Message Rejection Proof](PHASE3_GENERATION_ROLLOVER_AND_STALE_MESSAGE_REJECTION_PROOF.md).
+
+- The generation crosswalk now has an explicit successor lifecycle: reserve, prepare, commit at one namespace-specific linearization point, reject stale new work, drain/fence old obligations, close retry/reconciliation, then reclaim old storage.
+- Generation scopes remain independent. Root, producer, worker-slot, writer, completion-destination, resource/page, reader, runtime/render, callback-registration/payload, queue-set and shutdown generations cannot fence one another.
+- Old messages are classified as stale new work, late reports for already accepted work, or old-obligation closure. Late accepted work may reconcile only against its original generation-bound destination; it may never be rebound to successor state.
+- A rollover commit does not release old records, payloads or bytes. Producer no-future-entry, callback return, consumer drain, writer fence, result reconciliation, reader quiescence and disposal remain independent predicates.
+- Sequence/epoch wrap and reuse remain forbidden. Concrete width/encoding and any safe namespace-reinitialization protocol remain open; exhaustion fails closed rather than aliasing an existing identity.
+
+RES-GEN-01…16 are planned documentary fixtures only. They add no formal acceptance IDs and do not authorize Phase 5 execution.
