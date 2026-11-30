@@ -855,3 +855,15 @@ The audit defines the ordered chain from root/child classification and checked p
 Added PRE-BND-01…14 and RES-PRE-01…14 as documentary identifiers and planned fixtures. Cross-links were added to the Capacity Evidence Matrix, ownership register, Resource Coordinator, IF contracts, Threading/Ownership, Memory Admission, Traceability, Phase 5 backlog and Readiness Gate.
 
 No method/API signature, finite maximum, executor, allocator, synchronization primitive or product policy was selected. Q-T16 opaque decoder workspace, Q-T07 measurement, Q-T15 persistence, Q-T17 callback/API evidence, Q-T01/Q-T03, AC-AUD-028 and multiple-open-document policy remain open. DECISIONS_LOG is unchanged; readiness remains 7/66 and R1 traceability 124/124. No gate is closed.
+
+## Cross-domain reservation identity propagation audit — 2026-11-30
+
+Added [PHASE3_CROSS_DOMAIN_RESERVATION_IDENTITY_PROPAGATION_AUDIT.md](PHASE3_CROSS_DOMAIN_RESERVATION_IDENTITY_PROPAGATION_AUDIT.md) after reading the current pre-boundary, Resource Coordinator, permit, replay, worker, ownership-transfer, interface, threading, traceability and test-backlog contracts on the Phase 3 PR head.
+
+- Mapped the identity lineage across all 14 PRE-BND boundaries, from root/child operation and reservation through permit, attempt, completion destination/writer, allocation, lease, producer/queue, callback/anchor, retirement/disposal, transfer and shutdown manifest.
+- Identified and documented two cross-document terminology seams: the Resource Coordinator's operation/request handle versus the canonical replay tuple, and the transfer proof's CompletionID + WriterGeneration wording versus the worker proof's separate completion destination and writer capability.
+- Corrected the transfer proof to distinguish CompletionDestinationID + DestinationGeneration from AttemptID + WriterGeneration; the logical identity crosswalk remains a proposal, not a public ABI.
+- Added RES-IDP-01…18 as planned fixtures and linked the audit into Resource Coordinator, IF contracts, Threading/Ownership, capacity ownership, Architecture Traceability, Phase 5 backlog and Readiness Gate.
+- DECISIONS_LOG remains byte-identical; DEC-025/028/039/040/042/043 are preserved. AC-AUD-028 and multiple-open-document policy remain owner-gated. Readiness remains 7/66 and R1 traceability remains 124/124; no gate is closed.
+
+No numeric capacity, RequestID/OperationIdentity ABI, executor, callback fence, platform API or owner policy was selected. No code, DSP, Plugin Shell, AU/VST3 host work, benchmark, hardware test, process-memory measurement or Phase 5 execution was performed.
