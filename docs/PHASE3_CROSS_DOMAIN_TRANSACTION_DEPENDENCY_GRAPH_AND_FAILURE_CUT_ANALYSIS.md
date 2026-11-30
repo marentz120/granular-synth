@@ -292,3 +292,17 @@ This analysis does not select a transaction manager, DAG executor, compensation 
 No product requirement or decision is added, changed or superseded. DEC-025/028/039/040/042/043 remain authoritative; AC-AUD-028 and multiple-open-document policy remain owner-gated. The documentary readiness snapshot remains 7/66 and R1 acceptance/release-gate traceability remains 124/124. No readiness gate is closed.
 
 No source code, DSP, Plugin Shell, UI, AU/VST3 host research/implementation, benchmark, hardware test, process-memory measurement, Phase 5 execution, release or PR merge is authorized or performed.
+
+## 12. Per-operation reachability and incremental recovery-vector refinement — 2026-11-30
+
+Normative companion: [Per-Operation Failure-Cut Reachability and Incremental Recovery-Vector Audit](PHASE3_PER_OPERATION_FAILURE_CUT_REACHABILITY_AND_INCREMENTAL_RECOVERY_VECTOR_AUDIT.md).
+
+The operation/cut matrix refines §5–§8 without changing the existing prerequisite DAGs or transaction classes. It makes explicit that:
+
+- Restore's Class A contract has no distinct partial-activation cut; Save's Class D FC-3 depends on the unselected Q-T15 durable commit protocol.
+- Device/render, MIDI and recording partial states are reachable Class C states; committed participants remain authoritative and dependent activation is blocked.
+- Global Freeze's mixed preparation remains owner-gated by AC-AUD-028. Shutdown's partial drains are close-scope progress, not product activation.
+- Persistent transfer may expose a conditional destination-commit/source-reconciliation split; one ResourceID remains one byte charge while metadata identities may coexist.
+- FC-6 is a cross-operation cut when shutdown overlaps an accepted operation. The manifest references existing reservations and adds only incremental close-scope records.
+
+RES-OPFC-01…18 are planned only. No transaction class, product policy, recovery algorithm, numeric capacity, executor or liveness claim is changed.
