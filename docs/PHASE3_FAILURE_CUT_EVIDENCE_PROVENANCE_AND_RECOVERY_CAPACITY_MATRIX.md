@@ -126,3 +126,15 @@ No fixture has been executed. No benchmark, hardware test, numeric threshold, pr
 This matrix closes a documentation crosswalk only: each failure cut has evidence provenance, canonical reservation/ledger binding, retained-obligation view, pre-reserved recovery/failure path and exact release oracle. Numeric, platform, owner, implementation and verification gates remain open.
 
 No DSP, Plugin Shell, UI, AU/VST3 host implementation, benchmark, hardware test, Phase 5 execution, release or merge is authorized.
+
+## 11. Per-operation failure-cut reachability and incremental recovery-vector closure
+
+Normative companion: [Per-Operation Failure-Cut Reachability and Incremental Recovery-Vector Audit](PHASE3_PER_OPERATION_FAILURE_CUT_REACHABILITY_AND_INCREMENTAL_RECOVERY_VECTOR_AUDIT.md).
+
+- The operation-level matrix classifies Restore, Save, device/render, MIDI, recording, Global Freeze, shutdown and persistent transfer across FC-0…FC-6.
+- Each operation/cut entry names only incremental identities not already covered by live/root reservations. The vector uses identity-union for bytes and separate non-byte capacity dimensions.
+- Class A Restore does not acquire an implicit partial-activation state; Class D Save FC-3 remains conditional on the still-unselected Q-T15 persistence protocol; Class C device/MIDI/recording partial states preserve committed authority; Global Freeze FC-3 remains owner-gated; shutdown partial drain is not activation.
+- Persistent transfer keeps one physical ResourceID charge while source/destination metadata may coexist. Root-local replay cannot compact before destination ownership reconciliation.
+- RES-OPFC-01…18 add operation-indexed oracles but no formal acceptance IDs. They are planned only.
+
+The operation audit closes a documentary reachability/vector crosswalk only. It does not close numeric capacity, platform, owner, implementation, liveness or verification evidence.
