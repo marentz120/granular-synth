@@ -1008,3 +1008,16 @@ Normative index: [Claim Evidence Artifact Manifest](PHASE3_CLAIM_EVIDENCE_ARTIFA
 - AU/VST3 remain approved product formats but are not active host-specific work under DEC-043.
 
 No requirement, fixture or acceptance ID is added. No test is executed; readiness remains 7/66.
+
+
+## 57. Evidence artifact source, authority and revision crosswalk — 2026-11-30
+
+Normative crosswalk: [Evidence Artifact Source, Authority & Revision Crosswalk](PHASE3_EVIDENCE_ARTIFACT_SOURCE_AUTHORITY_AND_REVISION_CROSSWALK.md).
+
+- Pins all 30 existing EVID labels to current repository source/blob revisions at PR head 300dc81f26456d8896928c8b8b3c20daf9e9a031.
+- Distinguishes product decisions, public API semantics, enforced configuration, separately authorized measurement and owner/legal receipts (P/A/C/M/O).
+- Reconciles the seven changed principal-input blob SHAs in the manifest's historical creation baseline; the historical table remains preserved and is not a current source pin.
+- Apple stop/unregister/dispose/cancel pages remain limited to their documented semantics; no undocumented callback/worker drain is inferred.
+- AU/VST3 product scope remains approved, while host-specific engineering/research stays deferred under DEC-043.
+
+No EVID, fixture, Acceptance Criteria or readiness ID is added. No test or gate closure is claimed; readiness remains 7/66 and R1 traceability 124/124.
