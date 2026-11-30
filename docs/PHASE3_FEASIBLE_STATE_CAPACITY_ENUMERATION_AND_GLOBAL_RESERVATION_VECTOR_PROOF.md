@@ -40,11 +40,13 @@ B_known(s) = sum(bytes(a) for a in A(s)) + sum(extent(r) for r in R(s)) + sum(by
 
 The sets are disjoint by accounting identity. A reservation that materializes is transferred from (R(s)) to (A(s)) under the same charge; it is not counted twice. A shared immutable asset is charged once by ResourceID/allocation generation, regardless of aliases. A copied snapshot, conversion buffer or moving-reallocation destination is a distinct allocation. Moving growth includes old + new + separate workspace until the old allocation is disposed.
 
-Opaque decoder/library-private workspace is recorded separately as (B_{opaque}(s)), not silently set to zero. Because Q-T16 remains open, this document makes no complete process-memory-bound claim:
+Opaque decoder/library-private workspace is recorded separately as (B_{opaque}(s)); it is not a project-owned allocation charge in the Resource Coordinator ledger and is never silently set to zero. Because Q-T16 remains open, no finite bound for it is established. For process-memory reasoning, keep the two byte components explicit:
 
 ```text
-B_known(s) = sum(bytes(a) for a in A(s)) + sum(extent(r) for r in R(s)) + sum(bytes(w) for w in W(s))
+B_total(s) = B_known(s) + B_opaque(s)
 ```
+
+`B_known` is the coordinator-accounted sum of distinct project-owned allocations, committed reservations and known separately allocated workspace. `B_opaque` is an external evidence dimension for decoder/library-private workspace; its finite maximum must come from the selected decoder/API contract or separately authorized evidence. Until then `B_total` is unknown and no complete process-memory bound is claimed. Do not substitute `B_known` for `B_total`.
 
 ### 2.2 Non-byte dimensions
 
@@ -143,7 +145,7 @@ C*_k >= max(V_k(s) for s in F)
 The exact feasible occupancy set and its nondominated (Pareto-maximal) vectors must also be retained:
 
 ```text
-V(s) = (B_known, pinned pages, writable pages, reader instances, lease records, producer streams, callback anchors, in-flight callbacks, queue slots, render-pool slots, worker jobs, execution slots, completion slots, replay slots, retirement slots, disposal slots, lifecycle slots)
+V(s) = (B_known, B_opaque, pinned pages, writable pages, reader instances, lease records, producer streams, callback anchors, in-flight callbacks, queue slots, render-pool slots, worker jobs, execution slots, completion slots, replay slots, retirement slots, disposal slots, lifecycle slots)
 ```
 
 The component-wise envelope is safe but may over-reserve when different dimensions peak in mutually exclusive states. The Pareto frontier records those correlations; it does not authorize a pool to operate below any required state vector. An implementation may provision independent per-dimension maxima or a proven shared-pool mapping, but it may not use the largest isolated class maximum as a substitute for simultaneous occupancy.
@@ -209,7 +211,7 @@ No callback or real-time consumer computes this vector, waits for the coordinato
 | (Cap_{term,d},Cap_{recon,d},Cap_{status,d},Cap_{life,d},CompletionMax) mapping | Per-domain producer/consumer inventory plus concrete record layout/slot-generation proof | OPEN |
 | Voice/grain/render-pool slots and per-layer policy | Q-T07 authorized workload evidence and fixed-pool admission contract | OPEN |
 | Known process bytes and allocation overhead | Selected allocator/platform plus complete ResourceID and workspace inventory | OPEN |
-| Opaque decoder/library workspace | Q-T16 selected decoder/API evidence | OPEN |
+| Opaque decoder/library workspace (`B_opaque`) | Q-T16 selected decoder/API contract and bounded configuration/evidence | OPEN — separate byte component; no total process-memory bound while unknown |
 | Project container/migration/commit peak | Q-T15 persistence and crash/durability evidence | OPEN |
 | Framework/macOS target and executor | Q-T01/Q-T03 | OPEN |
 | Global Freeze mixed-result policy | AC-AUD-028 owner decision | OPEN |
@@ -238,7 +240,7 @@ These extend existing RES-ADM, RES-CAP, RES-COEX, RES-CLOSE, RES-MAN, RES-WORK, 
 | RES-GVEC-13 | Disposal identity survives root close/replay compaction | Persistent allocation/replay/disposal capacities remain charged until exact transfer/release |
 | RES-GVEC-14 | Composite slot is used for two simultaneously live obligations | Disjoint fields, generation, writers, consumers and aggregate release predicate are proven |
 | RES-GVEC-15 | Compare sum of isolated maxima, largest isolated maximum and feasible-state occupancy | Only the feasible-state mapping is accepted; neither unsafe max-only nor unjustified Cartesian sum is used |
-| RES-GVEC-16 | Decoder-private workspace or another dimension has no finite evidence | No total bound is claimed and the dependent admission/readiness gate remains blocked |
+| RES-GVEC-16 | Decoder-private workspace has no finite evidence | `B_opaque` remains a separate unknown byte component, is not folded into `B_known` or treated as zero; no total process-memory bound is claimed and dependent admission/readiness remains blocked |
 | RES-GVEC-17 | Cross-domain bundle exhausts one non-byte dimension while other dimensions have headroom | Whole bundle is rejected atomically before its boundary; no partial charge or pool theft |
 | RES-GVEC-18 | Multiple-document or mixed Global Freeze state is encountered while owner policy remains open | No undocumented state is assumed; the applicable owner gate remains explicit and no policy is inferred |
 
@@ -247,7 +249,7 @@ These extend existing RES-ADM, RES-CAP, RES-COEX, RES-CLOSE, RES-MAN, RES-WORK, 
 ## 9. Integration, traceability and disposition
 
 - Resource Coordinator: global vector calculation and atomic all-dimension admission; IF-01/03/05/06/07/09/11/12.
-- Memory Admission: distinct ResourceID bytes, reserved extents, known workspace and independent non-byte dimensions.
+- Memory Admission: distinct ResourceID bytes, reserved extents, known workspace and independent non-byte dimensions; `B_opaque` remains a separate unresolved process-memory evidence component.
 - Standalone Admission Concurrency Envelope: required state set, permitted combinations and explicit exclusions.
 - Capacity Evidence Matrix: one row per vector dimension, source, enforcement point and fail-closed result.
 - Completion/Shared-Pool Proof: logical-obligation-to-slot mapping and exact coexistence/transfer predicates.
@@ -272,3 +274,11 @@ Normative companion: [Feasible-State × Failure-Cut Cross-Product Coverage Audit
 - Q-T07/Q-T16/Q-T17/Q-T15, AC-AUD-028, multiple-open-document policy and process-exit callback policy remain open. No state is excluded by an unapproved concurrency assumption.
 
 No numeric capacity, pool, API, executor, synchronization primitive, recovery policy, benchmark, Phase 5 execution or readiness-gate closure is selected.
+
+
+## 11. Cross-document byte and asynchronous-record semantic reconciliation — 2026-11-30
+
+- `B_known` is the Resource Coordinator's project-owned byte ledger. `B_opaque` is a separate decoder/library-private workspace component under Q-T16; it is neither charged as a project-owned ResourceID nor assumed to be zero. `B_total = B_known + B_opaque` remains unknown until the opaque component has a finite authoritative bound.
+- `J_d/J_max` count queued/dispatched preparation-job records through safe job closure. `X_d` counts executing attempts; `Cw_d` counts worker completion destinations retained through exact writer fencing and result consumption/reconciliation. These are independent dimensions and must not be substituted for one another.
+- The bounded-retirement, concurrency-envelope, capacity-evidence and Memory Admission references are reconciled to these meanings. Existing fixture IDs are reused; RES-GVEC-16 now explicitly checks the separate `B_opaque` dimension.
+- This is a terminology/accounting correction only. No maximum, pool, API, executor, owner policy or measurement is selected. Q-T07/Q-T16 and all finite maxima remain open; readiness remains 7/66 and R1 traceability 124/124. No tests, benchmark, implementation or Phase 5 execution was performed.
