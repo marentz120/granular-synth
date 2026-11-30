@@ -894,3 +894,16 @@ Added [PHASE3_FAILURE_CUT_EVIDENCE_PROVENANCE_AND_RECOVERY_CAPACITY_MATRIX.md](P
 - DECISIONS_LOG remains unchanged. DEC-004/026 product-format approval and DEC-043 Standalone-first execution are preserved; AC-AUD-028 and multiple-open-document policy remain owner-gated. Documentary readiness remains 7/66 and R1 traceability remains 124/124.
 
 No numeric capacity, API/ABI, executor, recovery algorithm, callback guarantee or liveness bound was selected. No code, DSP, Plugin Shell, AU/VST3 host work, benchmark, hardware test, process-memory measurement or Phase 5 execution was performed.
+
+## Per-operation failure-cut reachability and incremental recovery-vector audit — 2026-11-30
+
+Added [PHASE3_PER_OPERATION_FAILURE_CUT_REACHABILITY_AND_INCREMENTAL_RECOVERY_VECTOR_AUDIT.md](PHASE3_PER_OPERATION_FAILURE_CUT_REACHABILITY_AND_INCREMENTAL_RECOVERY_VECTOR_AUDIT.md) to refine the FC-0…FC-6 analysis from a cut-level crosswalk into an operation-indexed reachability and incremental-capacity proof.
+
+- Classified eight Standalone operation families across seven failure cuts, distinguishing reachable, conditional and not-a-distinct-state cases without claiming general impossibility.
+- Derived identity-aware incremental vectors for Restore, Save, device/render, MIDI, recording, Global Freeze, shutdown and persistent ownership transfer. Shared ResourceID bytes are counted once; independent leases, attempts, terminal destinations, callback/producer anchors, queues, retirement and disposal records remain distinct.
+- Preserved the existing transaction classes: Restore Class A, Save Class D, device/MIDI/recording Class C, Global Freeze Class B, accepted-set shutdown and durable persistent handoff.
+- Kept Save FC-3 conditional on Q-T15; Global Freeze mixed preparation owner-gated by AC-AUD-028; callback/producer fences under Q-T17; decoder-private workspace under Q-T16; finite capacity under Q-T07.
+- Added RES-OPFC-01…18 as planned fixtures and cross-linked Resource Coordinator, Threading/Ownership, Interface Contracts, device/audio/MIDI/state-I/O lifecycle, Traceability, Readiness Gate, Phase 5 backlog and README.
+- DECISIONS_LOG remains unchanged (blob SHA 967a29083b3760f34bb5e46d15dcb659d4c2194e). DEC-025/028/039/040/042/043 are preserved. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124.
+
+No numeric capacity, owner policy, API/ABI, executor, recovery algorithm, benchmark, hardware test, Phase 5 execution, source code, DSP, Plugin Shell, AU/VST3 host work or PR merge was performed.
