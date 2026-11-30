@@ -968,3 +968,14 @@ Normative source map: [Evidence Artifact Source, Authority & Revision Crosswalk]
 - No callback primitive, atomic layout, executor, synchronization algorithm, numeric maximum or implementation is selected.
 
 No implementation, test or readiness closure is authorized.
+
+
+## 56. Global vector component ownership and release separation — 2026-11-30
+
+Normative audit: [Global Vector Component Completeness and No-Double-Count Audit](PHASE3_GLOBAL_VECTOR_COMPONENT_COMPLETENESS_AND_NO_DOUBLE_COUNT_AUDIT.md).
+
+- The complete vector is a non-RT admission/ledger model. No callback, audio consumer, MIDI receive callback or real-time render path computes it, waits for the coordinator, allocates fallback records or frees storage.
+- The Resource Coordinator owns atomic shared-ledger admission and exact identity reconciliation only. Domain owners retain authority for terminal outcome, writer fencing, reader quiescence, callback/producer closure, consumer drain, persistence and disposal receipts.
+- S/P/J, W/X/Cw, PM/I/G/A_live, Cmat/Cext/Ccancel/D, R_max/RetireDoneSlots and N/L remain distinct whenever their lifetimes coexist. Reuse requires the exact slot-generation transfer and release proof; timeout, queue-empty, cancellation or status advancement is not a substitute.
+- Status/quarantine/close-scope and persistent outliving-root identities remain retained until their own owner-provided closure or transfer evidence. A root generation change does not release old obligations.
+- Backing bytes for all metadata are charged once in B_known; B_opaque remains an unresolved external evidence component. No finite maxima or liveness/fairness claim is added.
