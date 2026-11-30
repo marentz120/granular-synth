@@ -943,3 +943,14 @@ Added [PHASE3_CONDITIONAL_CELL_PREREQUISITE_AND_EVIDENCE_GATE_MATRIX.md](PHASE3_
 - Kept FS-09 × FC-3/FC-4/FC-6 owner-gated; preserved Restore/Shutdown N/A cells, 96 RES-CELL subcases and RES-FSC-01…18.
 - DECISIONS_LOG remains byte-identical (blob SHA 967a29083b3760f34bb5e46d15dcb659d4c2194e); DEC-025/042/043 and DEC-004/026 are preserved. Readiness remains 7/66 and R1 traceability 124/124.
 - No gate is closed; no API, capacity, executor, product policy or host work is selected.
+
+
+## Conditional-cell descriptor catalog — 2026-11-30
+
+Added [PHASE3_CONDITIONAL_CELL_DESCRIPTOR_CATALOG_AND_CLAIM_GATE_MAPPING.md](PHASE3_CONDITIONAL_CELL_DESCRIPTOR_CATALOG_AND_CLAIM_GATE_MAPPING.md), with one logical descriptor row for each of the 39 existing conditional state/cut cells.
+
+- The catalog reuses all `RES-CELL-xx/FC-y` keys and adds no fixture, acceptance or readiness IDs.
+- Each row binds the exact prerequisite, gate condition, deterministic model oracle and claim families; shared state/cut identity envelopes complete the descriptor.
+- Gate claims remain independent; owner/platform/durability/capacity/decoder/liveness evidence cannot be inferred from a model result.
+- This is documentation/test-design only. No test, code, benchmark, hardware run, Phase 5 execution or readiness closure was performed.
+- DECISIONS_LOG remains unchanged; readiness is 7/66 and R1 traceability is 124/124.
