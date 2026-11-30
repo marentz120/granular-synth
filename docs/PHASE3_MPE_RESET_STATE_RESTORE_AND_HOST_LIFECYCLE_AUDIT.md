@@ -1,5 +1,7 @@
 # Phase 3 MPE Reset, State Restore & Host Lifecycle Audit
 
+> **DEC-043 execution-scope notice (2026-11-30):** This document is retained as historical/future-format reference only. AU/VST3 host-specific research, prototypes, implementation, tests and certification are deferred until the owner approves the Standalone readiness gate. Do not treat the planned host fixtures or open host-evidence rows here as active Standalone Phase 3 work. DEC-004/DEC-026 product-format scope remains approved and unchanged.
+
 **Date:** 2026-11-28 · **Version:** 0.1  
 **Status:** Evidence-backed proposal. AR-03…AR-06 remain open. No implementation, host certification, callback-thread assumption or audible restore policy is approved.  
 **Authority:** DEC-025/034/038/042; GS-MID-002, GS-MOD-004, GS-NFR-001; IF-03/IF-09; Q-P09/Q-T15.
