@@ -863,3 +863,18 @@ Normative companion: [Cross-Namespace Transaction Commit, Partial Activation & R
 - Shutdown accounts every accepted transaction and participant. Safe independent drains may continue, but no clean-shutdown eligibility is inferred while any applicable participant remains pending, OutcomeUnknown or quarantined.
 
 No executor, scheduling topology, lock, atomic primitive, compensation algorithm or liveness bound is selected. RES-XACT-01…18 are planned only.
+
+## 48. Cross-domain transaction dependency and failure-cut ownership — 2026-11-30
+
+Normative companion: [Cross-Domain Transaction Dependency Graph and Failure-Cut Analysis](PHASE3_CROSS_DOMAIN_TRANSACTION_DEPENDENCY_GRAPH_AND_FAILURE_CUT_ANALYSIS.md).
+
+- Prerequisite DAG edges, synchronous wait-for edges, ownership/retention edges and completion-delivery edges are different relations; a failure cut is not automatically a deadlock.
+- The transaction owner freezes the participant/dependency set and class at admission. Each semantic owner retains its own commit point and resource lifecycle; the Resource Coordinator remains the shared reservation/ledger authority only.
+- A failed participant blocks its declared dependent closure. Unrelated work may proceed only where both resource ownership and authority dependencies are proven disjoint.
+- Before first visibility, all candidate/predecessor coexistence, terminal/reconciliation, abort/disposal, quarantine and policy-required recovery capacity is reserved. No failure path allocates an unbounded record.
+- After partial Class C activation, committed participants remain authoritative. Forward recovery must be declared; compensation is a separately admitted operation; otherwise the affected closure remains quarantined.
+- OutcomeUnknown retains the same transaction, participant, external-effect and generation identities. Timeout or cancellation does not close a writer, callback, producer, reader or consumer obligation.
+- Callback and render contexts never traverse the DAG, synchronously wait for participants, acquire coordinator serialization, allocate, free, log, reconcile or compensate.
+- Shutdown accounts the exact participant vector; unresolved/OutcomeUnknown/quarantined obligations prevent clean status while safe independent drains may continue.
+
+No executor, scheduler, lock order, atomic primitive, compensation policy or liveness bound is selected. RES-CUT-01…18 are planned only.
