@@ -446,3 +446,16 @@ The [Completion Record Lifetime Coexistence and Shared-Pool Transfer Proof](PHAS
 - R1 traceability remains 124/124. Documentary readiness remains 7/66; no SG criterion is marked complete.
 
 **Gate effect:** documentary proof refinement only. No readiness gate is closed.
+
+## 28. Feasible-state global reservation-vector evidence boundary — 2026-11-30
+
+The [Feasible-State Capacity Enumeration and Global Reservation Vector Proof](PHASE3_FEASIBLE_STATE_CAPACITY_ENUMERATION_AND_GLOBAL_RESERVATION_VECTOR_PROOF.md) unifies the required overlap states and the existing byte/non-byte capacity dimensions.
+
+- It defines a feasible-state set rather than summing all isolated maxima or assuming the largest isolated class maximum is sufficient.
+- It preserves distinct physical bytes, reserved extents, pinned/writable pages, readers/leases, producer/callback/queue, render-pool, worker/attempt/completion/replay, retirement/disposal and lifecycle/quarantine dimensions.
+- It defines atomic global admission and fail-closed behavior for exhausted or unknown dimensions.
+- RES-GVEC-01…18 are planned fixtures only. No implementation, runtime test, benchmark or numeric capacity is claimed.
+- Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, AC-AUD-028, multiple-open-document policy and process-exit behavior remain open. DEC-025/028/039/040/042/043 are unchanged.
+- R1 acceptance/release-gate traceability remains 124/124; documentary readiness remains 7/66.
+
+**Gate effect:** documentary proof refinement only. No SG criterion is marked complete and no readiness gate is closed.
