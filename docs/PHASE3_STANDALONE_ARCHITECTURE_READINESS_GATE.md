@@ -598,3 +598,17 @@ The [State/Cut Cell-to-Oracle Traceability and Residual Coverage Audit](PHASE3_S
 - Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, multiple-open-document policy, process-exit callback behavior and executor fairness/liveness remain open.
 
 The documentary readiness snapshot remains 7/66 and R1 acceptance/release-gate traceability remains 124/124. No readiness criterion is closed by this mapping.
+
+## 39. Conditional-cell prerequisite and evidence-gate boundary — 2026-11-30
+
+The [Conditional Cell Prerequisite and Evidence-Gate Matrix](PHASE3_CONDITIONAL_CELL_PREREQUISITE_AND_EVIDENCE_GATE_MATRIX.md) makes all 39 C cells activation-specific.
+
+- SYN: explicit overlap/fault/revision precondition; absent precondition is Not Applicable, not Passed.
+- Q-T07: finite capacity and real saturation evidence; symbolic model only until approved maxima exist.
+- Q-T15/Q-T16: persistence/durability and decoder-private workspace evidence.
+- Q-T01/Q-T03/Q-T17: selected platform/executor and callback/producer/consumer fence evidence.
+- AC-AUD-028: policy-dependent FS-09 Global Freeze outcomes remain owner-gated; no subset/all-or-nothing result is inferred.
+- Multiple-open-document policy is not assumed by the current 14-state set; liveness/process-exit proof remains separate.
+- The 96 RES-CELL subcases and 18 RES-FSC fixtures remain planned only.
+
+**Gate effect:** documentary prerequisite mapping only. No SG criterion or Q-T gate is closed. Documentary readiness remains 7/66 and R1 traceability remains 124/124.
