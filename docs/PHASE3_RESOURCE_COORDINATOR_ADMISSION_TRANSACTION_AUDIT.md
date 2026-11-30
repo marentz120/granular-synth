@@ -760,3 +760,16 @@ Normative crosswalk: [Conditional Claim Oracle Ownership and Release-Predicate C
 - Independent release predicates are retained for candidate materialization, readers, writers, callback anchors/payloads, producer queues, workers/completion destinations, durable destinations, quarantine and persistent disposal.
 - Physical bytes are released only for the exact allocation identity after disposal/ownership closure; releasing a lease or pinned-page unit does not imply physical deallocation.
 - No new pool, local sub-ledger, finite maximum, API or implementation is introduced. Q-T07 and all external/owner evidence gates remain open.
+
+
+## 44. Complete-vector admission and component-wise reconciliation — 2026-11-30
+
+Normative schema: [Global Vector Component Completeness and No-Double-Count Audit](PHASE3_GLOBAL_VECTOR_COMPONENT_COMPLETENESS_AND_NO_DOUBLE_COUNT_AUDIT.md).
+
+- Every root bundle is evaluated against the complete grouped V(s) schema, not only a scalar byte estimate or a coarse completion/retirement total.
+- The coordinator validates exact root/child, ReservationID/Generation, ResourceID/Generation, permit, attempt, lease, producer, callback, queue, completion, retirement, disposal and ledger-revision identities. Domain owners still provide semantic receipts and external fence evidence.
+- Atomic admission covers all applicable dimensions before the earliest side effect. If any applicable dimension is unknown/unbounded or saturated, reject/defer the whole bundle before the boundary; do not partially reserve or borrow from another domain.
+- Aggregate views (RootMax, ReplayMax, S_max, P_max, J_max, L_max, R_max, CompletionMax) are derived after identity/slot mapping and are never charged again as additive pools.
+- Backing bytes for record/queue/anchor/manifest storage are included once in B_known. B_opaque remains outside the project-owned ledger and blocks a complete process-memory claim while Q-T16 is open.
+
+No implementation, pool, numeric maximum, allocator, executor or synchronization primitive is selected. No callback-side coordinator access, allocation, waiting or reclamation is introduced.
