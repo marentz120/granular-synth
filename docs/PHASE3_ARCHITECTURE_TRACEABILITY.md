@@ -956,3 +956,16 @@ These are planned traceability links only, not formal AC IDs, executed results o
 | DEC-004/026/043 | Approved AU/VST3 product formats are preserved; active conditional-cell engineering remains Standalone-only | No host-specific cell added |
 
 The companion matrix maps all 39 C cells to explicit prerequisites and gates. It does not change the 98-cell classification, the 96 planned RES-CELL subcases, 124/124 R1 traceability links or any readiness status.
+
+## 53. Conditional-cell descriptor and result provenance — 2026-11-30
+
+Normative companion: [Conditional-Cell Execution Descriptor and Result Taxonomy](PHASE3_CONDITIONAL_CELL_EXECUTION_DESCRIPTOR_AND_RESULT_TAXONOMY.md).
+
+- Reuses the 96 existing `RES-CELL-xx/FC-y` R/C keys and keeps RES-FSC-01…18 as separate composite fixtures; no new acceptance or fixture IDs are created.
+- Descriptor fields bind each claim to its trigger, state/cut, canonical operation/participant/resource identities and generations, expected domain/ledger revisions, evidence gates, validation scope, fault-injection boundary, reservation footprint, owner oracle and exact release predicate.
+- Claim-level status prevents a model assertion from masking an independently blocked platform/durability/capacity/owner claim. NOT_APPLICABLE is not PASS; BLOCKED is not execution; ELIGIBLE is readiness only; PASS/FAIL requires execution at the declared scope; INCONCLUSIVE preserves ambiguous evidence.
+- Result provenance requires exact descriptor and source/test commit revisions, environment, identity/revision observations, resource occupancy, schedule trace, owner receipts and artifact hashes. Each rerun has a new ResultAttemptID.
+- Teardown follows the same ownership/fence/reclamation contract as production; unresolved or OutcomeUnknown obligations remain charged/quarantined.
+- This is a documentation/test-design contract, not a runtime API, ABI or executable harness. No tests, benchmark, hardware test or Phase 5 execution are authorized or claimed.
+
+No SG criterion is closed. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124.
