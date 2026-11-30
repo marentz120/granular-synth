@@ -504,3 +504,17 @@ The [Failure-Cut Evidence Provenance and Recovery-Capacity Matrix](PHASE3_FAILUR
 - Decoder/library-private workspace remains unknown under Q-T16; no complete process-memory bound or Q-T07 measurement is claimed.
 
 RES-FCE-01…16 are planned only. No benchmark, process-memory measurement or Phase 5 execution was performed.
+
+
+## 24. Feasible-state × failure-cut memory occupancy — 2026-11-30
+
+Companion: [Feasible-State × Failure-Cut Cross-Product Coverage Audit](PHASE3_FEASIBLE_STATE_FAILURE_CUT_CROSS_PRODUCT_COVERAGE_AUDIT.md).
+
+- For each feasible-state/cut pair, physical memory is the identity union of distinct ResourceID/allocation-generation extents across active, candidate, staging, reserved, retiring, quarantined and persistent ownership.
+- Shared immutable sample/Freeze payload bytes are counted once. Copy, conversion, serializer staging and moving-reallocation buffers are distinct allocations. Reserved-to-materialized transition preserves the same charge.
+- The cross-product retains non-byte capacity independently: reader leases, pinned pages, writable pages, writer attempts/fences, callback anchors/in-flight callbacks, MIDI producer anchors/epochs, queue slots/backlog, worker attempts, terminal/reconciliation, retirement, disposal and manifest records.
+- A byte-feasible state may still fail admission because a non-byte dimension is saturated. Whole-bundle rejection occurs before side effects; child work inherits root-covered headroom and extensions are separately admitted before the next allocation.
+- Quarantine retains the affected allocation and its ownership/capacity; it is not free headroom. Persistent disposal identities survive root close and replay compaction until exact ownership transfer/reconciliation.
+- Opaque decoder/private platform workspace remains unknown under Q-T16/Q-T03. No complete process-memory bound is claimed.
+
+RES-FSC-01…18 are planned only. No numeric capacity, benchmark, process-memory measurement, Phase 5 execution or gate closure is claimed.
