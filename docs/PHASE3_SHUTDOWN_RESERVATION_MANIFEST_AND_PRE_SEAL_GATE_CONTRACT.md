@@ -226,3 +226,14 @@ Companion proof: [Generation Rollover and Stale-Message Rejection Proof](PHASE3_
 - An unresolved externally reachable callback anchor remains an explicit process-exit evidence/policy gate.
 
 RES-GEN-14/16 complement RES-MAN fixtures; both sets are planned only. No process-exit policy or callback API guarantee is inferred.
+
+## 12. Per-namespace rollover and persistent-close identity — 2026-11-30
+The [Per-Namespace Rollover Linearization and Reuse-Gate Matrix](PHASE3_PER_NAMESPACE_ROLLOVER_LINEARIZATION_AND_REUSE_GATE_MATRIX.md) refines the shutdown manifest and persistent transfer gates.
+
+- The root's validate-and-seal commit is the authority point for closing new root admission; it does not close worker, producer, callback, reader or disposal namespaces by implication.
+- ManifestRevision and LedgerRevision are revalidated with RootGeneration and the exact accepted set. A stale snapshot withholds the seal and cannot rebind entries.
+- Every late old result/release closes only its exact listed identity. Persistent ResourceID/Generation and DisposalOperationID transfer under the same pre-reserved TransferID before root-local replay compaction.
+- Manifest/close-scope record reuse waits for every entry to be Satisfied, Released or validly Transferred, with exact ledger reconciliation and no unresolved old-generation obligations.
+- An externally reachable callback anchor with missing no-future-entry or in-flight-return evidence remains an explicit process-exit policy/evidence gate.
+
+RES-RLG-15/16 complement RES-MAN and RES-GEN fixtures. No process-exit policy, callback fence or new close-scope pool is selected.
