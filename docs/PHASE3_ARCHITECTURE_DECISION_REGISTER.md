@@ -1,8 +1,8 @@
 # Phase 3 Architecture Decision Register
 
-**Version:** 0.8 — Standalone R1 deferral reconciliation added  
+**Version:** 0.9 — source-authority and supersession reconciliation added  
 **Status:** Recommendations for owner review. None of the proposed technical decisions below is approved by this document.  
-**Authority:** `OPEN_QUESTIONS.md` v1.4, `DSP_ARCHITECTURE.md` v0.6 candidate, and the Phase 3 supporting specifications.
+**Authority:** `OPEN_QUESTIONS.md` v1.5, `DECISIONS_LOG.md`, `DSP_ARCHITECTURE.md` v0.6 candidate, and the Phase 3 supporting specifications.
 
 ## 1. Recommended decisions
 
@@ -248,3 +248,17 @@ The following decisions are now explicitly outside the active R1 Standalone exit
 | Q-T05 long-file streaming | R1 working direction is resident immutable buffers; long-file Sampler streaming remains L2. Aggregate RAM feasibility remains a Q-T07/Q-T15 measurement gate, not a reason to invent a memory cap. | Reopen only if the approved R1 reference-machine workload fails its memory admission target. |
 
 These are scope dispositions, not claims that implementation or performance verification has occurred. Q-T01/Q-T03/Q-T04/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 remain active Standalone technical gates as listed in the Closure Dossier.
+
+
+## 10. Source authority conflict and supersession audit — 2026-11-30
+
+See [PHASE3_SOURCE_AUTHORITY_CONFLICT_AND_SUPERSESSION_AUDIT.md](PHASE3_SOURCE_AUTHORITY_CONFLICT_AND_SUPERSESSION_AUDIT.md).
+
+- §1 Q-T recommendations remain proposals; they do not approve framework, deployment target, numeric capacity, parameter schema or persistence encoding.
+- §2 AU/VST3 component, bus, host and persistence rows are future-format recommendations only. DEC-043 defers their research, prototype, implementation and validation until the owner approves the Standalone readiness gate. DEC-004/026 product scope remains unchanged.
+- §5–§9 remain the controlling Standalone-first reconciliation. They supersede any reading of earlier all-format rows as active work items.
+- DEC-042 approves Source Snapshot Freeze; AC-AUD-028 remains the unresolved owner decision for mixed-result global preparation.
+- DEC-025/042 approve payload semantics; Q-T15 still governs the unapproved Standalone container/schema/codec/migration/durability details.
+- Standalone canonical string-ID work remains subject to Q-T12 review; numeric AU/VST3 host IDs and host exposure remain deferred.
+
+No proposal in this register is promoted to Approved by this section.
