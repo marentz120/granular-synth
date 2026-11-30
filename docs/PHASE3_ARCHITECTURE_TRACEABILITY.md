@@ -888,3 +888,21 @@ The [Failure-Cut Evidence Provenance and Recovery-Capacity Matrix](PHASE3_FAILUR
 | DEC-025/042; GS-SMG-001…021; Q-T07/Q-T16 | Feasible byte/non-byte recovery envelope covers required overlaps without claiming unknown decoder workspace is zero | RES-FCE-14/16 |
 
 RES-FCE-01…16 are planned only. They add no formal acceptance IDs or executed results. The 124/124 R1 acceptance/release-gate links remain documentary; no readiness gate is closed.
+
+## 47. Per-operation failure-cut reachability and incremental recovery-vector traceability — DEC-043 Standalone
+
+The [Per-Operation Failure-Cut Reachability and Incremental Recovery-Vector Audit](PHASE3_PER_OPERATION_FAILURE_CUT_REACHABILITY_AND_INCREMENTAL_RECOVERY_VECTOR_AUDIT.md) classifies FC-0…FC-6 for eight Standalone operation families and maps only incremental obligations not already covered by canonical live/root reservations.
+
+| Requirement / decision family | Traceability obligation | Planned fixtures |
+|---|---|---|
+| DEC-025/042; GS-PRS-001…009; Q-T15/Q-T16 | Restore preserves predecessor/candidate authority, decoder/migration staging, exact readers and same-ID publication reconciliation; Save preserves watermark, reader leases, staged destination and dirty-generation identity | RES-OPFC-01…04 |
+| GS-ARC-006/007; Q-T01/Q-T03/Q-T17; IF-05/07/11 | Device/render partial activation retains committed device authority, dependent render closure, callback anchor/payload, consumer drain and retirement | RES-OPFC-05…07 |
+| DEC-016/021/034/039; GS-MID-001…008; Q-T17; IF-09 | MIDI endpoint, producer epoch, queue-set generation and consumer backlog remain separate through reconnect and shutdown overlap | RES-OPFC-08/09 |
+| DEC-025/042; GS-SMG-001…021; Q-T07 | Recording writer closure, committed watermark, page publication, pinned/writable pages, reader leases and disposal remain independently accounted | RES-OPFC-10/11 |
+| DEC-042; AC-AUD-028; GS-SMG-021 | Four-participant Global Freeze retains all participant outcomes and the aggregate; mixed-result policy remains owner-gated | RES-OPFC-12 |
+| GS-PRS-001…009; IF-03/11/12; Q-T01/Q-T03/Q-T17 | Shutdown manifest references exact accepted reservations and blocks clean status while any callback/reader/worker/persistence/retirement obligation remains unresolved | RES-OPFC-13/14 |
+| IF-01/03/11/12; GS-NFR-005/008 | Persistent transfer reconciles exact TransferID/ResourceID and persistent disposal identity without double-charging physical bytes | RES-OPFC-15/16 |
+| Q-T07/Q-T16; GS-NFR-001/005/008 | Feasible-state recovery vector uses identity-union byte accounting and separate non-byte capacities; unknown decoder workspace remains OPEN | RES-OPFC-17/18 |
+| DEC-004/026/043 | AU/VST3 remain approved product formats; active operation/cut audit is Standalone-only | No host-specific fixture added |
+
+RES-OPFC-01…18 are planned only and add no formal acceptance IDs or executed results. The 124/124 R1 acceptance/release-gate links remain documentary; no readiness gate is closed.
