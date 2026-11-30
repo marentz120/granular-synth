@@ -1,5 +1,7 @@
 # Phase 3 VST3 Instrument Component Audit
 
+> **DEC-043 execution-scope notice (2026-11-30):** This document is retained as historical/future-format reference only. AU/VST3 host-specific research, prototypes, implementation, tests and certification are deferred until the owner approves the Standalone readiness gate. Do not treat the planned host fixtures or open host-evidence rows here as active Standalone Phase 3 work. DEC-004/DEC-026 product-format scope remains approved and unchanged.
+
 **Version:** 0.1 — instrument classification, event/audio buses and host integration  
 **Reviewed:** 2026-11-28  
 **Status:** Evidence-based architecture proposal only. No VST3 category, bus type, bus activation default, simple-mode flag, framework or host-compatibility claim is approved. No prototype or implementation is authorized.  
