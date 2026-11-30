@@ -1022,3 +1022,15 @@ The [Conditional-Cell Descriptor Catalog and Claim-Gate Mapping](PHASE3_CONDITIO
 - Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124. No gate is closed.
 
 No code, DSP, Plugin Shell, AU/VST3 host implementation, benchmark, hardware test, Phase 5 execution or merge was performed.
+
+
+## 35. Conditional claim-oracle ownership and release-predicate crosswalk — 2026-11-30
+
+Normative crosswalk: [Conditional Claim Oracle Ownership and Release-Predicate Crosswalk](PHASE3_CONDITIONAL_CLAIM_ORACLE_OWNERSHIP_AND_RELEASE_PREDICATE_CROSSWALK.md).
+
+- Maps all 39 existing conditional `RES-CELL-xx/FC-y` descriptors to the semantic domain owner/receipt source and exact claim-specific release predicate.
+- Separates MODEL ownership from Resource Coordinator ledger authority, local capacity enforcement, persistence durability, decoder, platform callback/producer, owner-policy, root-policy and liveness evidence.
+- Defines independent release predicates for candidate allocations, render generations, reader leases, recording writers/pages, completion destinations, callback anchors/payloads, MIDI producer/queue sets, workers, durable destinations, quarantine and persistent disposal.
+- A claim PASS cannot release another domain's resource or close a different evidence gate. Unknown/unfenced obligations remain charged or quarantined; timeout, queue-empty, stop/unregister, result visibility and test teardown are insufficient.
+- Reuses all existing descriptor/fixture/acceptance IDs. No tests, benchmark, hardware run or Phase 5 execution is claimed. DEC-025/042/043 and DEC-004/026 remain unchanged; AC-AUD-028 and multiple-open-document policy remain owner-gated.
+- Readiness remains 7/66 and R1 traceability remains 124/124; no SG/Q-T gate is closed.
