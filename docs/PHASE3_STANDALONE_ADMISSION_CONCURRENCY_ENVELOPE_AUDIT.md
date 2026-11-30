@@ -218,3 +218,16 @@ The [Close-Scope Capacity Inventory and Pre-Reservation Proof](PHASE3_CLOSE_SCOP
 - The global envelope must cover the maximum feasible concurrent obligation set, not the sum of every node in the partial-order graph.
 
 RES-CLOSE-01…12 are planned only. A_d/U_d, J_d/X_d/Cw_d, reader/producer/callback maxima and all close-only maxima remain OPEN.
+
+## 15. Feasible-state set and global reservation-vector reconciliation — 2026-11-30
+
+The [Feasible-State Capacity Enumeration and Global Reservation Vector Proof](PHASE3_FEASIBLE_STATE_CAPACITY_ENUMERATION_AND_GLOBAL_RESERVATION_VECTOR_PROOF.md) formalizes the scenario set needed by §8.
+
+- Required workflow states include Recording + Freeze, Recording + Save, Freeze + Save, their required three-way overlap, sample replacement with old readers, device reconfiguration with an old callback, MIDI reconnect with old producer/consumer, Restore with the current runtime, four-participant Global Freeze, pre-seal Shutdown, partial Quarantine and persistent disposal after root close.
+- The feasible set is not the Cartesian product of every isolated scenario. A combination is removed only by an approved policy enforced before any relevant side effect/boundary; UI convention or expected rarity is insufficient.
+- Until an exclusion is explicit and enforceable, the global coordinator treats the combination as feasible for admission or rejects/defer the new operation before its boundary.
+- Root/child inheritance, ResourceID byte deduplication, independent leases/streams/callbacks and the shared-record slot mapping follow the existing canonical symbols. Aggregate maxima are derived views, not extra capacity pools.
+- AC-AUD-028 still requires four participant outcomes plus the root aggregate; it does not determine the mixed-result publication policy. Multiple-open-document policy remains owner-gated; no second document is assumed.
+- The Pareto frontier of feasible occupancy vectors preserves cross-dimension correlation; the component-wise envelope is a safe but potentially conservative provisioning bound.
+
+RES-GVEC-01…18 are planned only. All finite maxima and implementation enforcement remain OPEN; no SG criterion is closed.
