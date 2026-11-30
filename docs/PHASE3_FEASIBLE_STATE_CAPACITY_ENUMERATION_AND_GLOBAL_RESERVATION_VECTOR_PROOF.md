@@ -34,17 +34,17 @@ For a feasible state (s), define:
 
 Then:
 
-[
-B_{known}(s)=sum_{a\in A(s)} bytes(a)+sum_{r\in R(s)} extent(r)+sum_{w\in W(s)} bytes(w)
-]
+```text
+B_known(s) = sum(bytes(a) for a in A(s)) + sum(extent(r) for r in R(s)) + sum(bytes(w) for w in W(s))
+```
 
 The sets are disjoint by accounting identity. A reservation that materializes is transferred from (R(s)) to (A(s)) under the same charge; it is not counted twice. A shared immutable asset is charged once by ResourceID/allocation generation, regardless of aliases. A copied snapshot, conversion buffer or moving-reallocation destination is a distinct allocation. Moving growth includes old + new + separate workspace until the old allocation is disposed.
 
 Opaque decoder/library-private workspace is recorded separately as (B_{opaque}(s)), not silently set to zero. Because Q-T16 remains open, this document makes no complete process-memory-bound claim:
 
-[
-B_{process}(s) \geq B_{known}(s), \quad B_{opaque}(s)\text{ remains unknown}
-]
+```text
+B_known(s) = sum(bytes(a) for a in A(s)) + sum(extent(r) for r in R(s)) + sum(bytes(w) for w in W(s))
+```
 
 ### 2.2 Non-byte dimensions
 
@@ -72,17 +72,17 @@ Producer-stream and callback-anchor maxima are evidence dimensions in the curren
 
 Let:
 
-- (mathcal{F}_{required}) be the required workflow states below;
-- (mathcal{F}_{admitted}) be the states reachable under the final, finite and enforced concurrency policy;
-- (mathcal{F}_{unknown}) be combinations not yet excluded by an approved policy and an enforceable pre-boundary admission rule.
+- F_required be the required workflow states below;
+- F_admitted be the states reachable under the final, finite and enforced concurrency policy;
+- F_unknown be combinations not yet excluded by an approved policy and an enforceable pre-boundary admission rule.
 
 The proof set is:
 
-[
-mathcal{F}=\mathcal{F}_{required}\cup\mathcal{F}_{admitted}\cup\mathcal{F}_{unknown}
-]
+```text
+F = F_required union F_admitted union F_unknown
+```
 
-A combination is not removed from (mathcal{F}) merely because it is inconvenient or expected to be rare. It may be excluded only by a documented rule that rejects or serializes it **before** it can create a side effect, reader, callback activation, materialization or publication. A UI convention, timeout or informal expectation is not an admission constraint.
+A combination is not removed from F merely because it is inconvenient or expected to be rare. It may be excluded only by a documented rule that rejects or serializes it **before** it can create a side effect, reader, callback activation, materialization or publication. A UI convention, timeout or informal expectation is not an admission constraint.
 
 ### 3.1 Required workflow states
 
@@ -114,56 +114,56 @@ FS-10 does not choose Save/Discard/Cancel behavior. It applies only after the ex
 
 ## 4. Occupancy mapping and global vector
 
-For each feasible state (s), let (mathcal{O}(s)) be the set of live logical obligations. For each non-byte pool (p), a mapping (M_p(s)) assigns those obligations to physical slots. By default, every independently live obligation consumes a separate slot. Multiple obligations may map to one slot only when the composite-record proof establishes disjoint fields, exact generation ownership, field-level writer/consumer rules and a release predicate covering every represented obligation.
+For each feasible state (s), let O(s) be the set of live logical obligations. For each non-byte pool (p), a mapping (M_p(s)) assigns those obligations to physical slots. By default, every independently live obligation consumes a separate slot. Multiple obligations may map to one slot only when the composite-record proof establishes disjoint fields, exact generation ownership, field-level writer/consumer rules and a release predicate covering every represented obligation.
 
-[
-Occ_p(s)=|\operatorname{image}(M_p(s))|
-]
+```text
+Occ_p(s) = number of distinct physical slots assigned by M_p(s)
+```
 
 For bytes, the mapping is by distinct ResourceID/allocation generation, not pointer alias or logical owner:
 
-[
-B(s)=B_{known}(s)
-]
+```text
+B_known(s) = sum(bytes(a) for a in A(s)) + sum(extent(r) for r in R(s)) + sum(bytes(w) for w in W(s))
+```
 
 The feasible-state occupancy vector is:
 
-[
-\\mathbf{V}(s)=\\big(B_{known}(s),PinnedPages(s),WritablePages(s),ReaderInstances(s),LeaseRecords(s),ProducerStreams(s),CallbackAnchors(s),InFlightCallbacks(s),QueueSlots(s),RenderPoolSlots(s),WorkerJobs(s),ExecutionSlots(s),CompletionSlots(s),ReplaySlots(s),RetirementSlots(s),DisposalSlots(s),LifecycleSlots(s)\\big)
-]
+```text
+B_known(s) = sum(bytes(a) for a in A(s)) + sum(extent(r) for r in R(s)) + sum(bytes(w) for w in W(s))
+```
 
-The labels after (B(s)) are the existing canonical capacity dimensions in §2; they are not a new scalar pool. The exact vector schema must preserve every dimension whose exhaustion can invalidate a workflow.
+The labels after B_known(s) are the existing canonical capacity dimensions in §2; they are not a new scalar pool. The exact vector schema must preserve every dimension whose exhaustion can invalidate a workflow.
 
 For each dimension (k), the conservative component-wise reservation envelope is:
 
-[
-C^*_k\geq\max_{s\in\mathcal{F}}V_k(s)
-]
+```text
+C*_k >= max(V_k(s) for s in F)
+```
 
 The exact feasible occupancy set and its nondominated (Pareto-maximal) vectors must also be retained:
 
-[
-\mathcal{P}=\operatorname{ParetoMax}\{\mathbf{V}(s):s\in\mathcal{F}\}
-]
+```text
+V(s) = (B_known, pinned pages, writable pages, reader instances, lease records, producer streams, callback anchors, in-flight callbacks, queue slots, render-pool slots, worker jobs, execution slots, completion slots, replay slots, retirement slots, disposal slots, lifecycle slots)
+```
 
 The component-wise envelope is safe but may over-reserve when different dimensions peak in mutually exclusive states. The Pareto frontier records those correlations; it does not authorize a pool to operate below any required state vector. An implementation may provision independent per-dimension maxima or a proven shared-pool mapping, but it may not use the largest isolated class maximum as a substitute for simultaneous occupancy.
 
 For existing aggregate dimensions, retain the established derivations:
 
-[
-R_{max}\leq\sum_d A_dU_d
-]
+```text
+R_max <= sum(A_d * U_d for each domain d)
+```
 
-[
-S_{max}=\sum_d A_dS_d,\quad
-P_{max}=\sum_d A_dP_d,\quad
-J_{max}=\sum_d A_dJ_d,\quad
-L_{max}=\sum_r N_rL_r
-]
+```text
+S_max = sum(A_d * S_d for each domain d)
+P_max = sum(A_d * P_d for each domain d)
+J_max = sum(A_d * J_d for each domain d)
+L_max = sum(N_r * L_r for each reader class r)
+```
 
-[
-CompletionMax=\max_{s\in\mathcal{F}}\sum_{o\in\mathcal{O}(s)} slots(o, s)
-]
+```text
+CompletionMax = max over s in F of the physical completion slots occupied by O(s), after proved sharing
+```
 
 Here (slots(o,s)) is evaluated after the proved composite/in-place mapping. CompletionMax is an aggregate occupancy result, not another pool to add to (Cw_{max}), (P_{max}), (RetireDoneSlots) or typed outcome slots.
 
