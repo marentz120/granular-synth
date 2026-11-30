@@ -672,7 +672,7 @@ Detailed contract: [Feasible-State Capacity Enumeration and Global Reservation V
 | RES-GVEC-13 | GS-NFR-005/008; DEC-025; IF-01/11/12 | Disposal identity survives root close/replay compaction | Persistent allocation/replay/disposal capacity remains until exact transfer/release |
 | RES-GVEC-14 | GS-NFR-001/005/008; IF-01/03/11 | Composite record represents simultaneous obligations | Disjoint fields, SlotGeneration, writers, consumers and aggregate release predicate are proven |
 | RES-GVEC-15 | GS-NFR-001/005/008; IF-01/11 | Compare isolated maxima with feasible-state occupancy | Neither unsafe max-only nor unjustified Cartesian sum is accepted |
-| RES-GVEC-16 | Q-T16; GS-NFR-001/005/008 | Decoder-private workspace has no finite evidence | No total bound is claimed; dependent gate/admission remains blocked |
+| RES-GVEC-16 | Q-T16; GS-NFR-001/005/008 | Decoder-private workspace has no finite evidence | `B_opaque` remains a separate unknown byte component, is not folded into `B_known` or treated as zero; no total process-memory bound is claimed and dependent gate/admission remains blocked |
 | RES-GVEC-17 | GS-ARC-006/007; GS-SMG-001…021; GS-PRS-001…009 | Cross-domain bundle exhausts one non-byte dimension | Whole bundle rejects atomically before boundary; no partial charge or pool theft |
 | RES-GVEC-18 | DEC-020/042/043; AC-AUD-028 | Multiple-document or mixed Freeze state while owner policy is open | No undocumented state/policy is inferred; owner gate remains explicit |
 
@@ -1072,3 +1072,8 @@ The [Source Authority Conflict & Supersession Audit](PHASE3_SOURCE_AUTHORITY_CON
 - DEC-004/026 product-format scope remains approved; DEC-043 work sequencing is unchanged.
 
 No fixture ID, Acceptance Criterion or pass result is added. No test was run.
+
+
+### Global-vector semantic reconciliation — 2026-11-30
+
+RES-GVEC-16 explicitly covers the separate `B_opaque` decoder/library workspace component. `J_d` remains preparation-job capacity; `X_d` and `Cw_d` remain separate execution and worker-completion capacities. These are planned oracles only; no fixture was executed and no readiness gate is closed.
