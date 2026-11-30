@@ -710,3 +710,17 @@ Normative companion: [Failure-Cut Evidence Provenance and Recovery-Capacity Matr
 - Shutdown manifest references canonical reservations; validate-and-seal rechecks the exact accepted set and LedgerRevision.
 
 RES-FCE-01…16 are planned only. No finite maximum, scheduler, recovery algorithm, timeout, API or implementation is selected.
+
+## 40. Per-operation failure-cut reachability and incremental recovery-vector admission — 2026-11-30
+
+Normative companion: [Per-Operation Failure-Cut Reachability and Incremental Recovery-Vector Audit](PHASE3_PER_OPERATION_FAILURE_CUT_REACHABILITY_AND_INCREMENTAL_RECOVERY_VECTOR_AUDIT.md).
+
+- Restore, Save, device/render, MIDI, recording, Global Freeze, shutdown and persistent transfer now have an operation-indexed FC-0…FC-6 reachability classification and symbolic incremental-vector crosswalk.
+- The vector is computed as the identity-aware difference between required post-cut obligations and identities already covered by live/root reservations. It is not aggregate-counter subtraction and does not create a recovery pool.
+- Physical bytes are charged once by ResourceID/allocation generation. Independent job/attempt, terminal, reconciliation/status, lease, writer, callback/producer, queue, retirement, disposal and manifest capacities remain distinct.
+- Child operations inherit root-covered headroom. A child extension is a separate atomic admission before further materialization; no partial ledger charge is permitted.
+- Every terminal, reconciliation, abort/disposal, quarantine and declared recovery/compensation destination is reserved before its irreversible boundary. If it is absent, no post-cut recovery side effect begins; the affected closure remains retained/quarantined.
+- FC-6 manifests reference canonical reservations and add only incremental close-scope records. They do not duplicate existing operation charges.
+- Q-T16 decoder-private workspace and unknown platform buffers remain unknown, not zero. No finite process-memory claim is made.
+
+RES-OPFC-01…18 are planned only. No numeric maximum, API, executor, recovery algorithm, timeout, benchmark or implementation is selected.
