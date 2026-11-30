@@ -982,3 +982,16 @@ Normative catalog: [Conditional-Cell Descriptor Catalog and Claim-Gate Mapping](
 - The 39 descriptors add no fixtures or formal acceptance IDs. All 96 R/C subcases and 18 RES-FSC composite fixtures remain planned only; no test execution or readiness closure is claimed.
 
 DEC-004/026/025/042/043 and the 124/124 documentary R1 traceability baseline are preserved. Documentary readiness remains 7/66.
+
+
+## 55. Conditional claim-owner and release-predicate traceability — 2026-11-30
+
+Normative crosswalk: [Conditional Claim Oracle Ownership and Release-Predicate Crosswalk](PHASE3_CONDITIONAL_CLAIM_ORACLE_OWNERSHIP_AND_RELEASE_PREDICATE_CROSSWALK.md).
+
+- All 39 existing conditional `RES-CELL-xx/FC-y` keys are joined to the domain owner that supplies the semantic MODEL receipt and the exact release predicate for the relevant cut.
+- CAPACITY maps to the Resource Coordinator for shared-ledger authority plus the dimension's local enforcement owner; DURABILITY, DECODER and PLATFORM map to their respective domain/evidence owners; OWNER, ROOT-OWNER and LIVENESS remain separately gated.
+- Exact receipts preserve Operation/Participant/Resource/Lease/Writer/Anchor/QueueSet/Transfer identities and generations, domain/LedgerRevision and evidence provenance.
+- Independent writer fencing, callback no-future-entry/invocation return, payload drain, reader quiescence, consumer drain, result reconciliation, retry closure and non-RT disposal are not collapsed.
+- No fixture or acceptance IDs are added; no tests are executed and no gate is closed.
+
+DEC-025/042/043 and DEC-004/026 are preserved. Readiness remains 7/66 and R1 traceability remains 124/124.
