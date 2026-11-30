@@ -36,7 +36,8 @@ Every ownership transition is bound to immutable identities, not addresses or re
 | `ResourceID + ResourceGeneration` | One physical allocation or independently owned resource |
 | `OperationID + AttemptID` | One asynchronous operation and its single claimed attempt |
 | `LeaseID + ReaderGeneration` | One reader's independent retention obligation |
-| `CompletionID + WriterGeneration` | One terminal-result destination and its final writer |
+| `CompletionDestinationID + DestinationGeneration` | One bounded writable terminal-result destination; reusable only after its exact writer is fenced and the result is consumed/reconciled |
+| `AttemptID + WriterGeneration` | One attempt's writer capability for its assigned destination; fenced independently from destination identity |
 | `TransferID` | Idempotency identity for one proposed owner handoff |
 | `LedgerRevision` | Serialized accounting state against which a transition is validated |
 
