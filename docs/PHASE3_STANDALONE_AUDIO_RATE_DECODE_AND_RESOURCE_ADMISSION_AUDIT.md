@@ -299,3 +299,15 @@ Q-T16's AudioToolbox recommendation is subject to the [Reservation-Enforced Mate
 - RES-MAT-01…06 cover sample/decode materialization. RES-MAT-07 covers bounded state-chunk expansion; RES-MAT-08 covers callback allocation guards.
 
 No decoder prototype, benchmark, hardware test or Phase 5 execution was performed. The approved six-minute source target in DEC-028 is unchanged; no total process-memory budget is inferred from raw sample arithmetic.
+
+## 14. Operation-indexed render, decode and recording recovery vectors — 2026-11-30
+
+Normative companion: [Per-Operation Failure-Cut Reachability and Incremental Recovery-Vector Audit](PHASE3_PER_OPERATION_FAILURE_CUT_REACHABILITY_AND_INCREMENTAL_RECOVERY_VECTOR_AUDIT.md).
+
+- Restore/decode admission covers old runtime plus candidate and known conversion/migration staging; opaque decoder-private workspace remains Q-T16 unknown, not zero.
+- Device/render reconfiguration retains old and candidate render generations, callback anchors, consumers, readers and retirement records through the exact independent fences.
+- Recording finalization keeps writer attempt/fence, committed watermark, page publication, pinned-page and writable-page capacity, reader leases and disposal records distinct.
+- Physical allocations are identity-deduplicated; non-byte leases, attempts, terminal destinations and retirement records are not collapsed into a byte estimate.
+- RES-OPFC-01/02/05…07/10/11/17/18 are planned only. Q-T07/Q-T16/Q-T17 and all finite concurrency/capacity evidence remain OPEN.
+
+No grain/voice limit, decoder, process-memory budget, benchmark or hardware test is selected or performed.
