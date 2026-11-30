@@ -804,3 +804,21 @@ The [Cross-Domain Reservation Identity Propagation Audit](PHASE3_CROSS_DOMAIN_RE
 The complete planned fixture set is RES-IDP-01…18; the rows above partition the full set without adding new R1 acceptance IDs.
 
 RES-IDP-01…18 are planned design fixtures only. They add no formal acceptance IDs, executed results or readiness-gate closure; the 124/124 R1 acceptance/release-gate link baseline is unchanged.
+
+
+## 42. Generation rollover and stale-message rejection traceability — DEC-043 Standalone
+
+The [Generation Rollover and Stale-Message Rejection Proof](PHASE3_GENERATION_ROLLOVER_AND_STALE_MESSAGE_REJECTION_PROOF.md) composes identity propagation, replay compaction, worker fencing, callback reclamation, resource retirement and shutdown sealing.
+
+| Requirement / decision family | Rollover obligation | Planned fixtures |
+|---|---|---|
+| GS-PRS-001…009; GS-NFR-005/008; IF-03/11/12 | Root successor is reserved/prepared; old child work is rejected or reconciled only under its original root identity | RES-GEN-01…04 |
+| GS-NFR-001/005/008; IF-01/03/11 | Completion destination, writer capability, result consumption and replay closure remain independent across attempt/slot reuse | RES-GEN-05…07, 12 |
+| GS-ARC-006/007; Q-T17; IF-01/03/05 | Registration seal, in-flight callback return, payload admission and render-consumer drain remain independent | RES-GEN-08, 11 |
+| GS-MID-001…008; DEC-039; IF-09 | Old producer epoch and queue set cannot route events into successor topology | RES-GEN-09 |
+| GS-SMG-001…021; DEC-025/042; IF-05/06/07 | Exact reader/page/resource generations prevent stale release or retirement of successor storage | RES-GEN-10, 11, 15 |
+| GS-NFR-005/008; DEC-025/042 | Replay compaction waits for retry closure, writer fencing and persistent disposal transfer | RES-GEN-12…15 |
+| GS-PRS-001…009; IF-03/11 | Shutdown manifest cannot seal from a stale generation or ledger revision | RES-GEN-16 |
+| DEC-043 | Active work remains Standalone; AU/VST3 host-specific generation mapping remains deferred | No host fixture added |
+
+RES-GEN-01…16 are planned design fixtures only. They add no formal acceptance IDs or executed results and close no readiness criterion. Existing 124/124 R1 acceptance/release-gate links remain a documentary baseline, not test evidence.
