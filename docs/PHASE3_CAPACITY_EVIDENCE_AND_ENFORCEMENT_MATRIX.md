@@ -149,3 +149,16 @@ The [Feasible-State Capacity Enumeration and Global Reservation Vector Proof](PH
 - The feasible set combines required overlaps and all additional combinations permitted by the enforced policy. Only a pre-boundary enforceable rule can exclude a combination.
 - The Resource Coordinator reserves the entire incremental vector atomically. Any exhausted or unbounded dimension rejects before the operation boundary with no partial charge.
 - RES-GVEC-01…18 extend RES-CAP/RES-COEX and remain planned only. No numeric maximum, process-memory bound or readiness gate is closed.
+
+
+## 13. Capacity dimension ownership and source closure — 2026-11-30
+
+The [Capacity Dimension Ownership and Source Closure Register](PHASE3_CAPACITY_DIMENSION_OWNERSHIP_AND_SOURCE_CLOSURE_REGISTER.md) closes the remaining documentary ambiguity about who is authoritative for each capacity dimension without assigning a human owner or changing a product decision.
+
+- Every dimension now has one primary domain contract owner, one shared admission authority (the Resource Coordinator), an evidence class, a pre-boundary enforcement owner and an independent release predicate.
+- Domain owners remain authoritative for payload/lifecycle semantics; the Resource Coordinator alone owns global reservation and exact-once ledger reconciliation. Neither authority may substitute for the other's evidence.
+- The register covers root/child transactions, sample/decoder materialization, restore/migration, recording/Freeze retention, device/render callbacks, MIDI producer streams, voice/grain pools, permit/replay/completion/retirement records, global feasible-state vectors, callback anchors/payloads, status/quarantine and persistent disposal.
+- Each future closure must record exact source commit SHA, API/configuration or authorized measurement, unit/lifetime, enforcement location, ledger identity, saturation behavior, release proof and fixture result.
+- RES-CAPOWN-01…12 are planned register-completeness fixtures only. No finite maximum or readiness gate is closed.
+
+DECISIONS_LOG remains unchanged. Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, AC-AUD-028 and multiple-open-document policy remain open. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124.
