@@ -801,4 +801,6 @@ The [Cross-Domain Reservation Identity Propagation Audit](PHASE3_CROSS_DOMAIN_RE
 | GS-NFR-001/005/008; IF-01/03/11 | Shutdown accepted-set manifest references canonical identities and rejects stale ledger/generation revisions | RES-IDP-18 |
 | DEC-043 | Active work remains Standalone; AU/VST3 host-specific identity work remains deferred | No host fixture added |
 
+The complete planned fixture set is RES-IDP-01…18; the rows above partition the full set without adding new R1 acceptance IDs.
+
 RES-IDP-01…18 are planned design fixtures only. They add no formal acceptance IDs, executed results or readiness-gate closure; the 124/124 R1 acceptance/release-gate link baseline is unchanged.
