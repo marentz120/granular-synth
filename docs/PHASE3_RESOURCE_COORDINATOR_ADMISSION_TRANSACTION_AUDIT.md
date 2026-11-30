@@ -655,3 +655,15 @@ Normative companion: [Generation Rollover and Stale-Message Rejection Proof](PHA
 - Generation/sequence wrap and identity reuse are prohibited. Concrete token width/encoding and exhaustion handling remain open; admission must fail closed before an identity collision can occur.
 
 RES-GEN-01…16 are planned only. No API, token layout, executor, fence mechanism, numeric maximum or implementation is selected.
+
+## 36. Namespace-specific rollover and reuse-gate accounting — 2026-11-30
+Normative crosswalk: [Per-Namespace Rollover Linearization and Reuse-Gate Matrix](PHASE3_PER_NAMESPACE_ROLLOVER_LINEARIZATION_AND_REUSE_GATE_MATRIX.md).
+
+- The coordinator validates and accounts reservation/ledger identities and exact revisions; it does not replace the semantic authority owner for root, producer, worker, render, callback, MIDI or persistence transitions.
+- Each namespace's successor is prepared with its own predecessor identity and old-generation retention capacity. The coordinator must not infer that a generation change in one namespace closes another namespace's obligations.
+- Completion destination, writer capability and replay record remain distinct: destination reuse requires WriterFenced plus ResultConsumed/Reconciled; replay compaction separately requires producer retry closure and a contiguous safe watermark.
+- Old/new coexistence is admitted as a feasible-state reservation vector before the successor becomes visible. If the old retention term is missing or unknown, admission fails closed.
+- Device/MIDI callback seals and safe-point render publication are domain-owned linearization points. Coordinator success is reservation evidence, not platform callback fencing or operation success.
+- Persistent disposal ownership crosses root close only through the exact pre-reserved TransferID and validated destination; OutcomeUnknown retains the same identity and charge.
+
+RES-RLG-01…18 are planned only. No new pool, capacity, API or implementation is selected; 7/66 readiness and 124/124 R1 traceability are unchanged.
