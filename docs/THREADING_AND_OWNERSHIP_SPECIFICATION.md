@@ -955,3 +955,16 @@ Normative index: [Claim Evidence Artifact Manifest](PHASE3_CLAIM_EVIDENCE_ARTIFA
 - EVID creates no executor, synchronization primitive, atomic layout, callback algorithm or numeric maximum.
 
 No implementation, test or readiness closure is authorized.
+
+
+## 55. Evidence source authority and revision pinning for ownership fences — 2026-11-30
+
+Normative source map: [Evidence Artifact Source, Authority & Revision Crosswalk](PHASE3_EVIDENCE_ARTIFACT_SOURCE_AUTHORITY_AND_REVISION_CROSSWALK.md).
+
+- Each ownership/fence claim pins the current repository source commit/blob SHA and, for external APIs, the exact symbol, OS/SDK, source capture and documented scope.
+- Stop, unregister, disconnect, dispose, cancellation, queue barriers and generation rollover remain distinct from external no-future-entry, in-flight invocation return, consumer drain, reader quiescence, writer fencing, result reconciliation and retry closure.
+- A platform source that documents only stop/unregister/dispose is insufficient to claim E-A callback drain. Unknown obligations retain their original identity and capacity/quarantine charge.
+- Source identity does not replace authority: domain owners provide semantic receipts; the Resource Coordinator supplies shared-ledger reconciliation; platform evidence supplies only documented API semantics.
+- No callback primitive, atomic layout, executor, synchronization algorithm, numeric maximum or implementation is selected.
+
+No implementation, test or readiness closure is authorized.
