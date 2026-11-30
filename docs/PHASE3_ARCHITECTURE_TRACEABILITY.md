@@ -923,3 +923,5 @@ RES-OPFC-01…18 are planned only and add no formal acceptance IDs or executed r
 | DEC-004/026/043 | AU/VST3 remain approved R1 product formats; active cross-product audit is Standalone-only | No host-specific fixture added |
 
 The 14-state × 7-cut matrix contains 98 documentary classifications. RES-FSC-01…18 are planned design fixtures only; they add no formal R1 acceptance IDs or executed results. The existing 124/124 acceptance/release-gate links are unchanged.
+
+Normative cross-product source: [PHASE3_FEASIBLE_STATE_FAILURE_CUT_CROSS_PRODUCT_COVERAGE_AUDIT.md](PHASE3_FEASIBLE_STATE_FAILURE_CUT_CROSS_PRODUCT_COVERAGE_AUDIT.md). It classifies 14 feasible states against FC-0…FC-6 (98 documentary cells) and adds RES-FSC-01…18 as planned simultaneous-state fixtures only.
