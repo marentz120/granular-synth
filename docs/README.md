@@ -124,3 +124,6 @@ AU/VST3 host capability matrices, component/bus strategy, plugin host persistenc
 - [PHASE3_CONDITIONAL_CELL_PREREQUISITE_AND_EVIDENCE_GATE_MATRIX.md](PHASE3_CONDITIONAL_CELL_PREREQUISITE_AND_EVIDENCE_GATE_MATRIX.md) — DEC-043 Standalone prerequisite/evidence map for all 39 conditional state/cut cells; separates deterministic model triggers from Q-T07 capacity, Q-T15 durability, Q-T16 decoder, Q-T01/Q-T03/Q-T17 platform and AC-AUD-028 owner gates; no tests or readiness closure.
 
 - [PHASE3_CONDITIONAL_CELL_EXECUTION_DESCRIPTOR_AND_RESULT_TAXONOMY.md](PHASE3_CONDITIONAL_CELL_EXECUTION_DESCRIPTOR_AND_RESULT_TAXONOMY.md) — Standalone logical descriptor and claim-level result taxonomy for the 96 existing state/cut subcases; separates NOT_APPLICABLE, BLOCKED, ELIGIBLE, RUNNING, PASS, FAIL and INCONCLUSIVE; pins exact identities, gates, validation scope, source provenance and reclamation evidence; no new fixture IDs, executable harness or Phase 5 authorization.
+
+
+- [Conditional-Cell Descriptor Catalog and Claim-Gate Mapping](PHASE3_CONDITIONAL_CELL_DESCRIPTOR_CATALOG_AND_CLAIM_GATE_MAPPING.md) — 39 existing conditional cells, claim-level evidence gates and descriptor provenance.
