@@ -955,3 +955,31 @@ Contract: [Feasible-State × Failure-Cut Cross-Product Coverage Audit](PHASE3_FE
 **Shared oracle:** feasible-state ID and cut ID; immutable operation/transaction/participant/dependency identities and generations; expected/current domain and ledger revisions; identity-unioned ResourceID bytes; separate lease/page/writer/callback/producer/queue/job/terminal/reconciliation/retirement/disposal/quarantine/manifest occupancy; exact owner receipts; independent fence evidence; same-identity OutcomeUnknown reconciliation; exact physical-reuse and clean-shutdown decisions.
 
 No fixture has been executed. No benchmark, hardware test, numeric threshold, formal acceptance ID or readiness-gate closure is claimed.
+
+
+## 31. State/cut cell-to-oracle traceability fixtures — 2026-11-30
+
+Contract: [State/Cut Cell-to-Oracle Traceability and Residual Coverage Audit](PHASE3_STATE_CUT_CELL_TO_ORACLE_TRACEABILITY_AND_RESIDUAL_COVERAGE_AUDIT.md). The 14 RES-CELL fixture families contain 96 planned deterministic subcases, one for every R/C cell in the preserved 14 × 7 matrix. They are design oracles only; they add no formal acceptance IDs and do not authorize Phase 5 execution.
+
+| Fixture | State | Subcases | State-specific invariant |
+|---|---|---|---|
+| RES-CELL-00 | FS-00 Stable runtime | FC-0 R; FC-1 C; FC-2 C; FC-3 C; FC-4 C; FC-5 R; FC-6 C | Existing runtime remains authoritative; failed new work cannot mutate or reclaim it. |
+| RES-CELL-01 | FS-01 Recording + per-layer Freeze | FC-0 R; FC-1 R; FC-2 R; FC-3 C; FC-4 C; FC-5 R; FC-6 C | Writer/watermark, snapshot, pinned/writable pages and reader leases remain distinct. |
+| RES-CELL-02 | FS-02 Recording + Save | FC-0 R; FC-1 R; FC-2 R; FC-3 C; FC-4 C; FC-5 R; FC-6 C | Save captures N; recording may advance to N+1; serializer completion is not durable commit. |
+| RES-CELL-03 | FS-03 Freeze snapshot + Save | FC-0 R; FC-1 R; FC-2 R; FC-3 C; FC-4 C; FC-5 R; FC-6 C | Immutable snapshot generation/range and every Save reader lease remain valid. |
+| RES-CELL-04 | FS-04 Recording + Freeze + Save | FC-0 R; FC-1 R; FC-2 R; FC-3 C; FC-4 C; FC-5 R; FC-6 C | One coherent capture boundary; independent writer, snapshot, lease, staging and completion lifetimes. |
+| RES-CELL-05 | FS-05 Sample replacement + old readers | FC-0 R; FC-1 R; FC-2 R; FC-3 R; FC-4 C; FC-5 R; FC-6 C | Old sample generation remains valid until exact reader/consumer predicates close. |
+| RES-CELL-06 | FS-06 Device reconfiguration + old callback | FC-0 R; FC-1 R; FC-2 R; FC-3 R; FC-4 C; FC-5 R; FC-6 C | Device authority, callback anchor/payload, in-flight return, consumer drain and render generations remain separate. |
+| RES-CELL-07 | FS-07 MIDI reconnect + old producer/consumer | FC-0 R; FC-1 R; FC-2 R; FC-3 R; FC-4 C; FC-5 R; FC-6 C | Producer epoch, queue-set generation and consumer backlog remain separate; old events are not retagged. |
+| RES-CELL-08 | FS-08 Restore + current runtime | FC-0 R; FC-1 R; FC-2 R; FC-4 C; FC-5 R; FC-6 C | Restore Class A keeps the predecessor authoritative until one complete candidate publication; FC-3 is N/A. |
+| RES-CELL-09 | FS-09 Global Freeze | FC-0 R; FC-1 R; FC-2 R; FC-3 C; FC-4 C; FC-5 R; FC-6 C | Four participant identities and one logical aggregate boundary; AC-AUD-028 remains unresolved. |
+| RES-CELL-10 | FS-10 Shutdown pre-seal | FC-0 R; FC-1 R; FC-2 R; FC-4 C; FC-5 R; FC-6 R | Exact accepted set, reservation provenance and manifest revision; FC-3 is N/A because partial drain is not activation. |
+| RES-CELL-11 | FS-11 Partial quarantine | FC-0 C; FC-1 C; FC-2 C; FC-3 C; FC-4 R; FC-5 R; FC-6 C | Quarantined obligations stay charged; disjoint progress requires proof; no capacity borrowing. |
+| RES-CELL-12 | FS-12 Persistent disposal after root close | FC-0 R; FC-1 R; FC-2 R; FC-3 C; FC-4 C; FC-5 R; FC-6 C | TransferID/ResourceID bind source/destination; physical bytes count once; disposal survives root close. |
+| RES-CELL-13 | FS-13 Cross-domain admitted bundle | FC-0 R; FC-1 R; FC-2 R; FC-3 R; FC-4 C; FC-5 R; FC-6 C | Immutable participant graph and global vector; atomic admission, exact committed authority and independent fences. |
+
+**Per-cell oracle composition:** each applicable subcase combines its state invariant with the cut oracle defined in the companion audit: FC-0 atomic reject-before-side-effect; FC-1 preserve predecessor and retain candidate cleanup obligations; FC-2 reject stale identity/revision before mutation; FC-3 preserve committed participants and block dependent closure; FC-4 reconcile the same identity while retaining charges; FC-5 wait for each exact independent fence/reclamation predicate; FC-6 validate-and-seal the exact accepted set and withhold clean status.
+
+**Shared oracle:** state/cut key; operation/transaction/participant/resource identities and generations; expected/current domain and ledger revisions; identity-unioned physical bytes; separate page/lease/writer/callback/producer/queue/job/terminal/reconciliation/retirement/disposal/quarantine/manifest dimensions; exact owner receipts; same-identity OutcomeUnknown reconciliation; physical-reuse and clean-shutdown decision.
+
+RES-CELL-00…13 contain 96 planned subcases (57 R + 39 C). The two N/A cells have no subcase by design. Existing RES-FSC-01…18 remain separate composite cross-state fixtures. No fixture has been executed; no benchmark, hardware test, numeric threshold, formal acceptance ID or readiness-gate closure is claimed.
