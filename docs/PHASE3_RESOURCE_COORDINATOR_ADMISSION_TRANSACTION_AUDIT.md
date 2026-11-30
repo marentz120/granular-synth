@@ -641,3 +641,17 @@ Normative crosswalk: [Cross-Domain Reservation Identity Propagation Audit](PHASE
 - The shutdown manifest references these identities and their owner evidence; it does not mint replacement identities or duplicate ledger charges.
 
 The identity crosswalk and 14 PRE-BND mappings are documentary proposals. No token ABI, sequence width, numeric capacity, executor, platform fence or implementation is selected; all existing owner/evidence gates remain open.
+
+
+## 35. Generation rollover and stale-operation admission — 2026-11-30
+
+Normative companion: [Generation Rollover and Stale-Message Rejection Proof](PHASE3_GENERATION_ROLLOVER_AND_STALE_MESSAGE_REJECTION_PROOF.md).
+
+- The coordinator validates the canonical operation tuple/digest, exact owner namespace, RootID/RootGeneration, applicable producer/attempt/destination/resource/lease/queue/registration generation, expected current domain generation and reservation/ledger revision before any state-changing ledger mutation.
+- A successor identity is reserved and prepared before activation. One namespace-specific commit validates the expected predecessor and exact ledger/domain revision. Failed validation leaves the predecessor authoritative and the candidate owned for abort/disposal.
+- Rollover closes admission for new work in the predecessor namespace; it does not erase accepted old operations. A late terminal report may reconcile only against its original pre-reserved destination and writer capability. It cannot be redirected to a successor slot or alter successor domain state.
+- Stale release/fence/disposal messages may close only the exact old identity they name. Duplicate release is idempotent; mismatched generation is rejected without decrementing successor bytes, leases or capacities.
+- Old storage remains charged until its own producer/writer/reader/callback/consumer/reconciliation/disposal predicates hold. Root close and generation increment are never generic release operations.
+- Generation/sequence wrap and identity reuse are prohibited. Concrete token width/encoding and exhaustion handling remain open; admission must fail closed before an identity collision can occur.
+
+RES-GEN-01…16 are planned only. No API, token layout, executor, fence mechanism, numeric maximum or implementation is selected.
