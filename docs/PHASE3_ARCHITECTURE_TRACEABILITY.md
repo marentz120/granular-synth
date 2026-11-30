@@ -969,3 +969,16 @@ Normative companion: [Conditional-Cell Execution Descriptor and Result Taxonomy]
 - This is a documentation/test-design contract, not a runtime API, ABI or executable harness. No tests, benchmark, hardware test or Phase 5 execution are authorized or claimed.
 
 No SG criterion is closed. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124.
+
+
+## 54. Conditional-cell descriptor catalog traceability — 2026-11-30
+
+Normative catalog: [Conditional-Cell Descriptor Catalog and Claim-Gate Mapping](PHASE3_CONDITIONAL_CELL_DESCRIPTOR_CATALOG_AND_CLAIM_GATE_MAPPING.md).
+
+- The catalog contains one descriptor row for each of the 39 existing C cells and reuses the exact `RES-CELL-xx/FC-y` keys.
+- Each row traces trigger/prerequisite, state/cut, deterministic MODEL oracle and applicable external claim families; the state identity envelope and failure-cut identity/revision envelope supply the exact lineage requirements.
+- Gate mappings remain claim-scoped: Q-T07 capacity, Q-T15 durability, Q-T16 decoder, Q-T01/Q-T03/Q-T17 platform, AC-AUD-028 owner policy, multiple-open-document root policy and executor liveness are not collapsed into one scenario status.
+- Conditional alternatives (“participant-specific,” “only if,” “where applicable”) are evaluated against the instantiated path. They are not silently treated as all active or all closed.
+- The 39 descriptors add no fixtures or formal acceptance IDs. All 96 R/C subcases and 18 RES-FSC composite fixtures remain planned only; no test execution or readiness closure is claimed.
+
+DEC-004/026/025/042/043 and the 124/124 documentary R1 traceability baseline are preserved. Documentary readiness remains 7/66.
