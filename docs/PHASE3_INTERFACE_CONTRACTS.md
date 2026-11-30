@@ -673,3 +673,25 @@ A generic generation comparison is insufficient. Resource/page, reader lease, wr
 **Real-time boundary:** render/device/MIDI callbacks may perform only bounded local admission/generation checks against pre-published state. They do not perform rollover commits, coordinator ledger mutations, allocation, reclamation, blocking, logging or fallback-record creation.
 
 No API method name, parameter type, token encoding, atomic primitive, memory order or host ABI is selected. AU/VST3 host-specific contracts remain deferred under DEC-043.
+
+
+## 7.29 Cross-namespace transaction commit and recovery contract — IF-01/03/05/06/07/09/11/12, DEC-043 Standalone
+
+Normative companion: [Cross-Namespace Transaction Commit, Partial Activation & Recovery Proof](PHASE3_CROSS_NAMESPACE_TRANSACTION_COMMIT_AND_PARTIAL_ACTIVATION_RECOVERY_PROOF.md).
+
+Every operation spanning more than one semantic namespace must preserve, conceptually:
+
+- Immutable TransactionID/generation, canonical parent operation, transaction class/policy revision and exact participant set.
+- For each participant: owner, stable namespace/object identity, predecessor/successor generation, expected domain revision, reservation provenance and prepare/commit receipts.
+- Non-authoritative candidate state until the participant's owning commit point; no cross-domain “prepared means active” shortcut.
+- One of three explicit visibility contracts: single logical boundary, dependency-ordered independent commits, or durable/external commit. A caller cannot downgrade the class after failure.
+- Exact-once, idempotent participant commit/reconciliation. Lost acknowledgement is OutcomeUnknown and reuses the same identity.
+- Partial activation as a participant state vector. Already committed participants remain authoritative; dependent uncommitted participants remain hidden; compensation is a separately admitted operation or the affected closure remains quarantined.
+- Pre-reserved candidate/predecessor coexistence, terminal outcome, abort/disposal, reconciliation and any declared recovery/compensation destinations.
+- Exact participant and transaction revisions in shutdown accepted-set/manifest accounting.
+
+**Real-time boundary:** audio, device and MIDI callbacks never coordinate cross-namespace commits, wait for another participant, allocate recovery records, perform compensation or call the Resource Coordinator. They use only bounded pre-published local state and their existing admission/fence checks.
+
+**Owner-gated exception:** DEC-042 requires Global Freeze at one logical boundary across four layers. AC-AUD-028 remains unresolved for mixed preparation results; this contract deliberately authorizes neither subset activation nor an all-or-nothing policy choice.
+
+No API method, public type, ABI, transaction manager, atomic primitive, lock, executor or numeric capacity is selected. AU/VST3 host-specific mappings remain deferred under DEC-043.
