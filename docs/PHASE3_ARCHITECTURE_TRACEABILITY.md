@@ -855,3 +855,19 @@ The [Cross-Namespace Transaction Commit, Partial Activation & Recovery Proof](PH
 | DEC-004/026/043 | AU/VST3 product formats remain approved while active engineering remains Standalone-only | No host fixture added |
 
 RES-XACT-01…18 are planned design fixtures only. They add no formal acceptance IDs or executed results. The 124/124 R1 acceptance/release-gate links remain documentary; no readiness gate is closed.
+
+## 45. Cross-domain transaction dependency and failure-cut traceability — DEC-043 Standalone
+
+The [Cross-Domain Transaction Dependency Graph and Failure-Cut Analysis](PHASE3_CROSS_DOMAIN_TRANSACTION_DEPENDENCY_GRAPH_AND_FAILURE_CUT_ANALYSIS.md) composes the immutable transaction envelope, participant commit receipts, wait-for analysis, resource retention and shutdown manifest into operation-specific dependency/failure-cut oracles.
+
+| Requirement / decision family | Traceability obligation | Planned fixtures |
+|---|---|---|
+| DEC-025; GS-PRS-001…009; Q-T15 | Restore/Save/Collect preserve source/runtime authority, required payload, external commit identity and same-ID reconciliation | RES-CUT-02…05/18 |
+| DEC-042; AC-AUD-028; GS-SMG-001…021 | Four-layer Freeze keeps one logical boundary and all participant identities; mixed-result policy remains owner-gated | RES-CUT-10/11 |
+| GS-ARC-006/007; Q-T17; IF-05/07 | Device/render/callback dependencies retain old generations until platform and consumer fences are evidenced | RES-CUT-06/07/17 |
+| DEC-039; GS-MID-001…008; IF-09 | MIDI endpoint, producer, queue and consumer generations do not retag or cross-route old events | RES-CUT-08/09 |
+| GS-SMG-001…021; GS-NFR-001/005/008 | Recording watermark/page/reader, quarantine and completion obligations survive partial failure | RES-CUT-10/12/13/16 |
+| GS-PRS-001…009; IF-03/11/12 | Shutdown manifest preserves exact participant set and blocks false clean status | RES-CUT-17/18 |
+| DEC-004/026/043 | AU/VST3 remain approved product formats; active engineering and this graph remain Standalone-only | No host fixture added |
+
+RES-CUT-01…18 are planned design fixtures only. They add no formal acceptance IDs or executed results. The 124/124 R1 acceptance/release-gate links remain documentary; no readiness gate is closed.
