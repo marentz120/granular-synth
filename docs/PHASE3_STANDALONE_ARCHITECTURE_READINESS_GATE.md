@@ -459,3 +459,17 @@ The [Feasible-State Capacity Enumeration and Global Reservation Vector Proof](PH
 - R1 acceptance/release-gate traceability remains 124/124; documentary readiness remains 7/66.
 
 **Gate effect:** documentary proof refinement only. No SG criterion is marked complete and no readiness gate is closed.
+
+
+## 8. Capacity dimension ownership and evidence-source crosswalk — 2026-11-30
+
+The [Capacity Dimension Ownership and Source Closure Register](PHASE3_CAPACITY_DIMENSION_OWNERSHIP_AND_SOURCE_CLOSURE_REGISTER.md) now assigns a single primary domain contract owner and a shared Resource Coordinator authority to each capacity dimension.
+
+- SG-01: root/document transaction maxima remain owner-gated; no multiple-open-document count is inferred.
+- SG-02/03: device/render callback and scratch capacities require selected target/API guarantees and pre-registration enforcement.
+- SG-04/05: sample/decoder, voice/grain, recording/Freeze and materialization capacities require Q-T16/Q-T07 evidence, bounded permits and distinct reader/writable-page accounting.
+- SG-06: MIDI endpoint, producer-stream, in-flight callback and queue capacities remain separate until selected API guarantees prove otherwise.
+- SG-07: restore/save peak includes old runtime, candidate, staging and reader leases under DEC-025/042.
+- SG-10/11: one global ledger, owner/source register and planned RES-CAPOWN-01…12 fixtures improve documentary traceability only.
+
+All numeric maxima, framework/API/executor selection, AC-AUD-028 and multiple-open-document policy remain open. No SG criterion is marked complete; the documentary readiness snapshot remains 7/66 and R1 acceptance/release-gate traceability remains 124/124.
