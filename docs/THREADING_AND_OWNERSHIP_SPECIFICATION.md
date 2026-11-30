@@ -848,3 +848,18 @@ The [Per-Namespace Rollover Linearization and Reuse-Gate Matrix](PHASE3_PER_NAME
 - Shutdown validate-and-seal and persistent ownership transfer are non-RT serialized commits. They do not release unresolved callbacks, readers, writers or disposal obligations.
 
 No primitive, memory order, executor topology, callback API guarantee or liveness bound is selected. RES-RLG-01…18 are planned only.
+
+
+## 47. Cross-namespace transaction execution and partial-recovery ownership — 2026-11-30
+
+Normative companion: [Cross-Namespace Transaction Commit, Partial Activation & Recovery Proof](PHASE3_CROSS_NAMESPACE_TRANSACTION_COMMIT_AND_PARTIAL_ACTIVATION_RECOVERY_PROOF.md).
+
+- Transaction preparation and participant commits are non-real-time owner operations. The Resource Coordinator serializes ledger admission/reconciliation but does not hold its serialization resource while waiting for workers, callbacks, readers, platform APIs, file I/O or participant completion.
+- Each participant owns its candidate until its own commit linearizes. A transaction aggregate cannot transfer every candidate or predecessor allocation by implication.
+- Participant completion carries exact TransactionID/ParticipantID, namespace generation, attempt/writer identity and pre-reserved destination. Duplicate reports are idempotent; stale or conflicting reports cannot overwrite a successor or a prior authoritative receipt.
+- For dependency-ordered commits, a dependent participant is not activated until every declared prerequisite has a valid commit receipt. After partial activation, committed owners retain their state; recovery is forward-only, separately reserved compensation, or quarantine.
+- A timeout/lost acknowledgement is OutcomeUnknown. The same identities remain retained; no worker slot, completion destination, callback anchor, queue, reader lease or candidate memory is reused on elapsed time alone.
+- Audio/device/MIDI callbacks never wait for the transaction, coordinator, worker or another namespace. They observe only pre-published bounded state; callback admission, producer return, consumer drain and reader quiescence remain independent.
+- Shutdown accounts every accepted transaction and participant. Safe independent drains may continue, but no clean-shutdown eligibility is inferred while any applicable participant remains pending, OutcomeUnknown or quarantined.
+
+No executor, scheduling topology, lock, atomic primitive, compensation algorithm or liveness bound is selected. RES-XACT-01…18 are planned only.
