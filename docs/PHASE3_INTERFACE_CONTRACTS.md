@@ -631,3 +631,26 @@ Normative crosswalk: [Cross-Domain Reservation Identity Propagation Audit](PHASE
 - AU/VST3 host-specific identity mappings remain deferred under DEC-043; this addendum applies to active Standalone contracts only.
 
 No public signature or ABI is selected. RES-IDP-01…18 are planned documentary fixtures only.
+
+
+## 7.27 Generation rollover and stale-message contract — IF-01/03/05/06/07/09/11/12, DEC-043 Standalone
+
+Normative companion: [Generation Rollover and Stale-Message Rejection Proof](PHASE3_GENERATION_ROLLOVER_AND_STALE_MESSAGE_REJECTION_PROOF.md).
+
+**Logical preconditions**
+- A successor generation has a unique identity and complete byte/non-byte reservation before preparation.
+- The current generation remains authoritative until a single namespace-specific commit validates the expected predecessor and exact domain/ledger revision.
+- Every asynchronous operation carries its canonical parent operation and the exact generation scopes relevant to its side effect.
+
+**Logical postconditions**
+- New work for the predecessor is rejected before side effects or ledger mutation.
+- Already accepted old work is reconciled only against its original destination/attempt/lease/resource identity; it is never rebound to successor storage.
+- Writer, producer, callback, consumer, reader, result and disposal fences remain independent. A generation change alone releases none of them.
+- A stale release or disposal completion cannot affect a successor that reuses a slot/address because ResourceID/PageID/LeaseID and generation are validated together.
+- Sequence/epoch wrap and reuse are forbidden; namespace exhaustion fails closed until a proven safe replacement exists.
+
+**Real-time boundary**
+- Render and device/MIDI callbacks perform only their already bounded local generation/admission checks. They do not call the coordinator, wait, allocate, free, log or reconcile.
+- Callback stale rejection occurs before payload dereference. An invocation admitted before the seal drains against its original payload/anchor generation.
+
+No public signature, token encoding, sequence width, API guarantee or ABI is selected. RES-GEN-01…16 are planned design fixtures only; AU/VST3 host-specific mappings remain deferred under DEC-043.
