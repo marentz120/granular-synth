@@ -210,3 +210,13 @@ Still OPEN: exact Core Audio/Core MIDI/listener/AudioToolbox fence guarantees fo
 DEC-025/028/039/040/042/043 and approved R1 behavior are preserved. DEC-043 keeps Standalone as the only active workstream; AU/VST3 host research/implementation remains deferred. AC-AUD-028 and multiple-open-document policy remain owner-gated. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124. This proposal closes no readiness gate.
 
 No source code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge is included or authorized.
+
+## 12. Per-registration rollover and anchor/payload reuse gate — 2026-11-30
+The [Per-Namespace Rollover Linearization and Reuse-Gate Matrix](PHASE3_PER_NAMESPACE_ROLLOVER_LINEARIZATION_AND_REUSE_GATE_MATRIX.md) clarifies that local callback authority and external callback quiescence are different events.
+
+- Registration activation is a local, generation-checked admission-gate transition only after the stable anchor, payload and bounded use/failure records are prepared. External registration success is not treated as a no-future-entry fence.
+- Teardown first seals the exact RegistrationID/Generation against new payload admission. A callback admitted before the seal remains bound to the old anchor/payload until its use returns.
+- Anchor/payload reuse requires exact platform no-future-entry evidence, return of all admitted callbacks, applicable audio-consumer/source-reader drain, result reconciliation and non-RT disposal.
+- If any platform fence or in-flight-return fact is unknown, the old context remains charged/quarantined. A timeout, unregister return, generation increment or empty diagnostic queue is not a substitute.
+
+RES-RLG-12/13/18 complement the existing RES-QUIESCE, RES-DOMAIN, RES-QUAR and RES-CBCTX fixtures. No callback API, admission primitive or process-exit policy is selected.
