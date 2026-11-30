@@ -129,3 +129,17 @@ The [Evidence Artifact Source, Authority & Revision Crosswalk](PHASE3_EVIDENCE_A
 It distinguishes approved product decisions from proposed architecture, mutable Apple API pages, future enforced-configuration evidence, separately authorized measurements and explicit owner/legal receipts. It also reconciles the manifest's historical creation-time source hashes against the current branch blob SHAs without rewriting that historical record.
 
 This update creates no approval, test result, fixture, Acceptance Criteria or readiness criterion. Q-T01/Q-T03/Q-T04/Q-T05/Q-T06/Q-T07/Q-T08/Q-T09/Q-T12/Q-T13/Q-T14/Q-T15/Q-T16/Q-T17, AC-AUD-028, multiple-open-document policy and applicable legal/owner gates remain open or deferred as recorded. Readiness remains 7/66 and R1 traceability 124/124.
+
+
+## 13. Source authority conflict and supersession closeout — 2026-11-30
+
+The [Source Authority Conflict & Supersession Audit](PHASE3_SOURCE_AUTHORITY_CONFLICT_AND_SUPERSESSION_AUDIT.md) reconciles older proposal language with the approved DEC hierarchy and DEC-043 work order.
+
+- DEC-008/009/010 are historical superseded proposals; DEC-017/018/019/020 govern the approved R1 product scope.
+- DEC-004/026 keep AU/VST3 in the R1 product target, while DEC-043 defers host-specific engineering/research until the Standalone readiness gate is owner-approved.
+- Q-T01/Q-T03 remain open; JUCE and macOS 12+ are candidates only. Q-T12 remains owner-review gated; numeric host IDs and host exposure are deferred.
+- DEC-042 product semantics are approved; AC-AUD-028 mixed-result global Freeze preparation remains an explicit owner decision.
+- DEC-025/042 payload semantics are approved; Q-T15 exact Standalone container/codec/migration/durability remains open.
+- Host-specific AU/VST3 evidence protocols are retained as future reference, not active Standalone work.
+
+No technical decision, owner policy, test result or readiness criterion is created or closed. Readiness remains 7/66 and R1 traceability remains 124/124.
