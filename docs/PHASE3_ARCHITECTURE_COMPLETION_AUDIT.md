@@ -954,3 +954,15 @@ Added [PHASE3_CONDITIONAL_CELL_DESCRIPTOR_CATALOG_AND_CLAIM_GATE_MAPPING.md](PHA
 - Gate claims remain independent; owner/platform/durability/capacity/decoder/liveness evidence cannot be inferred from a model result.
 - This is documentation/test-design only. No test, code, benchmark, hardware run, Phase 5 execution or readiness closure was performed.
 - DECISIONS_LOG remains unchanged; readiness is 7/66 and R1 traceability is 124/124.
+
+
+## Feasible-state global vector and capacity-dimension reconciliation — 2026-11-30
+
+A cross-document review of the [Feasible-State Capacity Enumeration and Global Reservation Vector Proof](PHASE3_FEASIBLE_STATE_CAPACITY_ENUMERATION_AND_GLOBAL_RESERVATION_VECTOR_PROOF.md) found two terminology/accounting gaps and corrected the dependent contracts:
+
+- `B_opaque` decoder/library-private workspace is now an explicit separate byte component alongside coordinator-accounted `B_known`; `B_total = B_known + B_opaque` remains unknown under Q-T16, so no total process-memory bound is claimed.
+- `J_d/J_max` now mean preparation-job records only. `X_d` means executing attempts and `Cw_d` means retained worker-completion destinations; the three are separately accounted wherever their lifetimes coexist.
+- Updated the global vector, bounded retirement, concurrency envelope, capacity evidence, capacity ownership, Memory Admission, Phase 5 oracle and Architecture Traceability. Existing RES-GVEC-16 was sharpened; no new fixture or acceptance ID was added.
+- DECISIONS_LOG is unchanged; DEC-025/042/043 remain authoritative. Documentary readiness remains 7/66 and R1 traceability remains 124/124. No gate is closed.
+
+No numeric capacity, decoder, executor, API, synchronization primitive or owner policy was selected. No test, benchmark, hardware/process-memory measurement, code, DSP, Plugin Shell, AU/VST3 host work or Phase 5 execution was performed.
