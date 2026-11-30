@@ -891,3 +891,17 @@ Normative companion: [Failure-Cut Evidence Provenance and Recovery-Capacity Matr
 - Timeout is not reclamation evidence. Quarantine preserves ownership/capacity and is not successful completion.
 
 RES-FCE-01…16 are planned only. No scheduler, primitive, executor topology, liveness bound or recovery implementation is selected.
+
+## 50. Per-operation failure-cut and incremental recovery-vector ownership — 2026-11-30
+
+Normative companion: [Per-Operation Failure-Cut Reachability and Incremental Recovery-Vector Audit](PHASE3_PER_OPERATION_FAILURE_CUT_REACHABILITY_AND_INCREMENTAL_RECOVERY_VECTOR_AUDIT.md).
+
+- The operation owner freezes the transaction class, participant set, generation/revision tuple and recovery disposition before the first irreversible boundary. Domain owners retain semantic commit, fence and release authority; the Resource Coordinator remains the sole shared-ledger authority.
+- Restore remains a Class A single runtime publication; Save remains Class D with its durable commit semantics gated by Q-T15; device, MIDI and recording retain their Class C participant/ownership boundaries; Global Freeze remains Class B and owner-gated; shutdown is an accepted-set close graph; persistent transfer is a durable ownership handoff.
+- Incremental recovery capacity is identity-aware. A ResourceID/allocation generation is charged once; independent reader leases, worker attempts, terminal destinations, callback/producer anchors, queue slots, retirement tickets and disposal identities remain separate.
+- Child jobs and attempts inherit the already admitted root envelope. They may not independently spend the same global headroom. Any extension is admitted atomically before further materialization.
+- After a cut, callbacks never allocate recovery records, acquire coordinator serialization, traverse a dependency graph, wait, reconcile or compensate. They observe bounded pre-published state only.
+- Writer closure, producer callback return, callback no-future-entry, audio/queue consumer drain, reader quiescence, result reconciliation and disposal completion remain independent predicates.
+- Shutdown manifests reference existing canonical reservations; unresolved accepted obligations prevent clean status. Partial drains are not partial activation and do not authorize cross-owner release.
+
+RES-OPFC-01…18 are planned only. No executor, scheduler, synchronization primitive, recovery algorithm, finite capacity or liveness guarantee is selected.
