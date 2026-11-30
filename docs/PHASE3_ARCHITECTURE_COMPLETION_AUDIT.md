@@ -867,3 +867,16 @@ Added [PHASE3_CROSS_DOMAIN_RESERVATION_IDENTITY_PROPAGATION_AUDIT.md](PHASE3_CRO
 - DECISIONS_LOG remains byte-identical; DEC-025/028/039/040/042/043 are preserved. AC-AUD-028 and multiple-open-document policy remain owner-gated. Readiness remains 7/66 and R1 traceability remains 124/124; no gate is closed.
 
 No numeric capacity, RequestID/OperationIdentity ABI, executor, callback fence, platform API or owner policy was selected. No code, DSP, Plugin Shell, AU/VST3 host work, benchmark, hardware test, process-memory measurement or Phase 5 execution was performed.
+
+## Cross-domain transaction dependency graph and failure-cut analysis — 2026-11-30
+
+Added [PHASE3_CROSS_DOMAIN_TRANSACTION_DEPENDENCY_GRAPH_AND_FAILURE_CUT_ANALYSIS.md](PHASE3_CROSS_DOMAIN_TRANSACTION_DEPENDENCY_GRAPH_AND_FAILURE_CUT_ANALYSIS.md) to compose the existing cross-namespace transaction proof with the separate wait-for/deadlock analysis.
+
+- Kept prerequisite DAG, commit-authority, ownership/retention, completion-delivery and recovery edges distinct from synchronous wait-for edges.
+- Defined FC-0…FC-6 cuts for admission, prepare, commit validation, partial activation, OutcomeUnknown, fence/reclamation and shutdown seal.
+- Mapped operation-specific dependency graphs and cuts for Restore, Save/autosave/recovery/collect, device/render, MIDI reconnect, recording finalization, Global Freeze, shutdown and persistent ownership transfer.
+- Defined dependent-closure blocking, independent-progress conditions, exact retained obligations and same-identity recovery. Compensation remains a separately admitted operation; otherwise the affected closure remains quarantined.
+- Added RES-CUT-01…18 as planned fixtures and linked the analysis into Resource Coordinator, Interface Contracts, Threading/Ownership, Traceability, Phase 5 backlog, Readiness Gate and docs README.
+- DECISIONS_LOG remains byte-identical (blob SHA `967a29083b3760f34bb5e46d15dcb659d4c2194e`). DEC-025/028/039/040/042/043 are preserved; AC-AUD-028 and multiple-open-document policy remain owner-gated. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124.
+
+No transaction manager, DAG executor, compensation algorithm, lock order, scheduler, numeric capacity, timeout, API/ABI or liveness guarantee was selected. No code, DSP, Plugin Shell, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
