@@ -310,3 +310,15 @@ Normative cross-domain matrix: [Per-Domain Ownership Transfer and Persistent Res
 - The displaced IOProc/Render generation remains charged through external no-future-entry, in-flight callback return, audio-consumer drain and source-reader quiescence. Device Stop/Destroy alone is not a release predicate.
 - A device-loss path does not silently choose another input or output device. User-visible device selection/recovery remains governed by the existing lifecycle audit.
 - RES-DOMOWN-09/10 are planned fixtures only. Q-T17, Q-T01/Q-T03, callback maxima and device API evidence remain OPEN; no API or numeric capacity is selected.
+
+
+## 16. Device/render and MIDI partial-activation recovery boundary — 2026-11-30
+
+Normative companion: [Cross-Namespace Transaction Commit, Partial Activation & Recovery Proof](PHASE3_CROSS_NAMESPACE_TRANSACTION_COMMIT_AND_PARTIAL_ACTIVATION_RECOVERY_PROOF.md).
+
+- Device configuration, IOProc registration/anchor, render generation and source readers are separate participants even when prepared by one reconfiguration request. Their authority points and external callback fences are not collapsed into one transaction-success flag.
+- A dependent render candidate is not published until its declared device prerequisites have valid commit evidence. If device state commits but callback/render activation is OutcomeUnknown or rejected, preserve the old callback/render resources and quarantine the unresolved dependency closure; do not infer a fallback device or forced stop behavior.
+- MIDI endpoint, producer epoch, queue-set generation and routing consumer remain separate. New events are not routed through a successor queue until the successor ingress/routing gate commits; old events retain the old producer/queue identity until independently drained/reconciled.
+- Partial activation is represented as an owner-reported participant state vector. Independent safe drains may continue; a dependent participant cannot be marked active from another participant's success.
+
+No device fallback, MIDI reconnect UX, callback API guarantee, compensation algorithm or numeric capacity is selected. Q-T01/Q-T03/Q-T17 and producer/callback maxima remain open.
