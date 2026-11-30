@@ -477,3 +477,17 @@ The [Feasible-State Capacity Enumeration and Global Reservation Vector Proof](PH
 - The coordinator reserves the full incremental vector atomically; any unknown/unbounded or exhausted dimension rejects before materialization/reader exposure/activation/publication. Child work inherits its root reservation.
 
 RES-GVEC-01…18 are planned fixtures only. Q-T07/Q-T15/Q-T16/Q-T17 and all numeric byte/non-byte maxima remain open; no benchmark, process-memory measurement or readiness gate closure is claimed.
+
+
+## 22. Pre-boundary enforcement and reservation continuity — 2026-11-30
+
+Normative crosswalk: [Pre-Boundary Enforcement Contract Audit](PHASE3_PRE_BOUNDARY_ENFORCEMENT_CONTRACT_AUDIT.md).
+
+- Physical-byte reservation continuity begins before each project-owned allocation/chunk/growth and remains charged through active use, readers, retirement and non-RT disposal.
+- Non-byte capacity continuity begins before the corresponding obligation: reader lease before exposure; queue/anchor before producer activation; worker/attempt/completion/replay before dispatch; command/publication/retirement before enqueue/swap; disposal result/persistent identity before disposal dispatch.
+- Old + candidate + staging/workspace coexistence is included until the old storage is actually disposed. A moving growth path is not charged as only its final size.
+- Fixed render/voice/grain pools are prepared and accounted by generation; render-time admission is a bounded local slot check, never a global-ledger operation or pool growth.
+- Unknown decoder-private workspace remains unknown and blocks a complete process-memory-bound claim. The audit does not convert it to zero or select a fallback decoder.
+- RES-PRE-01…14 are planned boundary oracles only; no allocation guard, process-memory measurement, benchmark or runtime test was performed.
+
+No numeric budget or capacity is closed.
