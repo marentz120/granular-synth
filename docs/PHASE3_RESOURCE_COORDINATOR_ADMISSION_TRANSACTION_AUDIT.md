@@ -749,3 +749,14 @@ The [Conditional Cell Prerequisite and Evidence-Gate Matrix](PHASE3_CONDITIONAL_
 - FC-4 scenarios inject an ambiguous outcome against the original operation/destination identity; participant-specific Q-T15/Q-T16/Q-T17 evidence remains separate.
 - FC-6 scenarios bind shutdown to the exact accepted set and ledger revision; unresolved capacity, callback, reader, writer, persistence or disposal obligations remain charged.
 - No new pool, numeric cap, transaction policy or second root is introduced. AC-AUD-028 remains owner-gated.
+
+
+## 43. Conditional claim-owner and release-predicate reconciliation — 2026-11-30
+
+Normative crosswalk: [Conditional Claim Oracle Ownership and Release-Predicate Crosswalk](PHASE3_CONDITIONAL_CLAIM_ORACLE_OWNERSHIP_AND_RELEASE_PREDICATE_CROSSWALK.md).
+
+- The coordinator validates and reconciles exact ReservationID/Generation, ResourceID/Generation and LedgerRevision facts; it does not own semantic participant completion or external fence evidence.
+- Each conditional claim references the primary domain owner and local enforcement boundary from the Capacity Dimension Ownership and Source Closure Register. The coordinator's ledger receipt is necessary for accounting but insufficient for domain release.
+- Independent release predicates are retained for candidate materialization, readers, writers, callback anchors/payloads, producer queues, workers/completion destinations, durable destinations, quarantine and persistent disposal.
+- Physical bytes are released only for the exact allocation identity after disposal/ownership closure; releasing a lease or pinned-page unit does not imply physical deallocation.
+- No new pool, local sub-ledger, finite maximum, API or implementation is introduced. Q-T07 and all external/owner evidence gates remain open.
