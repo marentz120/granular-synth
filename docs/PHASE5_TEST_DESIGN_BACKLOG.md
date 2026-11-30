@@ -810,3 +810,32 @@ Contract: [Per-Namespace Rollover Linearization and Reuse-Gate Matrix](PHASE3_PE
 **Shared oracle:** namespace owner/stable identity; exact predecessor/successor generation; parent Root/Operation; reservation and ledger/domain revisions; prepare/commit result and linearization point; old-message class; exact destination/writer/lease/queue/anchor/resource/manifest identity; independent fence/drain/reconciliation predicates; byte/non-byte deltas; quarantine/retention state; physical reuse decision.
 
 No fixture has been executed. No benchmark, hardware test, numeric threshold or readiness-gate closure is claimed.
+
+
+## 26. Cross-namespace transaction and partial-activation recovery fixtures — 2026-11-30
+Contract: [Cross-Namespace Transaction Commit, Partial Activation & Recovery Proof](PHASE3_CROSS_NAMESPACE_TRANSACTION_COMMIT_AND_PARTIAL_ACTIVATION_RECOVERY_PROOF.md). These are planned design oracles only, not formal AC IDs and not authorization to execute Phase 5.
+
+| Fixture | Requirement / decision linkage | Stimulus | Required observable / oracle |
+|---|---|---|---|
+| RES-XACT-01 | IF-01/03/11; GS-NFR-005/008 | Participant set or policy revision changes after admission | Reject mutation; original envelope remains immutable |
+| RES-XACT-02 | IF-01/03/11; Q-T07 | One participant lacks byte or record reservation | No prepare side effect or dispatch; predecessor unchanged |
+| RES-XACT-03 | IF-03/05/06/07/11 | Required prepare fails before any commit | No participant visible; exact candidate/reservation cleanup only after quiescence |
+| RES-XACT-04 | IF-01/03/11; GS-NFR-005/008 | Duplicate prepare/commit for one participant | Idempotent same receipt; no second charge/publication |
+| RES-XACT-05 | IF-01/03/05/06/07/09/11 | Participant commit sees stale domain/ledger revision | Reject before mutation; predecessor remains authoritative |
+| RES-XACT-06 | IF-03/05/06/07/09/11 | Class C prerequisite commits; dependent rejects | Dependency blocked; aggregate Partial/Recovering, not Committed |
+| RES-XACT-07 | IF-01/03/11; GS-NFR-005/008 | Commit succeeds externally but acknowledgement is lost | OutcomeUnknown; same IDs retained and reconciled |
+| RES-XACT-08 | IF-01/03/11; GS-NFR-005/008 | Compensation is retried or acknowledged ambiguously | One linked compensation identity and exact-once accounting |
+| RES-XACT-09 | DEC-042; AC-AUD-028; IF-05/06/07 | Four-layer Freeze preparation has mixed outcomes | No inferred policy or subset activation before owner decision |
+| RES-XACT-10 | DEC-025/042; IF-05/06/07/11 | Restore candidate fails after partial decode | Current runtime/source remains authoritative; candidate safely retained/disposed |
+| RES-XACT-11 | DEC-025; Q-T15; IF-06/07/11 | Save replacement succeeds but acknowledgement is lost | Same save identity verified; newer dirty generation remains dirty |
+| RES-XACT-12 | Q-T17; IF-05/07/11 | Device candidate commits while callback/render successor is not activatable | No dependent render publication; old anchor/render resources remain charged |
+| RES-XACT-13 | DEC-039; GS-MID-001…008; IF-09 | MIDI endpoint transition succeeds but successor queue/producer gate fails | No event retagging/cross-generation routing; old queue retained |
+| RES-XACT-14 | GS-SMG-001…021; IF-05/06/07 | Recording finalization races page publication and reader acquisition | Exact watermark/lease order; no uncommitted frame or page reuse |
+| RES-XACT-15 | GS-PRS-001…009; IF-03/11 | Shutdown begins with partially committed transaction | Exact participant set in manifest; no clean-shutdown eligibility |
+| RES-XACT-16 | DEC-025/042; IF-06/07/11 | Persistent transfer is OutcomeUnknown during root close | Same TransferID/ResourceID retained; no compaction or double charge |
+| RES-XACT-17 | IF-03/05/06/07/09/11 | Recovery worker stalls while independent participant drains | Affected closure quarantined; independent safe drain proceeds without wait cycle |
+| RES-XACT-18 | GS-NFR-005/008; IF-01/03/11 | Transaction/participant identity exhausts during partial recovery | Fail closed; no wrap, rebinding, unsafe release or successor mutation |
+
+**Shared oracle:** immutable transaction class/policy and participant set; exact parent/participant namespace identities and generations; expected domain/ledger revisions; reservation provenance and byte/non-byte deltas; prepare/commit receipts; externally visible state; same-ID retry/reconciliation; recovery/compensation identity; independent writer/reader/callback/consumer fences; quarantine and final physical-reuse decision.
+
+No fixture has been executed. No benchmark, hardware test, numeric threshold or readiness-gate closure is claimed.
