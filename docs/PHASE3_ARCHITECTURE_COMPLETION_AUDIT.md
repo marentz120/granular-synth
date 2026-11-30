@@ -818,3 +818,15 @@ Added RES-COMP-01…16 to the Phase 5 design backlog and cross-linked the contra
 DECISIONS_LOG was not modified; DEC-025/028/039/040/042/043 and AC-AUD-028 remain unchanged. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124. No readiness gate is closed.
 
 No source code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
+
+## Feasible-state capacity enumeration and global reservation vector — 2026-11-30
+
+Added [PHASE3_FEASIBLE_STATE_CAPACITY_ENUMERATION_AND_GLOBAL_RESERVATION_VECTOR_PROOF.md](PHASE3_FEASIBLE_STATE_CAPACITY_ENUMERATION_AND_GLOBAL_RESERVATION_VECTOR_PROOF.md) after reconciling the Standalone concurrency envelope, capacity evidence matrix, Resource Coordinator, bounded permit/completion model, shared-pool coexistence proof, callback/producer boundaries and shutdown pre-seal contract.
+
+- Defined the feasible state set as required workflows plus policy-admitted states and combinations not yet excluded by an approved, pre-boundary enforced rule. This avoids both unjustified summation of mutually exclusive isolated maxima and the unsafe use of the largest isolated class maximum.
+- Defined a global vector preserving distinct ResourceID bytes/reserved extents, pinned/writable pages, reader leases, producer/callback/queue, render-pool, worker/attempt/replay/completion, retirement/disposal and lifecycle/quarantine dimensions.
+- Reconciled derived aggregates (S_max/P_max/J_max/L_max/R_max/CompletionMax) and logical completion classes so they are not charged again as independent pools. Composite/in-place sharing is applied only after the existing lifetime/slot proof.
+- Added RES-GVEC-01…18 to the Phase 5 design backlog and linked the proof through Resource Coordinator, Interface Contracts, Threading/Ownership, Memory Admission, concurrency envelope, capacity matrix, readiness gate, architecture traceability and README.
+- Q-T16 opaque decoder workspace remains unknown, all numeric maxima remain OPEN, AC-AUD-028 and multiple-open-document policy remain owner-gated, documentary readiness remains 7/66 and R1 traceability remains 124/124. No SG criterion is closed.
+
+DECISIONS_LOG was not modified. No product policy, numeric capacity, framework/API, allocator, queue, synchronization primitive, executor, scheduler or retry/timeout was selected. No code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
