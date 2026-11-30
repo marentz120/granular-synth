@@ -330,3 +330,15 @@ See [PHASE3_WORKER_BOUNDARY_INVENTORY_AND_FENCE_EVIDENCE_MATRIX.md](PHASE3_WORKE
 - Restore parsing, migration, asset decode and render preparation are child attempts of one root transaction. The prior runtime remains authoritative until complete candidate validation and safe-point publication.
 
 RES-FENCE-05…07/11 are planned only. Q-T15, file durability, worker maxima and callback/API evidence remain OPEN; no host-specific AU/VST3 callback work is activated under DEC-043.
+
+## 19. Operation-indexed Save/Restore failure-cut and incremental-vector obligations — 2026-11-30
+
+Normative companion: [Per-Operation Failure-Cut Reachability and Incremental Recovery-Vector Audit](PHASE3_PER_OPERATION_FAILURE_CUT_REACHABILITY_AND_INCREMENTAL_RECOVERY_VECTOR_AUDIT.md).
+
+- Restore is one Class A root transaction; decode, migration and render preparation are child work against the root envelope. The current runtime remains authoritative until complete validation and publication.
+- Save captures an exact committed generation/watermark and gives each independent serializer/copy reader its own lease. A stale save generation cannot mark later mutations clean.
+- Save's durable replacement acknowledgement is reconciled using the same operation/destination identity. FC-3 remains conditional on the eventual Q-T15 commit protocol; no multi-file atomicity or host durability is inferred.
+- FC-6 shutdown manifests reference existing Save/Restore reservations and add only incremental close-scope records. Reader, writer, staging and disposal obligations remain independently charged until their exact owner predicates close.
+- RES-OPFC-01…04/13/14 are planned only. Q-T15/Q-T16, serializer/reader maxima and file durability remain OPEN.
+
+No container, codec, chunk size, API, benchmark, AU/VST3 host callback work or Phase 5 execution is selected or performed.
