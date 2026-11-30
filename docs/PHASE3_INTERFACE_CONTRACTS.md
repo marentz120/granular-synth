@@ -731,3 +731,19 @@ Each admitted Standalone operation must be reviewable across FC-0…FC-6 with:
 - No callback-side graph traversal, admission, allocation, free, wait, reconciliation or compensation.
 
 DEC-042's four-layer logical Global Freeze boundary remains unchanged; AC-AUD-028 remains owner-gated. DEC-043 keeps this contract Standalone-only. No numeric capacity, transaction API/ABI, executor, recovery algorithm or liveness guarantee is selected. RES-OPFC-01…18 are planned only.
+
+
+## 7.32 Feasible-state × failure-cut interface consistency — IF-01/03/05/06/07/09/11/12, DEC-043 Standalone
+
+Companion: [Feasible-State × Failure-Cut Cross-Product Coverage Audit](PHASE3_FEASIBLE_STATE_FAILURE_CUT_CROSS_PRODUCT_COVERAGE_AUDIT.md).
+
+This section is a consistency constraint on the existing framework-independent contracts, not a new API surface.
+
+- A caller submits one immutable cross-domain admission bundle with exact operation/participant/generation identities and the complete byte/non-byte vector; the Resource Coordinator admits all dimensions or rejects the bundle without partial ledger mutation.
+- Domain-local prepare/commit/fence/release methods remain owned by their semantic domains. The coordinator does not become the commit owner for sample, render, device, MIDI, recording, persistence or shutdown.
+- Child operations inherit root-covered headroom; any incremental extension is a separate atomic admission before further materialization.
+- Callback and render contexts consume only pre-published bounded state. They do not traverse the cross-product, query the coordinator, wait, allocate, free, reconcile or recover.
+- OutcomeUnknown retains the same identity and destination. Independent writer, producer, callback, consumer, reader and disposal predicates remain separate.
+- RES-FSC-01…18 are planned only and do not define method names, public types, ABI, synchronization primitives or host-specific interfaces.
+
+DEC-043 keeps this contract Standalone-only. AU/VST3 remain approved R1 product formats, but their host-specific engineering remains deferred. No implementation or Phase 5 execution is authorized.
