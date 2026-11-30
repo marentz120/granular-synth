@@ -1,5 +1,7 @@
 # Phase 3 Cross-Host State Restore & Reset Evidence Matrix
 
+> **DEC-043 execution-scope notice (2026-11-30):** This document is retained as historical/future-format reference only. AU/VST3 host-specific research, prototypes, implementation, tests and certification are deferred until the owner approves the Standalone readiness gate. Do not treat the planned host fixtures or open host-evidence rows here as active Standalone Phase 3 work. DEC-004/DEC-026 product-format scope remains approved and unchanged.
+
 **Date:** 2026-11-28 · **Version:** 0.2  
 **Status:** Official-documentation evidence map and Phase 5 test design only. No host is certified; no host prototype, implementation, benchmark, state-size limit or audible restore policy is approved.  
 **Authority:** DEC-025 (unsaved recordings embedded; library samples referenced externally with relink/collect), DEC-042 (Source Snapshot Freeze persistence and reset isolation), DEC-034/038, GS-NFR-001, Q-P06/Q-P09/Q-T15 and AR-06.  
