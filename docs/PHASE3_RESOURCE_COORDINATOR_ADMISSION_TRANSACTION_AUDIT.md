@@ -667,3 +667,19 @@ Normative crosswalk: [Per-Namespace Rollover Linearization and Reuse-Gate Matrix
 - Persistent disposal ownership crosses root close only through the exact pre-reserved TransferID and validated destination; OutcomeUnknown retains the same identity and charge.
 
 RES-RLG-01…18 are planned only. No new pool, capacity, API or implementation is selected; 7/66 readiness and 124/124 R1 traceability are unchanged.
+
+
+## 37. Cross-namespace transaction admission and partial-activation recovery — 2026-11-30
+
+Normative companion: [Cross-Namespace Transaction Commit, Partial Activation & Recovery Proof](PHASE3_CROSS_NAMESPACE_TRANSACTION_COMMIT_AND_PARTIAL_ACTIVATION_RECOVERY_PROOF.md).
+
+- The Resource Coordinator remains the serialized non-real-time authority for shared byte/non-byte reservations and exact ledger revisions. It is not the semantic commit owner for document, render, device, MIDI, persistence or callback namespaces.
+- Each admitted cross-domain transaction fixes an immutable participant set, transaction class/policy revision, canonical parent operation, exact namespace generations/domain revisions, ReservationIDs and recovery destinations. Retries preserve the same transaction/participant identities.
+- Prepare is non-authoritative. The full candidate, predecessor coexistence, completion/reconciliation, abort/disposal and policy-required recovery capacity must be reserved before the first participant crosses an externally visible boundary.
+- Class A/B transactions publish at one owning logical boundary; Class C transactions use declared dependency-ordered owner commits and expose a participant state vector rather than claiming one global atomic point; Class D durable/external commits reconcile the same operation identity after ambiguous acknowledgement.
+- A participant commit with stale generation/domain/ledger revision is rejected before mutation. Duplicate commit is idempotent. OutcomeUnknown retains exact candidates, predecessor resources and reservations until queried/reconciled.
+- After partial Class C activation, already committed participants remain authoritative. The coordinator does not invent rollback; only a separately reserved/proven compensation or forward-recovery path may proceed, otherwise the affected dependency closure is quarantined.
+- Global Freeze remains Class B under DEC-042. AC-AUD-028 still blocks selection of mixed-result policy; no successful-subset or all-or-nothing behavior is inferred here.
+- Shutdown manifest references the exact transaction and participant identities; partial or OutcomeUnknown transactions remain in the accepted set and prevent CleanShutdownEligible where applicable.
+
+RES-XACT-01…18 are planned only. No global transaction manager, compensation policy, API, numeric capacity or implementation is selected. Readiness remains 7/66 and R1 traceability remains 124/124.
