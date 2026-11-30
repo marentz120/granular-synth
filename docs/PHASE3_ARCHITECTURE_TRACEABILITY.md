@@ -1048,3 +1048,15 @@ Normative crosswalk: [Standalone Gate Dependency & Owner-Decision Sequencing Mat
 - No requirement, Acceptance Criteria, fixture, EVID or readiness ID is added. No owner policy, technical choice, test result or gate closure is claimed.
 
 The 124/124 R1 acceptance/release-gate traceability baseline and 7/66 documentary readiness snapshot remain unchanged.
+
+
+## 60. Staged closure and dependency-cycle control — 2026-11-30
+
+Normative rule: [Standalone Gate Dependency & Owner-Decision Sequencing Matrix](PHASE3_STANDALONE_GATE_DEPENDENCY_AND_OWNER_DECISION_SEQUENCING_MATRIX.md) §11.
+
+- Q-T05/Q-T06/Q-T12/Q-T15 candidate design outputs are parallel inputs to the symbolic Q-T07 reservation vector.
+- Finite Q-T07 evidence is a later prerequisite for capacity/quality/persistence verification, not for the initial symbolic domain models.
+- Q-T12 candidate registry and Q-T15 candidate schema are prepared in parallel; final registry-to-state mapping is reconciled after owner review.
+- This staged interpretation prevents circular documentary prerequisites while preserving all final evidence and owner gates.
+
+No R1 requirement, Acceptance Criteria, fixture, EVID or readiness ID is added. No gate closes; readiness remains 7/66 and R1 traceability 124/124.

@@ -224,15 +224,15 @@ The active architecture work now has complete R1 acceptance-link coverage (124/1
 
 ## 6. Next highest-value work
 
-The controlling dependency order is now [PHASE3_STANDALONE_GATE_DEPENDENCY_AND_OWNER_DECISION_SEQUENCING_MATRIX.md](PHASE3_STANDALONE_GATE_DEPENDENCY_AND_OWNER_DECISION_SEQUENCING_MATRIX.md). Use it to avoid closing a downstream gate before its owner, target, capacity or platform prerequisite exists.
+The controlling order is [PHASE3_STANDALONE_GATE_DEPENDENCY_AND_OWNER_DECISION_SEQUENCING_MATRIX.md](PHASE3_STANDALONE_GATE_DEPENDENCY_AND_OWNER_DECISION_SEQUENCING_MATRIX.md), including its staged-closure/no-cycle rules.
 
-1. Preserve the owner-gated blockers: Q-P03/Q-L04 → Q-T01; Q-T03 minimum macOS/architecture; Q-P10 reference machine; Q-T12 registry grammar/semantic review; AC-AUD-028; multiple-open-document policy; Q-T17 support promise; and AR-06 restore-with-active-notes policy.
-2. Continue parallel, non-authoritative documentation: Q-T02 core boundary; source-backed Q-T12 inventory reconciliation; Q-T15 schema/migration alternatives; Q-T04/Q-T16/Q-T17 API and target evidence planning; deterministic model-level proofs.
-3. Do not claim Q-T05/Q-T07 closure until Q-T15 peak-memory, Q-P10, Q-T03/Q-T17, AC-AUD-028 and multiple-document overlap prerequisites are resolved and the required measurement is separately authorized.
-4. Resolve Q-T01/Q-T03 before any owner-authorized shell/device-lifecycle spike; a recommendation is not approval.
+1. Continue parallel design baselines for Q-T05/Q-T06/Q-T12/Q-T15; keep symbolic outputs explicit and candidate-only.
+2. Compose those outputs into the symbolic Q-T07 global reservation vector before seeking finite maxima.
+3. Preserve owner/target blockers: Q-P03/Q-L04 → Q-T01; Q-T03 minimum macOS/architecture; Q-P10 reference machine; Q-T12 grammar/semantic review; AC-AUD-028; multiple-open-document policy; Q-T17 support promise; and AR-06 where restore semantics apply.
+4. Obtain finite Q-T07/platform/durability evidence only after the required owner/target receipts and separate measurement/test authorization exist.
 5. Keep implementation, benchmarks, hardware tests and Phase 5 execution blocked until their separate explicit authorizations. Q-T08 worker activation and Q-T10/Q-T11 Spectral work remain deferred.
 
-**Recommended disposition:** dependency mapping is a planning control, not a readiness result. Documentary readiness remains 7/66; R1 traceability remains 124/124. No gate is closed or implementation authorized.
+**Recommended disposition:** design baselines may proceed in parallel; finite verification is staged after symbolic composition and owner/target inputs. Documentary readiness remains 7/66; R1 traceability remains 124/124. No gate is closed or implementation authorized.
 ## 7. Resource-coordinator evidence boundary — 2026-11-29
 
 The cross-domain reservation model is documented in [PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md](PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md). The 2026-11-29 refinement adds generation-bound per-reader leases, distinct pinned-page/lease-record/writable-page dimensions, pre-publication retirement credits and status ownership; it strengthens SG-05/07/10 but closes no gate. The coordinator is not implemented, capacities remain symbolic, and RES-ADM-01…18 have not been executed. AC-AUD-028 remains an owner decision. The current 7/66 documentary checklist snapshot is unchanged.
@@ -699,3 +699,10 @@ The [Standalone Gate Dependency & Owner-Decision Sequencing Matrix](PHASE3_STAND
 - Reference-machine approval is not benchmark authorization; framework recommendation is not shell-spike authorization.
 
 Gate effect: sequencing/traceability only. No owner decision, technical approval, fixture/AC ID, numeric capacity or readiness criterion is added. Readiness remains 7/66; R1 traceability remains 124/124.
+
+
+## 47. Staged closure and dependency-cycle control — 2026-11-30
+
+The dependency matrix now separates design baselines from finite enforcement and verification. Q-T05/Q-T06/Q-T12/Q-T15 may produce candidate contracts in parallel; their symbolic outputs feed Q-T07's global reservation vector. Finite Q-T07 evidence then feeds domain verification, including Q-T05/Q-T06 and Q-T15 peak-memory validation. Q-T12 candidate descriptors and Q-T15 candidate schema are prepared in parallel, with final registry-to-state mapping reconciled after owner review.
+
+This removes false serial/circular prerequisites without lowering final closure evidence. No gate, owner decision, numeric maximum or readiness criterion is added or closed. Readiness remains 7/66; R1 traceability remains 124/124.

@@ -159,3 +159,15 @@ It separates:
 The critical dependencies are Q-P03/Q-L04 before Q-T01; Q-T03 before minimum-target platform claims; Q-P10 plus separate measurement authorization before Q-T07 capacity measurements; Q-T17 before device/rate claims; Q-T05/Q-T06/Q-T15 plus AC-AUD-028 and multiple-open-document policy before finite aggregate memory closure; and Q-T12 owner review before registry implementation. Q-T02, source-backed inventory reconciliation, persistence alternatives and deterministic model proofs can proceed in parallel.
 
 No owner decision, technical approval, measurement, implementation or test result is created by this sequencing map. Q-T01/Q-T03/Q-T04/Q-T05/Q-T06/Q-T07/Q-T09/Q-T12/Q-T13/Q-T14/Q-T15/Q-T16/Q-T17 remain open/proposed as recorded; Q-T08/Q-T10/Q-T11 remain deferred. Readiness remains 7/66 and R1 traceability remains 124/124.
+
+
+## 15. Staged closure for coupled resource and persistence gates — 2026-11-30
+
+The dependency matrix's staged-closure rule prevents circular gating:
+
+- Q-T05 asset/residency, Q-T06 table lifetime, Q-T12 semantic inventory and Q-T15 candidate container are design baselines that can proceed in parallel.
+- Their symbolic payload, table, recording/Freeze and state-I/O peak vectors feed Q-T07's symbolic global reservation model; no finite number is inferred.
+- Q-T07 finite capacity evidence follows owner/target prerequisites (Q-P10, Q-T03/Q-T17, AC-AUD-028 and multiple-open-document policy) and separate measurement authorization.
+- Q-T12 owner-reviewed descriptors are then reconciled into the Q-T15 schema; Q-T15's migration/persistence evidence completes the state-mapping validation.
+
+A candidate schema is not a durable container; a symbolic vector is not a finite capacity; and an approved reference machine is not benchmark authorization. The Q-T and SG states, 7/66 readiness snapshot and 124/124 traceability remain unchanged.
