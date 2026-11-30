@@ -385,3 +385,14 @@ Normative cross-domain matrix: [Per-Domain Ownership Transfer and Persistent Res
 - Persistent controller mappings and endpoint preferences belong to document/settings state; transient queue slots and receive contexts are runtime resources and are not persisted as assets.
 - Event disposition after a producer seal remains OPEN and must preserve DEC-016/021 controller-only operation, DEC-034 channel fan-out and DEC-039 transport semantics. No drop/replay policy or Core MIDI API is selected.
 - RES-DOMOWN-11 is planned only; endpoint, producer, callback and queue maxima remain OPEN.
+
+## 19. Operation-indexed MIDI reconnect failure-cut obligations — 2026-11-30
+
+Normative companion: [Per-Operation Failure-Cut Reachability and Incremental Recovery-Vector Audit](PHASE3_PER_OPERATION_FAILURE_CUT_REACHABILITY_AND_INCREMENTAL_RECOVERY_VECTOR_AUDIT.md).
+
+- MIDI reconnect admission covers the complete successor queue set, producer anchors/epochs, fixed event slots, queue metadata, bounded outcomes and consumer backlog before producer activation.
+- A successor routing commit does not release the old producer anchor or queue. Old producer callback-entry closure/in-flight return and old consumer disposition/drain are independent predicates.
+- FC-3 partial routing retains old and successor generations separately; old events are not retagged. FC-4 reconciles the same endpoint/operation identity. FC-5 disposes queue storage only off RT after both producer and consumer obligations close.
+- During shutdown, the manifest references existing endpoint/producer/queue reservations; unresolved callback or consumer obligations prevent clean status.
+
+RES-OPFC-08/09/13/14 are planned only. DEC-016/021/034/039 remain unchanged; Q-T17, endpoint/producer/callback maxima and post-seal event disposition remain OPEN. No Core MIDI API or hardware behavior is selected.
