@@ -791,3 +791,17 @@ Normative proof: [Feasible-State Capacity Enumeration and Global Reservation Vec
 - Q-T16 opaque workspace, callback/producer maxima, executor fences and service fairness remain evidence gates. No liveness or process-memory-bound claim is made.
 
 RES-GVEC-01…18 are planned only; no lock-free algorithm, executor, queue topology, numeric capacity or gate closure is selected.
+
+
+## 43. Pre-boundary admission, local enforcement and RT prohibition — 2026-11-30
+
+Normative crosswalk: [Pre-Boundary Enforcement Contract Audit](PHASE3_PRE_BOUNDARY_ENFORCEMENT_CONTRACT_AUDIT.md).
+
+- Non-RT owners classify and validate an operation, reserve the complete global vector, reserve bounded local destinations, then materialize/dispatch/register/publish. No side effect may create an unrepresented obligation.
+- The Resource Coordinator owns shared ledger serialization; domain owners own the exact local admission check at the boundary. Neither may substitute for the other's authority.
+- Audio/render admission checks only already prepared fixed-pool/generation capacity. MIDI/device callbacks use only pre-reserved queue/anchor/use capacity. They never call the coordinator, allocate fallback records, block, wait, log, join, drain or free.
+- Reader leases precede range/pointer exposure; producer queue/anchor reservations precede callback enable; worker/job/attempt/result/writer-fence reservations precede dispatch; command/publication/retirement reservations precede enqueue/swap; disposal result/persistent identity precedes dispatch.
+- A missing or unknown capacity dimension rejects before the boundary. An unexpected post-acceptance destination failure retains the exact record and charge in quarantine; timeout, queue-empty or cancellation is not release evidence.
+- Writer fencing, worker termination, external callback no-future-entry, in-flight callback return, consumer drain, source-reader quiescence, persistence commit and disposal completion remain independent.
+
+RES-PRE-01…14 are planned only. No executor, lock order, atomic primitive, callback algorithm, numeric maximum or liveness guarantee is selected.
