@@ -730,3 +730,20 @@ The [Completion Record Lifetime Coexistence and Shared-Pool Transfer Proof](PHAS
 | GS-NFR-001/005/008; IF-01/11/12; DEC-043 | Isolate diagnostics/status pressure from terminal, reconciliation and quarantine capacity; fail closed on unproved sharing | RES-COEX-06/16/18 |
 
 RES-COEX-01…18 are planned traceability links only, not formal AC IDs or executed results. The 124/124 R1 traceability baseline is unchanged.
+
+## 38. Feasible-state global reservation-vector traceability — DEC-043 Standalone
+
+The [Feasible-State Capacity Enumeration and Global Reservation Vector Proof](PHASE3_FEASIBLE_STATE_CAPACITY_ENUMERATION_AND_GLOBAL_RESERVATION_VECTOR_PROOF.md) maps the global capacity argument to existing R1 requirements, decisions, interfaces and planned fixtures. It adds no formal acceptance criterion.
+
+| Requirement / decision family | Architectural obligation | Planned fixtures |
+|---|---|---|
+| GS-ARC-006/007; GS-NFR-001/003/005/008; IF-01/03/11 | One global byte/non-byte ledger covers every feasible admitted overlap; no partial multi-domain reservation | RES-GVEC-01/05/15/17 |
+| GS-SMG-001…021; DEC-020/025/042; IF-03/06/07/11/12 | Recording, Freeze and Save preserve distinct page, snapshot, lease, writer, staging and completion obligations | RES-GVEC-05/10 |
+| GS-SMG-001…021; Q-T16; IF-03/11 | Decoder/materialization peak includes known extents and explicit opaque-workspace uncertainty | RES-GVEC-03/16 |
+| GS-ARC-006/007; Q-T17; IF-05/06/07/09 | Device callback and MIDI producer/consumer generations remain separately bounded through reconfiguration/reconnect | RES-GVEC-07/08 |
+| GS-PRS-001…009; DEC-025; Q-T15; IF-03/11/12 | Restore/Save preserve old runtime, candidate, migration/staging and durable ownership until exact commit/release | RES-GVEC-04/09/13 |
+| GS-NFR-001/005/008; IF-01/03/05/06/07/09/11/12 | Shared-pool occupancy is derived from feasible states and proved slot mapping; saturation rejects before the boundary | RES-GVEC-02/11/14/15/17 |
+| DEC-017/020/028/042; Q-T07; AC-AUD-028 | Four layers/four Freeze participants and resource maxima are not conflated; owner policy remains open | RES-GVEC-10/18 |
+| DEC-043; Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17 | Standalone-only active scope and all framework/platform/resource evidence gates remain open | RES-GVEC-01/06/12/16/18 |
+
+RES-GVEC-01…18 are planned traceability fixtures only, not executed tests or new acceptance IDs. DECISIONS_LOG is unchanged; documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124. No gate is closed.
