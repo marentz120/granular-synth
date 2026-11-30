@@ -213,3 +213,16 @@ This refines existing R1 architecture mappings. It adds no requirement, acceptan
 DEC-025/028/039/040/042/043 and `DECISIONS_LOG.md` are unchanged. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124 until independently re-audited. No gate is closed.
 
 No source code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution, release or PR merge is authorized or performed.
+
+
+## 11. Generation rollover interaction — 2026-11-30
+
+Companion proof: [Generation Rollover and Stale-Message Rejection Proof](PHASE3_GENERATION_ROLLOVER_AND_STALE_MESSAGE_REJECTION_PROOF.md).
+
+- The manifest records exact RootID/RootGeneration, ShutdownGeneration, accepted canonical operation identities, ManifestRevision and LedgerRevision. It is not rebound when any referenced generation or revision changes.
+- A successor root or runtime does not satisfy old-root shutdown obligations. Late old completions, leases, callback anchors and disposal identities remain attached to their original owners until reconciled or explicitly transferred.
+- Persistent ResourceID/Generation and DisposalOperationID must be transferred to the persistent namespace before root-local replay compaction; the same TransferID is used for ambiguous acknowledgement.
+- The validate-and-seal point remains atomic. A stale predecessor/manifest/ledger revision withholds the seal; no check-then-seal gap or post-seal replacement identity is allowed.
+- An unresolved externally reachable callback anchor remains an explicit process-exit evidence/policy gate.
+
+RES-GEN-14/16 complement RES-MAN fixtures; both sets are planned only. No process-exit policy or callback API guarantee is inferred.
