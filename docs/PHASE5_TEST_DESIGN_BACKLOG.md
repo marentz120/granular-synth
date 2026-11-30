@@ -782,3 +782,31 @@ Contract: [Generation Rollover and Stale-Message Rejection Proof](PHASE3_GENERAT
 **Shared oracle:** canonical tuple/digest; namespace owner; predecessor/successor generation; exact original destination/writer/lease/resource/queue/anchor identity; rollover linearization result; ledger revision and exact-once mutation count; stale/duplicate/conflict/OutcomeUnknown disposition; independent producer/callback/writer/consumer/reader fences; byte/non-byte deltas; retained/quarantine state; release predicate.
 
 No fixture has been executed. No benchmark, hardware test, numeric threshold or readiness-gate closure is claimed.
+
+## 25. Per-namespace rollover linearization and physical-reuse fixtures — 2026-11-30
+Contract: [Per-Namespace Rollover Linearization and Reuse-Gate Matrix](PHASE3_PER_NAMESPACE_ROLLOVER_LINEARIZATION_AND_REUSE_GATE_MATRIX.md). These fixtures complement RES-GEN and domain-specific callback/shutdown suites; they are planned design oracles only, not formal AC IDs or authorization to execute Phase 5.
+
+| Fixture | Requirement / decision linkage | Stimulus | Required observable / oracle |
+|---|---|---|---|
+| RES-RLG-01 | GS-PRS-001…009; IF-03/11 | Candidate root prepared while predecessor is current; predecessor revision changes before commit | Successor not activated; predecessor remains authoritative; candidate remains owned for safe disposal |
+| RES-RLG-02 | GS-PRS-001…009; GS-NFR-005/008 | Old-root child arrives after successor commit | Rejected before dispatch/permit/ledger mutation; no rebinding |
+| RES-RLG-03 | GS-NFR-001/005/008; IF-09 | Producer epoch rolls while old invocation is in flight | New submissions use successor epoch; old invocation remains on old queue/destination |
+| RES-RLG-04 | GS-NFR-001/005/008; Q-T17 | Producer/queue slot offered for reuse before no-future-entry and in-flight-return evidence | Reuse denied; old queue/anchor remains charged or quarantined |
+| RES-RLG-05 | GS-NFR-001/005/008; IF-03/11 | Worker slot reassigned before side-effect closure/writer fence | Reuse denied; old attempt and destination remain addressable |
+| RES-RLG-06 | GS-NFR-001/005/008; IF-01/11 | Result consumed but writer not fenced | Completion destination cannot be reused |
+| RES-RLG-07 | GS-NFR-001/005/008; IF-01/11 | Writer fenced but result not consumed/reconciled | Destination remains unavailable |
+| RES-RLG-08 | GS-NFR-005/008; IF-01/11 | Old writer fence names a successor destination/attempt generation | Stale fence rejected before ledger mutation |
+| RES-RLG-09 | DEC-025/042; GS-SMG-001…021; IF-06/07 | Page slot offered for reuse while an exact reader lease remains | Reuse denied; old page generation and pinned charge remain |
+| RES-RLG-10 | GS-NFR-005/008; GS-SMG-001…021 | Duplicate old lease release after page-slot reuse | Only old lease closes idempotently; successor page unchanged |
+| RES-RLG-11 | GS-ARC-006/007; GS-SMG-001…021; IF-05 | Render swap commits while old voice/grain still references displaced generation | Successor render is current; old pool remains retained |
+| RES-RLG-12 | GS-ARC-006/007; Q-T17; IF-05 | Callback externally registered while local admission gate remains sealed | Candidate payload cannot be dereferenced before local activation |
+| RES-RLG-13 | GS-ARC-006/007; Q-T17; IF-05 | Local callback seal commits but external fence/in-flight-return evidence is missing | Anchor/payload reuse denied; old context remains charged/quarantined |
+| RES-RLG-14 | GS-MID-001…008; DEC-039; IF-09 | Queue-set switch while old producer can still enqueue | Old events remain old-generation and are drained/rejected there |
+| RES-RLG-15 | GS-PRS-001…009; IF-03/11 | Shutdown manifest revision changes before validate-and-seal | Seal withheld; exact accepted set is revalidated |
+| RES-RLG-16 | DEC-025/042; GS-PRS-001…009; IF-11 | Root compaction begins while persistent transfer is OutcomeUnknown | Same TransferID and ResourceID/Generation remain retained |
+| RES-RLG-17 | GS-NFR-005/008; IF-03/11 | Generation/sequence exhaustion while an old identity remains retained | New issuance fails closed; no wrap, alias, reset or reuse |
+| RES-RLG-18 | GS-ARC-006/007; GS-NFR-001/005/008; Q-T17 | One namespace rolls while another namespace's old fence is unresolved | Only the named namespace changes authority; unrelated obligations remain charged |
+
+**Shared oracle:** namespace owner/stable identity; exact predecessor/successor generation; parent Root/Operation; reservation and ledger/domain revisions; prepare/commit result and linearization point; old-message class; exact destination/writer/lease/queue/anchor/resource/manifest identity; independent fence/drain/reconciliation predicates; byte/non-byte deltas; quarantine/retention state; physical reuse decision.
+
+No fixture has been executed. No benchmark, hardware test, numeric threshold or readiness-gate closure is claimed.
