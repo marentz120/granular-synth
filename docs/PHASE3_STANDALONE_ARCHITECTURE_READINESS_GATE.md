@@ -676,3 +676,16 @@ The [Evidence Artifact Source, Authority & Revision Crosswalk](PHASE3_EVIDENCE_A
 - No EVID label changes the SG scoring model or closes a criterion. DEC-004/026/025/042/043 remain unchanged; AU/VST3 host work remains deferred.
 
 Gate effect: provenance reconciliation only. No SG criterion or Q-T gate is closed; readiness remains 7/66.
+
+
+## 45. Source authority and supersession reconciliation — 2026-11-30
+
+See [PHASE3_SOURCE_AUTHORITY_CONFLICT_AND_SUPERSESSION_AUDIT.md](PHASE3_SOURCE_AUTHORITY_CONFLICT_AND_SUPERSESSION_AUDIT.md).
+
+- DEC-004/026 remain approved product-format scope; DEC-043 keeps AU/VST3 host research and engineering deferred.
+- DEC-042 Source Snapshot semantics are approved; AC-AUD-028 remains owner-gated.
+- DEC-025/042 payload requirements are distinct from Q-T15's unapproved Standalone container and durability details.
+- DEC-005/JUCE, Q-T03/macOS 12+, Q-T12 registry details and numeric capacity remain proposals/open gates.
+- Historical AU/VST3 host fixtures do not count as Standalone readiness evidence or blockers.
+
+Gate effect: source-authority clarification only. No SG criterion or Q-T gate is closed; readiness remains 7/66.
