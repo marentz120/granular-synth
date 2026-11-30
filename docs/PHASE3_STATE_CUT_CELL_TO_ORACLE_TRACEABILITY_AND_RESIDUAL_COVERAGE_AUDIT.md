@@ -169,3 +169,14 @@ The 96 subcases are planned test design, not Phase 5 authorization. Conditional 
 ## 9. Scope guardrails
 
 No source code, DSP, Plugin Shell, UI, AU/VST3 host research/implementation, benchmark, hardware test, process-memory measurement, Phase 5 execution, release or PR merge is authorized or performed by this audit.
+
+## Conditional-cell prerequisite and evidence-gate crosswalk — 2026-11-30
+
+The [Conditional Cell Prerequisite and Evidence-Gate Matrix](PHASE3_CONDITIONAL_CELL_PREREQUISITE_AND_EVIDENCE_GATE_MATRIX.md) expands the 39 C classifications into explicit scenario prerequisites, deterministic model assertions and separate platform, persistence, capacity and owner gates.
+
+- Every C cell remains C; no conditional cell is promoted to Reachable or N/A.
+- A missing scenario prerequisite is Not Applicable for that run, not a pass.
+- A deterministic model assertion does not close Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17 or prove external API behavior.
+- FS-09 × FC-3/FC-4/FC-6 retains AC-AUD-028 for policy-dependent Global Freeze outcomes; structural identity/retention assertions remain policy-neutral.
+- The current 14-state matrix does not assume multiple open documents.
+- RES-CELL-xx/FC-y keys, 96 planned subcases and RES-FSC-01…18 are unchanged. No Phase 5 execution is authorized.
