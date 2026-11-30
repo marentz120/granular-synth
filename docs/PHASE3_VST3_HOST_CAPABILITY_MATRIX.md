@@ -1,5 +1,7 @@
 # Phase 3 VST3 Host Capability Matrix
 
+> **DEC-043 execution-scope notice (2026-11-30):** This document is retained as historical/future-format reference only. AU/VST3 host-specific research, prototypes, implementation, tests and certification are deferred until the owner approves the Standalone readiness gate. Do not treat the planned host fixtures or open host-evidence rows here as active Standalone Phase 3 work. DEC-004/DEC-026 product-format scope remains approved and unchanged.
+
 **Version:** 0.2 — dirty-state notification evidence added, 2026-11-28  
 **Status:** Evidence inventory only. No host is certified for GRANULAR SYNTH. No host prototype, SDK implementation, or compatibility promise is approved.  
 **Authority:** DEC-020 (live input), DEC-026 (AU + VST3 R1 formats), DEC-034 (same-channel layer fan-out), DEC-038 (MPE per-note pitch range), GS-ARC-006/007 (master + four layer outputs and live input), Q-P06 and Q-P09.  
