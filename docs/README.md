@@ -113,3 +113,6 @@ AU/VST3 host capability matrices, component/bus strategy, plugin host persistenc
 - [PHASE3_FAILURE_CUT_EVIDENCE_PROVENANCE_AND_RECOVERY_CAPACITY_MATRIX.md](PHASE3_FAILURE_CUT_EVIDENCE_PROVENANCE_AND_RECOVERY_CAPACITY_MATRIX.md) — DEC-043 Standalone crosswalk for FC-0…FC-6 source provenance, reservation/ledger revisions, retained obligations, pre-reserved recovery/quarantine capacity and exact release predicates; 16 RES-FCE fixtures planned only, no numeric capacity or gate closure.
 
 - [PHASE3_PER_OPERATION_FAILURE_CUT_REACHABILITY_AND_INCREMENTAL_RECOVERY_VECTOR_AUDIT.md](PHASE3_PER_OPERATION_FAILURE_CUT_REACHABILITY_AND_INCREMENTAL_RECOVERY_VECTOR_AUDIT.md) — DEC-043 Standalone operation × FC-0…FC-6 reachability matrix for Restore, Save, device/render, MIDI, recording, Global Freeze, shutdown and persistent transfer; identity-aware incremental byte/non-byte recovery vectors, owner-specific release predicates and 18 planned RES-OPFC fixtures; no numeric capacity or gate closure.
+
+
+- [PHASE3_FEASIBLE_STATE_FAILURE_CUT_CROSS_PRODUCT_COVERAGE_AUDIT.md](PHASE3_FEASIBLE_STATE_FAILURE_CUT_CROSS_PRODUCT_COVERAGE_AUDIT.md) — DEC-043 Standalone 14-state × FC-0…FC-6 cross-product (98 documentary cells), cross-domain overlap/recovery-vector coverage and 18 planned RES-FSC fixtures; no numeric capacity, recovery policy, executed test or gate closure.
