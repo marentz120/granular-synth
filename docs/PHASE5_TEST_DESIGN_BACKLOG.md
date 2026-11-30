@@ -896,3 +896,32 @@ Contract: [Failure-Cut Evidence Provenance and Recovery-Capacity Matrix](PHASE3_
 **Shared oracle:** immutable transaction/participant/dependency identities; evidence class/source revision; reservation and ledger/domain revisions; byte/non-byte vector; terminal/reconciliation/disposal/quarantine destination; commit receipts; independent fence evidence; same-identity recovery; accepted-set/manifest revision; exact physical-reuse decision.
 
 No fixture has been executed. No benchmark, hardware test, numeric threshold, formal acceptance ID or readiness-gate closure is claimed.
+
+## 29. Per-operation failure-cut reachability and incremental recovery-vector fixtures — 2026-11-30
+
+Contract: [Per-Operation Failure-Cut Reachability and Incremental Recovery-Vector Audit](PHASE3_PER_OPERATION_FAILURE_CUT_REACHABILITY_AND_INCREMENTAL_RECOVERY_VECTOR_AUDIT.md). These are planned deterministic design oracles only; they add no formal acceptance IDs and do not authorize Phase 5 execution.
+
+| Fixture | Requirement / decision linkage | Stimulus | Required observable / oracle |
+|---|---|---|---|
+| RES-OPFC-01 | DEC-025/042; Q-T15/Q-T16; IF-03/11 | Restore decode/migration fails after partial bounded materialization | Old runtime remains authoritative; candidate, child attempt, reader and disposal obligations remain charged until exact cleanup |
+| RES-OPFC-02 | IF-03/05/07/11; GS-ARC-006/007 | Restore sees stale commit revision, then a separate run loses publication acknowledgement | Stale validation causes no mutation; ambiguous publication reconciles the same transaction/participant identity |
+| RES-OPFC-03 | DEC-025/042; Q-T07/Q-T15; IF-03/11/12 | Concurrent Save readers and serializer staging compete for admitted headroom | Complete reader/byte/result vector is admitted atomically; no partial lease set or post-cut allocation |
+| RES-OPFC-04 | DEC-025/042; Q-T15; IF-03/11/12 | Durable replacement acknowledgement is lost while reader cancellation races copy completion | Multi-participant FC-3 is used only if the selected persistence protocol requires it; same-ID reconciliation and independent reader release are proven |
+| RES-OPFC-05 | Q-T01/Q-T03/Q-T17; IF-05/07/11 | Device/render candidate preparation fails or sees stale domain revision | Predecessor remains authoritative; candidate disposal uses reserved result and retirement capacity |
+| RES-OPFC-06 | GS-ARC-006/007; Q-T17; IF-05/07/11 | Device participant commits but dependent render activation fails | Committed device remains authoritative; dependent closure is blocked; only pre-reserved forward recovery or quarantine is allowed |
+| RES-OPFC-07 | Q-T17; GS-NFR-005/008 | Device stop/destroy returns while callback fence or in-flight return is unknown | Anchor, payload and old render resources remain charged; no timeout-based reuse |
+| RES-OPFC-08 | DEC-039; GS-MID-001…008; IF-09 | Successor MIDI endpoint exists but complete queue-set reservation/preparation fails | No successor producer/routing activation; old topology and exact queue generation remain intact |
+| RES-OPFC-09 | DEC-016/021/034/039; Q-T17; IF-09 | Successor MIDI routing commits while old producer callback and consumer backlog remain | New events use successor generation only; old anchor and queue remain separately retained until producer return and consumer disposition |
+| RES-OPFC-10 | DEC-025/042; GS-SMG-001…021; Q-T07 | Recording writer terminates without side-effect closure or final watermark | No final watermark/publication; writer and page obligations remain charged |
+| RES-OPFC-11 | DEC-025/042; GS-SMG-001…021; IF-05/07/11 | Recording watermark commits while page publication/reader acquisition is delayed or unknown | Range stays private until publication and lease are authoritative; page, lease and disposal predicates remain independent |
+| RES-OPFC-12 | DEC-042; AC-AUD-028; GS-SMG-021 | One or more of four Global Freeze preparations fail or become OutcomeUnknown | Preserve all four identities and aggregate result; no subset publication or inferred all-or-nothing policy |
+| RES-OPFC-13 | GS-PRS-001…009; IF-03/11/12 | Shutdown accepted set or LedgerRevision changes between manifest snapshot and seal | Seal is withheld; exact set is revalidated; no entry is omitted/rebound and no clean status is emitted |
+| RES-OPFC-14 | GS-PRS-001…009; Q-T17; GS-NFR-005/008 | Shutdown begins with unresolved callback, reader, worker or disposal obligation | Exact owner identities remain in manifest and charged; safe independent drains continue; clean status remains false |
+| RES-OPFC-15 | IF-01/03/11/12; GS-NFR-005/008 | Persistent destination owner may have committed but source-ledger acknowledgement is lost | Same TransferID/ResourceID reconciles; both metadata records may coexist; physical bytes are charged once |
+| RES-OPFC-16 | GS-PRS-001…009; IF-03/11/12 | Root close overlaps persistent disposal and replay compaction | Destination disposal identity survives root close; replay does not compact before transfer reconciliation |
+| RES-OPFC-17 | Q-T07/Q-T16; GS-NFR-001/005/008 | Restore, recording, Freeze, Save, MIDI and device/render overlap at a feasible failure cut | Identity-union byte accounting and separate non-byte dimensions are checked independently; unknown dimensions remain OPEN |
+| RES-OPFC-18 | IF-01/03/11; GS-NFR-005/008 | Required compensation/recovery/quarantine destination was not reserved before the irreversible boundary | No recovery side effect or post-cut allocation begins; affected closure remains retained/quarantined |
+
+**Shared oracle:** immutable operation/transaction/participant/reservation identities and generations; source evidence revision; expected/current ledger and domain revisions; identity-deduplicated physical bytes; separate job, terminal, reconciliation, lease, writer, callback/producer, queue, retirement, disposal and manifest occupancy; owner receipts; independent fence evidence; same-identity recovery; exact physical-reuse and clean-shutdown decisions.
+
+No fixture has been executed. No benchmark, hardware test, numeric threshold, formal acceptance ID or readiness-gate closure is claimed.
