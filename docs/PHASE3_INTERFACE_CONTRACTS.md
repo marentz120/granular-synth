@@ -600,3 +600,19 @@ Normative analysis: [Feasible-State Capacity Enumeration and Global Reservation 
 - **Real-time boundary:** Audio/MIDI/device callbacks and render consumers never compute the vector, wait for admission, allocate fallback records, acquire coordinator serialization or release memory.
 
 RES-GVEC-01…18 are planned only. This contract selects no API, queue, executor, allocator, numeric cap or product policy; it closes no readiness gate.
+
+
+## 7.25 Pre-boundary reservation and domain enforcement — IF-01/03/05/06/07/09/11/12, DEC-043 Standalone
+
+Normative audit: [Pre-Boundary Enforcement Contract Audit](PHASE3_PRE_BOUNDARY_ENFORCEMENT_CONTRACT_AUDIT.md).
+
+- IF-03 command publication requires the immutable payload, command slot, publication result and retirement credit before enqueue; enqueue is not safe-point activation.
+- IF-05 sample/decode requires a generation-bound permit before every project-owned allocation, chunk or growth; candidate publication waits for complete validation and disposal/retirement capacity.
+- IF-06 requires a reader lease before exposing a rolling-source range to serializer/export; recording writer/session and writable-page capacity are admitted before activation.
+- IF-07 requires the complete required lease/participant/staging set before snapshot descriptor exposure and one safe-point transaction. AC-AUD-028 remains unresolved.
+- IF-09 requires the complete per-stream queue/anchor/in-flight set before producer callback enable. Endpoint count does not prove producer concurrency.
+- IF-01 render and note/grain admission use prepared generation capacity and bounded local checks only; no coordinator call, allocation, fallback or wait occurs on RT.
+- IF-11 host-specific behavior remains deferred under DEC-043. Only generic persistence principles shared with Standalone are referenced; no AU/VST3 host work is activated.
+- IF-12 may later observe the exact boundary/rejection/fence/release events; this contract does not authorize harness implementation or execution.
+
+PRE-BND-01…14 and RES-PRE-01…14 are documentary identifiers. No public signature, API, queue, executor, allocator, capacity or implementation is selected.
