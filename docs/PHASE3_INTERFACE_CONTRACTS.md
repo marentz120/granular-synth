@@ -616,3 +616,18 @@ Normative audit: [Pre-Boundary Enforcement Contract Audit](PHASE3_PRE_BOUNDARY_E
 - IF-12 may later observe the exact boundary/rejection/fence/release events; this contract does not authorize harness implementation or execution.
 
 PRE-BND-01…14 and RES-PRE-01…14 are documentary identifiers. No public signature, API, queue, executor, allocator, capacity or implementation is selected.
+
+## 7.26 Cross-domain identity propagation — IF-01/03/05/06/07/09/11/12, DEC-043 Standalone
+
+Normative crosswalk: [Cross-Domain Reservation Identity Propagation Audit](PHASE3_CROSS_DOMAIN_RESERVATION_IDENTITY_PROPAGATION_AUDIT.md).
+
+- Every interface crossing that can create an independently progressing obligation carries its canonical parent operation and exact generation scope; child operations have distinct operation identities while inheriting RootID/RootGeneration.
+- Admission/permit interfaces preserve ReservationID/Generation and the admission LedgerRevision. LedgerRevision is validation evidence, not an identity substitute.
+- Worker dispatch binds AttemptID, WorkerSlotGeneration, optional PermitID/ResourceID, CompletionDestinationID/DestinationGeneration and the attempt's WriterGeneration before submit. Workers cannot mint replacements after an ambiguous acknowledgement.
+- Reader interfaces carry LeaseID/ReaderGeneration plus exact source/page generations, range, committed watermark and parent operation; a watermark alone does not protect lifetime.
+- Device/MIDI interfaces distinguish endpoint, producer epoch, queue-set generation, callback registration/anchor and payload generations. Endpoint or device identity does not prove callback serialization or quiescence.
+- Structural publication carries candidate and expected-old ResourceID/Generation plus command/result/retirement identities. A successful swap transfers the same allocation identity; it does not create a second byte charge.
+- Transfer and shutdown interfaces preserve TransferID, source/destination ownership and the exact manifest/ledger revisions. A stale revision blocks commit/seal; it never rebinds an entry to a newer resource.
+- AU/VST3 host-specific identity mappings remain deferred under DEC-043; this addendum applies to active Standalone contracts only.
+
+No public signature or ABI is selected. RES-IDP-01…18 are planned documentary fixtures only.
