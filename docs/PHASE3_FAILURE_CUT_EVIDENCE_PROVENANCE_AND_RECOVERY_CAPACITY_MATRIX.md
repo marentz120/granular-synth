@@ -138,3 +138,16 @@ Normative companion: [Per-Operation Failure-Cut Reachability and Incremental Rec
 - RES-OPFC-01…18 add operation-indexed oracles but no formal acceptance IDs. They are planned only.
 
 The operation audit closes a documentary reachability/vector crosswalk only. It does not close numeric capacity, platform, owner, implementation, liveness or verification evidence.
+
+
+## 12. Feasible-state × failure-cut provenance and coverage — 2026-11-30
+
+Companion: [Feasible-State × Failure-Cut Cross-Product Coverage Audit](PHASE3_FEASIBLE_STATE_FAILURE_CUT_CROSS_PRODUCT_COVERAGE_AUDIT.md).
+
+- The 14 FS-00…FS-13 states are cross-classified against FC-0…FC-6. Each cell retains the same immutable transaction/participant identity, source revision, expected/current domain and ledger revision, reservation provenance and release predicate required by this matrix.
+- Cross-domain state occupancy is the identity union of existing live and incremental obligations; the audit creates no second recovery or quarantine pool.
+- Callback anchors/in-flight callbacks, MIDI producer anchors/consumer backlog, reader leases/pinned pages/writable pages, worker attempts, terminal/reconciliation records and disposal identities remain separate dimensions.
+- RES-FSC-01…18 add simultaneous-state oracles to RES-FCE and RES-OPFC. They do not add formal acceptance IDs or executed results.
+- AC-AUD-028, Q-T07/Q-T15/Q-T16/Q-T17 and multiple-open-document policy remain open. No numeric capacity or platform guarantee is inferred.
+
+This is a documentary cross-product only; no recovery policy, benchmark, Phase 5 execution or gate closure is claimed.
