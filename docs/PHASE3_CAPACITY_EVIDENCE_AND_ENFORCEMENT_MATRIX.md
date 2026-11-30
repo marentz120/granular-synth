@@ -162,3 +162,17 @@ The [Capacity Dimension Ownership and Source Closure Register](PHASE3_CAPACITY_D
 - RES-CAPOWN-01…12 are planned register-completeness fixtures only. No finite maximum or readiness gate is closed.
 
 DECISIONS_LOG remains unchanged. Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, AC-AUD-028 and multiple-open-document policy remain open. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124.
+
+
+## 14. Pre-boundary enforcement contract audit — 2026-11-30
+
+The [Pre-Boundary Enforcement Contract Audit](PHASE3_PRE_BOUNDARY_ENFORCEMENT_CONTRACT_AUDIT.md) turns the domain-level enforcement points in §3 into an ordered contract across the IF, coordinator, memory and threading specifications.
+
+- A resource-bearing obligation must have its complete required global reservation and bounded terminal/failure destination before the first side effect that can create it.
+- The order is: classify root/child → validate identity/extents → reserve the complete vector atomically → reserve local slots/leases/queues/completion/failure destinations → materialize/prepare under permits → cross the domain boundary → publish/activate at one generation-checked point → reconcile/release on independent evidence.
+- The domain owner enforces its local bound; the Resource Coordinator remains the sole global ledger authority. A coordinator approval does not replace domain-side enforcement.
+- The audit maps document roots, sample/decode, restore, save/readers, recording, Freeze, structural publication, worker dispatch, device callbacks, MIDI producers, render pools, retirement/disposal and shutdown sealing to PRE-BND-01…14.
+- RES-PRE-01…14 are planned fixtures only. No implementation/API call, finite maximum or readiness gate is established.
+- Opaque decoder workspace, callback/executor fences, all concurrency maxima, AC-AUD-028 and multiple-open-document policy remain OPEN.
+
+DECISIONS_LOG is unchanged. DEC-004/026 product-format approval and DEC-043 Standalone-first execution remain intact.
