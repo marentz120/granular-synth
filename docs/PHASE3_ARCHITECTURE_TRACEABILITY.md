@@ -943,3 +943,16 @@ The [State/Cut Cell-to-Oracle Traceability and Residual Coverage Audit](PHASE3_S
 The cell key RES-CELL-xx/FC-y maps every R/C cell; the 2 N/A cells (FS-08 × FC-3 and FS-10 × FC-3) retain their Class A / shutdown-contract rationale and have no subcase. Total: 98 classified cells, 96 planned subcases (57 R, 39 C), 14 fixture families. RES-FSC-01…18 remain additional composite cross-state fixtures and are not counted as single-cell coverage.
 
 These are planned traceability links only, not formal AC IDs, executed results or pass evidence. The 124/124 R1 acceptance/release-gate links remain documentary; no SG criterion or Q-T gate is closed.
+
+## 50. Conditional-cell prerequisite and evidence-gate traceability — DEC-043 Standalone
+
+| Requirement / decision family | Traceability obligation | Conditional cell keys |
+|---|---|---|
+| IF-01/03/11/12; GS-NFR-005/008; Q-T07 | Explicit overlap/revision prerequisite, identity-unioned occupancy and fail-closed admission/recovery assertion | FS-00, FS-01…04, FS-11, FS-13 C cells |
+| DEC-025; GS-PRS-001…009; Q-T15 | Durable Save/Restore/Collect/transfer acknowledgement and same-identity OutcomeUnknown preconditions | FS-00/01…04/08/09/10/12/13 C cells where persistence participates |
+| GS-ARC-006/007; GS-MID-001…008; Q-T01/Q-T03/Q-T17 | Device/MIDI callback, producer, consumer and shutdown overlap; platform evidence remains separate from model injection | FS-00/01/04/05/06/07/08/09/11/12/13 C cells where platform resources participate |
+| GS-SMG-001…021; Q-T16 | Decoder preparation/workspace and sample-reader retention conditions | FS-05/08 C cells where decode/migration participates |
+| DEC-042; AC-AUD-028 | Four Global Freeze participant mixed-result policy remains owner-gated; structural retention can be modeled without choosing the outcome | FS-09 × FC-3/FC-4/FC-6 |
+| DEC-004/026/043 | Approved AU/VST3 product formats are preserved; active conditional-cell engineering remains Standalone-only | No host-specific cell added |
+
+The companion matrix maps all 39 C cells to explicit prerequisites and gates. It does not change the 98-cell classification, the 96 planned RES-CELL subcases, 124/124 R1 traceability links or any readiness status.
