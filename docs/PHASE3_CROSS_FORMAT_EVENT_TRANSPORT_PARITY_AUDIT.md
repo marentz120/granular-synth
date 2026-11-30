@@ -1,5 +1,7 @@
 # Phase 3 Cross-Format Event & Transport Parity Audit
 
+> **DEC-043 execution-scope notice (2026-11-30):** This document is retained as historical/future-format reference only. AU/VST3 host-specific research, prototypes, implementation, tests and certification are deferred until the owner approves the Standalone readiness gate. Do not treat the planned host fixtures or open host-evidence rows here as active Standalone Phase 3 work. DEC-004/DEC-026 product-format scope remains approved and unchanged.
+
 **Date:** 2026-11-28  
 **Version:** 0.1  
 **Status:** Evidence-backed architecture proposal; requires technical review. No public ABI, framework, component topology, host certification, product change, implementation or benchmark is approved.  
