@@ -930,3 +930,15 @@ The [Conditional Cell Prerequisite and Evidence-Gate Matrix](PHASE3_CONDITIONAL_
 - Save/Restore/Collect/persistent transfer outcomes require Q-T15 evidence; decoder-private workspace and active-call closure require Q-T16; finite queue/reader/worker/callback/retirement maxima require Q-T07.
 - For FS-09 Global Freeze, retain all four participant identities and aggregate state, but do not publish or test a policy-dependent mixed result until AC-AUD-028 is resolved.
 - Missing prerequisites are Not Applicable, not Passed. No conditional key changes and no Phase 5 execution is authorized.
+
+
+## 53. Conditional claim-owner receipts and independent release predicates — 2026-11-30
+
+Normative crosswalk: [Conditional Claim Oracle Ownership and Release-Predicate Crosswalk](PHASE3_CONDITIONAL_CLAIM_ORACLE_OWNERSHIP_AND_RELEASE_PREDICATE_CROSSWALK.md).
+
+- The operation/transaction owner freezes the participant set; each semantic domain owner supplies its own state, commit, fence and release receipt. The Resource Coordinator remains ledger authority only.
+- Candidate/worker, writer, completion destination, reader lease, callback anchor, callback payload, MIDI producer/queue, audio consumer, durable destination, quarantine and persistent disposal lifetimes remain independent.
+- Release is identity- and generation-specific. Completion destination requires WriterFenced plus ResultConsumed/Reconciled; replay storage separately requires retry closure/contiguous watermark. Callback anchor requires external no-future-entry plus invocation return; payload additionally requires admitted-use and consumer/reader closure.
+- Reader lease release does not release backing physical bytes while the allocation remains owned. Pinned-page, writable-page, lease-record and physical-byte dimensions remain distinct.
+- Quarantine is released only by the original obligation owner's exact closure evidence; capacity pressure, timeout, queue-empty or test teardown cannot release it.
+- No executor, synchronization primitive, callback API guarantee, numeric maximum or implementation is selected. All fixtures remain planned only.
