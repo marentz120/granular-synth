@@ -1,6 +1,6 @@
 # DSP and Application Architecture
 
-**Status:** Investigation only; no framework or implementation approved. This revision (Issue #1) adds candidate module boundaries, concurrency/memory strategy, a framework comparison and recommendations. Recommendations are **not** decisions; approved product decisions DEC-015…DEC-042 take precedence over this candidate architecture.
+**Status:** Investigation only; no framework or implementation approved. **Active execution scope is macOS Standalone only under DEC-043; AU/VST3 material below is retained as future-format reference, not an active work queue.** This revision (Issue #1) adds candidate module boundaries, concurrency/memory strategy, a framework comparison and recommendations. Recommendations are **not** decisions; approved product decisions DEC-015…DEC-043 take precedence over this candidate architecture.
 **Version:** 0.6 (proposed voice/layer signal-flow contract, 2026-11-27)
 
 **Change summary (v0.4 → v0.5):**
@@ -529,3 +529,20 @@ The following recommended ordering preserves the approved GS-ARC-007 chain (engi
 12. Stereo master output and master recording tap immediately before host/device output.
 
 Recommended recording semantics: layer stems capture the post-FX wet layer path and ignore layer fader/mute/solo so they remain independently mixable; master mix reflects those controls and includes the parallel dry live-input path required by GS-ARC-007. Validate with separate wet/dry impulse fixtures and Standalone monitoring tests before implementation.
+
+
+## 12. DEC-043 source-authority and supersession reconciliation — 2026-11-30
+
+The [Source Authority Conflict & Supersession Audit](PHASE3_SOURCE_AUTHORITY_CONFLICT_AND_SUPERSESSION_AUDIT.md) is normative for interpreting this candidate document against approved decisions and the current work order.
+
+- **One core, three shells (§1):** this remains the approved product architecture target under DEC-004/026 and GS-PLT-004. It is not authorization to implement or research AU/VST3 during the Standalone-only work order in DEC-043.
+- **Framework comparison (§2):** the JUCE 8 recommendation is a candidate only. Q-T01, Q-L04 and Q-P03 remain open. AU/VST3 capability columns are future-format constraints, not active selection criteria or proof of host suitability. No framework, licence tier or legal entity is approved.
+- **Plugin live-input notes (§5.6):** the VST3 input-bus and AU `aumu`/`aufm` alternatives are unselected historical technical candidates. DEC-020 approves the product capability; DEC-043 defers component/bus research and host validation.
+- **Engine tiers (§7):** Granular + Sampler are R1; Granular Slice is L2 and Spectral is L3 under DEC-018/041. Later-engine descriptions are not R1 blockers.
+- **Threading (§4/§6):** Q-T08 remains deferred. Initial R1 uses one audio render thread with a future worker seam only; no worker activation is implied.
+- **Parameter registry (§9.1):** the active Standalone semantic identity is the canonical string ID. The older sentence listing a numeric host ID as a universal descriptor field is a future-format proposal, not a Standalone requirement.
+- **Host exposure (§9.4):** all-automatable-parameter host exposure and the 1,000–1,400 estimate are historical proposals only. They are not an approved count or Standalone UI/registry rule; numeric host IDs, host trees and automation exposure are deferred under DEC-043 and Q-T12.
+- **Memory figures (§5.3/§6.10):** arithmetic estimates are not measurements, process-memory bounds or approved budgets. DEC-028's six-minute stereo-per-layer target remains a product requirement; Q-T05/Q-T07/Q-T15 still require capacity and durability evidence.
+- **Freeze and persistence:** DEC-042 Source Snapshot semantics and DEC-025 payload policy remain approved. AC-AUD-028 and Q-T15's exact Standalone container/schema/codec/migration/durability remain open as documented in their controlling specifications.
+
+No framework, component subtype, host bus, parameter host ID, memory maximum, worker model, algorithm or owner policy is selected by this reconciliation. No implementation, test or readiness closure is authorized.
