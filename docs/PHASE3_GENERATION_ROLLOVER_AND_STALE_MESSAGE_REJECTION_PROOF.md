@@ -252,3 +252,15 @@ This document does not select a generation integer width, token ABI, queue, lock
 Use this proof as the cross-domain ordering contract for generation rollover and stale-message handling. Before implementation, each proposed fence must be tied to the selected executor/platform contract and validated with the planned deterministic fixtures.
 
 No source code, DSP, Plugin Shell, UI, AU/VST3 host research/implementation, benchmark, hardware test, process-memory measurement, Phase 5 execution, release or merge is performed by this document.
+
+## 12. Per-namespace linearization and physical reuse gates — 2026-11-30
+The [Per-Namespace Rollover Linearization and Reuse-Gate Matrix](PHASE3_PER_NAMESPACE_ROLLOVER_LINEARIZATION_AND_REUSE_GATE_MATRIX.md) refines the generic R0…R7 protocol into owner-specific authority and storage gates.
+
+- Authority rollover, old-obligation closure and physical storage reuse are separate events.
+- Root, producer/replay, worker slot, completion destination, writer capability, resource/page, reader lease, runtime/render, device callback/anchor/payload, MIDI queue topology, shutdown manifest and persistent disposal each have a named owner and a namespace-specific linearization point.
+- A successor may become authoritative while old obligations drain only if old/new coexistence capacity is already reserved and all old messages remain bound to their original identities.
+- Completion-destination reuse requires both exact WriterFenced and ResultConsumed/Reconciled; replay compaction additionally requires retry closure and a safe contiguous watermark.
+- Device/MIDI external no-future-entry, admitted-callback return, consumer drain, worker side-effect closure, reader quiescence and disposal are not implied by local generation commit.
+- Sequence/generation exhaustion remains fail-closed; no wrap, reset or implicit namespace reinitialization is introduced.
+
+RES-RLG-01…18 are planned fixtures only. This matrix closes no SG criterion and selects no API, token ABI, executor, synchronization primitive, platform fence or numeric capacity.
