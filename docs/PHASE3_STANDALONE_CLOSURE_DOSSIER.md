@@ -1,6 +1,6 @@
 # Phase 3 Standalone Closure Dossier
 
-**Version:** 0.2 — Q-T15 Standalone container reconciliation (2026-11-28)  
+**Version:** 0.3 — Standalone gate dependency and owner-decision sequencing (2026-11-30)  
 **Status:** Review-ready dossier; not a technical approval, implementation authorization or test report.  
 **Execution boundary:** DEC-043 — macOS Standalone only. AU/VST3 engineering and host research remain deferred until the owner-approved Standalone readiness gate. DEC-004/DEC-026 product format scope remains approved and unchanged.
 
@@ -143,3 +143,19 @@ The [Source Authority Conflict & Supersession Audit](PHASE3_SOURCE_AUTHORITY_CON
 - Host-specific AU/VST3 evidence protocols are retained as future reference, not active Standalone work.
 
 No technical decision, owner policy, test result or readiness criterion is created or closed. Readiness remains 7/66 and R1 traceability remains 124/124.
+
+
+## 14. Standalone gate dependency and owner-decision sequencing — 2026-11-30
+
+The [Standalone Gate Dependency & Owner-Decision Sequencing Matrix](PHASE3_STANDALONE_GATE_DEPENDENCY_AND_OWNER_DECISION_SEQUENCING_MATRIX.md) is the current ordering crosswalk for the Q-T and SG closure work.
+
+It separates:
+- hard predecessors that must exist before a dependent gate can close;
+- evidence prerequisites that allow design to continue but block verification;
+- owner/legal decisions that cannot be inferred from technical documents;
+- separate authorization for spikes, measurements, hardware runs and Phase 5 execution; and
+- deferred work under DEC-043 or outside R1.
+
+The critical dependencies are Q-P03/Q-L04 before Q-T01; Q-T03 before minimum-target platform claims; Q-P10 plus separate measurement authorization before Q-T07 capacity measurements; Q-T17 before device/rate claims; Q-T05/Q-T06/Q-T15 plus AC-AUD-028 and multiple-open-document policy before finite aggregate memory closure; and Q-T12 owner review before registry implementation. Q-T02, source-backed inventory reconciliation, persistence alternatives and deterministic model proofs can proceed in parallel.
+
+No owner decision, technical approval, measurement, implementation or test result is created by this sequencing map. Q-T01/Q-T03/Q-T04/Q-T05/Q-T06/Q-T07/Q-T09/Q-T12/Q-T13/Q-T14/Q-T15/Q-T16/Q-T17 remain open/proposed as recorded; Q-T08/Q-T10/Q-T11 remain deferred. Readiness remains 7/66 and R1 traceability remains 124/124.

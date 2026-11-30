@@ -1,6 +1,6 @@
 # Phase 3 R1 Architecture Traceability
 
-**Version:** 0.6 — materialization permit lifecycle and replay-safety traceability (2026-11-29)  
+**Version:** 0.7 — Standalone gate dependency and owner-decision sequencing (2026-11-30)  
 **Status:** Initial 124-row mapping against `GRANULAR_SYNTH_REQUIREMENTS.md` v1.0. This is an architecture coverage proposal, not evidence that the modules are implemented or tested.  
 **Baseline:** DEC-041 and `R1_RELEASE_SCOPE_MATRIX.md`.
 
@@ -1035,3 +1035,16 @@ Normative audit: [Source Authority Conflict & Supersession Audit](PHASE3_SOURCE_
 - Marks host-specific AU/VST3/MPE/persistence fixtures as future references, not active Standalone work or executed tests.
 
 No R1 requirement, AC, fixture, EVID or readiness ID is added. The 124/124 traceability baseline is unchanged; no test or gate closure is claimed.
+
+
+## 59. Standalone gate dependency and owner-decision sequencing traceability — 2026-11-30
+
+Normative crosswalk: [Standalone Gate Dependency & Owner-Decision Sequencing Matrix](PHASE3_STANDALONE_GATE_DEPENDENCY_AND_OWNER_DECISION_SEQUENCING_MATRIX.md).
+
+- Maps Q-T01…Q-T17 and SG-00…SG-11 to hard predecessors, evidence prerequisites, owner/legal receipts, separate authorization and deferred scope.
+- Preserves the DEC-043 Standalone-only execution boundary; DEC-004/026 AU/VST3 product-format scope remains approved, while host-specific work remains deferred.
+- Makes Q-P10 reference-machine approval distinct from benchmark authorization and Q-T01 framework recommendation distinct from shell-spike authorization.
+- Connects Q-T05/Q-T07 closure to Q-T15 peak memory, Q-T03/Q-T17 target evidence, AC-AUD-028 and multiple-open-document policy.
+- No requirement, Acceptance Criteria, fixture, EVID or readiness ID is added. No owner policy, technical choice, test result or gate closure is claimed.
+
+The 124/124 R1 acceptance/release-gate traceability baseline and 7/66 documentary readiness snapshot remain unchanged.

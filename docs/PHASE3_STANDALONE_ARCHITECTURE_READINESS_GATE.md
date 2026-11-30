@@ -1,6 +1,6 @@
 # Phase 3 Standalone Architecture Readiness Gate
 
-**Version:** 1.0 — bounded permit/completion record-capacity evidence added (2026-11-29)  
+**Version:** 1.1 — Standalone gate dependency and owner-decision sequencing (2026-11-30)  
 **Status:** Proposed objective gate model; not an approval to implement or test.  
 **Active scope:** macOS Standalone R1 only. AU/VST3 implementation and host-specific research remain deferred until the owner-approved Standalone readiness gate.  
 **Authority:** DEC-043; approved R1 requirements and product decisions; IF-01…IF-12; the active Standalone architecture audits.
@@ -224,17 +224,15 @@ The active architecture work now has complete R1 acceptance-link coverage (124/1
 
 ## 6. Next highest-value work
 
-1. Complete the bounded permit/completion record register: establish finite A_d/PM_d/I_d/W_d/G_d/C*_d/D_d and A_live_max evidence, define the replay-compaction/generation-fencing proof, and identify the pre-claim/pre-dispatch enforcement point for each capacity.
-2. Use the Standalone Admission Concurrency Envelope to obtain evidence-backed finite maxima for A_d/U_d/S_d/P_d/J_d/N_r/L_r; keep values symbolic wherever selected API guarantees, bounded configuration or separately authorized measurements are still missing.
-3. Return to the 219-entry candidate inventory using `PHASE3_QT12_SAMPLER_AND_CROSS_ENGINE_ALIAS_RECONCILIATION.md` and `PHASE3_QT12_PERFORMANCE_POSITION_AND_SPATIAL_SCOPE_AUDIT.md`; resolve the Sampler Position owner question, remaining composite scope and semantic aliases, then reconcile final unique, expanded, modulatable and MIDI-mappable counts.
-4. Resolve active Standalone technical gates Q-T01/Q-T03/Q-T04/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 as detailed in the Closure Dossier.
-5. Obtain authorization for the reference-machine spike needed to set Q-T07 and validate Q-T04/Q-T16/Q-T17.
-6. Obtain owner approval for framework/licensing and macOS target decisions before any implementation.
-7. Keep implementation, benchmarks, hardware tests and Phase 5 execution blocked until explicitly authorized. Q-T08 worker activation and Q-T10/Q-T11 Spectral decisions are deferred outside active R1.
+The controlling dependency order is now [PHASE3_STANDALONE_GATE_DEPENDENCY_AND_OWNER_DECISION_SEQUENCING_MATRIX.md](PHASE3_STANDALONE_GATE_DEPENDENCY_AND_OWNER_DECISION_SEQUENCING_MATRIX.md). Use it to avoid closing a downstream gate before its owner, target, capacity or platform prerequisite exists.
 
-**Recommended disposition:** use this gate matrix as the controlling Phase 3 Standalone exit checklist. It consolidates existing architecture work; it does not declare any technical gate closed, authorize implementation or claim test completion.
+1. Preserve the owner-gated blockers: Q-P03/Q-L04 → Q-T01; Q-T03 minimum macOS/architecture; Q-P10 reference machine; Q-T12 registry grammar/semantic review; AC-AUD-028; multiple-open-document policy; Q-T17 support promise; and AR-06 restore-with-active-notes policy.
+2. Continue parallel, non-authoritative documentation: Q-T02 core boundary; source-backed Q-T12 inventory reconciliation; Q-T15 schema/migration alternatives; Q-T04/Q-T16/Q-T17 API and target evidence planning; deterministic model-level proofs.
+3. Do not claim Q-T05/Q-T07 closure until Q-T15 peak-memory, Q-P10, Q-T03/Q-T17, AC-AUD-028 and multiple-document overlap prerequisites are resolved and the required measurement is separately authorized.
+4. Resolve Q-T01/Q-T03 before any owner-authorized shell/device-lifecycle spike; a recommendation is not approval.
+5. Keep implementation, benchmarks, hardware tests and Phase 5 execution blocked until their separate explicit authorizations. Q-T08 worker activation and Q-T10/Q-T11 Spectral work remain deferred.
 
-
+**Recommended disposition:** dependency mapping is a planning control, not a readiness result. Documentary readiness remains 7/66; R1 traceability remains 124/124. No gate is closed or implementation authorized.
 ## 7. Resource-coordinator evidence boundary — 2026-11-29
 
 The cross-domain reservation model is documented in [PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md](PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md). The 2026-11-29 refinement adds generation-bound per-reader leases, distinct pinned-page/lease-record/writable-page dimensions, pre-publication retirement credits and status ownership; it strengthens SG-05/07/10 but closes no gate. The coordinator is not implemented, capacities remain symbolic, and RES-ADM-01…18 have not been executed. AC-AUD-028 remains an owner decision. The current 7/66 documentary checklist snapshot is unchanged.
@@ -689,3 +687,15 @@ See [PHASE3_SOURCE_AUTHORITY_CONFLICT_AND_SUPERSESSION_AUDIT.md](PHASE3_SOURCE_A
 - Historical AU/VST3 host fixtures do not count as Standalone readiness evidence or blockers.
 
 Gate effect: source-authority clarification only. No SG criterion or Q-T gate is closed; readiness remains 7/66.
+
+
+## 46. Standalone gate dependency and owner-decision sequencing — 2026-11-30
+
+The [Standalone Gate Dependency & Owner-Decision Sequencing Matrix](PHASE3_STANDALONE_GATE_DEPENDENCY_AND_OWNER_DECISION_SEQUENCING_MATRIX.md) is now the controlling crosswalk for hard predecessors, evidence predecessors, owner gates, authorization gates and deferred work across Q-T01…Q-T17 and SG-00…SG-11.
+
+- It separates owner/legal inputs (Q-P03/Q-L04, Q-T03, Q-P10, Q-T12, AC-AUD-028, multiple-open-document policy, Q-T17 and AR-06) from technical work that can proceed in parallel.
+- It maps Q-T05/Q-T07 resource closure to sample/state peak memory, device target, reference-machine and Global Freeze/document-overlap prerequisites.
+- It keeps Q-T08 and Q-T10/Q-T11 deferred, and keeps AU/VST3 host research/engineering deferred under DEC-043 while preserving DEC-004/026 product scope.
+- Reference-machine approval is not benchmark authorization; framework recommendation is not shell-spike authorization.
+
+Gate effect: sequencing/traceability only. No owner decision, technical approval, fixture/AC ID, numeric capacity or readiness criterion is added. Readiness remains 7/66; R1 traceability remains 124/124.

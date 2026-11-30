@@ -16,7 +16,7 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 | [LIVE_PERFORMANCE_SPECIFICATION.md](LIVE_PERFORMANCE_SPECIFICATION.md) | Controller-only live-performance and R1 sequencer behavior; detailed UI/acceptance work remains later-phase | Product behavior approved v0.3; UI design pending |
 | [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) | Phases, dependencies, exit criteria, milestone plan | Proposal v1.7 |
 | [DECISIONS_LOG.md](DECISIONS_LOG.md) | Decision records and approval status | Living |
-| [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) | Owner decisions, technical decisions, evidence gaps | Living, v1.4 |
+| [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) | Owner decisions, technical decisions, evidence gaps | Living, v1.5 |
 | [R1_REQUIREMENTS_MAPPING.md](R1_REQUIREMENTS_MAPPING.md) | Initial audit mapping requirements against R1_PRODUCT_SPECIFICATION.md; findings and non-binding recommendations | Initial pass, findings addressed 2026-11-27 |
 | [R1_ACCEPTANCE_CRITERIA.md](R1_ACCEPTANCE_CRITERIA.md) | Product-level acceptance criteria for all 124 R1 requirements; 121 direct AC rows + 3 release-gate-only NFRs | Coverage complete; execution pending |
 | [TESTING_STRATEGY.md](TESTING_STRATEGY.md) | Test approach and release validation | Initial principles (Phase 5) |
@@ -37,6 +37,7 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 - [PHASE3_STANDALONE_CONTROLLER_ACTION_MAPPING_AUDIT.md](PHASE3_STANDALONE_CONTROLLER_ACTION_MAPPING_AUDIT.md) — DEC-016/021 operation-to-parameter/command/protocol map, real-time dispatch boundary and 15 planned controller-only validation fixtures; no physical MIDI assignments.
 - [PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md](PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md) — consolidated SG-00…SG-11 Standalone Phase 3 exit gates, objective closure criteria, current evidence states and stop/go policy.
 - [PHASE3_STANDALONE_CLOSURE_DOSSIER.md](PHASE3_STANDALONE_CLOSURE_DOSSIER.md) — final Q-T01…Q-T17 recommendation matrix, owner/legal gates, parameter-registry closure checklist, evidence requirements and exact design-complete/verified exit rules.
+- [PHASE3_STANDALONE_GATE_DEPENDENCY_AND_OWNER_DECISION_SEQUENCING_MATRIX.md](PHASE3_STANDALONE_GATE_DEPENDENCY_AND_OWNER_DECISION_SEQUENCING_MATRIX.md) — hard/evidence predecessors, owner/legal decisions, separate authorization gates and critical-path order for Q-T01…Q-T17 and SG-00…SG-11; planning only, no gate closure.
 - [PHASE3_API_SYMBOL_TRACEABILITY.md](PHASE3_API_SYMBOL_TRACEABILITY.md) — candidate class/API-operation mapping for all 124 R1 requirements; acceptance-link coverage is complete, while technical owner gates remain explicit.
 - [PHASE3_ARCHITECTURE_TRACEABILITY.md](PHASE3_ARCHITECTURE_TRACEABILITY.md) — 124/124 R1 requirement-to-module/interface and acceptance/release-gate mapping.
 - [PHASE3_ARCHITECTURE_COMPLETION_AUDIT.md](PHASE3_ARCHITECTURE_COMPLETION_AUDIT.md) — consolidated Phase 3 architecture assessment and historical audit trail.
