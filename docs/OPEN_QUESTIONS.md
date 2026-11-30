@@ -1,6 +1,6 @@
 # Open Questions
 
-**Version:** 1.4 (Standalone R1 deferral and Q-T15 container reconciliation, 2026-11-28). Product decisions delegated by the owner to ChatGPT as product manager are recorded as Approved in DECISIONS_LOG.md; technical, legal and evidence questions remain open until their relevant gate.
+**Version:** 1.5 (DEC-043 source-authority and active-scope reconciliation, 2026-11-30). Product decisions delegated by the owner to ChatGPT as product manager are recorded as Approved in DECISIONS_LOG.md; technical, legal and evidence questions remain open until their relevant gate.
 
 **Change summary (v0.5 → v0.6):** Q-P02, Q-P07, Q-P08, Q-P11, Q-P15, Q-P16, Q-M01, Q-M05, Q-M06, Q-M11 and Q-M12 were resolved or tiered under the owner's explicit product-management delegation and recorded in DEC-022…DEC-037. Q-P18 is answered by DEC-018; MIDI and audio product behaviors were further settled by DEC-038…DEC-040; DEC-041 approves all 168 release-tier assignments. Six domain specifications, R1 Release Scope Matrix and R1 Acceptance Criteria are included. Architecture, numeric feasibility, remaining evidence and legal questions stay open for their proper gates.
 **Change summary (v0.6 → v0.7):** Added Q-T15 state I/O scheduling, capture-watermark, retention-lease, callback-context, cancellation and aggregate peak-admission evidence gates. No product decision or requirement tier changed.
@@ -9,7 +9,7 @@
 **Change summary (v0.9 → v1.0):** Added a reproducible Logic/Live/REAPER AU save/restore failure evidence protocol with document-payload oracles, nil/OSStatus separation, restore-fallback validation and host-workflow records. No host prototype, product decision or requirement tier changed.
 **Change summary (v1.0 → v1.1):** Added a VST3 component/controller and IBStream failure-propagation protocol, short-transfer/zero-progress fixtures, controller-generation synchronization evidence and host outcome separation. No host prototype, product decision or requirement tier changed.
 **Change summary (v1.1 → v1.2):** Added optional IComponentHandler2 dirty-state notification evidence, UI-thread/Connected constraints, generation coalescing, save-race handling and host compatibility fixtures. Removed an accidentally duplicated VST3 evidence section; no product decision or requirement tier changed.
-**Change summary (v1.3 → v1.4):** Q-T08 worker activation and Q-T10/Q-T11 Spectral decisions are explicitly deferred outside R1. Q-T15 now uses the Standalone single-file project-container recommendation; JSON is only a candidate manifest encoding, and AU/VST3 transport remains deferred under DEC-043.
+**Change summary (v1.3 → v1.4):** Q-T08 worker activation and Q-T10/Q-T11 Spectral decisions are explicitly deferred outside R1. Q-T15 now uses the Standalone single-file project-container recommendation; JSON is only a candidate manifest encoding, and AU/VST3 transport remains deferred under DEC-043.\n**Change summary (v1.4 → v1.5):** Reconciled the Phase 3 remaining-gates summary with DEC-043: Standalone-only gates remain active; AU/VST3 host research, host persistence, certification and format-specific component/bus work are deferred. No product decision or requirement tier changed.
 **Owners of answers:** **Owner** = product owner (human, final authority) · **CGPT** = ChatGPT (technical decision authority) · **Research** = Claude (investigation task)
 
 Status values: `OPEN` · `PROPOSED` (recommendation given, awaiting approval) · `RESOLVED-EVIDENCE` (settled by documentary evidence, no owner decision needed) · `ANSWERED` (move to DECISIONS_LOG.md).
@@ -57,7 +57,7 @@ These answers establish the product baseline; they do **not** close Phase 2, app
 ### Remaining gates
 
 - **Phase 2:** complete the domain specifications, R1 requirement/tier matrix, traceability and product-level acceptance criteria. Q-P07, Q-P08 and Q-P11 are now answered; technical format/host decisions remain Phase 3.
-- **Phase 3:** resolve Q-T01…Q-T17 (framework, macOS targets, DSP/resource budgets, parameter model, sample handling and plug-in integration), Q-P09/Q-P10 host/reference-machine details, and the format-specific implementation of live input. Freeze product semantics are resolved by DEC-042; technical resource and RT implementation remain open.
+- **Phase 3 active execution (DEC-043):** macOS Standalone only. Resolve the active Standalone technical/evidence gates Q-T01…Q-T07, Q-T09, Q-T12…Q-T17 as scoped in the Standalone Closure Dossier; Q-T08 worker activation and Q-T10/Q-T11 Spectral work are deferred. Q-P10 reference-machine approval remains a Standalone measurement prerequisite. AU/VST3 component/bus decisions, host persistence, host certification and format-specific live-input implementation (Q-P06/Q-P09) are deferred until the owner approves the Standalone readiness gate; DEC-004/026 product-format scope remains approved. Freeze semantics are resolved by DEC-042; AC-AUD-028 mixed-result preparation remains an owner decision.
 - **Evidence/research:** Q-P13 (physical GR-MEGA access), Q-I15 (firmware roadmap 1.9–1.12), remaining manual ambiguities and undocumented behaviors.
 - **Legal/release:** Q-L01…Q-L07, product naming and distribution questions before release.
 
@@ -343,3 +343,18 @@ Q-T15 and Q-P09 remain open. DEC-025/DEC-042/DEC-026, AR-06, the 124 R1 requirem
 ### Standalone Phase 3 closeout packet (2026-11-28)
 
 The consolidated technical recommendations, owner/legal approval dependencies and exact evidence required to close each remaining Q-T gate are in PHASE3_STANDALONE_CLOSURE_DOSSIER.md. Product decisions are not reopened. Q-T01/Q-T03/Q-T04/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 remain open/proposed until their stated approval or measurement criteria are met. The 124/124 acceptance-link gap is closed; no implementation/test pass is claimed.
+
+
+## N. DEC-043 source-authority and active-work reconciliation — 2026-11-30
+
+The [Source Authority Conflict & Supersession Audit](PHASE3_SOURCE_AUTHORITY_CONFLICT_AND_SUPERSESSION_AUDIT.md) is the current reconciliation of older proposals and host evidence plans against DEC-001…DEC-043.
+
+- DEC-004/026 continue to approve AU and VST3 as R1 product formats. DEC-043 changes the work order only: macOS Standalone is the sole active engineering scope until the owner approves the Standalone readiness gate.
+- The AU/VST3, cross-host persistence, dirty-state, host MPE and component/bus sections retained in this file are future evidence protocols. Their planned fixtures are not active Standalone execution tasks and no host prototype or certification is authorized.
+- DEC-005 remains Proposed; JUCE 8 is a candidate, not an approved framework. Q-T03's macOS 12+ target remains provisional; Universal 2 remains a target candidate, not a completed support promise.
+- DEC-042 approves Source Snapshot Freeze. AC-AUD-028 remains open for the mixed-result preparation policy; no successful-subset or all-or-nothing policy is inferred.
+- DEC-025/042 define required persisted payloads. Q-T15's single-file container is a recommendation; exact schema, codec, extension, limits, migration and durability remain open.
+- Standalone canonical string IDs are the current parameter-domain direction. Numeric host IDs, host parameter trees and host automation exposure remain deferred under DEC-043; Q-T12 owner review remains open.
+- No product decision, requirement tier, technical gate status or owner decision is changed by this reconciliation.
+
+The historical AU/VST3 sections remain available for a later plugin phase. Do not resume their research, prototypes or host tests before the Standalone readiness gate is owner-approved.
