@@ -701,3 +701,27 @@ The register and its ownership/evidence semantics are defined in [PHASE3_CAPACIT
 Shared oracle: domain/root/operation/generation; primary owner; evidence class and source revision; reservation/permit/ledger identity; pre-boundary enforcement result; feasible-state ID; writer/callback/reader/consumer fence; terminal/reconciliation/quarantine status; exact-once transition count; release predicate and fixture evidence record.
 
 These fixtures are design artifacts only. They do not set numeric thresholds, authorize benchmarks/hardware tests, or close SG-01…SG-11.
+
+
+## 22. Pre-boundary enforcement fixtures — not executed
+
+The contract is defined in [PHASE3_PRE_BOUNDARY_ENFORCEMENT_CONTRACT_AUDIT.md](PHASE3_PRE_BOUNDARY_ENFORCEMENT_CONTRACT_AUDIT.md). These fixtures verify that each side-effect boundary is preceded by its global reservation and domain-local claim. They are planned only; not formal AC IDs and not executed Phase 5 tests.
+
+| Fixture | Requirement / decision linkage | Stimulus | Required observable / oracle |
+|---|---|---|---|
+| RES-PRE-01 | GS-PRS-001…009; SG-01 | Root limit reached before candidate document creation | No candidate/child work begins; current document and ledger remain unchanged |
+| RES-PRE-02 | GS-SMG-001…021; Q-T16 | Decode chunk/growth requested without a current permit | No allocator call occurs; old sample remains active; permit/identity accounting is unchanged |
+| RES-PRE-03 | GS-PRS-001…009; DEC-025/042 | Restore expansion exceeds admitted root/child envelope | Candidate rejected before next allocation/publication; old runtime and source project remain valid |
+| RES-PRE-04 | DEC-025/042; GS-SMG-007…021 | Serializer exposes a page/range before a valid reader lease | Exposure rejected; no read begins; page generation remains charged |
+| RES-PRE-05 | DEC-025; GS-SMG-007…021 | Recording start lacks writable-page/finalization capacity | Writer/session not activated; valid prior capture remains readable |
+| RES-PRE-06 | DEC-042; GS-SMG-021; AC-AUD-028 | Freeze lacks required lease/participant capacity | No descriptor or safe-point command is published; mixed-result policy is not inferred |
+| RES-PRE-07 | GS-SMG-003/004/020/021; IF-03 | Structural command lacks publication/retirement destinations | Enqueue rejected before command is visible to consumer |
+| RES-PRE-08 | GS-NFR-001/005/008; RES-WORK | Worker dispatch lacks terminal/writer/replay/failure destinations | Dispatcher does not submit; no untracked side effect begins |
+| RES-PRE-09 | GS-ARC-006/007; Q-T17 | Device callback registration lacks anchor/quarantine capacity | Registration/enable not attempted; old generation remains authoritative |
+| RES-PRE-10 | GS-MID-001…008; IF-09 | MIDI producer enabled before queue-set admission | Candidate remains disabled; existing streams/queues remain valid |
+| RES-PRE-11 | GS-ARC-006/007; DEC-017/028; Q-T07 | Render note/grain path attempts pool growth or coordinator access | RT guard detects forbidden path; fixed-pool admission remains bounded |
+| RES-PRE-12 | GS-NFR-001/005/008; DEC-025/042 | Disposal dispatched without reserved completion/persistent destination | Dispatch rejected or obligation quarantined; allocation bytes not released |
+| RES-PRE-13 | GS-NFR-001/005/008; IF-03/11 | Terminal/status/quarantine destination saturates after acceptance | No live record overwritten; exact accepted identity remains charged and unresolved |
+| RES-PRE-14 | GS-PRS-001…009; GS-NFR-001/005/008 | Manifest/ledger revision changes between validation and shutdown seal | Seal withheld until revalidation at same serialized linearization point |
+
+Shared oracle: root/generation/operation identity; PRE-BND ID; reservation/permit/lease/queue/attempt/command/retirement/disposal identity; domain-local rejection point; ledger revision; prior authoritative generation; terminal/failure/quarantine status; independent fence/release evidence. These fixtures do not authorize benchmark, hardware testing or implementation.
