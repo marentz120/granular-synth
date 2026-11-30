@@ -202,3 +202,14 @@ Normative companion: [Generation Rollover and Stale-Message Rejection Proof](PHA
 - Sequence/epoch wrap and reuse remain forbidden. Concrete width/encoding and any safe namespace-reinitialization protocol remain open; exhaustion fails closed rather than aliasing an existing identity.
 
 RES-GEN-01…16 are planned documentary fixtures only. They add no formal acceptance IDs and do not authorize Phase 5 execution.
+
+## 11. Namespace linearization and identity reuse crosswalk — 2026-11-30
+Normative companion: [Per-Namespace Rollover Linearization and Reuse-Gate Matrix](PHASE3_PER_NAMESPACE_ROLLOVER_LINEARIZATION_AND_REUSE_GATE_MATRIX.md).
+
+- Canonical operation, reservation, permit, attempt, destination, writer, resource, lease, producer/queue, callback/anchor, transfer and manifest identities remain bound to their exact namespace and parent operation.
+- The crosswalk now distinguishes authority commit, old-obligation closure and physical record/resource reuse; none is inferred from a generation increment.
+- A local namespace may roll while another drains only when old/new coexistence capacity is reserved and old messages remain attached to their original destinations. Cross-namespace messages cannot release unrelated capacity.
+- Reusable slots require a namespace-specific predicate. Completion destination, worker slot, producer queue, reader/page, render pool, callback anchor/payload and shutdown records do not share one generic release rule.
+- The 14 PRE-BND identities and RES-IDP-01…18 remain unchanged; this is a refinement of their lifecycle mapping, not a new operation identity or API.
+
+RES-RLG-01…18 are planned only. No token ABI, numeric capacity, namespace reset policy or owner decision is selected.
