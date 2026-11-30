@@ -473,3 +473,17 @@ The [Capacity Dimension Ownership and Source Closure Register](PHASE3_CAPACITY_D
 - SG-10/11: one global ledger, owner/source register and planned RES-CAPOWN-01…12 fixtures improve documentary traceability only.
 
 All numeric maxima, framework/API/executor selection, AC-AUD-028 and multiple-open-document policy remain open. No SG criterion is marked complete; the documentary readiness snapshot remains 7/66 and R1 acceptance/release-gate traceability remains 124/124.
+
+
+## 29. Pre-boundary enforcement evidence boundary — 2026-11-30
+
+The [Pre-Boundary Enforcement Contract Audit](PHASE3_PRE_BOUNDARY_ENFORCEMENT_CONTRACT_AUDIT.md) consolidates the first side-effect boundary and required reservation/local claim for each Standalone domain.
+
+- SG-01: root/document reservation precedes candidate creation and child dispatch; multiple-open-document policy remains owner-gated.
+- SG-03/04/05: prepared render capacity, per-allocation permits, decoder workspace, recording/Freeze leases and writable-page capacity precede their respective accesses/activations/publications.
+- SG-06: complete MIDI queue/producer/anchor capacity precedes callback enable; API concurrency evidence remains open.
+- SG-07: serializer/copy reader lease precedes range exposure; old runtime, candidate, staging and commit state remain separately accounted.
+- SG-10: command/publication/retirement, worker/terminal/replay, callback/quarantine and disposal destinations precede their side-effect boundaries.
+- SG-11: RES-PRE-01…14 are planned only; no test, benchmark or hardware evidence is claimed.
+
+This strengthens the documentary contract but closes no SG criterion. Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, AC-AUD-028, multiple-open-document policy and all finite maxima remain open. Readiness remains 7/66; R1 traceability remains 124/124.
