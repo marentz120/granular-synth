@@ -28,7 +28,7 @@ This is a **conditional symbolic proof**, not a numeric capacity selection, proc
 
 For a feasible state (s), define:
 
-- (A(s)): the set of distinct, currently materialized allocation identities (active, candidate, retiring, staging, queue/control storage and known private workspace);
+- (A(s)): the set of distinct, currently materialized project-owned allocation identities (active, candidate, retiring, staging and queue/control storage);
 - (R(s)): committed but not yet materialized reservation extents;
 - (W(s)): known separately allocated workspace not already represented in (A(s)) or (R(s)).
 
@@ -129,7 +129,7 @@ B(s)=B_{known}(s)
 The feasible-state occupancy vector is:
 
 [
-\mathbf{V}(s)=\big(B(s),Occ_{bytes?}(s),Occ_{page}(s),Occ_{reader}(s),Occ_{queue}(s),Occ_{worker}(s),Occ_{completion}(s),Occ_{retirement}(s),Occ_{lifecycle}(s),\ldots\big)
+\\mathbf{V}(s)=\\big(B_{known}(s),PinnedPages(s),WritablePages(s),ReaderInstances(s),LeaseRecords(s),ProducerStreams(s),CallbackAnchors(s),InFlightCallbacks(s),QueueSlots(s),RenderPoolSlots(s),WorkerJobs(s),ExecutionSlots(s),CompletionSlots(s),ReplaySlots(s),RetirementSlots(s),DisposalSlots(s),LifecycleSlots(s)\\big)
 ]
 
 The labels after (B(s)) are the existing canonical capacity dimensions in §2; they are not a new scalar pool. The exact vector schema must preserve every dimension whose exhaustion can invalidate a workflow.
