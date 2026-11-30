@@ -820,3 +820,18 @@ Normative crosswalk: [Cross-Domain Reservation Identity Propagation Audit](PHASE
 - Shutdown manifest entries are references to accepted canonical identities, not alternate owners or replacement IDs.
 
 No pointer, queue index, endpoint label, timeout or generic “done” bit is a generation fence. RES-IDP-01…18 are planned only; no executor or platform fence is selected.
+
+
+## 45. Generation rollover, stale work and independent quiescence — 2026-11-30
+
+Normative crosswalk: [Generation Rollover and Stale-Message Rejection Proof](PHASE3_GENERATION_ROLLOVER_AND_STALE_MESSAGE_REJECTION_PROOF.md).
+
+- Successor reservation/preparation precedes activation; one namespace-specific linearization point changes authority. Preparation, generation increment and publication intent are not activation evidence.
+- New operations from a retired generation are rejected before side effects. Late reports from already accepted work may close only their original operation/destination/attempt; they cannot mutate successor state.
+- Root, producer, worker-slot, writer, completion-destination, resource/page, reader, runtime/render, registration/payload, queue-set and shutdown generations remain independent.
+- Admission seal, producer no-future-entry, in-flight callback return, consumer drain, worker termination, side-effect closure, WriterFenced, ResultConsumed/Reconciled, ProducerRetryClosed, reader quiescence and disposal completion are separate facts.
+- Old destination/page/queue/anchor/payload/resource storage remains owned and charged until every applicable fence is proven. No address/slot reuse or generic Done bit substitutes for identity validation.
+- Callback generation checks are local and bounded. Stale callbacks are denied before payload dereference; callbacks admitted before a seal complete against the old context. No callback waits for coordinator or non-RT cleanup.
+- Sequence/epoch wrap and reuse are forbidden; a namespace that cannot issue a unique successor fails closed. Concrete width and rollover implementation remain open.
+
+RES-GEN-01…16 are planned only. No executor, synchronization primitive, callback algorithm, platform fence or liveness claim is selected.
