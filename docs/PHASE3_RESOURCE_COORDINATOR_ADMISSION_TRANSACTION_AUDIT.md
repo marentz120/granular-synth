@@ -600,3 +600,16 @@ Normative cross-domain envelope: [Feasible-State Capacity Enumeration and Global
 - Q-T16 opaque decoder workspace is not zero. No complete process-memory bound is claimed while it remains unknown; no numeric maximum or implementation primitive is selected.
 
 RES-GVEC-01…18 are planned fixtures only. Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, AC-AUD-028, multiple-open-document policy and process-exit behavior remain open. No readiness gate is closed.
+
+
+## 32. Capacity dimension ownership and source closure — 2026-11-30
+
+The [Capacity Dimension Ownership and Source Closure Register](PHASE3_CAPACITY_DIMENSION_OWNERSHIP_AND_SOURCE_CLOSURE_REGISTER.md) is the cross-domain authority map for the capacity dimensions administered here.
+
+- The Resource Coordinator is the sole shared admission and ledger-reconciliation authority; it is not the semantic owner of sample, recording, Freeze, project, device, MIDI or render behavior.
+- Each capacity dimension has one primary domain contract owner and a separate enforcement boundary. Domain owners must request/consume reservations through this coordinator rather than maintaining independent spendable budgets.
+- Evidence authority is classified as product constraint (P), platform/API guarantee (A), bounded configuration (C), authorized measurement (M) or owner policy (O). A domain owner cannot manufacture A/M/O evidence from a proposed architecture.
+- Unknown, unbounded or owner-gated dimensions remain unavailable for admission; they are not treated as zero. Saturation rejects before the relevant allocation, registration, dispatch, publication or ownership-transfer boundary.
+- Every closure record must include source commit SHA, target/API/configuration, unit/lifetime, exact ledger identity, release evidence and a planned fixture that becomes verified only after authorized execution.
+
+RES-CAPOWN-01…12 are planned only. The register closes no numeric maximum, no coordinator implementation and no SG gate. DECISIONS_LOG remains unchanged; 7/66 readiness and 124/124 R1 traceability remain unchanged.
