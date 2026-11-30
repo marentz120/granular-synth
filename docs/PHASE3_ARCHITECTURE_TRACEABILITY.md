@@ -747,3 +747,20 @@ The [Feasible-State Capacity Enumeration and Global Reservation Vector Proof](PH
 | DEC-043; Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17 | Standalone-only active scope and all framework/platform/resource evidence gates remain open | RES-GVEC-01/06/12/16/18 |
 
 RES-GVEC-01…18 are planned traceability fixtures only, not executed tests or new acceptance IDs. DECISIONS_LOG is unchanged; documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124. No gate is closed.
+
+
+## 39. Capacity dimension ownership and source closure traceability — DEC-043 Standalone
+
+The [Capacity Dimension Ownership and Source Closure Register](PHASE3_CAPACITY_DIMENSION_OWNERSHIP_AND_SOURCE_CLOSURE_REGISTER.md) maps each global capacity dimension to one authoritative domain contract, the shared Resource Coordinator, its legitimate evidence class, enforcement boundary and release predicate.
+
+| Requirement / decision family | Architectural obligation | Planned fixtures |
+|---|---|---|
+| GS-PRS-001…009; DEC-025/042; IF-01/03/11/12 | Root/document, restore, migration and persistent-owner capacities have one domain owner and root/child identity; no undocumented multi-document assumption | RES-CAPOWN-01/02/04/12 |
+| GS-SMG-001…021; Q-T16; IF-03/06/07/11 | Sample/decoder/recording/Freeze materialization, pinned pages, reader leases and writable headroom have distinct owners and pre-boundary permits | RES-CAPOWN-03/05 |
+| GS-ARC-006/007; GS-NFR-001/005/008; Q-T17; IF-05/06/07/09 | Device/render and callback anchor/payload capacities require exact API evidence, registration limits and independent callback/consumer/reader fences | RES-CAPOWN-06/07 |
+| GS-MID-001…008; GS-NFR-001/005/008; IF-09/11 | MIDI producer streams, callback concurrency and queue generations are distinct capacity dimensions; API serialization is not inferred from endpoint count | RES-CAPOWN-07 |
+| DEC-017/028; Q-T07; GS-ARC-006/007 | Voice/grain capacity derives from approved engine scope, bounded pool configuration and separately authorized measurement—not layer count alone | RES-CAPOWN-08 |
+| GS-NFR-001/005/008; IF-01/03/11 | Permit, replay, worker, completion, retirement, status and quarantine records are reserved before their respective boundaries and released only on independent proof | RES-CAPOWN-09/10/11 |
+| GS-ARC-006/007; GS-SMG-001…021; GS-PRS-001…009; DEC-043 | One global Resource Coordinator admits the feasible-state vector atomically; no local sub-ledger spends shared headroom | RES-CAPOWN-10 |
+
+RES-CAPOWN-01…12 are planned register-completeness fixtures, not formal AC IDs or executed tests. The 124/124 R1 acceptance/release-gate links remain unchanged; no readiness gate is closed.
