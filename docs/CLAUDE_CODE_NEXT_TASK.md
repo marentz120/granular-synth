@@ -1,5 +1,7 @@
 # Claude Code — Immediate Implementation Task
 
+> **Status (2026-11-30):** Completed on `implementation/render-capacity` (stacked on PR #17). See `docs/IMPLEMENTATION_STATUS.md`. A new task must be defined before further work.
+
 **Repository:** `marentz120/granular-synth`  
 **Branch:** `implementation/process-block-view`  
 **Current PR:** #17 (draft; do not merge)  

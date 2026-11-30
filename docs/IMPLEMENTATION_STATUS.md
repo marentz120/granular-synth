@@ -1,8 +1,8 @@
 # GRANULAR SYNTH — Implementation Status
 
-**Updated:** 2026-11-28  
+**Updated:** 2026-11-30  
 **Owner authorization:** Explicitly granted for implementation, builds, tests and hardware measurements.  
-**Active branches:** `implementation/standalone-core-foundation` (PR #14), `implementation/core-domain-types` (PR #15), `implementation/audio-buffer-views` (PR #16), and `implementation/process-block-view` (PR #17)  
+**Active branches:** `implementation/standalone-core-foundation` (PR #14), `implementation/core-domain-types` (PR #15), `implementation/audio-buffer-views` (PR #16), `implementation/process-block-view` (PR #17) and `implementation/render-capacity` (stacked on PR #17)  
 **Execution scope:** macOS Standalone first (DEC-043); framework-independent core only until Q-T01/Q-T03 are resolved.
 
 ## Current milestone
@@ -41,7 +41,17 @@ Added `BasicAudioBusView<float/const float>` for explicit inactive, mono and ste
 
 **State:** Implemented and locally verified; borrowed process envelope only.
 
-Added `ProcessBlockView` containing the main output, four layer outputs, physical input bus list, four logical layer input routes, frame count, validated sample rate and optional borrowed context pointer. Factory validation rejects any bus whose frame extent differs from the current block. The view does not define event ordering, transport semantics, render capacity, or processing behavior.
+Added `ProcessBlockView` containing the main output, four layer outputs, physical input bus list, four logical layer input routes, frame count, validated sample rate and optional borrowed context pointer. Factory validation rejects any bus whose frame extent differs from the current block. The view does not define event ordering, transport semantics or processing behavior.
+
+### Render capacity and lifecycle-generation validation
+
+**State:** Implemented and locally verified (Linux GCC/Clang). macOS CI result: see the PR for `implementation/render-capacity`.
+
+Added `RenderCapacity` (`include/granular/core/render_capacity.hpp`): a trivially copyable value carrying a caller-declared maximum frame count and the lifecycle `Generation` it was prepared for. The factory rejects a zero maximum; no product maximum is hardcoded. `admits(frames)` is an inclusive upper bound; `is_current_for(active)` is exact equality, so older and newer generations are both rejected and no ordering or rollover policy is implied (consistent with the per-namespace generation rules in the Phase 3 rollover proof).
+
+`ProcessBlockView::create` now also takes the declared `RenderCapacity` and the active `Generation`, rejecting a stale/non-active generation or a block exceeding capacity before the existing bus-extent checks. The validated capacity is exposed via `capacity()`. The borrowed-lifetime contract is unchanged; no allocation, locking or I/O was added.
+
+Test coverage added: zero capacity rejected; single-frame and max-`size_t` capacities; inclusive boundary; overflow; exact/older/newer/advanced generation; `uint64` extremes do not alias; zero-frame block accepted with valid capacity and rejected with stale generation; empty physical-input list; extent mismatch for the main output, each of the four layer outputs, physical input and each of the four layer inputs. Each negative case changes exactly one field of an accepted baseline. Previously the main-output and layer-input mismatch paths had no test.
 
 
 
@@ -49,15 +59,25 @@ Added `ProcessBlockView` containing the main output, four layer outputs, physica
 
 | Environment | Configuration | Result |
 |---|---|---|
-| GNU 14.2.0, CMake 3.31.6, Linux container | Debug configure/build + CTest | PASS — 4/4 |
-| GNU 14.2.0, CMake 3.31.6, Linux container | Release configure/build + CTest | PASS — 4/4 |
-| Clang 17.0.0, CMake 3.31.6, Linux container | Debug configure/build + CTest | PASS — 4/4 |
+Render-capacity increment (2026-11-30), all with `-Werror` on top of the project warning set:
 
-The source files were read back from GitHub and reproduced in the local test workspace before executing these commands. This is local compiler evidence, not a macOS runner result.
+| Environment | Configuration | Result |
+|---|---|---|
+| GCC 13.3.0, CMake 3.28.3, Linux (Ubuntu 24.04) | Debug | PASS — 5/5 |
+| GCC 13.3.0, CMake 3.28.3, Linux | Release | PASS — 5/5 |
+| Clang 18.1.3, CMake 3.28.3, Linux | Debug | PASS — 5/5 |
+| Clang 18.1.3, CMake 3.28.3, Linux | Release | PASS — 5/5 |
+| GCC 13.3.0 + ASan/UBSan (`-fno-sanitize-recover=all`) | Debug | PASS — 5/5 |
+| clang-tidy 18 (bugprone, performance, clang-analyzer) on new/changed tests and headers | — | 0 findings |
+| Mutation check: 9 deliberate defects in the new validation logic | Debug | 9/9 detected |
+
+Tests use explicit failure returns, not `assert`, so Release results are not hollowed out by `NDEBUG`. This is local Linux evidence, not a macOS result.
+
+Earlier increments (recorded 2026-11-28): GNU 14.2.0 Debug/Release and Clang 17.0.0 Debug — 4/4.
 
 ### CI status
 
-The macOS 14 Debug/Release GitHub Actions workflow is committed. The automatically created workflow runs were cancelled before useful job logs were available; no macOS build or test pass is claimed. A subsequent PR-targeted run is still required.
+Root cause of the cancelled runs on PRs #14–#17 identified: GitHub rejects the `macos-14` image (check-run annotation: "The configuration 'macos-14-arm64-us-default' is not supported"), so jobs were cancelled before a runner was assigned. `implementation/render-capacity` switches the workflow to `macos-15` (arm64 only; runner OS is not a deployment-target decision — Q-T03 remains open). PRs #14–#17 themselves still have no macOS evidence; their branches were not modified.
 
 ## Explicitly not implemented
 
@@ -68,6 +88,12 @@ The macOS 14 Debug/Release GitHub Actions workflow is committed. The automatical
 - No project persistence implementation.
 - No AU/VST3 code.
 - No hardware measurement or real-time safety claim.
+
+## Repository synchronization findings (2026-11-30) — owner decisions required
+
+- **Duplicate build foundations.** The A0 skeleton (PR #7, folded into the docs chain by PR #10; `gs::core`, `src/core`, `CMakePresets.json`, RtGuard test harness, macOS 15 CI green) and Milestone A (PR #14 onwards; header-only `GranularSynth::Core`, `include/granular/core`) both define the root `CMakeLists.txt`, `.gitignore` and CI. They cannot both land. `CLAUDE.md` designates the PR #14–#17 stack as the implementation line; the A0 line has not been formally retired. Owner decision required: retire A0, or port its RtGuard/warnings/no-framework guard into the Milestone A stack.
+- **Stale stack base.** `phase3/architecture-completion-audit` (PR #6 head) is 576 docs-only commits ahead of the point PR #14 branched from (`9190eda`). A trial merge onto the PR #17 tip is conflict-free (only `docs/README.md` overlaps, auto-merged). No rebase or merge was performed.
+- **Two parallel doc chains.** PRs #9–#13 branch from an older PR #6 commit (`10165e2`) and are 801 commits behind PR #6's head.
 
 ## Remaining architecture gates
 
@@ -80,13 +106,14 @@ The macOS 14 Debug/Release GitHub Actions workflow is committed. The automatical
 
 ## Next implementation increment
 
-Next: add render-capacity and lifecycle-generation validation, then design bounded real-time infrastructure with explicit producer topology and saturation tests. Event ordering (AR-01), voice/grain overload (AR-02), parameter registry (Q-T12), framework (Q-T01) and target OS/architectures (Q-T03) remain gated.
+Done: render-capacity and lifecycle-generation validation. Next: design bounded real-time infrastructure with explicit producer topology and saturation tests. Event ordering (AR-01), voice/grain overload (AR-02), parameter registry (Q-T12), framework (Q-T01) and target OS/architectures (Q-T03) remain gated.
 
 ## Progress accounting
 
 - Milestone A source/build foundation: implemented; macOS CI proof pending.
 - Milestone B core domain types: initial increment implemented and tested.
-- Local verification: 3 CMake build/test configurations passed (4/4 each).
+- Render capacity / generation validation: implemented and tested locally.
+- Local verification: 4 compiler/configuration combinations plus sanitizers passed (5/5 each).
 - macOS CI: pending.
 - Product implementation: initial foundation only; no audio product behavior yet.
 - Phase 3 / R1 release readiness: not closed.
