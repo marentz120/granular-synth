@@ -777,3 +777,17 @@ Normative proposal: [Completion Record Lifetime Coexistence and Shared-Pool Tran
 - If a composite/transfer memory-order or field-ownership proof is unavailable, reserve separate slots and fail closed on saturation.
 
 RES-COEX-01…18 are planned only. No lock-free algorithm, atomic ordering, queue topology, slot ABI or numeric maximum is selected.
+
+## 42. Global reservation-vector ownership and feasible-state admission — 2026-11-30
+
+Normative proof: [Feasible-State Capacity Enumeration and Global Reservation Vector Proof](PHASE3_FEASIBLE_STATE_CAPACITY_ENUMERATION_AND_GLOBAL_RESERVATION_VECTOR_PROOF.md).
+
+- One serialized non-RT Resource Coordinator owns the global vector and its ledger revision. Domain owners own their payloads, reader/producer lifetimes, terminal semantics and exact release evidence.
+- Root admission expands only the feasible overlap set. Child operations inherit the root reservation unless they create a distinct allocation or non-byte capacity claim; they do not reserve the same headroom a second time.
+- Physical bytes are deduplicated by ResourceID/allocation generation. Independent reader leases, producer streams, callback anchors, queue slots, worker attempts, completion/replay records, retirement and disposal identities remain separate dimensions unless an exact composite/in-place proof applies.
+- A shared pool is sized against maximum simultaneous occupied slots over feasible states, not the sum of mutually exclusive isolated maxima and not the largest isolated class maximum.
+- All dimensions are reserved atomically before their boundary. If any dimension is full/unknown, reject before dispatch/materialization/activation/publication; no partial charge, cross-domain pool theft or fallback allocation.
+- Coordinator serialization is never held while waiting for workers, callbacks, readers, consumers, platform APIs, file I/O or disposal. Real-time callbacks do not compute, mutate or wait on the vector.
+- Q-T16 opaque workspace, callback/producer maxima, executor fences and service fairness remain evidence gates. No liveness or process-memory-bound claim is made.
+
+RES-GVEC-01…18 are planned only; no lock-free algorithm, executor, queue topology, numeric capacity or gate closure is selected.
