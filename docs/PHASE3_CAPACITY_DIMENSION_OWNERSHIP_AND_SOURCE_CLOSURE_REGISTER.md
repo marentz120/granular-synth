@@ -189,3 +189,15 @@ No numeric maximum, new pool, local sub-ledger or implementation is selected. Q-
 ## 13. Opaque workspace byte-dimension ownership — 2026-11-30
 
 `B_known` remains under Resource Coordinator accounting by exact ResourceID/allocation generation and reservation identity. Decoder/library-private `B_opaque` is a separate Q-T16 evidence dimension; it is not silently entered as a zero-byte ResourceID and is not represented as a project-owned permit. A finite total process-memory claim requires a bounded authoritative decoder/API workspace contract or separately authorized evidence. Until then, `B_total = B_known + B_opaque` remains unknown.
+
+
+## 14. Canonical vector component coverage and owner preservation — 2026-11-30
+
+Normative audit: [Global Vector Component Completeness and No-Double-Count Audit](PHASE3_GLOBAL_VECTOR_COMPONENT_COMPLETENESS_AND_NO_DOUBLE_COUNT_AUDIT.md).
+
+- The global vector projection is checked against every row in the ownership register, not only the broad domain labels. Root/displacement, command/publication/job, reader/lease, permit/replay/attempt/allocation, typed outcomes, execution/completion, retirement, status/lifecycle, recording, device/MIDI, render, shutdown/quarantine and persistent-owner dimensions are now explicit.
+- The Resource Coordinator remains sole shared-ledger authority. The primary domain contract owner in §3 supplies semantic state, enforcement and release evidence; no vector entry transfers semantic ownership to the coordinator.
+- Physical bytes are deduplicated by ResourceID/allocation generation. Non-byte identities remain distinct. A record/slot count does not add its backing bytes twice; backing bytes are charged once in B_known.
+- B_opaque remains a separate Q-T16 evidence dimension, not a project-owned permit or zero-byte ResourceID. All maxima and owner/API/measurement gates remain OPEN.
+
+No new owner, local sub-ledger, pool, numeric maximum or policy is selected.
