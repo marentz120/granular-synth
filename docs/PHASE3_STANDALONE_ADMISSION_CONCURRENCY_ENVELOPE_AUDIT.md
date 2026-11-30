@@ -41,7 +41,7 @@ For each credit-bearing domain d:
 
 - A_d — maximum simultaneously outstanding admitted root transactions in domain d. Count Preparing, Prepared, PublishPending, Active and not-yet-Retired work; do not count only currently executing workers.
 - U_d — maximum distinct old allocation/object generations one root transaction can displace after physical-allocation identity deduplication.
-- S_d, P_d, J_d — maximum structural-command, publication-result and preparation-job/completion records left outstanding by one root transaction.
+- S_d, P_d, J_d — maximum structural-command, publication-result and preparation-job records left outstanding by one root transaction. X_d separately bounds executing attempts and Cw_d worker-completion destinations.
 - N_r — maximum concurrent reader instances in reader class r.
 - L_r — maximum independent lease/release records held by one reader instance.
 - C_min(s) — required simultaneous coexistence for a documented scenario s. It is a lower-bound workflow obligation, not a selected upper concurrency cap.
@@ -231,3 +231,8 @@ The [Feasible-State Capacity Enumeration and Global Reservation Vector Proof](PH
 - The Pareto frontier of feasible occupancy vectors preserves cross-dimension correlation; the component-wise envelope is a safe but potentially conservative provisioning bound.
 
 RES-GVEC-01…18 are planned only. All finite maxima and implementation enforcement remain OPEN; no SG criterion is closed.
+
+
+## 13. Job, execution and completion capacity semantics — 2026-11-30
+
+The root envelope counts `J_d` as queued/dispatched preparation-job records through safe job closure. It does not absorb `X_d` executing-attempt slots or `Cw_d` retained worker-completion destinations. Those dimensions are independently reserved whenever their lifetimes coexist. This is a terminology alignment only; all maxima and executor evidence remain OPEN.
