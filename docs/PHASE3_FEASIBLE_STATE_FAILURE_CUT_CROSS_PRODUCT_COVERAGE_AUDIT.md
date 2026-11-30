@@ -221,3 +221,13 @@ The [State/Cut Cell-to-Oracle Traceability and Residual Coverage Audit](PHASE3_S
 - The two N/A cells remain FS-08 × FC-3 (Restore Class A single publication) and FS-10 × FC-3 (shutdown partial drain is not activation).
 - RES-FSC-01…18 continue to cover selected composite cross-state intersections; they are not conflated with the 96 cell-isolation subcases.
 - All RES-CELL fixtures are planned only. This companion adds no formal acceptance IDs, executed results, numeric capacity or readiness-gate closure.
+
+## 11. Conditional-cell prerequisite and evidence-gate companion — 2026-11-30
+
+The [Conditional Cell Prerequisite and Evidence-Gate Matrix](PHASE3_CONDITIONAL_CELL_PREREQUISITE_AND_EVIDENCE_GATE_MATRIX.md) supplies the exact trigger and gate for each of the 39 C cells.
+
+- The 57 R / 39 C / 2 N/A classification is preserved.
+- Conditional cells are activated only when their stated overlap, revision race, external acknowledgement or owner-governed condition exists.
+- Q-T07 capacity, Q-T15 durability, Q-T16 decoder and Q-T01/Q-T03/Q-T17 platform evidence are separate gates; a synthetic model event does not close them.
+- AC-AUD-028 applies only to policy-dependent Global Freeze cells in FS-09. No second open document is inferred.
+- No fixture, formal acceptance ID, numeric capacity or readiness closure is added.
