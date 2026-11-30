@@ -523,3 +523,14 @@ RES-FSC-01…18 are planned only. No numeric capacity, benchmark, process-memory
 ## 21. Canonical asynchronous-record dimensions — 2026-11-30
 
 For control-memory accounting, `J_d` is preparation-job storage, `X_d` is executing-attempt storage, and `Cw_d` is the retained worker-completion destination. They are separate dimensions; a shared physical pool may back more than one only under an explicit coexistence/in-place-transfer proof. `B_opaque` for decoder/library-private workspace remains outside the project-owned `B_known` ledger and blocks a complete process-memory bound while Q-T16 is open.
+
+
+## 22. Complete byte/non-byte vector and backing-storage reconciliation — 2026-11-30
+
+Normative audit: [Global Vector Component Completeness and No-Double-Count Audit](PHASE3_GLOBAL_VECTOR_COMPONENT_COMPLETENESS_AND_NO_DOUBLE_COUNT_AUDIT.md).
+
+- B_known includes distinct project-owned payload, reservation extents and separately allocated workspace, including the backing bytes of bounded records, queues, callback anchors, page metadata and shutdown manifests. Each backing allocation is charged once by ResourceID/allocation generation.
+- B_opaque remains a separate Q-T16 decoder/library-private workspace evidence dimension. It is not a ResourceID charge and is never silently treated as zero; B_total remains unknown until a finite authoritative bound exists.
+- Non-byte dimensions remain independent of backing bytes: A/U, S/P/J, N/L, PM/I/W/G, typed outcomes, execution/completion, retirement, status/lifecycle, page counts, producer/callback/queue, render, close-scope/quarantine and persistent obligations.
+- Slot counts, lease counts, producer counts and page counts are not added to byte totals; their physical backing storage is. Aggregate maxima and logical Cap_* classes are derived/mapped, not additive pools.
+- RES-GVEC-19…26 are planned completeness fixtures only. No measurement, benchmark, process-memory bound or Q-T07 closure is claimed.
