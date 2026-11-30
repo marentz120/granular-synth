@@ -994,3 +994,17 @@ Contract: [Conditional Cell Prerequisite and Evidence-Gate Matrix](PHASE3_CONDIT
 - Model-only assertions remain separate from platform integration (Q-T01/Q-T03/Q-T17), persistence (Q-T15), decoder (Q-T16), finite capacity (Q-T07) and owner policy (AC-AUD-028).
 - FS-09 Global Freeze policy assertions remain owner-blocked; no other state inherits that gate.
 - All 96 RES-CELL subcases and 18 RES-FSC fixtures remain planned only. No Phase 5 execution is authorized.
+
+## 33. Conditional-cell execution descriptor and claim-level result taxonomy — 2026-11-30
+
+Contract: [Conditional-Cell Execution Descriptor and Result Taxonomy](PHASE3_CONDITIONAL_CELL_EXECUTION_DESCRIPTOR_AND_RESULT_TAXONOMY.md).
+
+- Reuses the existing `RES-CELL-xx/FC-y` keys for all 96 R/C cell subcases; adds no fixture or formal acceptance IDs. RES-FSC-01…18 remain separate composite-overlap fixtures.
+- Defines one logical descriptor with exact trigger, initial state, canonical identities/generations, expected domain/ledger revisions, gate set, validation scope, fault-injection boundary, reservation footprint, oracle claims, cleanup predicates, environment and source provenance.
+- Assertions are claim-level so a policy-neutral MODEL claim may be ELIGIBLE while a separate PLATFORM, DURABILITY, CAPACITY, LIVENESS or OWNER claim remains BLOCKED. No aggregate scenario PASS may hide a blocked claim.
+- Canonical claim dispositions: NOT_APPLICABLE, BLOCKED, ELIGIBLE, RUNNING, PASS, FAIL and INCONCLUSIVE. Missing trigger is NOT_APPLICABLE, not PASS; an unclosed gate is BLOCKED; ELIGIBLE is readiness only.
+- PASS/FAIL requires actual execution at the declared scope. A MODEL/CORE result cannot close a platform, durability, capacity, liveness, hardware or measurement gate. MEASUREMENT remains unauthorized by this PR.
+- Result provenance pins descriptor revision, exact source/test commit, environment, identities/generations, revisions, reservation occupancy, fault trace, owner receipts and artifact hashes. Reruns create a new ResultAttemptID; completed results are immutable.
+- Teardown follows the same release predicates as the architecture contract. OutcomeUnknown, missing fence or uncertain reader/writer/callback state retains the exact identity/charge; test teardown is not a release authority.
+- Worked claim splits cover FS-09/FC-3 (AC-AUD-028), FS-06/FC-6 (Q-T03/Q-T17/Q-T07) and FS-02/FC-4 (Q-T15/Q-T07).
+- This is test-design documentation only. No test, benchmark, hardware run, Phase 5 execution, implementation or readiness-gate closure is claimed. The 98-cell matrix (57 R/39 C/2 N/A), 96 R/C subcases, 7/66 documentary readiness and 124/124 R1 traceability remain unchanged.
