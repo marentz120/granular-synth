@@ -587,3 +587,16 @@ Normative proposal: [Completion Record Lifetime Coexistence and Shared-Pool Tran
 - Real-time consumers may write only to pre-reserved bounded result fields; no dynamic allocation, blocking, coordinator access or fallback record creation is permitted.
 
 RES-COEX-01…18 are planned only. No wire ABI, synchronization primitive, numeric capacity or AU/VST3 host behavior is selected; AU/VST3 remains deferred under DEC-043.
+
+## 7.24 Feasible-state global reservation-vector contract — IF-01/03/05/06/07/09/11/12, DEC-043 Standalone
+
+Normative analysis: [Feasible-State Capacity Enumeration and Global Reservation Vector Proof](PHASE3_FEASIBLE_STATE_CAPACITY_ENUMERATION_AND_GLOBAL_RESERVATION_VECTOR_PROOF.md).
+
+- **Request:** the non-RT domain owner supplies root ID/generation, exact child/attempt set, ResourceID/allocation-generation set, reserved extents, reader/lease/page claims, producer/callback/queue claims, worker/completion/replay/retirement/disposal records and the feasible overlap state(s).
+- **Admission predicate:** the serialized coordinator verifies every independent vector dimension against the global ledger and the configured feasible-state policy. It deduplicates physical bytes by ResourceID, not logical ownership; it does not deduplicate independent leases, streams, callbacks or lifecycle obligations.
+- **Success:** the complete vector is reserved atomically before materialization, reader exposure, callback/producer activation, recording/Freeze start, publication or disposal dispatch. Child work inherits the root reservation unless it creates a distinct allocation or capacity claim.
+- **Rejection:** any exhausted, unknown or unbounded required dimension rejects the whole bundle without partial charges. The prior active generation remains authoritative.
+- **Unknown outcome:** preserve exact source/destination identities and charges; reconcile idempotently. Timeout, cancellation, queue emptiness and UI status are not release evidence.
+- **Real-time boundary:** Audio/MIDI/device callbacks and render consumers never compute the vector, wait for admission, allocate fallback records, acquire coordinator serialization or release memory.
+
+RES-GVEC-01…18 are planned only. This contract selects no API, queue, executor, allocator, numeric cap or product policy; it closes no readiness gate.
