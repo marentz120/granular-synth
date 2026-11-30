@@ -587,3 +587,16 @@ Normative slot/lifetime proof: [Completion Record Lifetime Coexistence and Share
 - CompletionMax is the maximum simultaneous occupancy over feasible lifecycle states after only proved composite/in-place sharing. It is not an additional pool and cannot be reduced by comparing field names alone.
 
 RES-COEX-01…18 are planned only. No record ABI, slot allocator, atomic primitive, numeric maximum or implementation is selected; no gate is closed.
+
+## 31. Feasible-state global reservation vector — 2026-11-30
+
+Normative cross-domain envelope: [Feasible-State Capacity Enumeration and Global Reservation Vector Proof](PHASE3_FEASIBLE_STATE_CAPACITY_ENUMERATION_AND_GLOBAL_RESERVATION_VECTOR_PROOF.md).
+
+- The coordinator evaluates a feasible-state set, not an assumed Cartesian product of every isolated maximum. A combination may be excluded only by an approved rule enforced before it can create a root, child, allocation, reader, callback/producer activation or publication.
+- The reservation vector keeps known physical bytes, committed-unmaterialized extents, pinned/writable pages, readers/leases, queue/producer/callback, render-pool, worker/attempt/completion/replay, retirement/disposal and lifecycle/quarantine dimensions independent.
+- Per-domain A_d/U_d/S_d/P_d/J_d, N_r/L_r, PM_d/I_d/W_d/G_d, typed outcomes, X_d/Cw_d/D_d and the established aggregate views are reconciled by identity. S_max/P_max/J_max/L_max/R_max/CompletionMax are derived views, not extra pools.
+- The coordinator computes the union of distinct ResourceID/allocation-generation bytes and applies only proved composite/in-place slot mappings. Unknown layouts use separate slots; independent leases and callback/producer obligations are not deduplicated by payload identity.
+- Admission reserves the complete incremental vector atomically or rejects without partial charges. Child operations inherit the root envelope unless they introduce a distinct allocation/capacity claim.
+- Q-T16 opaque decoder workspace is not zero. No complete process-memory bound is claimed while it remains unknown; no numeric maximum or implementation primitive is selected.
+
+RES-GVEC-01…18 are planned fixtures only. Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, AC-AUD-028, multiple-open-document policy and process-exit behavior remain open. No readiness gate is closed.
