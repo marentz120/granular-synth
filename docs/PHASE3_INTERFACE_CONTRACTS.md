@@ -769,3 +769,16 @@ The [Claim Evidence Artifact Manifest](PHASE3_CLAIM_EVIDENCE_ARTIFACT_MANIFEST_A
 - No signature, ABI, host ID, SDK, queue primitive, capacity or test authorization is created.
 
 No interface gate is closed; no tests or host work are performed.
+
+
+## 7.35 Source authority and revision pinning across interface claims — DEC-043 Standalone
+
+Normative source map: [Evidence Artifact Source, Authority & Revision Crosswalk](PHASE3_EVIDENCE_ARTIFACT_SOURCE_AUTHORITY_AND_REVISION_CROSSWALK.md).
+
+- Each IF claim must cite the current source commit and blob SHA, plus API/OS/SDK version where applicable; a mutable branch URL is navigation, not evidence provenance.
+- Product decisions, platform semantics, enforced configuration, measurements and owner/legal receipts remain separate authority classes.
+- Callback/worker interfaces must not infer quiescence from stop, unregister, dispose, cancellation, queue-empty or generation change unless the exact selected contract proves the relevant barrier.
+- Resource claims preserve canonical Operation/Participant/Resource/Reservation/Generation/LedgerRevision identities and domain-specific release receipts.
+- AU/VST3 adapter-specific host claims remain deferred under DEC-043; this section creates no host API/ABI, SDK selection or host test authorization.
+
+No interface gate is closed and no test or host work is performed.
