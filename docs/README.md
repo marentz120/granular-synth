@@ -127,3 +127,6 @@ AU/VST3 host capability matrices, component/bus strategy, plugin host persistenc
 
 
 - [Conditional-Cell Descriptor Catalog and Claim-Gate Mapping](PHASE3_CONDITIONAL_CELL_DESCRIPTOR_CATALOG_AND_CLAIM_GATE_MAPPING.md) — 39 existing conditional cells, claim-level evidence gates and descriptor provenance.
+
+
+- [PHASE3_CONDITIONAL_CLAIM_ORACLE_OWNERSHIP_AND_RELEASE_PREDICATE_CROSSWALK.md](PHASE3_CONDITIONAL_CLAIM_ORACLE_OWNERSHIP_AND_RELEASE_PREDICATE_CROSSWALK.md) — all 39 conditional cells mapped to semantic claim owners, independent evidence authorities and exact identity-specific release predicates; documentation/test-design only, no gate closure.
