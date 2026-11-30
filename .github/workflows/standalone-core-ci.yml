@@ -16,8 +16,11 @@ permissions:
 jobs:
   macos-core:
     timeout-minutes: 15
-    name: macOS 14 / ${{ matrix.build_type }}
-    runs-on: macos-14
+    name: macOS 15 / ${{ matrix.build_type }}
+    # macos-14 images are no longer accepted by GitHub ("macos-14-arm64-us-default is not
+    # supported"), which cancelled every run on PRs #14-#17. CI runner OS is not a deployment
+    # target decision; minimum macOS / architectures remain gated by Q-T03.
+    runs-on: macos-15
     strategy:
       fail-fast: false
       matrix:
