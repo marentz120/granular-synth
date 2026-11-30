@@ -906,3 +906,20 @@ The [Per-Operation Failure-Cut Reachability and Incremental Recovery-Vector Audi
 | DEC-004/026/043 | AU/VST3 remain approved product formats; active operation/cut audit is Standalone-only | No host-specific fixture added |
 
 RES-OPFC-01…18 are planned only and add no formal acceptance IDs or executed results. The 124/124 R1 acceptance/release-gate links remain documentary; no readiness gate is closed.
+
+
+## 48. Feasible-state × failure-cut cross-product traceability — DEC-043 Standalone
+
+| Requirement / decision family | Cross-product obligation | Planned fixtures |
+|---|---|---|
+| DEC-025/042; GS-SMG-001…021; Q-T07; IF-03/05/07/11 | Recording, Freeze and Save coexist with independent writer, page, lease, staging and completion lifetimes | RES-FSC-01…04, 11…13 |
+| GS-ARC-006/007; Q-T01/Q-T03/Q-T17; IF-05/07/11 | Sample replacement/device-render successor overlap retains old readers, callback anchors, render generations and retirement | RES-FSC-05/06 |
+| DEC-016/021/034/039; GS-MID-001…008; Q-T17; IF-09 | Device callbacks and MIDI producer/queue/consumer lifetimes remain separate during concurrent transitions | RES-FSC-07/08 |
+| DEC-025/042; Q-T15/Q-T16; IF-03/11/12 | Restore and Save overlap without rebinding candidate, predecessor or captured snapshot identities | RES-FSC-09/10 |
+| DEC-042; AC-AUD-028; GS-SMG-021 | Four Global Freeze participants plus recording/Save overlap; no mixed-result policy inferred | RES-FSC-11/12 |
+| GS-PRS-001…009; IF-03/11/12; Q-T17 | Shutdown manifest accounts for exact accepted recording/Freeze/Save and callback obligations | RES-FSC-13/14 |
+| IF-01/03/11/12; GS-NFR-005/008 | Quarantine and persistent disposal retain exact ResourceID/TransferID ownership through root close | RES-FSC-15 |
+| IF-01/03/05/06/07/09/11/12; GS-NFR-001/005/008 | Multi-domain atomic admission, partial activation, independent fences and accepted-set shutdown | RES-FSC-16…18 |
+| DEC-004/026/043 | AU/VST3 remain approved R1 product formats; active cross-product audit is Standalone-only | No host-specific fixture added |
+
+The 14-state × 7-cut matrix contains 98 documentary classifications. RES-FSC-01…18 are planned design fixtures only; they add no formal R1 acceptance IDs or executed results. The existing 124/124 acceptance/release-gate links are unchanged.
