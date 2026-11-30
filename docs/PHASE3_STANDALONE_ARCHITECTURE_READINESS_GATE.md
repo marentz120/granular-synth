@@ -664,3 +664,15 @@ The [Claim Evidence Artifact Manifest](PHASE3_CLAIM_EVIDENCE_ARTIFACT_MANIFEST_A
 - DEC-004/026/025/042/043 remain unchanged; AU/VST3 host work remains deferred under DEC-043.
 
 Gate effect: evidence planning only. No SG criterion or Q-T gate is closed; readiness remains 7/66.
+
+
+## 44. Evidence source authority and revision reconciliation — 2026-11-30
+
+The [Evidence Artifact Source, Authority & Revision Crosswalk](PHASE3_EVIDENCE_ARTIFACT_SOURCE_AUTHORITY_AND_REVISION_CROSSWALK.md) pins the current repository source set for all 30 EVID labels.
+
+- The manifest's original source hashes remain a historical creation-time snapshot; seven of its eleven principal input blobs have since changed and are now pinned at the current PR head in the crosswalk.
+- P/A/C/M/O authority classes remain distinct. Documentation proposals do not prove enforcement, measurements or owner/legal approval.
+- Mutable Apple API pages do not prove callback drain unless the exact selected API contract explicitly says so; SDK/header snapshots and target-version evidence remain required.
+- No EVID label changes the SG scoring model or closes a criterion. DEC-004/026/025/042/043 remain unchanged; AU/VST3 host work remains deferred.
+
+Gate effect: provenance reconciliation only. No SG criterion or Q-T gate is closed; readiness remains 7/66.
