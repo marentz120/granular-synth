@@ -23,6 +23,10 @@ These operations do not have interchangeable evidence or accounting effects. In 
 
 This document supplies one conditional reconciliation model and a transition matrix across those existing contracts. It does not prove finite numeric maxima, executor liveness, platform callback fences, process-exit safety or crash durability. It adds no product behavior, requirement ID or readiness-gate closure.
 
+## 1.1 Cross-domain identity crosswalk
+
+Use the [Cross-Domain Reservation Identity Propagation Audit](PHASE3_CROSS_DOMAIN_RESERVATION_IDENTITY_PROPAGATION_AUDIT.md) for the 14-boundary parent/generation map and terminology reconciliation. In particular, the writable result destination and the attempt's writer capability are separate identities; see §2.1 below.
+
 ## 2. Canonical identities and accounting dimensions
 
 ### 2.1 Identity tuple
