@@ -190,3 +190,15 @@ The [Replay Namespace Capacity and Worker Termination Proof](PHASE3_REPLAY_NAMES
 - The selected executor's join/drain or final-writer-release guarantee, side-effect closure and all numeric maxima remain OPEN.
 
 RES-WORK-01…10 are planned only. No worker model, executor, synchronization primitive, timeout or numeric capacity is selected.
+
+## 8. Request-handle mapping and cross-domain identity crosswalk — 2026-11-30
+
+Normative crosswalk: [Cross-Domain Reservation Identity Propagation Audit](PHASE3_CROSS_DOMAIN_RESERVATION_IDENTITY_PROPAGATION_AUDIT.md).
+
+- The canonical replay tuple in §2 remains the only idempotency identity for a side-effecting coordinator operation.
+- If an implementation/API retains a local RequestID, it is a stable lookup/correlation handle to exactly one canonical tuple and payload digest. It cannot be retargeted, regenerated on retry or used as a second replay namespace.
+- RootGeneration, ProducerEpoch, WorkerSlotGeneration, WriterGeneration, DestinationGeneration and ResourceGeneration remain independent scopes; advancing one does not fence the others.
+- CompletionDestinationID/DestinationGeneration identifies writable result storage. AttemptID/WriterGeneration identifies the writer capability. Both WriterFenced and ResultConsumed/reconciled are required before destination reuse.
+- This crosswalk adds no sequence width, ID encoding, API, queue, executor, timeout or capacity decision.
+
+RES-IDP-01…18 are planned only and remain linked to the Phase 5 design backlog.
