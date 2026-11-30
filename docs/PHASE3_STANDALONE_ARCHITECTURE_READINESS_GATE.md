@@ -627,3 +627,15 @@ The [Conditional-Cell Execution Descriptor and Result Taxonomy](PHASE3_CONDITION
 - No claim is executed and no readiness criterion is closed by this descriptor. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124.
 
 Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, AC-AUD-028 and multiple-open-document policy remain open as applicable. No benchmark, hardware test, Phase 5 execution or implementation evidence is added.
+
+
+## 41. Conditional-cell descriptor catalog evidence boundary — 2026-11-30
+
+The [Conditional-Cell Descriptor Catalog and Claim-Gate Mapping](PHASE3_CONDITIONAL_CELL_DESCRIPTOR_CATALOG_AND_CLAIM_GATE_MAPPING.md) supplies one logical descriptor row for each of the 39 existing conditional cells.
+
+- Catalog coverage is 39/39 C cells; the canonical matrix remains 98 cells (57 R / 39 C / 2 N/A), with 96 planned R/C subcases and 18 separate RES-FSC fixtures.
+- MODEL claims are specified but unexecuted. ELIGIBLE requires an instantiated trigger, authorized runner, pinned revisions and complete evidence authority; no descriptor alone authorizes Phase 5.
+- CAPACITY/Q-T07, DURABILITY/Q-T15, DECODER/Q-T16, PLATFORM/Q-T01/Q-T03/Q-T17, OWNER/AC-AUD-028, ROOT-OWNER and LIVENESS claims remain independently gated as applicable.
+- DEC-025/042/043 and DEC-004/026 are preserved. No host-specific AU/VST3 work is reactivated.
+
+**Gate effect:** descriptor/traceability refinement only. No SG criterion or Q-T gate is closed. Readiness remains 7/66; R1 traceability remains 124/124.
