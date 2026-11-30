@@ -724,3 +724,17 @@ Normative companion: [Per-Operation Failure-Cut Reachability and Incremental Rec
 - Q-T16 decoder-private workspace and unknown platform buffers remain unknown, not zero. No finite process-memory claim is made.
 
 RES-OPFC-01…18 are planned only. No numeric maximum, API, executor, recovery algorithm, timeout, benchmark or implementation is selected.
+
+
+## 41. Feasible-state × failure-cut atomic admission and occupancy — 2026-11-30
+
+Normative companion: [Feasible-State × Failure-Cut Cross-Product Coverage Audit](PHASE3_FEASIBLE_STATE_FAILURE_CUT_CROSS_PRODUCT_COVERAGE_AUDIT.md).
+
+- The coordinator's admission calculation must evaluate the complete feasible state and applicable cut, not only the requesting domain's isolated peak.
+- The candidate request is merged by canonical identity with all live, reserved, materialized, retiring, quarantined and persistent obligations. Shared ResourceID/allocation-generation bytes are charged once; independent non-byte obligations remain distinct.
+- A cross-domain bundle is admitted atomically across byte, pinned/writable-page, lease, callback, producer, queue, job, terminal, reconciliation, retirement, disposal and lifecycle dimensions. If any required dimension is unavailable, reject the whole bundle before side effects and retain no partial charge.
+- Child operations inherit root-covered headroom. They cannot create a second root reservation for the same extent; distinct child allocations/records still consume their own identities. Any extension is a separate atomic admission before the next materialization.
+- Failure-cut recovery, quarantine and close-scope records are not allocated after the cut. Their destinations must already be covered by the root/bundle reservation or by a separately admitted operation before its irreversible boundary.
+- RES-FSC-01…18 are planned only. They add state/cut combinations, not numeric maxima or a new pool.
+
+Q-T07/Q-T16 and all platform/owner gates remain open. No executor, allocator, API, recovery algorithm, capacity number, benchmark or liveness guarantee is selected.
