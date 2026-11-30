@@ -169,3 +169,11 @@ The replay-retention contract is detailed in [PHASE3_REPLAY_COMPACTION_AND_GENER
 - Root close transfers live allocation disposal identity to the persistent owner namespace before root-local replay records are reclaimed.
 
 RES-REPLAY-01…09 are planned only. No TTL, retry timeout, sequence width, worker fence mechanism or numeric replay window is selected.
+
+## Identity propagation cross-reference — 2026-11-30
+
+Use the [Cross-Domain Reservation Identity Propagation Audit](PHASE3_CROSS_DOMAIN_RESERVATION_IDENTITY_PROPAGATION_AUDIT.md) as the cross-domain parent/generation map for this permit state machine.
+
+A PermitID remains bound to one RootID/RootGeneration, ReservationID/Generation, owner/category, preassigned ResourceID/Generation and one AttemptID. The canonical operation tuple and payload digest govern idempotent request replay; a local RequestID, if present, is only a stable handle. The completion destination and writer capability are separate identities. Permit terminalization does not release the materialized ResourceID, and duplicate/stale release cannot affect a newer ResourceGeneration.
+
+This is terminology/traceability alignment only. It selects no token ABI, allocator, sequence width, retry timeout, executor, record layout or numeric capacity.
