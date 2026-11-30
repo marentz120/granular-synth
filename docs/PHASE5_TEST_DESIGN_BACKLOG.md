@@ -677,3 +677,27 @@ Detailed contract: [Feasible-State Capacity Enumeration and Global Reservation V
 | RES-GVEC-18 | DEC-020/042/043; AC-AUD-028 | Multiple-document or mixed Freeze state while owner policy is open | No undocumented state/policy is inferred; owner gate remains explicit |
 
 Shared oracle: root/domain/operation/generation; ResourceID and extents; reservation/materialization transition; page/lease/producer/callback/consumer identities; worker/attempt/completion/replay; slot and SlotGeneration; feasible-state ID; reservation provenance; ledger revision; exact-once transition count; lifecycle/quarantine aggregate. These are design fixtures only, not formal AC IDs or executed results.
+
+
+## 21. Capacity dimension ownership and source closure fixtures
+
+The register and its ownership/evidence semantics are defined in [PHASE3_CAPACITY_DIMENSION_OWNERSHIP_AND_SOURCE_CLOSURE_REGISTER.md](PHASE3_CAPACITY_DIMENSION_OWNERSHIP_AND_SOURCE_CLOSURE_REGISTER.md). These fixtures test that every capacity claim has one authoritative domain owner, one shared ledger authority, a legitimate evidence source and a pre-boundary enforcement/release path. They are planned only; not formal AC IDs or executed Phase 5 tests.
+
+| Fixture | Requirement / decision linkage | Stimulus | Required observable / oracle |
+|---|---|---|---|
+| RES-CAPOWN-01 | GS-PRS-001…009; SG-01 | A_d/root limit is proposed without an approved multiple-document policy | O-class owner gate remains visible; root admission does not assume one document or a guessed count |
+| RES-CAPOWN-02 | GS-NFR-001/005/008; IF-01/03 | Child decode/analysis job is counted as a second root | Child inherits root envelope unless a distinct allocation/capacity claim exists; no duplicate A_d charge |
+| RES-CAPOWN-03 | GS-SMG-001…021; Q-T16; SG-04/05 | Decoder workspace is omitted from a sample-load bound | Opaque workspace remains unknown; no total memory bound or unpermitted materialization is claimed |
+| RES-CAPOWN-04 | GS-PRS-001…009; DEC-025/042; Q-T15 | Restore peak omits old runtime or migration staging | Admission includes old + candidate + staging coexistence or rejects before materialization |
+| RES-CAPOWN-05 | DEC-025/042; AC-AUD-028; GS-SMG-021 | Freeze lease capacity is counted as physical bytes or writable pages are omitted | Pinned pages, lease records and writable capacity remain distinct; no partial descriptor publication |
+| RES-CAPOWN-06 | GS-ARC-006/007; Q-T17 | Device stop/destroy status is treated as callback drain | Anchor/payload remain charged until external fence, invocation return, consumer drain and reader release are established |
+| RES-CAPOWN-07 | GS-MID-001…008; Q-T17 | MIDI endpoint count is treated as producer-stream/in-flight callback maximum | Producer streams and simultaneous invocations remain separate unless selected API evidence proves serialization |
+| RES-CAPOWN-08 | DEC-017/028; Q-T07; SG-05 | Voice/grain cap is inferred from four layers or parameter maxima | Numeric pool limit remains open until bounded configuration and separately authorized Q-T07 evidence exist |
+| RES-CAPOWN-09 | GS-NFR-001/005/008; IF-01/11 | Completion/replay records are reclaimed by timeout or before writer fencing | Claimed/unknown records remain charged until terminal reconciliation, writer fence and retry closure |
+| RES-CAPOWN-10 | GS-ARC-006/007; IF-01/03/11 | One domain creates a local budget that spends shared global headroom | Coordinator rejects atomically; no per-feature sub-ledger or partial charge is authoritative |
+| RES-CAPOWN-11 | GS-NFR-001/005/008; IF-01/11 | Quarantine/status storage is omitted from completion capacity | Terminal, reconciliation, status and lifecycle/quarantine records retain separate owners and release predicates |
+| RES-CAPOWN-12 | DEC-025/042; IF-03/11/12 | Root closes while persistent allocation/disposal obligation remains | TransferID is committed/reconciled to bounded persistent ownership before root-local records are reclaimed |
+
+Shared oracle: domain/root/operation/generation; primary owner; evidence class and source revision; reservation/permit/ledger identity; pre-boundary enforcement result; feasible-state ID; writer/callback/reader/consumer fence; terminal/reconciliation/quarantine status; exact-once transition count; release predicate and fixture evidence record.
+
+These fixtures are design artifacts only. They do not set numeric thresholds, authorize benchmarks/hardware tests, or close SG-01…SG-11.
