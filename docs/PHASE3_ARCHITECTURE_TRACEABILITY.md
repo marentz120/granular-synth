@@ -837,3 +837,21 @@ The [Per-Namespace Rollover Linearization and Reuse-Gate Matrix](PHASE3_PER_NAME
 | DEC-004/026/043 | Approved AU/VST3 product scope is preserved while active engineering remains Standalone-only | No host fixture |
 
 RES-RLG-01…18 are planned design oracles only. They add no formal acceptance IDs or executed results. The 124/124 R1 acceptance/release-gate links remain a documentary baseline; no SG criterion is closed.
+
+
+## 44. Cross-namespace transaction and partial-activation recovery traceability — DEC-043 Standalone
+
+The [Cross-Namespace Transaction Commit, Partial Activation & Recovery Proof](PHASE3_CROSS_NAMESPACE_TRANSACTION_COMMIT_AND_PARTIAL_ACTIVATION_RECOVERY_PROOF.md) connects per-namespace rollover to multi-participant prepare, commit, partial activation and recovery without adding product requirements or formal acceptance IDs.
+
+| Requirement / decision family | Traceability obligation | Planned fixtures |
+|---|---|---|
+| IF-01/03/11; GS-NFR-005/008 | Immutable participant set, exact reservation/revision, idempotent commit and OutcomeUnknown reconciliation | RES-XACT-01…08/18 |
+| DEC-042; AC-AUD-028; GS-SMG-001…021 | Four-layer Freeze preserves one logical boundary; mixed-result policy remains owner-gated | RES-XACT-09 |
+| DEC-025/042; GS-PRS-001…009; IF-06/07/11 | Restore/Save/Collect preserve source/runtime authority, required payload and exact external-commit identity | RES-XACT-10/11/16 |
+| GS-ARC-006/007; Q-T17; IF-05/07 | Device/render/callback partial activation retains old generations until independent fences and drains close | RES-XACT-12 |
+| DEC-039; GS-MID-001…008; IF-09 | MIDI endpoint/producer/queue-set transitions do not retag or cross-route old events | RES-XACT-13 |
+| GS-SMG-001…021; IF-05/06/07 | Recording watermark, page publication and reader lease are reconciled without exposing uncommitted frames | RES-XACT-14 |
+| GS-PRS-001…009; IF-03/11/12 | Shutdown manifest includes exact accepted transaction/participant identities and blocks false clean shutdown | RES-XACT-15/17 |
+| DEC-004/026/043 | AU/VST3 product formats remain approved while active engineering remains Standalone-only | No host fixture added |
+
+RES-XACT-01…18 are planned design fixtures only. They add no formal acceptance IDs or executed results. The 124/124 R1 acceptance/release-gate links remain documentary; no readiness gate is closed.
