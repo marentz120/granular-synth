@@ -785,3 +785,20 @@ The [Pre-Boundary Enforcement Contract Audit](PHASE3_PRE_BOUNDARY_ENFORCEMENT_CO
 | GS-PRS-001…009; GS-NFR-001/005/008 | Shutdown manifest and ledger revision are validated/sealed at one serialized point | RES-PRE-14 |
 
 RES-PRE-01…14 are planned only. They add no formal acceptance IDs and are not executed tests. No readiness gate is closed.
+
+## 41. Cross-domain reservation identity propagation traceability — DEC-043 Standalone
+
+The [Cross-Domain Reservation Identity Propagation Audit](PHASE3_CROSS_DOMAIN_RESERVATION_IDENTITY_PROPAGATION_AUDIT.md) connects the existing pre-boundary, reservation, permit, worker, lease, callback, retirement, transfer and shutdown contracts without adding product requirements or acceptance IDs.
+
+| Requirement / decision family | Identity obligation | Planned fixtures |
+|---|---|---|
+| GS-PRS-001…009; GS-NFR-001/005/008; IF-03/11/12 | Root/child operation identity, reservation provenance, document/runtime generation and manifest/ledger revision remain linked through open/restore/save/close | RES-IDP-01…04, 18 |
+| GS-SMG-001…021; DEC-025/028/042; IF-05/06/07 | Permit/attempt/allocation and reader/source/page identities survive decode, recording, Freeze, Save, replacement and disposal | RES-IDP-05/06, 09…13 |
+| GS-ARC-006/007; Q-T17; IF-01/03/05 | Device registration, dispatch anchor, payload, runtime/render generation and retirement identity are distinct and stale access is rejected | RES-IDP-13/14 |
+| GS-MID-001…008; DEC-016/021/034/039; IF-09 | Endpoint, producer epoch, queue-set generation, source sequence and consumer retirement remain linked without endpoint-count substitution | RES-IDP-15 |
+| GS-NFR-001/005/008; IF-01/03/05/06/07/09/11 | Attempt, writer capability, completion destination, terminal result, replay and reconciliation identities cannot be substituted or reused early | RES-IDP-07/08 |
+| GS-SMG-001…021; DEC-025/042; IF-05/06/07/11 | Resource identity and persistent disposal ownership transfer exactly once across root close | RES-IDP-16/17 |
+| GS-NFR-001/005/008; IF-01/03/11 | Shutdown accepted-set manifest references canonical identities and rejects stale ledger/generation revisions | RES-IDP-18 |
+| DEC-043 | Active work remains Standalone; AU/VST3 host-specific identity work remains deferred | No host fixture added |
+
+RES-IDP-01…18 are planned design fixtures only. They add no formal acceptance IDs, executed results or readiness-gate closure; the 124/124 R1 acceptance/release-gate link baseline is unchanged.
