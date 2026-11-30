@@ -650,3 +650,30 @@ Detailed contract: [PHASE3_COMPLETION_RECORD_LIFETIME_COEXISTENCE_AND_SHARED_POO
 | RES-COEX-18 | GS-NFR-001/005/008; IF-01/11/12 | Diagnostic/status flood overlaps accepted terminal and shutdown work | Diagnostic pressure cannot consume terminal/reconciliation/quarantine reservations |
 
 Shared oracle: logical obligation identity; physical slot identity/generation; composite schema and field ownership; producer/consumer identity; writer-fence source/scope; terminal digest; status revision; reader/consumer identity; reservation provenance; ledger revision; exact-once transition count; ResourceID/bytes; feasible overlap state; and aggregate lifecycle status. These are design fixtures only, not formal AC IDs or executed results.
+
+## 46. Feasible-state global reservation-vector fixtures — 2026-11-30
+
+Detailed contract: [Feasible-State Capacity Enumeration and Global Reservation Vector Proof](PHASE3_FEASIBLE_STATE_CAPACITY_ENUMERATION_AND_GLOBAL_RESERVATION_VECTOR_PROOF.md). Planning only; none of these fixtures is authorized or executed by this section.
+
+| Fixture | Requirement / decision linkage | Stimulus | Required observable/assertion |
+|---|---|---|---|
+| RES-GVEC-01 | GS-NFR-001/005/008; IF-01/11 | Enumerate all admitted root/child domains and capacity dimensions | Every obligation has one owner, identity, dimension, reservation point and release predicate |
+| RES-GVEC-02 | GS-SMG-001…021; GS-NFR-001/005/008 | Multiple layer aliases reference one immutable ResourceID | Physical bytes/retirement identity counted once; independent leases remain separate |
+| RES-GVEC-03 | GS-SMG-001…021; Q-T07/Q-T16 | Moving sample/state growth with old + new + workspace | Peak includes all simultaneous extents; opaque workspace is not treated as zero |
+| RES-GVEC-04 | GS-PRS-001…009; IF-01/03/11 | Restore root dispatches decode/render children | Child inherits root reservation; no duplicate or unreserved materialization |
+| RES-GVEC-05 | GS-SMG-001…021; DEC-020/025/042; AC-AUD-028 | Recording + Freeze + Save overlap | Full union vector includes writer, pages, snapshot, leases, staging and completion |
+| RES-GVEC-06 | GS-SMG-001…021; GS-ARC-006/007 | Sample replacement while old voices/grains/readers remain | Active/candidate/retiring bytes and reader/retirement dimensions remain charged |
+| RES-GVEC-07 | GS-ARC-006/007; Q-T17 | Device reconfiguration with old callback generation | Candidate, anchor, in-flight callback, consumer drain and retirement are distinct |
+| RES-GVEC-08 | GS-MID-001…008; Q-T17 | MIDI reconnect with old producer callbacks and consumer backlog | Active/candidate/retiring queue sets and producer/consumer fences remain separate |
+| RES-GVEC-09 | GS-PRS-001…009; DEC-025/042 | Restore candidate overlaps current runtime and migration staging | One root owns children; old runtime stays authoritative until publication |
+| RES-GVEC-10 | DEC-020/042; AC-AUD-028; GS-SMG-021 | Global Freeze creates four participant outcomes and root aggregate | Five logical obligations are represented; mixed-result policy is not inferred |
+| RES-GVEC-11 | GS-PRS-001…009; GS-NFR-001/005/008 | Shutdown pre-seal with accepted work and close-scope operations | Manifest covers exact feasible set; no late admission or unreserved teardown |
+| RES-GVEC-12 | GS-NFR-001/005/008; IF-05/06/07/11 | One domain is quarantined while another has accepted work | Quarantine charges remain; other domains cannot steal capacity |
+| RES-GVEC-13 | GS-NFR-005/008; DEC-025; IF-01/11/12 | Disposal identity survives root close/replay compaction | Persistent allocation/replay/disposal capacity remains until exact transfer/release |
+| RES-GVEC-14 | GS-NFR-001/005/008; IF-01/03/11 | Composite record represents simultaneous obligations | Disjoint fields, SlotGeneration, writers, consumers and aggregate release predicate are proven |
+| RES-GVEC-15 | GS-NFR-001/005/008; IF-01/11 | Compare isolated maxima with feasible-state occupancy | Neither unsafe max-only nor unjustified Cartesian sum is accepted |
+| RES-GVEC-16 | Q-T16; GS-NFR-001/005/008 | Decoder-private workspace has no finite evidence | No total bound is claimed; dependent gate/admission remains blocked |
+| RES-GVEC-17 | GS-ARC-006/007; GS-SMG-001…021; GS-PRS-001…009 | Cross-domain bundle exhausts one non-byte dimension | Whole bundle rejects atomically before boundary; no partial charge or pool theft |
+| RES-GVEC-18 | DEC-020/042/043; AC-AUD-028 | Multiple-document or mixed Freeze state while owner policy is open | No undocumented state/policy is inferred; owner gate remains explicit |
+
+Shared oracle: root/domain/operation/generation; ResourceID and extents; reservation/materialization transition; page/lease/producer/callback/consumer identities; worker/attempt/completion/replay; slot and SlotGeneration; feasible-state ID; reservation provenance; ledger revision; exact-once transition count; lifecycle/quarantine aggregate. These are design fixtures only, not formal AC IDs or executed results.
