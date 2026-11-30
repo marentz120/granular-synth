@@ -639,3 +639,16 @@ The [Conditional-Cell Descriptor Catalog and Claim-Gate Mapping](PHASE3_CONDITIO
 - DEC-025/042/043 and DEC-004/026 are preserved. No host-specific AU/VST3 work is reactivated.
 
 **Gate effect:** descriptor/traceability refinement only. No SG criterion or Q-T gate is closed. Readiness remains 7/66; R1 traceability remains 124/124.
+
+
+## 42. Conditional claim-owner and release-predicate evidence boundary — 2026-11-30
+
+The [Conditional Claim Oracle Ownership and Release-Predicate Crosswalk](PHASE3_CONDITIONAL_CLAIM_ORACLE_OWNERSHIP_AND_RELEASE_PREDICATE_CROSSWALK.md) joins the 39 conditional descriptors to existing domain owners and lifecycle receipts.
+
+- Every conditional key now identifies the semantic owner/receipt source and a cut-specific release predicate; external claim owners remain claim-scoped.
+- Resource Coordinator ledger authority is distinct from domain semantic completion, local enforcement, platform callback fencing, durable commit, decoder closure and owner policy.
+- Reader, writer, completion destination, callback anchor/payload, MIDI producer/queue, worker, quarantine and persistent disposal predicates remain independent.
+- A model/core result cannot release another domain's resource or close CAPACITY, DURABILITY, DECODER, PLATFORM, OWNER, ROOT-OWNER or LIVENESS claims.
+- No new fixture, acceptance ID or readiness criterion is created. No test or implementation evidence is claimed.
+
+Gate effect: documentation/traceability only. Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, AC-AUD-028 and multiple-open-document policy remain open. Documentary readiness remains 7/66; R1 traceability remains 124/124.
