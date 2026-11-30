@@ -1060,3 +1060,15 @@ Normative crosswalk: [Evidence Artifact Source, Authority & Revision Crosswalk](
 - Seven principal input blobs in the manifest's historical §10 baseline have drifted; future acquisition must use the current crosswalk revisions, not historical hashes.
 
 No fixture or Acceptance Criteria is added. No test, benchmark, hardware run, process-memory measurement or Phase 5 execution is authorized or claimed.
+
+
+## 38. DEC-043 host-fixture disposition — 2026-11-30
+
+The [Source Authority Conflict & Supersession Audit](PHASE3_SOURCE_AUTHORITY_CONFLICT_AND_SUPERSESSION_AUDIT.md) classifies the existing AU/VST3 host-specific fixture families as future-format evidence plans.
+
+- AU component, VST3 bus/category, host persistence, dirty-state notification, host MPE and cross-host callback fixtures remain planned reference material only.
+- They are not active Standalone test execution tasks and do not authorize host prototypes, SDK integration, host certification or benchmark work.
+- Revisit them only after the owner approves the Standalone readiness gate and separately authorizes the plugin-phase work.
+- DEC-004/026 product-format scope remains approved; DEC-043 work sequencing is unchanged.
+
+No fixture ID, Acceptance Criterion or pass result is added. No test was run.
