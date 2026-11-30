@@ -983,3 +983,14 @@ Contract: [State/Cut Cell-to-Oracle Traceability and Residual Coverage Audit](PH
 **Shared oracle:** state/cut key; operation/transaction/participant/resource identities and generations; expected/current domain and ledger revisions; identity-unioned physical bytes; separate page/lease/writer/callback/producer/queue/job/terminal/reconciliation/retirement/disposal/quarantine/manifest dimensions; exact owner receipts; same-identity OutcomeUnknown reconciliation; physical-reuse and clean-shutdown decision.
 
 RES-CELL-00…13 contain 96 planned subcases (57 R + 39 C). The two N/A cells have no subcase by design. Existing RES-FSC-01…18 remain separate composite cross-state fixtures. No fixture has been executed; no benchmark, hardware test, numeric threshold, formal acceptance ID or readiness-gate closure is claimed.
+
+## 32. Conditional state/cut prerequisite and evidence-gate disposition — 2026-11-30
+
+Contract: [Conditional Cell Prerequisite and Evidence-Gate Matrix](PHASE3_CONDITIONAL_CELL_PREREQUISITE_AND_EVIDENCE_GATE_MATRIX.md).
+
+- The 39 C cells retain their existing RES-CELL-xx/FC-y keys; no new fixture or acceptance IDs are minted.
+- Each conditional subcase now has an explicit trigger, gate union and policy-neutral model assertion.
+- Missing prerequisites are reported Not Applicable for that run, not Passed.
+- Model-only assertions remain separate from platform integration (Q-T01/Q-T03/Q-T17), persistence (Q-T15), decoder (Q-T16), finite capacity (Q-T07) and owner policy (AC-AUD-028).
+- FS-09 Global Freeze policy assertions remain owner-blocked; no other state inherits that gate.
+- All 96 RES-CELL subcases and 18 RES-FSC fixtures remain planned only. No Phase 5 execution is authorized.
