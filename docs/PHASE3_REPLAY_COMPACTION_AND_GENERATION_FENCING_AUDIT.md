@@ -202,3 +202,16 @@ Normative crosswalk: [Cross-Domain Reservation Identity Propagation Audit](PHASE
 - This crosswalk adds no sequence width, ID encoding, API, queue, executor, timeout or capacity decision.
 
 RES-IDP-01…18 are planned only and remain linked to the Phase 5 design backlog.
+
+
+## 13. Successor rollover and stale-message disposition — 2026-11-30
+
+Normative companion: [Generation Rollover and Stale-Message Rejection Proof](PHASE3_GENERATION_ROLLOVER_AND_STALE_MESSAGE_REJECTION_PROOF.md).
+
+- Replay namespace retirement is downstream of generation rollover, not synonymous with it. A successor ProducerEpoch may become authoritative while old accepted operations remain retained for exact result reconciliation.
+- A stale new operation is rejected before mutation. A late completion for an already accepted operation is not blindly dropped: it may reconcile only through its original CompletionDestinationID/DestinationGeneration and AttemptID/WriterGeneration, if that exact path remains valid.
+- ProducerRetryClosed, WriterFenced, ResultConsumed/CoordinatorReconciled and side-effect-scope closure remain separate. Compaction cannot advance merely because a new epoch or root is active.
+- Compaction retains the floor/retired-epoch evidence needed to reject delayed identities. Sequence or epoch wrap/reuse is forbidden; if the selected representation cannot issue a unique successor safely, admission fails closed.
+- Resource, reader, callback, queue and shutdown generations remain independent from replay ProducerEpoch. Advancing the replay floor cannot release a page, callback payload, completion destination or persistent disposal obligation.
+
+RES-GEN-03/04/05/06/07/09/12/13/14/15/16 complement RES-REPLAY and RES-IDP fixtures; all remain planned only.
