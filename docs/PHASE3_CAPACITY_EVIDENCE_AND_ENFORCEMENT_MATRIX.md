@@ -192,3 +192,15 @@ No numeric maximum, API, allocator, executor, recovery algorithm, benchmark or g
 ## 9. Global vector semantic cross-check — 2026-11-30
 
 The feasible-state reservation vector keeps `B_known` and Q-T16 `B_opaque` as separate byte components. `B_opaque` remains OPEN and prevents a complete process-memory-bound claim. The canonical asynchronous-record mapping is also explicit: `J_d` = preparation-job records, `X_d` = executing attempts, `Cw_d` = worker-completion destinations. No one dimension substitutes for another. No numeric bound or evidence closure is claimed.
+
+
+## 16. Global vector component completeness and no-double-count reconciliation — 2026-11-30
+
+Normative audit: [Global Vector Component Completeness and No-Double-Count Audit](PHASE3_GLOBAL_VECTOR_COMPONENT_COMPLETENESS_AND_NO_DOUBLE_COUNT_AUDIT.md).
+
+- The vector schema now projects all source-register dimensions explicitly: A_d/U_d; S_d/P_d/J_d; N_r/L_r; PM_d/I_d/W_d/G_d/A_live/I_persist; Cmat/Cext/Ccancel/X/Cw/D and persistent variants; R_max/RetireDoneSlots; Cap_term/Cap_recon/Cap_status/Cap_life; recording pages; producer/callback/queue; render; close-scope/quarantine; and opaque bytes.
+- The source/owner/enforcement/release rows in §3 remain authoritative. The Resource Coordinator owns the shared ledger; domain owners retain semantic and release authority.
+- Aggregates and logical classes are not additional pools. A physical slot is shared only under the exact record coexistence/transfer proof; metadata backing bytes remain in B_known once.
+- RES-GVEC-19…26 are planned only. No numeric capacity, API, measurement or gate closure is added.
+
+Q-T07/Q-T16 and all finite maxima remain open. Documentary readiness remains 7/66; R1 traceability remains 124/124.
