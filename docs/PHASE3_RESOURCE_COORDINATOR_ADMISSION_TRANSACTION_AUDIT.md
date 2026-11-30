@@ -613,3 +613,17 @@ The [Capacity Dimension Ownership and Source Closure Register](PHASE3_CAPACITY_D
 - Every closure record must include source commit SHA, target/API/configuration, unit/lifetime, exact ledger identity, release evidence and a planned fixture that becomes verified only after authorized execution.
 
 RES-CAPOWN-01…12 are planned only. The register closes no numeric maximum, no coordinator implementation and no SG gate. DECISIONS_LOG remains unchanged; 7/66 readiness and 124/124 R1 traceability remain unchanged.
+
+
+## 33. Pre-boundary enforcement ordering and domain-side claim — 2026-11-30
+
+Normative crosswalk: [Pre-Boundary Enforcement Contract Audit](PHASE3_PRE_BOUNDARY_ENFORCEMENT_CONTRACT_AUDIT.md).
+
+- The coordinator validates and atomically reserves the complete incremental global vector before a domain can create the corresponding resource-bearing obligation.
+- The domain owner must then enforce its local bounded claim immediately before the actual side-effect boundary: allocation/growth, reader exposure, writer/session activation, worker dispatch, callback/producer enable, command publication, render-slot admission, disposal dispatch or shutdown seal.
+- Reservation identity/revision is carried with the root/generation and the relevant permit, lease, queue, attempt, command, retirement, disposal and terminal/failure destinations. A child inherits its root envelope unless it creates a distinct claim.
+- Coordinator success is not operation success and is not a substitute for domain validation, writer fencing, callback quiescence, reader/consumer drain, file commit or disposal completion.
+- Any missing/unknown dimension rejects before the boundary. Post-acceptance loss of a reserved destination is an invariant violation: retain the exact identity and charge, quarantine it, and do not allocate fallback metadata or overwrite another record.
+- RT callbacks perform only pre-admitted bounded local operations; they never call the coordinator, allocate fallback storage, block or release memory.
+
+RES-PRE-01…14 are planned only. No coordinator implementation, method signature, numeric maximum or gate closure is selected.
