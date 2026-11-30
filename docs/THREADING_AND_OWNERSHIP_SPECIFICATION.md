@@ -905,3 +905,17 @@ Normative companion: [Per-Operation Failure-Cut Reachability and Incremental Rec
 - Shutdown manifests reference existing canonical reservations; unresolved accepted obligations prevent clean status. Partial drains are not partial activation and do not authorize cross-owner release.
 
 RES-OPFC-01…18 are planned only. No executor, scheduler, synchronization primitive, recovery algorithm, finite capacity or liveness guarantee is selected.
+
+
+## 51. Feasible-state × failure-cut cross-domain ownership — 2026-11-30
+
+Normative companion: [Feasible-State × Failure-Cut Cross-Product Coverage Audit](PHASE3_FEASIBLE_STATE_FAILURE_CUT_CROSS_PRODUCT_COVERAGE_AUDIT.md).
+
+- A state/cut transition never transfers semantic ownership merely because another domain reached Prepare, Commit, timeout or a terminal status. Each domain retains its own authority, generation and release predicate.
+- The Resource Coordinator remains the sole serialized non-RT shared-ledger authority. It evaluates the identity union for the whole feasible-state bundle; callbacks never synchronously request admission or mutate the ledger.
+- Device callback anchors/in-flight returns and MIDI producer anchors/consumer drain are separate. Reader leases, pinned pages and writable-page headroom are separate. Worker execution termination, side-effect closure, writer fencing and result consumption remain separate.
+- On cross-domain partial activation, committed participants remain authoritative and dependent closure remains blocked. Recovery is pre-reserved forward recovery, separately admitted compensation or quarantine; no callback performs recovery work.
+- Shutdown captures the exact accepted transaction/participant set and references existing reservations. Unresolved fences, leases, writers, consumers, reconciliation or disposal prevent clean status.
+- RES-FSC-01…18 are planned only. They add no scheduler, lock, atomic primitive, executor topology or liveness guarantee.
+
+DEC-043 remains Standalone-first; AU/VST3 host-specific engineering remains deferred. No Phase 5 execution is authorized.
