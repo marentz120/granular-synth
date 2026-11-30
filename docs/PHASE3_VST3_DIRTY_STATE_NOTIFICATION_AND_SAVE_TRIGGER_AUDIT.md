@@ -1,5 +1,7 @@
 # Phase 3 VST3 Dirty-State Notification and Save-Trigger Audit
 
+> **DEC-043 execution-scope notice (2026-11-30):** This document is retained as historical/future-format reference only. AU/VST3 host-specific research, prototypes, implementation, tests and certification are deferred until the owner approves the Standalone readiness gate. Do not treat the planned host fixtures or open host-evidence rows here as active Standalone Phase 3 work. DEC-004/DEC-026 product-format scope remains approved and unchanged.
+
 **Version:** 0.1 — non-parameter dirty-state signalling and host save-trigger evidence, 2026-11-28  
 **Status:** Documentation and future test design only. No VST3 host is certified; no framework, dispatcher, callback deadline, retry policy, dirty-state clearing policy or implementation is approved. No host prototype, benchmark or Phase 5 test execution was performed.  
 **Authority:** DEC-025, DEC-042, DEC-026, GS-NFR-001/008, Q-T15, Q-P09; companion VST3 state-failure protocol and Threading/Ownership specification.  
