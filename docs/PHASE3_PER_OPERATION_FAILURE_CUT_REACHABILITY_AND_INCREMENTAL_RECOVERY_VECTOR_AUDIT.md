@@ -320,3 +320,16 @@ This audit closes only the operation-indexed documentary reachability and symbol
 No numeric capacity, worker/reader/producer/callback maximum, API/ABI, framework, decoder, executor, scheduler, synchronization primitive, retry timeout, compensation algorithm, recovery policy, device fallback, MIDI event drop/replay policy, process-exit policy or multiple-open-document policy is selected.
 
 No benchmark, hardware test, process-memory measurement, Phase 5 execution, source code, DSP, Plugin Shell, UI, AU/VST3 host research/implementation, release or PR merge is authorized or performed.
+
+
+## 12. Feasible-state cross-product coverage — 2026-11-30
+
+Companion: [Feasible-State × Failure-Cut Cross-Product Coverage Audit](PHASE3_FEASIBLE_STATE_FAILURE_CUT_CROSS_PRODUCT_COVERAGE_AUDIT.md).
+
+- The operation × cut matrix remains authoritative for each operation's transaction class and operation-local reachability.
+- The companion classifies the 14 feasible system states against the same FC-0…FC-6 semantics, so an operation's incremental vector is evaluated alongside concurrent domains' already-live obligations.
+- It does not widen Restore Class A, Save Class D, Class C device/MIDI/recording, Class B Global Freeze or the accepted-set shutdown contract.
+- RES-FSC-01…18 add simultaneous-state oracles; RES-OPFC-01…18 remain the operation-local baseline. A cross-product fixture does not replace its per-operation owner/release predicate.
+- Global Freeze mixed-result behavior remains gated by AC-AUD-028; Save FC-3 remains conditional on Q-T15; platform fences remain gated by Q-T17; opaque decoder workspace remains unknown under Q-T16.
+
+No numeric capacity, recovery algorithm, policy, API/ABI, executor, liveness claim or implementation is selected. The new fixtures are planned only.
