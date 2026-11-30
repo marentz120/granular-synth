@@ -487,3 +487,15 @@ The [Pre-Boundary Enforcement Contract Audit](PHASE3_PRE_BOUNDARY_ENFORCEMENT_CO
 - SG-11: RES-PRE-01…14 are planned only; no test, benchmark or hardware evidence is claimed.
 
 This strengthens the documentary contract but closes no SG criterion. Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, AC-AUD-028, multiple-open-document policy and all finite maxima remain open. Readiness remains 7/66; R1 traceability remains 124/124.
+
+## 30. Cross-domain identity propagation evidence boundary — 2026-11-30
+
+The [Cross-Domain Reservation Identity Propagation Audit](PHASE3_CROSS_DOMAIN_RESERVATION_IDENTITY_PROPAGATION_AUDIT.md) consolidates identity lineage across the 14 Standalone pre-boundary operations.
+
+- SG-01/07: RootID/RootGeneration, child operation identity, ReservationID/Generation and document/runtime generation remain linked through open, restore, Save and shutdown; multiple-open-document policy and Q-T15 remain open.
+- SG-04/05: PermitID, AttemptID, ResourceID/Generation and exact decoder/source/page identities are propagated per allocation/chunk; Q-T16 opaque workspace and Q-T07 capacity evidence remain open.
+- SG-02/03: DeviceConfig/RenderGeneration, callback registration/anchor, payload and retirement identities remain distinct; Q-T01/Q-T03/Q-T17 platform and callback evidence remain open.
+- SG-06: ProducerEpoch, QueueSetGeneration, endpoint identity and consumer disposition remain distinct; API concurrency and maxima remain open.
+- SG-10/11: CompletionDestinationID/DestinationGeneration is distinct from AttemptID/WriterGeneration and TerminalOutcome; exact-once replay, transfer and manifest identities are linked to planned RES-IDP-01…18 fixtures only.
+
+This addendum is documentary consistency evidence, not implementation or test evidence. The readiness snapshot remains 7/66, R1 traceability remains 124/124, and no SG criterion is closed. AC-AUD-028 and multiple-open-document policy remain owner-gated; all finite maxima and Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17 remain open.
