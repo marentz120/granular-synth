@@ -725,3 +725,32 @@ The contract is defined in [PHASE3_PRE_BOUNDARY_ENFORCEMENT_CONTRACT_AUDIT.md](P
 | RES-PRE-14 | GS-PRS-001…009; GS-NFR-001/005/008 | Manifest/ledger revision changes between validation and shutdown seal | Seal withheld until revalidation at same serialized linearization point |
 
 Shared oracle: root/generation/operation identity; PRE-BND ID; reservation/permit/lease/queue/attempt/command/retirement/disposal identity; domain-local rejection point; ledger revision; prior authoritative generation; terminal/failure/quarantine status; independent fence/release evidence. These fixtures do not authorize benchmark, hardware testing or implementation.
+
+## 23. Cross-domain reservation identity propagation fixtures — not executed
+
+Contract: [Cross-Domain Reservation Identity Propagation Audit](PHASE3_CROSS_DOMAIN_RESERVATION_IDENTITY_PROPAGATION_AUDIT.md). These fixtures are planned design oracles only; they are not formal AC IDs and do not authorize Phase 5 execution.
+
+| Fixture | Requirement / decision linkage | Stimulus | Required observable / oracle |
+|---|---|---|---|
+| RES-IDP-01 | GS-PRS-001…009; GS-NFR-005/008 | Retry identical root operation tuple/digest | Same Root/Operation/Reservation identities and one ledger transition |
+| RES-IDP-02 | GS-NFR-005/008 | Same operation tuple with different payload digest | Conflict rejected before mutation; original result retained |
+| RES-IDP-03 | GS-PRS-001…009 | Delayed child arrives after logical root handle is reused with a newer RootGeneration | Prior-generation child rejected before side effect |
+| RES-IDP-04 | GS-NFR-005/008 | RequestID resolves to a different canonical operation on retry | Handle collision rejected; no alias retargeting |
+| RES-IDP-05 | GS-NFR-005/008; GS-SMG-001…021 | Same PermitID claim retried by same AttemptID, then by another AttemptID | Same-attempt retry is idempotent; second attempt rejected |
+| RES-IDP-06 | GS-SMG-001…021; Q-T16 | Chunked decode creates multiple allocations under one parent operation | Each chunk has its own permit/resource generation; root envelope is not double charged |
+| RES-IDP-07 | GS-NFR-001/005/008 | Old worker result targets a reused destination slot | Stale result rejected before current ledger mutation; old destination retained until fence/reconciliation |
+| RES-IDP-08 | GS-NFR-001/005/008 | Terminal result consumed before WriterFenced | Completion destination not reused until both facts hold |
+| RES-IDP-09 | DEC-025/042; GS-SMG-007…021 | Two readers lease the same page generation; one releases | One pinned-page unit remains until final exact lease release; lease records independent |
+| RES-IDP-10 | GS-NFR-005/008; GS-SMG-007…021 | Duplicate/stale lease release after page-slot reuse | No double decrement or effect on newer PageGeneration |
+| RES-IDP-11 | DEC-025; GS-SMG-007…021 | Recording writer rotates while Save retains the prior page | Writer, page, lease and serializer identities remain distinct and generation-correct |
+| RES-IDP-12 | DEC-042; AC-AUD-028; GS-SMG-021 | Four-layer Freeze participants reference different source generations | One root transaction/boundary and four exact participant/source/lease identities; mixed-result policy not inferred |
+| RES-IDP-13 | GS-SMG-001…006; IF-03/05 | Structural publication displaces an old runtime | Retirement ticket binds exact old ResourceID/Generation; candidate is not aliased to old resource |
+| RES-IDP-14 | GS-ARC-006/007; Q-T17 | Old callback registration reaches a reused payload slot | Registration/anchor/payload generations reject stale access before dereference |
+| RES-IDP-15 | GS-MID-001…008; DEC-039 | MIDI reconnect creates a new producer epoch and queue set | Old events rejected; endpoint identity does not substitute for producer/queue generation |
+| RES-IDP-16 | GS-NFR-005/008 | Ownership-transfer acknowledgement is lost after possible commit | Same TransferID reconciles OutcomeUnknown; one ResourceID byte charge and conservative record occupancy |
+| RES-IDP-17 | DEC-025/042; GS-SMG-001…021 | Root closes while a live allocation has persistent disposal ownership | Same ResourceID/Generation and disposal identity transfer before root-local compaction |
+| RES-IDP-18 | GS-PRS-001…009; GS-NFR-001/005/008 | Manifest validated while LedgerRevision or a referenced generation changes | Seal withheld; manifest entry is not rebound to a newer identity |
+
+Shared oracle: canonical operation tuple/digest; root and parent-child generations; reservation/ledger revision; local IDs and their generation scopes; current authoritative runtime/document generation; stale/conflict/unknown disposition; exact-once transition count; independent writer/producer/callback/consumer/reader fences; terminal/quarantine/transfer state; byte and non-byte deltas; release predicate.
+
+No fixture has been executed. No benchmark, hardware test, numeric threshold or gate closure is claimed.
