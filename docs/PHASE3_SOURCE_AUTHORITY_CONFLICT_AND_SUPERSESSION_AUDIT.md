@@ -64,14 +64,14 @@ A source hash establishes which bytes were reviewed, not that the source has aut
 
 **Owner decisions/receipts still required:** AC-AUD-028; multiple-open-document policy; Q-P10 reference-machine configuration; Q-T01 licence/entity approval; Q-T03 minimum macOS target; Q-T12 final parameter registry; and any owner choices explicitly listed in the Closure Dossier. This audit does not answer them.
 
-## 6. Corrections required by this audit
+## 6. Corrections applied in this audit
 
 1. Qualify DSP architecture's “one core, three shells” as approved product target but not active plugin work.
 2. Qualify JUCE and macOS target statements as candidates only.
 3. Qualify DSP §5.6 AU/VST3 component/bus notes as historical future-format candidates.
 4. Qualify DSP §9.1/§9.4 so Standalone string identity is not conflated with deferred numeric host IDs/exposure.
 5. Replace the stale Phase 3 summary in Open Questions that grouped plugin integration and host certification into the active Standalone gate.
-6. Add a DEC-043 historical-reference banner to AU/VST3/host-specific evidence documents.
+6. Added the DEC-043 historical-reference banner to all 14 AU/VST3/host-specific evidence documents listed in the repository inventory.
 7. Add cross-links from the Decision Register, Evidence Crosswalk, Traceability, Readiness Gate, Closure Dossier, Phase 5 Backlog and documentation index.
 
 No approved product behavior, requirement tier, API, ABI, numeric capacity, framework, deployment target or owner policy is changed.
