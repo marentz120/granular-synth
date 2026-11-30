@@ -586,3 +586,15 @@ The [Feasible-State × Failure-Cut Cross-Product Coverage Audit](PHASE3_FEASIBLE
 - Q-T07/Q-T15/Q-T16/Q-T17, AC-AUD-028, multiple-open-document policy and process-exit callback policy remain open.
 
 The documentary readiness snapshot remains 7/66 and R1 acceptance/release-gate traceability remains 124/124.
+
+
+## 38. State/cut cell-to-oracle evidence boundary — 2026-11-30
+
+The [State/Cut Cell-to-Oracle Traceability and Residual Coverage Audit](PHASE3_STATE_CUT_CELL_TO_ORACLE_TRACEABILITY_AND_RESIDUAL_COVERAGE_AUDIT.md) assigns 96 planned cell-level oracle subcases to the 14-state × FC-0…FC-6 matrix; the two existing N/A cells retain explicit transaction-contract rationales.
+
+- Every R/C cell now has a stable RES-CELL-xx/FC-y design key. The 18 RES-FSC fixtures remain additional composite-overlap scenarios.
+- This is documentary traceability only. No Phase 5 test was executed and no implementation, platform fence, finite capacity or liveness evidence is added.
+- Conditional cells remain conditional; AC-AUD-028 still blocks any inferred Global Freeze mixed-preparation policy. Restore Class A and shutdown partial-drain N/A classifications are unchanged.
+- Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, multiple-open-document policy, process-exit callback behavior and executor fairness/liveness remain open.
+
+The documentary readiness snapshot remains 7/66 and R1 acceptance/release-gate traceability remains 124/124. No readiness criterion is closed by this mapping.
