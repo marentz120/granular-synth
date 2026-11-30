@@ -573,3 +573,16 @@ The [Per-Operation Failure-Cut Reachability and Incremental Recovery-Vector Audi
 - RES-OPFC-01…18 are planned only. This addendum closes no SG criterion.
 
 Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, AC-AUD-028 and multiple-open-document policy remain open. Documentary readiness remains 7/66 and R1 traceability remains 124/124. No benchmark, hardware test, Phase 5 execution or implementation evidence is added.
+
+
+## 37. Feasible-state × failure-cut evidence boundary — 2026-11-30
+
+The [Feasible-State × Failure-Cut Cross-Product Coverage Audit](PHASE3_FEASIBLE_STATE_FAILURE_CUT_CROSS_PRODUCT_COVERAGE_AUDIT.md) classifies 14 feasible states against FC-0…FC-6 and adds 18 planned cross-domain fixtures.
+
+- The audit is documentary reachability/coverage evidence. It does not prove finite capacity, implementation, liveness or passing verification.
+- It adds no capacity pool or numeric maximum; all byte and non-byte occupancy uses the existing identity-aware global vector.
+- Cross-domain overlap is not excluded by convenience or UI convention. Any excluded combination requires an approved policy and an enforceable pre-boundary admission rule.
+- RES-FSC-01…18 are planned only. No Phase 5 test has run and no SG criterion is closed.
+- Q-T07/Q-T15/Q-T16/Q-T17, AC-AUD-028, multiple-open-document policy and process-exit callback policy remain open.
+
+The documentary readiness snapshot remains 7/66 and R1 acceptance/release-gate traceability remains 124/124.
