@@ -652,3 +652,15 @@ The [Conditional Claim Oracle Ownership and Release-Predicate Crosswalk](PHASE3_
 - No new fixture, acceptance ID or readiness criterion is created. No test or implementation evidence is claimed.
 
 Gate effect: documentation/traceability only. Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, AC-AUD-028 and multiple-open-document policy remain open. Documentary readiness remains 7/66; R1 traceability remains 124/124.
+
+
+## 43. Claim evidence artifact manifest and gate closure predicates — 2026-11-30
+
+The [Claim Evidence Artifact Manifest](PHASE3_CLAIM_EVIDENCE_ARTIFACT_MANIFEST_AND_CLOSURE_CHECKLIST.md) maps SG-00…SG-11 to tangible artifacts, authorities, prerequisites and closure predicates.
+
+- SG-00/10 documentary traceability remains 124/124; it does not imply implementation or passing verification.
+- SG-01/02/03/04/05/06/07/08/09/11 retain their existing states and owner, platform, capacity, durability, decoder, hardware, implementation or test prerequisites.
+- EVID labels do not create readiness criteria or change the existing SG scoring model.
+- DEC-004/026/025/042/043 remain unchanged; AU/VST3 host work remains deferred under DEC-043.
+
+Gate effect: evidence planning only. No SG criterion or Q-T gate is closed; readiness remains 7/66.

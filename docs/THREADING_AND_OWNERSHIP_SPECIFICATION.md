@@ -942,3 +942,16 @@ Normative crosswalk: [Conditional Claim Oracle Ownership and Release-Predicate C
 - Reader lease release does not release backing physical bytes while the allocation remains owned. Pinned-page, writable-page, lease-record and physical-byte dimensions remain distinct.
 - Quarantine is released only by the original obligation owner's exact closure evidence; capacity pressure, timeout, queue-empty or test teardown cannot release it.
 - No executor, synchronization primitive, callback API guarantee, numeric maximum or implementation is selected. All fixtures remain planned only.
+
+
+## 54. Evidence artifacts for thread, callback and reclamation claims — 2026-11-30
+
+Normative index: [Claim Evidence Artifact Manifest](PHASE3_CLAIM_EVIDENCE_ARTIFACT_MANIFEST_AND_CLOSURE_CHECKLIST.md).
+
+- Worker claims pin executor/API version, attempt identity, side-effect scope, terminal producer, writer fence, result consumer and retry closure.
+- Callback reclamation claims pin RegistrationID/Generation, external no-future-entry, all admitted invocation returns, payload-use drain, audio-consumer drain, source-reader quiescence and non-RT disposal.
+- Anchor, payload, producer queue, completion destination, reader lease and physical allocation remain separate lifetimes/capacity dimensions. A zero counter before admission is sealed, stop/unregister or queue-empty is not a reuse proof.
+- Evidence pins source/API/OS/SDK and owner receipt; unknown fences retain the old identity and charge/quarantine.
+- EVID creates no executor, synchronization primitive, atomic layout, callback algorithm or numeric maximum.
+
+No implementation, test or readiness closure is authorized.

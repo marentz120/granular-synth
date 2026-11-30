@@ -130,3 +130,6 @@ AU/VST3 host capability matrices, component/bus strategy, plugin host persistenc
 
 
 - [PHASE3_CONDITIONAL_CLAIM_ORACLE_OWNERSHIP_AND_RELEASE_PREDICATE_CROSSWALK.md](PHASE3_CONDITIONAL_CLAIM_ORACLE_OWNERSHIP_AND_RELEASE_PREDICATE_CROSSWALK.md) — all 39 conditional cells mapped to semantic claim owners, independent evidence authorities and exact identity-specific release predicates; documentation/test-design only, no gate closure.
+
+
+- [PHASE3_CLAIM_EVIDENCE_ARTIFACT_MANIFEST_AND_CLOSURE_CHECKLIST.md](PHASE3_CLAIM_EVIDENCE_ARTIFACT_MANIFEST_AND_CLOSURE_CHECKLIST.md) — artifact-level closure index for SG-00…SG-11 and active Standalone Q-T claims; maps owner/legal, platform/API, enforced-capacity, measurement and implementation/test evidence, provenance and closure predicates. No tests or readiness closure are claimed.

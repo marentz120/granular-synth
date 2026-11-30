@@ -1034,3 +1034,16 @@ Normative crosswalk: [Conditional Claim Oracle Ownership and Release-Predicate C
 - A claim PASS cannot release another domain's resource or close a different evidence gate. Unknown/unfenced obligations remain charged or quarantined; timeout, queue-empty, stop/unregister, result visibility and test teardown are insufficient.
 - Reuses all existing descriptor/fixture/acceptance IDs. No tests, benchmark, hardware run or Phase 5 execution is claimed. DEC-025/042/043 and DEC-004/026 remain unchanged; AC-AUD-028 and multiple-open-document policy remain owner-gated.
 - Readiness remains 7/66 and R1 traceability remains 124/124; no SG/Q-T gate is closed.
+
+
+## 36. Claim evidence artifact acquisition and closure records — 2026-11-30
+
+Normative index: [Claim Evidence Artifact Manifest](PHASE3_CLAIM_EVIDENCE_ARTIFACT_MANIFEST_AND_CLOSURE_CHECKLIST.md).
+
+- Existing RES-* fixture families remain planned only; EVID labels are not fixtures or Acceptance Criteria.
+- Any future run must bind its descriptor to the EVID artifact, exact source/test commit, environment, identity/revision, authority class and immutable ResultAttemptID.
+- Platform callback tests separately capture source closure, in-flight return, consumer drain and reader release; stop/unregister/dispose is not assumed to provide all barriers.
+- Capacity tests prove finite maxima and pre-boundary enforcement; measurements require separate authorization. Durability tests capture committed artifacts and reopen/recovery outcomes.
+- A model/core PASS cannot close a higher-scope claim or gate.
+
+No test, benchmark, hardware run, process-memory measurement or Phase 5 execution is authorized or claimed. No fixture, acceptance ID or readiness criterion is added.

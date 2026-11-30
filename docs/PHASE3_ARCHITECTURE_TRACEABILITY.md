@@ -995,3 +995,16 @@ Normative crosswalk: [Conditional Claim Oracle Ownership and Release-Predicate C
 - No fixture or acceptance IDs are added; no tests are executed and no gate is closed.
 
 DEC-025/042/043 and DEC-004/026 are preserved. Readiness remains 7/66 and R1 traceability remains 124/124.
+
+
+## 56. Claim-level evidence artifact provenance — 2026-11-30
+
+Normative index: [Claim Evidence Artifact Manifest](PHASE3_CLAIM_EVIDENCE_ARTIFACT_MANIFEST_AND_CLOSURE_CHECKLIST.md).
+
+- The 124/124 R1 mapping is a requirement-to-acceptance/release-gate documentary crosswalk, not test evidence.
+- Every later implementation/platform/durability/capacity/owner claim must pin its EVID artifact, source/blob revision, authority class, environment, scope, result attempt and raw artifact hash.
+- Resource claims retain exact Operation/Participant/Resource/Reservation/Generation/LedgerRevision identities and the independent release receipt.
+- Callback/worker claims keep external no-future-entry, in-flight return, writer fencing, result reconciliation, consumer drain and reader quiescence distinct.
+- AU/VST3 remain approved product formats but are not active host-specific work under DEC-043.
+
+No requirement, fixture or acceptance ID is added. No test is executed; readiness remains 7/66.

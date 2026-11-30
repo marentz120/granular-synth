@@ -158,3 +158,16 @@ Normative crosswalk: [Conditional Claim Oracle Ownership and Release-Predicate C
 - The Resource Coordinator is not promoted to semantic owner: it remains the sole shared-ledger authority. Domain owners supply operation, writer, reader, callback, producer, persistence and disposal evidence.
 - A capacity closure record must preserve the exact ResourceID/Generation and ReservationID/Generation/LedgerRevision, while non-byte identities (lease, writer, anchor, queue, attempt, completion, retirement, disposal and transfer) retain independent lifetimes.
 - This handoff adds no maximum and closes no evidence source. Q-T07/Q-T15/Q-T16/Q-T17, platform target/API and owner-policy evidence remain open.
+
+
+## 11. Artifact-level evidence closure for capacity dimensions — 2026-11-30
+
+Normative index: [Claim Evidence Artifact Manifest](PHASE3_CLAIM_EVIDENCE_ARTIFACT_MANIFEST_AND_CLOSURE_CHECKLIST.md).
+
+- Q-T05/Q-T07 artifacts join product scope, finite enforced configuration, pre-boundary admission, exact unit/lifetime, saturation behavior, global-ledger identity and the domain release predicate.
+- Q-T16 treats decoder/library-private workspace as unknown until an exact API/configuration bound exists; omission is never zero.
+- Q-T17/SG-02/SG-06 artifacts pin API/OS/SDK and callback/producer concurrency evidence. Four layers, four Freeze participants and five recording targets are not concurrency maxima.
+- Q-T15 artifacts include old+candidate+staging peaks, reader leases, durable commit and recovery evidence; worker completion is not durable commit.
+- A closure record without authorized evidence class, source/blob revision, pre-boundary enforcement, exact identities or the correct release receipt remains OPEN.
+
+No numeric maximum, sub-ledger, pool, allocator, API or synchronization primitive is added. Q-T05/Q-T07/Q-T15/Q-T16/Q-T17 remain open.

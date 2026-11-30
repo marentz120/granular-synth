@@ -757,3 +757,15 @@ The [Conditional Cell Prerequisite and Evidence-Gate Matrix](PHASE3_CONDITIONAL_
 - Deterministic fault injection may exercise identity, revision, participant and ledger invariants without claiming external platform/durable behavior.
 - Q-T07 capacity, Q-T15 persistence, Q-T16 decoder, Q-T01/Q-T03/Q-T17 platform evidence and AC-AUD-028 owner policy remain independent gates.
 - No API/ABI, status code, callback primitive, numeric capacity or AU/VST3 host contract is selected. DEC-043 keeps this active workstream Standalone-only.
+
+
+## 7.34 Claim evidence provenance across interface boundaries — DEC-043 Standalone
+
+The [Claim Evidence Artifact Manifest](PHASE3_CLAIM_EVIDENCE_ARTIFACT_MANIFEST_AND_CLOSURE_CHECKLIST.md) is the artifact index for later validation of IF-01…IF-12.
+
+- Each claim pins producer/consumer ownership, execution context, data lifetime, boundedness, failure behavior, source revision and evidence authority.
+- Active Standalone IF-03/05/06/07/09/11 claims retain exact operation, generation, reservation, reader/writer, callback/queue and completion identities as applicable. A coordinator ledger receipt does not replace domain or platform evidence.
+- IF-01/IF-11 host-normalization/state-stream material remains a future adapter boundary where AU/VST3-specific. DEC-004/026 product scope is preserved; DEC-043 keeps host research and implementation deferred.
+- No signature, ABI, host ID, SDK, queue primitive, capacity or test authorization is created.
+
+No interface gate is closed; no tests or host work are performed.

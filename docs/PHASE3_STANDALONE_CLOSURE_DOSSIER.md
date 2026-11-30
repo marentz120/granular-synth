@@ -111,3 +111,12 @@ This improves documentary closure for permit conversion, allocation lifecycle, i
 The [Per-Domain Ownership Transfer and Persistent Resource Lifecycle Matrix](PHASE3_PER_DOMAIN_OWNERSHIP_TRANSFER_AND_PERSISTENT_RESOURCE_LIFECYCLE_MATRIX.md) now connects the cross-lifecycle ledger proof to the Standalone sample, recording, Freeze, Save/Restore, device/render, MIDI, library-asset and shutdown owners.
 
 This closes the documentation gap between the generic TransferID/ledger protocol and each domain's actual commit boundary and independent release evidence. It does not close Q-T01/Q-T03/Q-T07/Q-T15/Q-T16/Q-T17, choose a numeric maximum, resolve AC-AUD-028 or multiple-open-document policy, prove process-exit safety, or authorize implementation. DEC-043 continues to defer AU/VST3 engineering and host research. The 16 RES-DOMOWN fixtures are planned only; no benchmark or Phase 5 execution is authorized.
+
+
+## 11. Claim evidence artifact manifest and closure checklist — 2026-11-30
+
+The [Claim Evidence Artifact Manifest and Closure Checklist](PHASE3_CLAIM_EVIDENCE_ARTIFACT_MANIFEST_AND_CLOSURE_CHECKLIST.md) is the artifact-level index for SG-00…SG-11 and active Standalone Q-T decisions. It distinguishes existing specifications from missing owner/legal receipts, exact platform evidence, finite enforced maxima, authorized measurements and later implementation/test artifacts.
+
+EVID labels are documentary tracking references only. No fixture, Acceptance Criteria or readiness ID is added. Q-T01/Q-T03/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17, AC-AUD-028 and multiple-open-document policy remain open as applicable. Q-T10/Q-T11 and AU/VST3 host work remain deferred. No framework selection, spike, benchmark, process-memory measurement, hardware test, Phase 5 execution or implementation is authorized.
+
+No SG criterion is closed. Readiness remains 7/66 and R1 traceability 124/124.
