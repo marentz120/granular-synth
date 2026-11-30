@@ -830,3 +830,17 @@ Added [PHASE3_FEASIBLE_STATE_CAPACITY_ENUMERATION_AND_GLOBAL_RESERVATION_VECTOR_
 - Q-T16 opaque decoder workspace remains unknown, all numeric maxima remain OPEN, AC-AUD-028 and multiple-open-document policy remain owner-gated, documentary readiness remains 7/66 and R1 traceability remains 124/124. No SG criterion is closed.
 
 DECISIONS_LOG was not modified. No product policy, numeric capacity, framework/API, allocator, queue, synchronization primitive, executor, scheduler or retry/timeout was selected. No code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
+
+
+## Capacity dimension ownership and source closure — 2026-11-30
+
+Added [PHASE3_CAPACITY_DIMENSION_OWNERSHIP_AND_SOURCE_CLOSURE_REGISTER.md](PHASE3_CAPACITY_DIMENSION_OWNERSHIP_AND_SOURCE_CLOSURE_REGISTER.md) after reviewing the current Capacity Evidence Matrix, Resource Coordinator, Standalone domain audits, callback reclamation/seal contracts, worker inventory and feasible-state proof.
+
+- Assigned one primary domain contract owner per capacity dimension while retaining the Resource Coordinator as the sole global reservation and exact-once ledger authority.
+- Separated domain semantics, shared admission, evidence authority and pre-boundary enforcement so no subsystem can create an independent spendable budget or claim a platform/measurement guarantee it cannot prove.
+- Classified evidence as P/A/C/M/O and required exact source commit SHA, API/configuration, unit/lifetime, ledger identity, saturation behavior, release proof and validation record for every future finite maximum.
+- Covered root/child transactions, sample/decoder materialization, restore/migration, recording/Freeze, device/render, MIDI producer streams, voice/grain pools, permit/replay/completion/retirement, global feasible-state vector, callback anchor/payload, status/quarantine and persistent disposal.
+- Added RES-CAPOWN-01…12 to the Phase 5 design backlog as planned register-completeness fixtures only; no fixture was executed and no numeric capacity was invented.
+- DECISIONS_LOG remains byte-identical (blob SHA `967a29083b3760f34bb5e46d15dcb659d4c2194e`). DEC-025/028/039/040/042/043, AC-AUD-028 and multiple-open-document policy remain unchanged/open. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124; no SG criterion is closed.
+
+No source code, DSP, Plugin Shell, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
