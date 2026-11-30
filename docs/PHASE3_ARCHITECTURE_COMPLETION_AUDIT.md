@@ -844,3 +844,14 @@ Added [PHASE3_CAPACITY_DIMENSION_OWNERSHIP_AND_SOURCE_CLOSURE_REGISTER.md](PHASE
 - DECISIONS_LOG remains byte-identical (blob SHA `967a29083b3760f34bb5e46d15dcb659d4c2194e`). DEC-025/028/039/040/042/043, AC-AUD-028 and multiple-open-document policy remain unchanged/open. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124; no SG criterion is closed.
 
 No source code, DSP, Plugin Shell, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution or PR merge was performed.
+
+
+## Pre-boundary enforcement contract audit — 2026-11-30
+
+Added [PHASE3_PRE_BOUNDARY_ENFORCEMENT_CONTRACT_AUDIT.md](PHASE3_PRE_BOUNDARY_ENFORCEMENT_CONTRACT_AUDIT.md) to make the first side-effect boundary explicit across the existing capacity and ownership model.
+
+The audit defines the ordered chain from root/child classification and checked preflight through atomic global reservation, domain-local slot/lease/queue/completion claims, permit-backed materialization, generation-checked publication/activation and independent reconciliation/release. It maps 14 boundaries: document root, sample/decode, restore, Save/Export readers, recording, Freeze, structural replacement, worker dispatch, device callbacks, MIDI producers, render pools, retirement/disposal, callback context and shutdown seal.
+
+Added PRE-BND-01…14 and RES-PRE-01…14 as documentary identifiers and planned fixtures. Cross-links were added to the Capacity Evidence Matrix, ownership register, Resource Coordinator, IF contracts, Threading/Ownership, Memory Admission, Traceability, Phase 5 backlog and Readiness Gate.
+
+No method/API signature, finite maximum, executor, allocator, synchronization primitive or product policy was selected. Q-T16 opaque decoder workspace, Q-T07 measurement, Q-T15 persistence, Q-T17 callback/API evidence, Q-T01/Q-T03, AC-AUD-028 and multiple-open-document policy remain open. DECISIONS_LOG is unchanged; readiness remains 7/66 and R1 traceability 124/124. No gate is closed.
