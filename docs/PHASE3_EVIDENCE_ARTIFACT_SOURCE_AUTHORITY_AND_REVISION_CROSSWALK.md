@@ -249,3 +249,19 @@ This crosswalk is a documentation/provenance audit only. It does not add fixture
 **Completed task:** [Source Authority Conflict & Supersession Audit](PHASE3_SOURCE_AUTHORITY_CONFLICT_AND_SUPERSESSION_AUDIT.md) was completed against PR #6 head `7ef7ce48faae235ab51d9d56b57c2d93088f71b4`. It classifies approved overrides, deferred future-format references, active owner/technical gates and stale summaries without changing DECISIONS_LOG.\n\n**Next task:** Standalone Gate Dependency & Owner-Decision Sequencing Matrix. Map active Q-T/SG gates to prerequisite artifacts, decision authority, evidence acquisition path and dependency order; stop at explicit owner/legal approvals and separately authorized measurements.
 
 No code, DSP, Plugin Shell, UI, AU/VST3 host implementation, benchmark, hardware test, process-memory measurement, Phase 5 execution, release or merge is performed or authorized.
+
+## 11. Workflow supersession and current consistency audit — 2026-12-01
+
+The original “Next task” sentence in §10 is retained as historical planning text. The Standalone Gate Dependency & Owner-Decision Sequencing Matrix it names has since been created and incorporated into the Readiness Gate (see the current matrix and Readiness Gate cross-links).
+
+The subsequent [Evidence Manifest / Claim-Gate State Consistency Audit](PHASE3_EVIDENCE_MANIFEST_CLAIM_GATE_STATE_CONSISTENCY_AUDIT.md) verifies:
+
+- the manifest and this crosswalk contain the same 30 unique EVID labels (30/30; no missing or extra labels);
+- the conditional descriptor catalog retains 39 unique existing RES-CELL keys;
+- MODEL, CAPACITY, DURABILITY, DECODER, PLATFORM, OWNER, ROOT-OWNER and LIVENESS dispositions remain non-substitutable;
+- readiness remains 7/66 and R1 traceability remains 124/124;
+- DECISIONS_LOG remains byte-identical at blob SHA `967a29083b3760f34bb5e46d15dcb659d4c2194e`.
+
+The next documentary task is EVID acquisition-packet readiness by authority class (P/A/C/M/O). It may define record templates and review criteria only; it does not acquire evidence, make owner/legal decisions, select platform APIs, authorize measurement or close a gate.
+
+The reviewed source snapshot in §§2/4 remains the historical 2026-11-30 snapshot at `300dc81f26456d8896928c8b8b3c20daf9e9a031`; this addendum does not claim that hash as the head of the branch after this update.
