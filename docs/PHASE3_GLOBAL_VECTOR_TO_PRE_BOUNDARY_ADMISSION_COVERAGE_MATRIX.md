@@ -115,3 +115,8 @@ The documentary inventory is **14/14 IDs present in the canonical source and map
 - Resource Coordinator remains sole shared-ledger authority; domain owners retain local enforcement and semantic release ownership.
 - DEC-043 Standalone-first remains in force. DEC-004/026 AU/VST3 product-format approval is not changed; host work remains deferred.
 - DECISIONS_LOG was not modified. No fixture, acceptance, readiness or product decision was added; no test, benchmark, hardware measurement or implementation was performed.
+
+
+## 11. Implementation reality cross-reference — 2026-12-01
+
+The source-symbol inventory is now recorded in [Pre-Boundary Implementation Symbol & Evidence Reality Audit](PHASE3_PRE_BOUNDARY_IMPLEMENTATION_SYMBOL_AND_EVIDENCE_REALITY_AUDIT.md). PRE-BND-01…14 remain canonical documentary boundaries. The separate implementation stack through PR #18 supplies only a narrow `RenderCapacity` / `ProcessBlockView` sub-contract relevant to PRE-BND-09 and PRE-BND-11; it does not implement either full boundary. The previous historical inventory-not-found statement is superseded by §9.3 above. Source presence on the separate unmerged stack is not integration into PR #6. No PRE-BND row is VERIFIED.
