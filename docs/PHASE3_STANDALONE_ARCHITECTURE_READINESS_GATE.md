@@ -715,3 +715,10 @@ See [Global Vector Component Completeness and No-Double-Count Audit](PHASE3_GLOB
 The audit corrects the vector projection so every canonical byte and non-byte dimension is visible and mapped to one semantic owner, enforcement boundary and release predicate. It does not establish a finite maximum, implementation enforcement, process-memory bound or owner policy. Q-T07/Q-T16 and all finite capacities remain open; AC-AUD-028 and multiple-open-document policy remain owner-gated.
 
 Gate effect: documentary schema/traceability only. No SG criterion or Q-T gate is closed. Readiness remains 7/66; R1 traceability remains 124/124.
+
+
+## 49. Stage transition and evidence handoff contract — 2026-12-01
+
+The dependency matrix §12 defines explicit D1→D2→D3→D4→D5 handoff artifacts and acceptance predicates. Candidate outputs may proceed in parallel, but dependent claims cannot become VERIFIED until the exact handoff evidence exists. BLOCKED and INCONCLUSIVE remain non-PASS states; source revisions, unresolved assumptions and authority ownership travel with every handoff.
+
+This is sequencing clarification only. No owner receipt, finite capacity, platform guarantee, measurement, implementation authorization or readiness closure is added. Documentary readiness remains 7/66; R1 traceability remains 124/124. DEC-025/042/043 and the Standalone-first boundary are unchanged.
