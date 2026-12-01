@@ -160,3 +160,6 @@ AU/VST3 host capability matrices, component/bus strategy, plugin host persistenc
 
 - [PHASE3_EVID_ACQUISITION_PACKET_READINESS_BY_AUTHORITY_CLASS.md](PHASE3_EVID_ACQUISITION_PACKET_READINESS_BY_AUTHORITY_CLASS.md) — defines immutable P/A/C/M/O acquisition packet fields, authority-specific acceptance/rejection rules, cross-authority claim combinations and non-authorization boundaries for the existing 30 EVID labels; templates only, no evidence acquisition or gate closure.
 - [PHASE3_EVID_PACKET_TO_CLAIM_ACCEPTANCE_PREDICATE_INSTANTIATION_AUDIT.md](PHASE3_EVID_PACKET_TO_CLAIM_ACCEPTANCE_PREDICATE_INSTANTIATION_AUDIT.md) — instantiates proposition-specific acceptance predicates for all 30 existing EVID labels, retaining their current authority classes/dispositions and separating documentation from acquisition, execution and gate closure.
+
+
+- [PHASE3_STANDALONE_GATE_DEPENDENCY_AND_OWNER_DECISION_SEQUENCING_MATRIX.md](PHASE3_STANDALONE_GATE_DEPENDENCY_AND_OWNER_DECISION_SEQUENCING_MATRIX.md) — controls Q-T/SG hard/evidence/owner/authorization dependencies and D1–D5 staged closure; §12 defines immutable stage handoffs and non-PASS states. Planning only; no gate or authorization is granted.
