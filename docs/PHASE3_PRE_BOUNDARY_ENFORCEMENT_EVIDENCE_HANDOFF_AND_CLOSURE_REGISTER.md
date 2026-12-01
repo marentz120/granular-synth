@@ -43,6 +43,17 @@ A missing capacity maximum is OPEN, never zero. An unknown outcome retains its r
 | PRE-BND-13 Callback-context registration/payload use | Registration owner | Stable anchor, registration generation, anchor-in-flight and payload-use records, quarantine, consumers/readers and completion | Prepare and reserve anchor/payload before external registration; linearizable payload admission before dereference | Deny stale/sealed payload access; retain anchor on unknown external fence; no RT fallback allocation | Payload: seal + admitted-use drain + applicable consumer/readers + side-effect closure. Anchor: external no-future-entry + invocation drain + disposal reconciliation | RES-PRE-13; RES-CTX-01…14; RES-QUIESCE; callback reclamation protocol; Q-T17; DOCUMENTED / EVIDENCE-BLOCKED |
 | PRE-BND-14 Shutdown seal/close-only dispatch | Application lifecycle owner | Close manifest, accepted-operation set/revision, close-only jobs/results, anchors/in-flight, readers, retirement, persistent disposal and quarantine | Revalidate exact accepted set and ledger revision at the serialized seal linearization point before close-only publication | Do not seal on revision mismatch or incomplete obligations; retain close manifest and unresolved destinations | All accepted operations terminal/reconciled; callbacks/readers/writers fenced and drained; persistent transfer/disposal receipts consumed | RES-PRE-14; RES-MAN/RES-CLOSE; shutdown dependency graph; DOCUMENTED, full platform quiescence and finite close envelope OPEN |
 
+### PRE-BND-08 scope clarification — non-RT dispatch is not RT-worker authorization
+
+PRE-BND-08 covers bounded dispatch of non-real-time work (for example, decode preparation, state-I/O, analysis, housekeeping and deferred disposal) only when the relevant operation is otherwise in approved R1 scope. It does **not** authorize or imply parallel audio-render workers. The Threading and Ownership Specification explicitly keeps optional RT workers disabled for initial R1 unless later profiling and owner approval establish a need. Therefore:
+
+- A non-RT job/attempt/completion envelope must be reserved before submitting that job or allowing its first external side effect.
+- The audio callback must not submit, wait for, join, allocate for, or reconcile such jobs through the global coordinator.
+- Any future RT-worker proposal is a separate scope/architecture decision with its own host-workgroup, deadline, synchronization and liveness evidence; it cannot be inferred from PRE-BND-08 or RES-WORK fixtures.
+- RES-WORK-01…10 and RES-PRE-08 remain contract/evidence coordinates, not authorization to implement a general executor or RT worker pool.
+
+This clarification narrows the interpretation of the existing boundary; it adds no product capability, worker count, executor choice or readiness credit.
+
 ## 4. Identity and accounting invariants
 
 1. ReservationID/Generation and LedgerRevision identify the admitted root/bundle; a local claim must refer to that exact reservation and revision.
