@@ -146,3 +146,6 @@ AU/VST3 host capability matrices, component/bus strategy, plugin host persistenc
 - [PHASE3_GLOBAL_VECTOR_TO_PRE_BOUNDARY_ADMISSION_COVERAGE_MATRIX.md](PHASE3_GLOBAL_VECTOR_TO_PRE_BOUNDARY_ADMISSION_COVERAGE_MATRIX.md) — maps source-defined Standalone admission boundaries to the complete global-vector dimensions, pre-side-effect reservation obligations, fail-closed behavior and evidence families; records that a canonical 14-item PRE-BND inventory was not found and avoids inventing IDs or claiming enforcement.
 
 - [PHASE3_PRE_BOUNDARY_ENFORCEMENT_EVIDENCE_HANDOFF_AND_CLOSURE_REGISTER.md](PHASE3_PRE_BOUNDARY_ENFORCEMENT_EVIDENCE_HANDOFF_AND_CLOSURE_REGISTER.md) — PRE-BND-01…14 evidence handoff register: reservation/ledger identity, local claim before first side effect, fail-closed destination, domain release predicate and required provenance/test artifacts; documentary only, no implementation proof or gate closure.
+
+
+- [PHASE3_PRE_BOUNDARY_IMPLEMENTATION_SYMBOL_AND_EVIDENCE_REALITY_AUDIT.md](PHASE3_PRE_BOUNDARY_IMPLEMENTATION_SYMBOL_AND_EVIDENCE_REALITY_AUDIT.md) — compares PRE-BND-01…14 with the separate Milestone A/B source stack through PR #18; identifies only narrow frame-capacity/process-view sub-contracts as present, keeps full boundary claims open, and records branch/PR synchronization limits. No merge or gate closure.
