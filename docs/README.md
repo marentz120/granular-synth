@@ -23,6 +23,8 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 
 ## Active Phase 3 — Standalone
 
+- [PHASE3_ADMISSION_CONTRACT_DEPENDENCY_AND_INTERFACE_SPECIFICATION.md](PHASE3_ADMISSION_CONTRACT_DEPENDENCY_AND_INTERFACE_SPECIFICATION.md) — dependency-ordered root/child admission, reservation/local-admission/outcome/fence/release receipts, PRE-BND-to-IF mapping and failure rules; proposal only, no API or implementation approval.
+
 - [PHASE3_STANDALONE_FIRST_EXECUTION_SCOPE.md](PHASE3_STANDALONE_FIRST_EXECUTION_SCOPE.md) — DEC-043 active execution boundary.
 - [PHASE3_STANDALONE_DEVICE_AND_APP_LIFECYCLE_AUDIT.md](PHASE3_STANDALONE_DEVICE_AND_APP_LIFECYCLE_AUDIT.md) — application/document lifecycle, generation-safe device reconfiguration, device-loss/privacy behavior and initial save/autosave/recovery fixtures.
 - [PHASE3_STANDALONE_PROJECT_PERSISTENCE_AND_RECOVERY_AUDIT.md](PHASE3_STANDALONE_PROJECT_PERSISTENCE_AND_RECOVERY_AUDIT.md) — Standalone project container recommendation, DEC-025/042 payload inventory, generation-consistent snapshot, atomic-save candidate, autosave/recovery, migration, asset relink/collect, failure matrix and 15 persistence fixtures; proposal only, no format implementation or durability claim.
