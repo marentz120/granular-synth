@@ -115,6 +115,8 @@ AU/VST3 host capability matrices, component/bus strategy, plugin host persistenc
 
 - [PHASE3_CROSS_NAMESPACE_TRANSACTION_COMMIT_AND_PARTIAL_ACTIVATION_RECOVERY_PROOF.md](PHASE3_CROSS_NAMESPACE_TRANSACTION_COMMIT_AND_PARTIAL_ACTIVATION_RECOVERY_PROOF.md) — Standalone cross-namespace transaction envelope, immutable participant set, prepare/commit classes, partial activation state vector, same-identity OutcomeUnknown recovery, reserved compensation/forward-recovery or quarantine; RES-XACT-01…18 planned only, with Global Freeze mixed-result policy still owner-gated and no atomicity/API/capacity claim selected.
 
+- [PHASE3_CROSS_DOMAIN_RECOVERY_DISPOSITION_AND_RESOURCE_REUSE_MATRIX.md](PHASE3_CROSS_DOMAIN_RECOVERY_DISPOSITION_AND_RESOURCE_REUSE_MATRIX.md) — consolidates operation-specific failure dispositions, authority retention, identity-specific reuse predicates and cross-domain byte/non-byte conservation; planning/test-design only, no recovery policy, capacity, liveness or gate closure.
+
 - [PHASE3_CROSS_DOMAIN_TRANSACTION_DEPENDENCY_GRAPH_AND_FAILURE_CUT_ANALYSIS.md](PHASE3_CROSS_DOMAIN_TRANSACTION_DEPENDENCY_GRAPH_AND_FAILURE_CUT_ANALYSIS.md) — Standalone transaction prerequisite/commit DAGs and operation-specific failure cuts for Restore, Save, device/render, MIDI, recording, Global Freeze, shutdown and persistent transfer; separates failure cuts from wait-for deadlocks, adds 18 planned RES-CUT fixtures, and makes no recovery-policy, capacity or liveness claim.
 
  
