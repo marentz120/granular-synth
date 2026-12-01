@@ -1082,3 +1082,16 @@ Normative audit: [Global Vector Component Completeness and No-Double-Count Audit
 - The projection explicitly preserves root/displacement; S/P/J; N/L; PM/I/W/G/A_live/I_persist; typed outcomes and X/Cw/D; R_max/RetireDoneSlots; Cap_term/Cap_recon/Cap_status/Cap_life; page, producer, callback, queue, render, close-scope, quarantine and persistent dimensions.
 - Aggregate views and logical classes are not new additive pools. Backing metadata bytes are counted once in B_known; B_opaque remains an unresolved Q-T16 evidence dimension.
 - Adds planned RES-GVEC-19…26 only; no R1 requirement or Acceptance Criteria ID is added. R1 traceability remains 124/124 and readiness remains 7/66.
+
+
+## 63. Pre-boundary implementation symbol and evidence reality — 2026-12-01
+
+Normative audit: [Pre-Boundary Implementation Symbol & Evidence Reality Audit](PHASE3_PRE_BOUNDARY_IMPLEMENTATION_SYMBOL_AND_EVIDENCE_REALITY_AUDIT.md).
+
+- Inspected the separate implementation stack through PR #18: `FrameCount`, `SampleOffset`, `Generation`, `LayerIndex`, `SampleRate`, borrowed `BasicAudioBusView`, `ProcessBlockView` and caller-supplied `RenderCapacity`.
+- PRE-BND-09 and PRE-BND-11 have only narrow frame-capacity/process-view sub-contracts; these are not callback activation or voice/grain admission. PRE-BND-01…08, PRE-BND-10 and PRE-BND-12…14 have no matching implementation symbol in the inspected source tree.
+- The implementation PRs #14…#18 are a separate, stacked, unmerged line and are not contained in PR #6. Source existence on that line is not evidence of integration into the architecture branch.
+- PR-reported Linux tests are recorded as reported evidence only; cancelled macOS runs and the pending macOS 15 check do not establish macOS support, Q-T03 closure or platform/hardware behavior.
+- DEC-017/018/019/020/025/028/042/043 remain unchanged. No numeric capacity, API/ABI, owner policy or full PRE-BND verification is claimed.
+
+No formal R1 Acceptance Criteria, fixture, EVID or readiness ID is added. R1 traceability remains 124/124; documentary readiness remains 7/66. No gate closes.
