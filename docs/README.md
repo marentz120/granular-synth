@@ -167,3 +167,5 @@ AU/VST3 host capability matrices, component/bus strategy, plugin host persistenc
 
 
 - [PHASE3_STANDALONE_GATE_DEPENDENCY_AND_OWNER_DECISION_SEQUENCING_MATRIX.md](PHASE3_STANDALONE_GATE_DEPENDENCY_AND_OWNER_DECISION_SEQUENCING_MATRIX.md) — controls Q-T/SG hard/evidence/owner/authorization dependencies and D1–D5 staged closure; §12 defines immutable stage handoffs and non-PASS states. Planning only; no gate or authorization is granted.
+
+- [PHASE3_RECOVERY_TO_RELEASE_PREDICATE_CONSISTENCY_AUDIT.md](PHASE3_RECOVERY_TO_RELEASE_PREDICATE_CONSISTENCY_AUDIT.md) — unifies recovery dispositions with object-specific release predicates for payloads, callback anchors, workers, completion destinations, readers, retirement tickets, replay records and quarantine; documentary oracle only, no tests or gates closed.
