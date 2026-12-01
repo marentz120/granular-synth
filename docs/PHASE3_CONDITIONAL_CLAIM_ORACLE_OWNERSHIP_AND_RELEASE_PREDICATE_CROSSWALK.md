@@ -145,3 +145,20 @@ The source branch may advance after this revision; every future execution/result
 ## 8. Explicit non-authorization
 
 This crosswalk is a documentation and test-design refinement only. It does not authorize source code, DSP, Plugin Shell, UI, AU/VST3 host implementation/prototype, benchmark, process-memory measurement, hardware testing, Phase 5 execution, release or PR merge. PR #6 remains Draft and unmerged.
+
+
+## 9. Current-source and provenance reconciliation — 2026-12-01
+
+This crosswalk's §7 source commit (`95b615051ff4e565fa10ca66d885eec14253071f`) and blob table are the historical creation-time provenance for this artifact. They must not be presented as the current PR-head snapshot.
+
+The controlling artifact-level provenance record is now [PHASE3_EVIDENCE_ARTIFACT_SOURCE_AUTHORITY_AND_REVISION_CROSSWALK.md](PHASE3_EVIDENCE_ARTIFACT_SOURCE_AUTHORITY_AND_REVISION_CROSSWALK.md). Its reviewed snapshot is PR #6 head `300dc81f26456d8896928c8b8b3c20daf9e9a031` (2026-11-30), and it reconciles the 30 EVID labels against current source authority, including changed input blob revisions. The controlling claim inventory and closure checklist is [PHASE3_CLAIM_EVIDENCE_ARTIFACT_MANIFEST_AND_CLOSURE_CHECKLIST.md](PHASE3_CLAIM_EVIDENCE_ARTIFACT_MANIFEST_AND_CLOSURE_CHECKLIST.md).
+
+Rules for subsequent use:
+
+- Use this document for semantic claim ownership and identity-specific release predicates; use the source-authority crosswalk for artifact revision and evidence-authority provenance.
+- Before creating or accepting an evidence artifact, pin the exact source commit and blob revisions actually used. Do not copy §7 SHAs as if they were current.
+- A source revision change requires semantic review of the affected claim/predicate, not automatic invalidation and not automatic closure.
+- EVID labels remain documentary only. No EVID, Q-T, SG, RES-* or acceptance state is advanced by this reconciliation.
+- DECISIONS_LOG remains the product-decision authority; DEC-025/042/043 and the AU/VST3 product-scope versus deferred-host-work distinction remain unchanged.
+
+This is a provenance clarification only. No implementation, test execution, benchmark, measurement, owner decision, numeric capacity, API/ABI, host work or readiness closure is authorized or claimed.
