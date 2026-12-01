@@ -152,3 +152,5 @@ AU/VST3 host capability matrices, component/bus strategy, plugin host persistenc
 
 
 - [PHASE3_IMPLEMENTATION_STACK_SYNCHRONIZATION_AND_EVIDENCE_HANDOFF_PLAN.md](PHASE3_IMPLEMENTATION_STACK_SYNCHRONIZATION_AND_EVIDENCE_HANDOFF_PLAN.md) — read-only synchronization plan for PR #6 and implementation PRs #14–#18; separates narrow validated value/view contracts from PRE-BND admission, callback fencing and global capacity evidence; records the unresolved A0 versus Milestone A/B owner decision. No branch operation or gate closure.
+
+- [PHASE3_PRE_BOUNDARY_IMPLEMENTATION_CONTRACT_GAP_ANALYSIS.md](PHASE3_PRE_BOUNDARY_IMPLEMENTATION_CONTRACT_GAP_ANALYSIS.md) — maps PRE-BND-01…14 to the narrow contracts actually reported in implementation PRs #14–#18; separates validation from reservation/admission, identifies partial render primitives and remaining callback/retirement/shutdown gaps, and preserves Standalone-first/deferred host boundaries. Documentation only; no implementation or gate closure.
