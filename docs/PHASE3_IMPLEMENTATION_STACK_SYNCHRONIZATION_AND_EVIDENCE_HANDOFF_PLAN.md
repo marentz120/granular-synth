@@ -96,3 +96,17 @@ Automation may continue read-only documentation and traceability work, but must 
 This plan preserves DEC-017/018/020 and the four-layer R1 constraint; DEC-025/042 persistence and Freeze semantics; and DEC-043 Standalone-first sequencing. AU/VST3 remain product formats but host engineering/research stays deferred until the Standalone readiness gate. No DSP, Plugin Shell, AU/VST3 host implementation, benchmark, hardware test, Phase 5 execution, merge or branch synchronization was performed.
 
 **Readiness is not advanced by this document.** The existing documentary snapshot remains 7/66 and R1 traceability remains 124/124 until a defined readiness criterion is actually evidenced and closed.
+
+
+## 8. Post-SYNC-01 repository-state reconciliation — 2026-12-01
+
+A later repository event must be distinguished from the owner decision requested in §5:
+
+- PR #10 (SYNC-01) is currently **open, Draft and unmerged**. Its head is `impl/integrated-phase4-a0` at `7e2b52e923bf7e1cb4123fdb6306a439cdbc47bf`; its description records an internal two-parent integration commit `7e2b52e` bringing the A0 build/test skeleton onto the Phase 4 documentation base.
+- This establishes a proposed/recorded synchronization result on PR #10's head. It does **not** establish that GitHub merged PR #10, that PR #6's Phase 3 branch contains that tree, or that the owner selected §5 Option A or Option B for the competing implementation foundations.
+- PR #18 remains open, Draft and unmerged, based on `implementation/process-block-view`; its head is `implementation/render-capacity` at `fb6ce0cd317aed1df29fefd83bae48582da872c4`. Its narrow RenderCapacity/ProcessBlockView evidence remains separate from PR #6 and does not prove PRE-BND admission, callback fencing or global resource reservation.
+- PR #6 remains open, Draft and unmerged at its own head. No branch ancestry, source-tree synchronization or implementation evidence transfer is inferred from PR #10's internal merge commit.
+
+**Disposition:** §5 remains unresolved for the purpose of Phase 3 implementation-stack synchronization. The automation may continue read-only/documentation reconciliation, but must not merge PRs, rebase/cherry-pick, copy implementation files or claim the two foundations have been unified. The narrow A0 integration described by PR #10 is recorded as an event, not treated as a decision selecting the surviving foundation.
+
+This addendum changes no product decision, implementation authorization, build foundation, branch ancestry or readiness state. DEC-043 remains Standalone-first; AU/VST3 host research and engineering remain deferred. Readiness remains 7/66 and R1 traceability remains 124/124.
