@@ -92,6 +92,10 @@ No receipt may be synthesized from a weaker observation (for example, timeout, c
 
 This mapping is a contract dependency map, not a claim that any boundary is implemented or verified.
 
+### PRE-BND-08 scope boundary — non-RT dispatch only
+
+The generic worker-dispatch contract in PRE-BND-08 applies to bounded non-real-time jobs owned by an approved Standalone operation (such as decode preparation, state-I/O, analysis, housekeeping or deferred disposal). It is not an authorization for parallel audio-render workers. The Threading and Ownership Specification keeps optional RT workers disabled for initial R1 unless profiling and a separate approval justify them. Consequently, the audio callback never submits jobs, waits/joins, allocates job records or accesses the global reservation coordinator. Any future RT-worker proposal requires a separate scope decision and independent host-workgroup, deadline, synchronization and liveness evidence. Existing RES-WORK fixtures specify evidence needs only; they do not authorize an executor implementation.
+
 ## 6. Atomicity and failure rules
 
 - Root reservation must be atomic across all dimensions required by the instantiated feasible overlap set. Partial reservation cannot authorize partial execution.
