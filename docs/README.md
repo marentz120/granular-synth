@@ -23,7 +23,7 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 
 ## Active Phase 3 — Standalone
 
-- [PHASE3_ADMISSION_CONTRACT_DEPENDENCY_AND_INTERFACE_SPECIFICATION.md](PHASE3_ADMISSION_CONTRACT_DEPENDENCY_AND_INTERFACE_SPECIFICATION.md) — dependency-ordered root/child admission, reservation/local-admission/outcome/fence/release receipts, PRE-BND-to-IF mapping and failure rules; proposal only, no API or implementation approval.
+- [PHASE3_ADMISSION_CONTRACT_DEPENDENCY_AND_INTERFACE_SPECIFICATION.md](PHASE3_ADMISSION_CONTRACT_DEPENDENCY_AND_INTERFACE_SPECIFICATION.md) — dependency-ordered root/child admission and PRE-BND-to-IF contracts; clarifies PRE-BND-08 as non-RT dispatch only, not authorization for optional RT render workers; proposal only, no API or implementation approval.
 
 - [PHASE3_STANDALONE_FIRST_EXECUTION_SCOPE.md](PHASE3_STANDALONE_FIRST_EXECUTION_SCOPE.md) — DEC-043 active execution boundary.
 - [PHASE3_STANDALONE_DEVICE_AND_APP_LIFECYCLE_AUDIT.md](PHASE3_STANDALONE_DEVICE_AND_APP_LIFECYCLE_AUDIT.md) — application/document lifecycle, generation-safe device reconfiguration, device-loss/privacy behavior and initial save/autosave/recovery fixtures.
