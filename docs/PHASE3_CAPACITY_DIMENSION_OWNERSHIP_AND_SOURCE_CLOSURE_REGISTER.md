@@ -201,3 +201,24 @@ Normative audit: [Global Vector Component Completeness and No-Double-Count Audit
 - B_opaque remains a separate Q-T16 evidence dimension, not a project-owned permit or zero-byte ResourceID. All maxima and owner/API/measurement gates remain OPEN.
 
 No new owner, local sub-ledger, pool, numeric maximum or policy is selected.
+
+## 15. Post-2026-11-30 blob-level reconciliation — 2026-12-01
+
+This addendum records a read-back of the three controlling capacity artifacts from the named PR branch. It deliberately pins **blob content**, not an inferred branch-head commit: the connector read confirms the branch ref and exact file blobs, but this audit does not infer a commit SHA from file metadata.
+
+| Artifact | Blob SHA read on 2026-12-01 | Reconciliation |
+|---|---|---|
+| This ownership/source-closure register | `82267e8e80bc02eb4a96057ce850cdf9ae23c33e` | Contains §§11–14, including artifact closure, source authority, opaque workspace and full vector projection. |
+| Capacity Evidence and Enforcement Matrix | `bac2168fc2f8166e19be8f6774e7909031ca81e6` | §14–16 cross-reference pre-boundary enforcement, failure-cut provenance and full vector component completeness. |
+| Global Vector Component Completeness and No-Double-Count Audit | `49d88a3add78bd53a152cb9d01b5e5d17e4e79cf` | §7 assigns normative ownership across vector, source register, evidence matrix, coordinator, memory admission, threading and coexistence proof. |
+
+### Reconciled conclusions
+
+1. **Semantic ownership is singular; accounting authority is shared centrally.** Each capacity dimension retains one primary domain contract owner and its release authority. The Resource Coordinator remains the sole global reservation/ledger authority; Memory Admission owns physical-byte accounting.
+2. **Evidence responsibilities are not interchangeable.** The ownership register names semantic owner/release predicate; the capacity matrix names source/enforcement/fail-closed behavior; the global-vector audit checks component completeness and no-double-count. None substitutes for the others.
+3. **Opaque decoder workspace remains a real unknown.** `B_opaque` is neither zero nor a project-owned permit. Until Q-T16 provides an authoritative finite bound, a complete process-memory bound cannot be claimed.
+4. **No evidence class has been promoted.** Symbolic inequalities and planned RES fixtures remain design artifacts, not C enforcement evidence or M measurement evidence. No benchmark or measurement was performed or authorized.
+5. **No closure state changed.** Q-T05/Q-T07/Q-T15/Q-T16/Q-T17, platform/API evidence, all finite maxima, AC-AUD-028 and multiple-open-document policy remain open. DECISIONS_LOG is not modified; DEC-025/042/043 and the Standalone-first boundary remain preserved.
+
+This is a provenance/read-back reconciliation only. It adds no capacity, pool, API, allocator, executor, synchronization primitive, product decision, test result or readiness-gate closure.
+
