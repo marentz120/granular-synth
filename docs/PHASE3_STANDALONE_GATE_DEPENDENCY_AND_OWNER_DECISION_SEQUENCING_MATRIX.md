@@ -186,3 +186,26 @@ A dependency graph that treats every gate as one indivisible state creates false
 
 This staged model removes circular *documentary prerequisites* without weakening any final evidence requirement. It does not select a codec, table size, modulation block, interpolation mode, pool count, memory budget or owner policy.
 
+
+
+## 12. Stage transition and evidence handoff contract — 2026-12-01
+
+The D1–D5 sequence is a dependency-control model, not a single global project phase flag. A work item may advance only when its own stage-entry predicates are met; downstream stages consume immutable, version-pinned outputs rather than silently editing predecessor assumptions.
+
+| Transition | Required handoff artifact | Minimum acceptance predicate | Must remain open when |
+|---|---|---|---|
+| D1 → D2 | Candidate Domain Contract Set (Q-T05/Q-T06/Q-T12/Q-T15) | Each contract identifies semantic owner, identity/lifetime, symbolic demand, unresolved fields and source revision; cross-contract references are internally consistent | Product semantics, schema fields or ownership are still ambiguous |
+| D2 → D3 | Symbolic Global Reservation Vector + Feasible Overlap Set | Every byte and non-byte dimension has one semantic owner, admission point, saturation disposition and independent release predicate; no numeric maximum is inferred | Any dimension is unowned, double-counted, omitted or lacks a release predicate |
+| D3 → D4 | Owner/Legal/Target Receipt Bundle | Each required decision is explicit, scoped, dated and tied to the exact target/configuration; reference-machine approval is kept separate from measurement authorization | Any applicable owner/legal/target receipt is absent or conditional |
+| D4 → D5 | Finite Enforcement & Evidence Package | Every finite maximum has an enforced pre-boundary rejection point, saturation oracle, exact configuration, independent release proof and separately authorized measurement where required | Bounds are symbolic only, opaque workspace remains unbounded, or platform/fence evidence is incomplete |
+| D5 → domain closure | Domain Verification Dossier | Domain-specific model, capacity, durability, decoder, platform and liveness claims are separately dispositioned; result scope matches the claim | Any claim relies on a lower-scope substitute or unresolved owner policy |
+
+**Handoff invariants**
+
+1. Every handoff pins source commit/blob revisions and carries forward unresolved assumptions; a later source change triggers semantic re-review of affected predicates.
+2. A stage may produce a candidate artifact while its predecessor's final verification remains open, but it cannot label the dependent claim VERIFIED.
+3. BLOCKED means a known prerequisite is absent; INCONCLUSIVE means an attempted evaluation lacks sufficient evidence; neither is PASS.
+4. No handoff grants implementation, shell-spike, benchmark, hardware-test or Phase 5 authorization. Those permissions remain separate and explicit.
+5. The Resource Coordinator remains the shared ledger/reservation authority; domain owners retain semantic completion and release authority. The handoff does not collapse these roles.
+
+**Current disposition:** D1 candidate work may continue in parallel for Q-T05/Q-T06/Q-T12/Q-T15. D2 remains symbolic. D3 lacks applicable owner/legal/target receipts. D4 has no approved finite maxima or measurement authorization. D5 remains downstream. This is a sequencing clarification only: no Q-T/SG state, DECISION, numeric bound or readiness score changes.
