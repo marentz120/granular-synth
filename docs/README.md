@@ -173,3 +173,6 @@ AU/VST3 host capability matrices, component/bus strategy, plugin host persistenc
 - [PHASE3_RECOVERY_TO_RELEASE_PREDICATE_CONSISTENCY_AUDIT.md](PHASE3_RECOVERY_TO_RELEASE_PREDICATE_CONSISTENCY_AUDIT.md) — unifies recovery dispositions with object-specific release predicates for payloads, callback anchors, workers, completion destinations, readers, retirement tickets, replay records and quarantine; documentary oracle only, no tests or gates closed.
 
 - [PHASE3_RES_FIXTURE_CROSS_FAMILY_DEDUPLICATION_AND_COVERAGE_AUDIT.md](PHASE3_RES_FIXTURE_CROSS_FAMILY_DEDUPLICATION_AND_COVERAGE_AUDIT.md) — normalizes overlapping Standalone RES fixture families by scenario, identity, claim, release predicate and evidence authority; preserves distinct callback/worker/reader and byte/non-byte claims; no fixture execution, renumbering or gate closure.
+
+
+- [PHASE3_EVID_ACQUISITION_QUEUE_AND_DEPENDENCY_ORDER_AUDIT.md](PHASE3_EVID_ACQUISITION_QUEUE_AND_DEPENDENCY_ORDER_AUDIT.md) — orders the existing 30 EVID acquisition work by owner/legal, target/API, implementation/enforcement and separately authorized measurement prerequisites; documentary queue only, no evidence acquired or gates closed.
