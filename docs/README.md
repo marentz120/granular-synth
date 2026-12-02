@@ -217,3 +217,5 @@ The following repository documents existed at the PR #6 head but were absent fro
 - [PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md](PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md) — Historical/future-format evidence or test-design reference only; host work remains deferred under DEC-043.
 
 - [PHASE3_ADMISSION_MATERIALIZATION_RECORD_CAPACITY_CROSS_DOCUMENT_CONSISTENCY_AUDIT.md](PHASE3_ADMISSION_MATERIALIZATION_RECORD_CAPACITY_CROSS_DOCUMENT_CONSISTENCY_AUDIT.md) — reconciles root admission, pre-allocation permits, idempotent permit/allocation lifecycle and symbolic completion-record capacity; finds no direct semantic contradiction, while finite maxima, writer fences, opaque decoder workspace and persistent-owner handoff remain OPEN. Documentary only; no gate closure.
+
+- [PHASE3_DEC028_SAMPLE_DURATION_AND_MEMORY_FEASIBILITY_RECONCILIATION.md](PHASE3_DEC028_SAMPLE_DURATION_AND_MEMORY_FEASIBILITY_RECONCILIATION.md) — reconciles the approved six-minute stereo/48 kHz per-layer requirement with peak-memory feasibility evidence; keeps Q-T07 open and does not authorize measurement or reduce product scope.
