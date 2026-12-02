@@ -5,7 +5,8 @@
 Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/README.md").
 
 | Document | Purpose | Status |
-|---|---|---| [PHASE3_OWNER_DECISION_RECEIPT_PACKET.md](PHASE3_OWNER_DECISION_RECEIPT_PACKET.md) | Consolidated owner receipt templates for Q-P03/Q-L04/Q-T03/Q-P10/Q-T12/AC-AUD-028 and multiple-open-document policy; no decisions preselected | Prepared 2026-12-02; owner approval pending |
+|---|---|---|
+| [PHASE3_OWNER_DECISION_RECEIPT_PACKET.md](PHASE3_OWNER_DECISION_RECEIPT_PACKET.md) | Consolidated owner receipt templates for Q-P03/Q-L04/Q-T03/Q-P10/Q-T12/AC-AUD-028 and multiple-open-document policy; no decisions preselected | Prepared 2026-12-02; owner approval pending |
 
 - [PHASE3_CURRENT_SOURCE_REVISION_PINNING_SNAPSHOT.md](PHASE3_CURRENT_SOURCE_REVISION_PINNING_SNAPSHOT.md) — current per-file blob identities for the Phase 3 evidence baseline; not an atomic commit snapshot or approval.
 
