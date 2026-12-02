@@ -7,14 +7,13 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 | Document | Purpose | Status |
 |---|---|---|
 | [PHASE3_OWNER_DECISION_RECEIPT_PACKET.md](PHASE3_OWNER_DECISION_RECEIPT_PACKET.md) | Consolidated owner receipt templates for Q-P03/Q-L04/Q-T03/Q-P10/Q-T12/AC-AUD-028 and multiple-open-document policy; no decisions preselected | Prepared 2026-12-02; owner approval pending |
-
-- [PHASE3_CURRENT_SOURCE_REVISION_PINNING_SNAPSHOT.md](PHASE3_CURRENT_SOURCE_REVISION_PINNING_SNAPSHOT.md) — current per-file blob identities for the Phase 3 evidence baseline; not an atomic commit snapshot or approval.
+| [PHASE3_CURRENT_SOURCE_REVISION_PINNING_SNAPSHOT.md](PHASE3_CURRENT_SOURCE_REVISION_PINNING_SNAPSHOT.md) | Per-file source blob identities for the Phase 3 evidence baseline; not an atomic commit snapshot or approval | Documentary provenance only |
 
 | [PRODUCT_VISION.md](PRODUCT_VISION.md) | Product intent, benchmark and approved R1 scope | Updated 2026-11-27 |
 | [R1_PRODUCT_SPECIFICATION.md](R1_PRODUCT_SPECIFICATION.md) | Authoritative R1 product decisions and behavior | Approved product scope v1.0 |
 | [GR_MEGA_FEATURE_MAP.md](GR_MEGA_FEATURE_MAP.md) | Traceable GR-MEGA 1.8.d feature inventory with evidence classes | Phase 1 draft (Issue #1) |
 | [PHASE1_REFERENCE_SUMMARY.md](PHASE1_REFERENCE_SUMMARY.md) | Executive summary of the reference analysis | Phase 1 draft (Issue #1) |
-| [GRANULAR_SYNTH_REQUIREMENTS.md](GRANULAR_SYNTH_REQUIREMENTS.md) | Approved R1/L2/L3/OPT requirement inventory (168 rows; 124 R1) | v1.1 |
+| [GRANULAR_SYNTH_REQUIREMENTS.md](GRANULAR_SYNTH_REQUIREMENTS.md) | Canonical requirement inventory on this branch (168 rows; 124 R1) | v1.1; CR-001 proposal in PR #13 is separate and not merged into this branch |
 | [DSP_ARCHITECTURE.md](DSP_ARCHITECTURE.md) | Architecture options, RT model, framework comparison | Investigation v0.4 |
 | [UI_UX_SPECIFICATION.md](UI_UX_SPECIFICATION.md) | UI/UX specification | Discovery not started (Phase 4) |
 | [LIVE_PERFORMANCE_SPECIFICATION.md](LIVE_PERFORMANCE_SPECIFICATION.md) | Controller-only live-performance and R1 sequencer behavior; detailed UI/acceptance work remains later-phase | Product behavior approved v0.3; UI design pending |
@@ -163,7 +162,7 @@ AU/VST3 host capability matrices, component/bus strategy, plugin host persistenc
 - [PHASE3_PRE_BOUNDARY_IMPLEMENTATION_SYMBOL_AND_EVIDENCE_REALITY_AUDIT.md](PHASE3_PRE_BOUNDARY_IMPLEMENTATION_SYMBOL_AND_EVIDENCE_REALITY_AUDIT.md) — compares PRE-BND-01…14 with the separate Milestone A/B source stack through PR #18; identifies only narrow frame-capacity/process-view sub-contracts as present, keeps full boundary claims open, and records branch/PR synchronization limits. No merge or gate closure.
 
 
-- [PHASE3_IMPLEMENTATION_STACK_SYNCHRONIZATION_AND_EVIDENCE_HANDOFF_PLAN.md] — refreshed 2026-12-02 exact PR head/base SHAs, ancestry comparisons and evidence boundaries; no synchronization or gate closure.(PHASE3_IMPLEMENTATION_STACK_SYNCHRONIZATION_AND_EVIDENCE_HANDOFF_PLAN.md) — read-only synchronization plan for PR #6 and implementation PRs #14–#18; separates narrow validated value/view contracts from PRE-BND admission, callback fencing and global capacity evidence; records the unresolved A0 versus Milestone A/B owner decision. No branch operation or gate closure.
+- [PHASE3_IMPLEMENTATION_STACK_SYNCHRONIZATION_AND_EVIDENCE_HANDOFF_PLAN.md](PHASE3_IMPLEMENTATION_STACK_SYNCHRONIZATION_AND_EVIDENCE_HANDOFF_PLAN.md) — refreshed 2026-12-02 with PR head/base SHAs, ancestry comparisons and evidence boundaries; read-only plan for PR #6 and implementation PRs #14–#18, separating narrow validated value/view contracts from PRE-BND admission, callback fencing and global capacity evidence; A0 versus Milestone A/B remains owner-gated. No branch operation or gate closure.
 
 - [PHASE3_PRE_BOUNDARY_IMPLEMENTATION_CONTRACT_GAP_ANALYSIS.md](PHASE3_PRE_BOUNDARY_IMPLEMENTATION_CONTRACT_GAP_ANALYSIS.md) — maps PRE-BND-01…14 to the narrow contracts actually reported in implementation PRs #14–#18; separates validation from reservation/admission, identifies partial render primitives and remaining callback/retirement/shutdown gaps, and preserves Standalone-first/deferred host boundaries. Documentation only; no implementation or gate closure.
 - [PHASE3_EVIDENCE_MANIFEST_CLAIM_GATE_STATE_CONSISTENCY_AUDIT.md](PHASE3_EVIDENCE_MANIFEST_CLAIM_GATE_STATE_CONSISTENCY_AUDIT.md) — reconciles all 30 EVID labels against the source-authority crosswalk, all 39 conditional claim descriptors and the current SG/Q-T disposition model; confirms 7/66 readiness and 124/124 R1 traceability remain documentary only. No claim, gate or test is closed.
