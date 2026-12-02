@@ -65,3 +65,34 @@ Before acquiring any EVID packet:
 - The owner packet remains a blank receipt template; no OD-01…OD-07 decision is inferred.
 - Documentary readiness remains 7/66 and R1 traceability remains 124/124; neither is advanced by this provenance snapshot.
 - No code, DSP, Plugin Shell, UI, AU/VST3 host research/implementation, benchmark, hardware test, process-memory measurement, Phase 5 execution, release or merge is performed or authorized.
+
+
+## 8. Branch-ref drift check — 2026-12-02
+
+A follow-up read used the named branch ref `phase3/architecture-completion-audit` rather than the historical acquisition commit. This is a **non-atomic branch-ref observation**, not a replacement commit-pinned packet.
+
+| Source | Historical snapshot blob | Current branch-ref blob | Result |
+|---|---|---|---|
+| `docs/DECISIONS_LOG.md` | `967a29083b3760f34bb5e46d15dcb659d4c2194e` | `967a29083b3760f34bb5e46d15dcb659d4c2194e` | Unchanged |
+| `docs/R1_PRODUCT_SPECIFICATION.md` | `b963facb75edccc229f21f6f895898bb8fa82c9d` | `b963facb75edccc229f21f6f895898bb8fa82c9d` | Unchanged |
+| `docs/OPEN_QUESTIONS.md` | `27f3020518b540a820f9961294bcf176b99b5ecc` | `27f3020518b540a820f9961294bcf176b99b5ecc` | Unchanged |
+| `docs/PHASE3_ARCHITECTURE_TRACEABILITY.md` | `77a90bcf51eaf022cd00a36cbb2c89b07e12b876` | `77a90bcf51eaf022cd00a36cbb2c89b07e12b876` | Unchanged |
+| `docs/PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md` | `3e8c79f668470e1e92aff529cdc7b8b821424a4c` | `3e8c79f668470e1e92aff529cdc7b8b821424a4c` | Unchanged |
+| `docs/THREADING_AND_OWNERSHIP_SPECIFICATION.md` | `0629a4c8f8ff15eb8cfa446f439e5ee67c2dff1c` | `0629a4c8f8ff15eb8cfa446f439e5ee67c2dff1c` | Unchanged |
+| `docs/PHASE3_RESOURCE_COORDINATOR_ADMISSION_TRANSACTION_AUDIT.md` | `ad4bd19d553b0f17b7f7e0e32c1d8c16745faf82` | `ad4bd19d553b0f17b7f7e0e32c1d8c16745faf82` | Unchanged |
+| `docs/PHASE3_OWNER_DECISION_RECEIPT_PACKET.md` | `3229257264e0a52763101b08a084fdb3aed4605f` | `3229257264e0a52763101b08a084fdb3aed4605f` | Unchanged |
+| `docs/PHASE3_CLAIM_EVIDENCE_ARTIFACT_MANIFEST_AND_CLOSURE_CHECKLIST.md` | `25ed1ddfc9f4d3ae6f35e6eeebf30fdc30a64aea` | `25ed1ddfc9f4d3ae6f35e6eeebf30fdc30a64aea` | Unchanged |
+| `docs/PHASE3_INTERFACE_CONTRACTS.md` | `99d9386075b1ccbe735318248846f425c6c0f0d3` | `99d9386075b1ccbe735318248846f425c6c0f0d3` | Unchanged |
+| `docs/PHASE3_QT07_WORKLOAD_TO_LEDGER_CAPACITY_WORKSHEET.md` | Not in original 14-file packet | `0fc1a68ee8af5d14f0d48126fd0c9be93103b993` | Newer source observed |
+| `docs/PHASE3_STANDALONE_GATE_DEPENDENCY_AND_OWNER_DECISION_SEQUENCING_MATRIX.md` | Not in original 14-file packet | `05f21af35f6ad84c658f8b4e047e45c3f50a212a` | Newer source observed |
+| `docs/README.md` | `9e8fecd600fc0779dce5cdc8633a67c6b7fea27a` | `1ea148f130bd6cb501be71956d2fd1f1eb275126` | Changed; index now includes later owner-receipt, Q-T17 and Q-T07 artifacts |
+
+### 8.1 Interpretation
+
+- The nine unchanged authority/contract sources above still match the original snapshot byte-for-byte.
+- The README changed after the original acquisition. Its historical SHA is retained in §5; the newer branch-ref SHA is recorded here rather than rewriting history.
+- The Q-T07 workload worksheet and gate-dependency matrix are later artifacts and were not part of the original 14-file acquisition set.
+- Because the connector fetch was made by a moving branch name and did not expose a single resolved commit SHA for all reads, these observations **must not be described as an atomic source snapshot**. Before any EVID packet is acquired or any closure claim is made, resolve the branch to one commit SHA and re-fetch all required files at that immutable ref.
+- The unchanged DECISIONS_LOG and OPEN_QUESTIONS blobs provide no basis to infer owner approval. Q-T07 remains evidence-blocked; Q-T17, AC-AUD-028 and multiple-open-document policy remain as recorded in their controlling documents.
+
+No product decision, technical approval, implementation authorization, numeric maximum, test result, benchmark, hardware result or readiness closure is added by this drift check.
