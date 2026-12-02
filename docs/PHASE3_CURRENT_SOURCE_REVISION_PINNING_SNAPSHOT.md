@@ -37,7 +37,7 @@ Historical source tables in earlier audits remain historical records and must no
 | Acquisition queue | `docs/PHASE3_EVID_ACQUISITION_QUEUE_AND_DEPENDENCY_ORDER_AUDIT.md` | `d447c0a9e54e0f6d674309582d3a37cc2e17183f` | Scheduling only; no acquisition or authorization |
 | Source authority crosswalk | `docs/PHASE3_EVIDENCE_ARTIFACT_SOURCE_AUTHORITY_AND_REVISION_CROSSWALK.md` | `6357dd9c5d6f125218dd7f62b3d99983bdf1806a` | Authority and historical source mapping |
 | EVID artifact manifest | `docs/PHASE3_CLAIM_EVIDENCE_ARTIFACT_MANIFEST_AND_CLOSURE_CHECKLIST.md` | `25ed1ddfc9f4d3ae6f35e6eeebf30fdc30a64aea` | 30-label evidence plan; not results |
-| Evidence packet readiness | `docs/PHASE3_EVID_ACQUISITION_PACKET_READINESS_BY_AUTHORITY_CLASS.md` | `[VERIFY_ON_NEXT_ACQUISITION]` | Re-fetch before packet acquisition; do not infer a SHA |
+| Evidence packet readiness | `docs/PHASE3_EVID_ACQUISITION_PACKET_READINESS_BY_AUTHORITY_CLASS.md` | `56852bb4ef9ef2665b45e3e9fbdf8f70e243b4db` | Re-fetch before packet acquisition; do not infer a SHA |
 
 ## 5. Repository navigation
 
