@@ -28,6 +28,8 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 
 ## Active Phase 3 — Standalone
 
+- [PHASE3_A0_AUTHORIZATION_AND_EVIDENCE_BOUNDARY_RECONCILIATION.md](PHASE3_A0_AUTHORIZATION_AND_EVIDENCE_BOUNDARY_RECONCILIATION.md) — reconciles the explicit A0-only owner authorization on PR #6 with PR #7 ancestry and reported CI evidence; records the clang-format failure and the hard stop before A1. Documentary audit; no later milestone authorized.
+
 - [PHASE3_RENDERCAPACITY_IMPLEMENTATION_TO_ADMISSION_CONTRACT_CROSSWALK.md](PHASE3_RENDERCAPACITY_IMPLEMENTATION_TO_ADMISSION_CONTRACT_CROSSWALK.md) — source-level evidence crosswalk for PR #18 RenderCapacity/ProcessBlockView; separates local frame/generation validation from global reservation, materialization, ownership and quiescence proof. Documentary only; no readiness gate closed.
 
 - [PHASE3_ADMISSION_CONTRACT_DEPENDENCY_AND_INTERFACE_SPECIFICATION.md](PHASE3_ADMISSION_CONTRACT_DEPENDENCY_AND_INTERFACE_SPECIFICATION.md) — dependency-ordered root/child admission and PRE-BND-to-IF contracts; clarifies PRE-BND-08 as non-RT dispatch only, not authorization for optional RT render workers; proposal only, no API or implementation approval.
