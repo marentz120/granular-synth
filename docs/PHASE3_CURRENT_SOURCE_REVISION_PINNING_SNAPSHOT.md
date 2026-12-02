@@ -2,14 +2,15 @@
 
 **Captured:** 2026-12-02  
 **Ref:** `phase3/architecture-completion-audit`  
+**Acquisition commit:** `17efe35f8160e06551e8683144ce412e1d64fd62` (PR #6 head observed before this snapshot update)  
 **Purpose:** Immutable file-content identities for the documentary evidence and decision baseline used in this run.  
-**Status:** Provenance snapshot only. A blob SHA identifies file bytes; it is not a commit identity, approval, implementation build, test result or claim acceptance.
+**Status:** Commit-pinned provenance snapshot. Blob SHAs identify file bytes; they are not approval, implementation builds, test results or claim acceptance.
 
-## 1. Snapshot limitation
+## 1. Snapshot integrity
 
-The GitHub file-content reads returned individual blob SHAs for the named branch. They did not return a common PR head commit SHA in this acquisition. Accordingly, this register pins each file independently and does **not** claim that the list is a single atomic tree snapshot. A future acquired packet must additionally record the exact PR head commit SHA at acquisition time and re-fetch any source whose blob SHA has changed.
+All 14 source files below were re-fetched using the same explicit commit ref, `17efe35f8160e06551e8683144ce412e1d64fd62`. GitHub returned the blob SHAs recorded below. This is an atomic tree identity for those paths at that commit, not a claim that every repository file was inspected.
 
-Historical source tables in earlier audits remain historical records and must not be overwritten with these values.
+The snapshot update itself is a later commit and is intentionally not included in its own acquisition set. A subsequent packet must record its own PR head SHA and re-fetch any source whose blob SHA has changed. Historical source tables in earlier audits remain historical records and must not be overwritten.
 
 ## 2. Canonical product and decision sources
 
@@ -33,24 +34,24 @@ Historical source tables in earlier audits remain historical records and must no
 
 | Source | Path | Blob SHA | Authority / limitation |
 |---|---|---|---|
-| Owner decision packet | `docs/PHASE3_OWNER_DECISION_RECEIPT_PACKET.md` | `3229257264e0a52763101b08a084fdb3aed4605f` | O receipt templates; all blank choices remain open |
+| Owner decision packet | `docs/PHASE3_OWNER_DECISION_RECEIPT_PACKET.md` | `3229257264e0a52763101b08a084fdb3aed4605f` | O receipt templates; blank choices remain open |
 | Acquisition queue | `docs/PHASE3_EVID_ACQUISITION_QUEUE_AND_DEPENDENCY_ORDER_AUDIT.md` | `d447c0a9e54e0f6d674309582d3a37cc2e17183f` | Scheduling only; no acquisition or authorization |
 | Source authority crosswalk | `docs/PHASE3_EVIDENCE_ARTIFACT_SOURCE_AUTHORITY_AND_REVISION_CROSSWALK.md` | `6357dd9c5d6f125218dd7f62b3d99983bdf1806a` | Authority and historical source mapping |
 | EVID artifact manifest | `docs/PHASE3_CLAIM_EVIDENCE_ARTIFACT_MANIFEST_AND_CLOSURE_CHECKLIST.md` | `25ed1ddfc9f4d3ae6f35e6eeebf30fdc30a64aea` | 30-label evidence plan; not results |
-| Evidence packet readiness | `docs/PHASE3_EVID_ACQUISITION_PACKET_READINESS_BY_AUTHORITY_CLASS.md` | `56852bb4ef9ef2665b45e3e9fbdf8f70e243b4db` | Re-fetch before packet acquisition; do not infer a SHA |
+| Evidence packet readiness | `docs/PHASE3_EVID_ACQUISITION_PACKET_READINESS_BY_AUTHORITY_CLASS.md` | `56852bb4ef9ef2665b45e3e9fbdf8f70e243b4db` | Re-fetch before packet acquisition; not results |
 
 ## 5. Repository navigation
 
 | Source | Path | Blob SHA |
 |---|---|---|
-| Documentation index | `docs/README.md` | `beceae150cc95e10460f8c032a82059b95230f02` |
+| Documentation index | `docs/README.md` | `9e8fecd600fc0779dce5cdc8633a67c6b7fea27a` |
 
 ## 6. Re-pin and acceptance procedure
 
 Before acquiring any EVID packet:
 
 1. Read the current PR head commit and record it separately from all blob SHAs.
-2. Re-fetch every source row required by that packet at the same explicit ref.
+2. Re-fetch every source row required by that packet at the same explicit commit ref.
 3. Compare each returned blob SHA with this snapshot; record changed, unchanged or missing.
 4. If any source changes during acquisition, restart the packet's source pinning against one stable head.
 5. Preserve the previous snapshot and packet attempts; never rewrite historical SHAs.
