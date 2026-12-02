@@ -186,6 +186,8 @@ AU/VST3 host capability matrices, component/bus strategy, plugin host persistenc
 
 
 
+- [PHASE3_FINITE_INPUT_DEPENDENCY_LEDGER.md](PHASE3_FINITE_INPUT_DEPENDENCY_LEDGER.md) — enumerates symbolic maxima and proof inputs for Standalone root/child admission, permits, replay, workers, callbacks, readers, completion, allocations, retirement and persistent ownership; records authority class, enforcement point, dependencies and OPEN disposition. No numeric values or measurement authorization.
+
 ## Supplemental Phase 3 artifacts — index reconciliation (2026-12-02)
 
 The following repository documents existed at the PR #6 head but were absent from the preceding link inventory. This list closes the navigation gap only; it does not change authority, status, scope or readiness. AU/VST3 and cross-host materials remain historical/future-format references under DEC-043.
