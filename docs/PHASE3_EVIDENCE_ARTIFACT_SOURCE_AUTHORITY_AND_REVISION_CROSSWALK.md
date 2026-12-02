@@ -265,3 +265,40 @@ The subsequent [Evidence Manifest / Claim-Gate State Consistency Audit](PHASE3_E
 The next documentary task is EVID acquisition-packet readiness by authority class (P/A/C/M/O). It may define record templates and review criteria only; it does not acquire evidence, make owner/legal decisions, select platform APIs, authorize measurement or close a gate.
 
 The reviewed source snapshot in §§2/4 remains the historical 2026-11-30 snapshot at `300dc81f26456d8896928c8b8b3c20daf9e9a031`; this addendum does not claim that hash as the head of the branch after this update.
+
+
+## 12. Current-source pin refresh — 2026-12-02
+
+This section supersedes the earlier workflow-currentness statements for the source set below. It records the exact PR head observed before this addendum was committed; it is not an atomic repository snapshot and does not claim that every repository file was reviewed.
+
+**PR #6 state at acquisition:** open, Draft, unmerged.  
+**Observed head:** `d82a00c8f95b56488e2a9e991fe5282ece327b80`  
+**Branch:** `phase3/architecture-completion-audit`
+
+| Source read at the observed branch head | Blob SHA |
+|---|---|
+| DECISIONS_LOG.md | `967a29083b3760f34bb5e46d15dcb659d4c2194e` |
+| PHASE3_EVIDENCE_ARTIFACT_SOURCE_AUTHORITY_AND_REVISION_CROSSWALK.md (pre-update) | `6357dd9c5d6f125218dd7f62b3d99983bdf1806a` |
+| PHASE3_EVIDENCE_MANIFEST_CLAIM_GATE_STATE_CONSISTENCY_AUDIT.md | `e9dea2631b2c8414f5d10fc3ba7655bedebfb385` |
+| PHASE3_CLAIM_EVIDENCE_ARTIFACT_MANIFEST_AND_CLOSURE_CHECKLIST.md | `25ed1ddfc9f4d3ae6f35e6eeebf30fdc30a64aea` |
+| PHASE3_EVID_PACKET_TO_CLAIM_ACCEPTANCE_PREDICATE_INSTANTIATION_AUDIT.md | `a8d456664d39ffc3e658bc6f7b9d651a6ffcb824` |
+| PHASE3_EVID_ACQUISITION_QUEUE_AND_DEPENDENCY_ORDER_AUDIT.md | `d447c0a9e54e0f6d674309582d3a37cc2e17183f` |
+| PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md | `3e8c79f668470e1e92aff529cdc7b8b821424a4c` |
+| PHASE3_STANDALONE_GATE_DEPENDENCY_AND_OWNER_DECISION_SEQUENCING_MATRIX.md | `05f21af35f6ad84c658f8b4e047e45c3f50a212a` |
+| docs/README.md | `7f3565db5ec367218c63a1a13655f23734ccb521` |
+
+### 12.1 Reconciliation result
+
+- The packet-to-claim instantiation audit and acquisition queue already exist in the current branch. Therefore the earlier generic “prepare EVID packet envelopes” next-task wording is superseded as workflow metadata; it must not be repeated as if no packet work exists.
+- The packet audit preserves all 30 existing EVID labels and their authority boundaries. It explicitly leaves owner/legal packets open, target/API packets blocked where scope is unselected, C-class enforcement blocked without implementation evidence, M-class measurement unauthorized, and Phase 5 fixtures unauthorized.
+- The acquisition queue's immediate next action is limited to documentary packet-envelope preparation for owner-blocked decisions. This can specify receipt fields and acceptance/rejection rules, but cannot select options or manufacture approval.
+- The Readiness Gate's staged D1–D5 handoff remains controlling. D2 is symbolic; D3 lacks applicable owner/legal/target receipts; D4 lacks approved finite maxima and measurement authorization; D5 remains downstream.
+- DEC-004/026 continue to approve AU/VST3 as R1 product formats. DEC-043 continues to defer host-specific engineering/research until Standalone readiness is owner-approved.
+- DEC-025 and DEC-042 remain unchanged. DECISIONS_LOG remains byte-identical at the pinned SHA above.
+- Documentary readiness remains 7/66; R1 acceptance/release-gate traceability remains 124/124. These are documentary baselines, not executed verification.
+
+### 12.2 Next bounded task
+
+Prepare a **receipt-envelope completeness matrix** for the six already-identified owner/legal inputs (Q-P03/Q-L04/legal-IP, Q-T03, Q-P10 identity only, Q-T12, AC-AUD-028, and multiple-open-document policy). For each, list the exact question, authority, required scope/exclusions, evidence fields and downstream claims blocked. Do not choose an option, infer an owner response, authorize measurement, or close an EVID/Q-T/SG item. If the repository already contains an equivalent matrix, reconcile it rather than duplicating it.
+
+No code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution, release or merge is performed or authorized.
