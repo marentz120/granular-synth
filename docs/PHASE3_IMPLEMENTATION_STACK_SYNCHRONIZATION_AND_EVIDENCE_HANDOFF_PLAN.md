@@ -110,3 +110,40 @@ A later repository event must be distinguished from the owner decision requested
 **Disposition:** §5 remains unresolved for the purpose of Phase 3 implementation-stack synchronization. The automation may continue read-only/documentation reconciliation, but must not merge PRs, rebase/cherry-pick, copy implementation files or claim the two foundations have been unified. The narrow A0 integration described by PR #10 is recorded as an event, not treated as a decision selecting the surviving foundation.
 
 This addendum changes no product decision, implementation authorization, build foundation, branch ancestry or readiness state. DEC-043 remains Standalone-first; AU/VST3 host research and engineering remain deferred. Readiness remains 7/66 and R1 traceability remains 124/124.
+
+
+## 9. Fresh PR-head and ancestry recheck — 2026-12-02
+
+This addendum supersedes earlier PR-head identifiers where they differ. Fresh GitHub metadata:
+
+| PR | Base branch / SHA | Head branch / SHA | Current evidence |
+|---|---|---|---|
+| #6 | main / 8229c15d457c05eb85f2d93093ad9ee418b9842a | phase3/architecture-completion-audit / be3a99f5f6687cf1e511637d2a567972328a2c5e | Documentation authority line; 1,122 commits reported |
+| #7 | phase3/architecture-completion-audit / f4c5285a9e51b9c855a099ce7d4ac0131a4472ea | phase3/a0-framework-free-build / 96ecf43203509b75cbb4cbd8f7e44fe6d5cc0621 | Separate A0 foundation |
+| #10 | phase4/ui-ux-specification / fb11b4b43d91581208cf9d2120e8b7c66b6ea666 | impl/integrated-phase4-a0 / 7e2b52e923bf7e1cb4123fdb6306a439cdbc47bf | SYNC-01 proposal; open/Draft |
+| #13 | docs/market-research-product-review / ff3578bf646c03e7195122c76d825615a8bfe5ef | docs/cr001-canonical-reconciliation / f118b6e2447643a59f8dc686d9adf1fb6cc764e4 | Separate requirements reconciliation |
+| #14 | phase3/architecture-completion-audit / 9190eda69f65216b41fe9a38059b99106bc3c30c | implementation/standalone-core-foundation / 7a9d4d84ce46a23186728eb582834e3186e74fed | Milestone A, older Phase 3 base |
+| #15 | implementation/standalone-core-foundation / 7a9d4d84ce46a23186728eb582834e3186e74fed | implementation/core-domain-types / defd61fb5b7bd2c1eb245b41b58a7069ee508f0c | Directly stacked on #14 |
+| #16 | implementation/core-domain-types / defd61fb5b7bd2c1eb245b41b58a7069ee508f0c | implementation/audio-buffer-views / 5445c97cf715e30ea74787a1aee28f3caecff41d | Directly stacked on #15 |
+| #17 | implementation/audio-buffer-views / 5445c97cf715e30ea74787a1aee28f3caecff41d | implementation/process-block-view / 4247f9b64e9a7c198447adffb824d05b4510cfec | Directly stacked on #16 |
+| #18 | implementation/process-block-view / 4247f9b64e9a7c198447adffb824d05b4510cfec | implementation/render-capacity / fb6ce0cd317aed1df29fefd83bae48582da872c4 | Directly stacked on #17 |
+
+### 9.1 Exact comparison results
+
+- #7 head versus #14 head: diverged, 360 commits ahead / 10 behind.
+- #6 head versus #14 head: diverged, 15 commits ahead / 655 behind from the selected comparison endpoints. The Milestone A line is based on an older Phase 3 commit; it does not contain the current #6 documentation tree.
+- Adjacent increments #15→#16, #16→#17 and #17→#18 are linear: 7, 9 and 6 commits ahead respectively.
+- PR #18 changes eight paths: workflow, CMake, two documentation status/task files, two core headers and two test files. The inspected sources support caller-supplied frame-capacity validation and exact generation matching only. They add no coordinator, reservation receipt, callback fence, reader lease, retirement ticket or shutdown protocol.
+- PR #18's task file marks the immediate RenderCapacity task complete on 2026-11-30 and requires a new task definition before further implementation. No new implementation task is inferred or authorized here.
+
+### 9.2 Corrected interpretation
+
+1. Current PR #6 head is be3a99f5; older snapshots must not be cited as current.
+2. #14–#18 form a linear internal stack rooted at an older #6 base, not synchronized to current #6.
+3. PR #7 is a competing A0 foundation. PR #10's Phase 4 integration proposal does not resolve the owner choice between A0 and Milestone A/B.
+4. PR #13's 172 requirement rows (128 R1) are a different inventory from PR #6's 124/124 R1 acceptance/release-gate links. Both figures measure different things.
+5. No branch operation, merge, rebase, cherry-pick, code copy, test, benchmark or gate promotion was performed.
+
+### 9.3 Next task
+
+Continue documentary work only: produce a source-symbol-to-PRE-BND crosswalk pinned to the exact #18 head and current #6 revision, emphasizing negative boundaries—what the existing validation does not reserve, fence, drain or reclaim. Do not define a new implementation task until the owner-selected build foundation and explicit authorization are recorded.
