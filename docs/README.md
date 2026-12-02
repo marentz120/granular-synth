@@ -184,3 +184,30 @@ AU/VST3 host capability matrices, component/bus strategy, plugin host persistenc
 
 - [PHASE3_OWNER_RECEIPT_PACKET_COMPLETENESS_AND_DEPENDENCY_AUDIT.md](PHASE3_OWNER_RECEIPT_PACKET_COMPLETENESS_AND_DEPENDENCY_AUDIT.md) — audits OD-01…OD-07 receipt completeness, dependencies and non-authorization; no owner response inferred.
 
+
+
+## Supplemental Phase 3 artifacts — index reconciliation (2026-12-02)
+
+The following repository documents existed at the PR #6 head but were absent from the preceding link inventory. This list closes the navigation gap only; it does not change authority, status, scope or readiness. AU/VST3 and cross-host materials remain historical/future-format references under DEC-043.
+
+- [PHASE3_AU_COMPONENT_STRATEGY_AUDIT.md](PHASE3_AU_COMPONENT_STRATEGY_AUDIT.md) — Historical/future-format evidence or test-design reference only; host work remains deferred under DEC-043.
+- [PHASE3_AU_NON_PARAMETER_DIRTY_STATE_NOTIFICATION_FEASIBILITY_AUDIT.md](PHASE3_AU_NON_PARAMETER_DIRTY_STATE_NOTIFICATION_FEASIBILITY_AUDIT.md) — Historical/future-format evidence or test-design reference only; host work remains deferred under DEC-043.
+- [PHASE3_AU_STATE_FAILURE_SIGNALLING_AND_DEC025_COMPATIBILITY_AUDIT.md](PHASE3_AU_STATE_FAILURE_SIGNALLING_AND_DEC025_COMPATIBILITY_AUDIT.md) — Historical/future-format evidence or test-design reference only; host work remains deferred under DEC-043.
+- [PHASE3_AU_VST3_HOST_PERSISTENCE_FEASIBILITY_AUDIT.md](PHASE3_AU_VST3_HOST_PERSISTENCE_FEASIBILITY_AUDIT.md) — Historical/future-format evidence or test-design reference only; host work remains deferred under DEC-043.
+- [PHASE3_CROSS_FORMAT_EVENT_TRANSPORT_PARITY_AUDIT.md](PHASE3_CROSS_FORMAT_EVENT_TRANSPORT_PARITY_AUDIT.md) — Historical/future-format evidence or test-design reference only; host work remains deferred under DEC-043.
+- [PHASE3_CROSS_HOST_AU_SAVE_RESTORE_FAILURE_EVIDENCE_PROTOCOL.md](PHASE3_CROSS_HOST_AU_SAVE_RESTORE_FAILURE_EVIDENCE_PROTOCOL.md) — Historical/future-format evidence or test-design reference only; host work remains deferred under DEC-043.
+- [PHASE3_CROSS_HOST_STATE_CALLBACK_AND_SNAPSHOT_FRESHNESS_EVIDENCE_MATRIX.md](PHASE3_CROSS_HOST_STATE_CALLBACK_AND_SNAPSHOT_FRESHNESS_EVIDENCE_MATRIX.md) — Historical/future-format evidence or test-design reference only; host work remains deferred under DEC-043.
+- [PHASE3_CROSS_HOST_STATE_RESTORE_AND_RESET_EVIDENCE_MATRIX.md](PHASE3_CROSS_HOST_STATE_RESTORE_AND_RESET_EVIDENCE_MATRIX.md) — Historical/future-format evidence or test-design reference only; host work remains deferred under DEC-043.
+- [PHASE3_CROSS_PR_AUTHORITY_AND_EVIDENCE_BOUNDARY_AUDIT.md](PHASE3_CROSS_PR_AUTHORITY_AND_EVIDENCE_BOUNDARY_AUDIT.md) — Historical/future-format evidence or test-design reference only; host work remains deferred under DEC-043.
+- [PHASE3_HOST_CAPABILITY_EVIDENCE_MATRIX.md](PHASE3_HOST_CAPABILITY_EVIDENCE_MATRIX.md) — Supplemental Phase 3 evidence/architecture artifact; consult its status and scope notice before treating claims as active.
+- [PHASE3_MPE_EVENT_NORMALIZATION_AND_LIFECYCLE_FIXTURES.md](PHASE3_MPE_EVENT_NORMALIZATION_AND_LIFECYCLE_FIXTURES.md) — Historical/future-format evidence or test-design reference only; host work remains deferred under DEC-043.
+- [PHASE3_MPE_HOST_COMPATIBILITY_EVIDENCE_AUDIT.md](PHASE3_MPE_HOST_COMPATIBILITY_EVIDENCE_AUDIT.md) — Historical/future-format evidence or test-design reference only; host work remains deferred under DEC-043.
+- [PHASE3_MPE_NOTE_IDENTITY_AND_LIFECYCLE_AUDIT.md](PHASE3_MPE_NOTE_IDENTITY_AND_LIFECYCLE_AUDIT.md) — Historical/future-format evidence or test-design reference only; host work remains deferred under DEC-043.
+- [PHASE3_MPE_RESET_STATE_RESTORE_AND_HOST_LIFECYCLE_AUDIT.md](PHASE3_MPE_RESET_STATE_RESTORE_AND_HOST_LIFECYCLE_AUDIT.md) — Historical/future-format evidence or test-design reference only; host work remains deferred under DEC-043.
+- [PHASE3_PLATFORM_AND_PLUGIN_RESEARCH.md](PHASE3_PLATFORM_AND_PLUGIN_RESEARCH.md) — Historical platform/framework research; not an implementation authorization.
+- [PHASE3_STATE_CONTAINER_AND_MIGRATION_AUDIT.md](PHASE3_STATE_CONTAINER_AND_MIGRATION_AUDIT.md) — Historical/future-format evidence or test-design reference only; host work remains deferred under DEC-043.
+- [PHASE3_STATE_IO_SCHEDULING_AND_PEAK_MEMORY_ADMISSION_AUDIT.md](PHASE3_STATE_IO_SCHEDULING_AND_PEAK_MEMORY_ADMISSION_AUDIT.md) — Historical/future-format evidence or test-design reference only; host work remains deferred under DEC-043.
+- [PHASE3_VST3_DIRTY_STATE_NOTIFICATION_AND_SAVE_TRIGGER_AUDIT.md](PHASE3_VST3_DIRTY_STATE_NOTIFICATION_AND_SAVE_TRIGGER_AUDIT.md) — Historical/future-format evidence or test-design reference only; host work remains deferred under DEC-043.
+- [PHASE3_VST3_HOST_CAPABILITY_MATRIX.md](PHASE3_VST3_HOST_CAPABILITY_MATRIX.md) — Historical/future-format evidence or test-design reference only; host work remains deferred under DEC-043.
+- [PHASE3_VST3_INSTRUMENT_COMPONENT_AUDIT.md](PHASE3_VST3_INSTRUMENT_COMPONENT_AUDIT.md) — Historical/future-format evidence or test-design reference only; host work remains deferred under DEC-043.
+- [PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md](PHASE3_VST3_STATE_FAILURE_PROPAGATION_EVIDENCE_PROTOCOL.md) — Historical/future-format evidence or test-design reference only; host work remains deferred under DEC-043.
