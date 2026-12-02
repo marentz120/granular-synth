@@ -220,6 +220,7 @@ The following repository documents existed at the PR #6 head but were absent fro
 
 - [PHASE3_DEC028_SAMPLE_DURATION_AND_MEMORY_FEASIBILITY_RECONCILIATION.md](PHASE3_DEC028_SAMPLE_DURATION_AND_MEMORY_FEASIBILITY_RECONCILIATION.md) — reconciles the approved six-minute stereo/48 kHz per-layer requirement with peak-memory feasibility evidence; keeps Q-T07 open and does not authorize measurement or reduce product scope.
 
+- [PHASE3_CONFIGURATION_TO_ALLOCATION_BINDING_AND_RENDER_GENERATION_AUDIT.md](PHASE3_CONFIGURATION_TO_ALLOCATION_BINDING_AND_RENDER_GENERATION_AUDIT.md) — binds the PR #18 RenderCapacity/process-view primitive to the missing prepared-configuration, reservation, actual allocation extent, generation and reclamation evidence; documentary only, no PRE-BND closure.
 - [PHASE3_QT07_WORKLOAD_TO_LEDGER_CAPACITY_WORKSHEET.md](PHASE3_QT07_WORKLOAD_TO_LEDGER_CAPACITY_WORKSHEET.md) — maps seven peak-overlap Standalone workloads to physical allocation identities, reservation/permit categories, independent fences, finite-input ledger symbols and required evidence; documentary only, with measurement explicitly unauthorized.
 
 - [PHASE3_IMPLEMENTATION_PR_STACK_HEAD_AND_ANCESTRY_SNAPSHOT.md](PHASE3_IMPLEMENTATION_PR_STACK_HEAD_AND_ANCESTRY_SNAPSHOT.md) — pins the observed PR #6 documentation head and implementation PRs #14–#18 heads/base SHAs; confirms the implementation chain remains separate and all five implementation PRs remain open, Draft and unmerged. Provenance only; no branch synchronization or implementation evidence upgrade.
