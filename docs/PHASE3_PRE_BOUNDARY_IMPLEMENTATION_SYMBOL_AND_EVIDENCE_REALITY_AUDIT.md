@@ -82,3 +82,36 @@ The evidence handoff register must no longer imply that no implementation exists
 Highest-value next task: **implementation-stack synchronization and admission-boundary contract gap plan**. First reconcile the two build foundations and the stale branch ancestry through owner-approved repository workflow; do not merge/rebase or rewrite PR history autonomously. In parallel, keep the next authorized core increment narrowly focused on a testable pre-boundary admission primitive only after its scope is authorized and the duplicate-foundation decision is resolved. Do not jump from `RenderCapacity` to a claimed global Resource Coordinator.
 
 No code was changed by this audit. No DSP, Plugin Shell, AU/VST3 host work, benchmark, hardware test, Phase 5 execution or PR merge was performed.
+
+
+## 8. Fresh repository-state reconciliation — 2026-12-02 09:05 UTC
+
+This addendum supersedes the PR #6 head and changed-file count recorded in §1. Fresh GitHub metadata read during this run reports:
+
+| Item | Current value |
+|---|---|
+| PR #6 | open, Draft, unmerged |
+| PR #6 base | `main` @ `8229c15d457c05eb85f2d93093ad9ee418b9842a` |
+| PR #6 head | `phase3/architecture-completion-audit` @ `fa7fec01233939acec494e063cf964a211afe083` |
+| PR #6 changed files | 123 |
+| PR #18 | open, Draft, unmerged |
+| PR #18 base | `implementation/process-block-view` @ `4247f9b64e9a7c198447adffb824d05b4510cfec` |
+| PR #18 head | `implementation/render-capacity` @ `fb6ce0cd317aed1df29fefd83bae48582da872c4` |
+
+The current PR #6 head is not the older `70941e9…` value recorded in §1. The implementation source reviewed for this audit remains pinned to PR #18 head `fb6ce0c…`; no claim is made that those files are present in PR #6's tree.
+
+### 8.1 Reconfirmed scope and evidence boundary
+
+The fetched PR #18 description confirms the narrow increment: caller-supplied nonzero frame capacity, inclusive frame admission, exact generation equality, and ProcessBlockView validation. It reports Linux GCC/Clang, sanitizer, clang-tidy and mutation results. Those remain PR-reported local Linux evidence, not a new test execution in this audit.
+
+PR #18 also changes the CI runner label to macOS 15 arm64, while explicitly withholding a successful macOS result until a run is observed. This does not resolve Q-T03 or establish a deployment target.
+
+The PRE-BND matrix in §3 remains unchanged: PRE-BND-09 and PRE-BND-11 are PARTIAL only for narrow frame-capacity/process-view validation; all other boundaries remain ABSENT in the inspected #14–#18 source stack; no full PRE-BND row is VERIFIED. In particular, no Resource Coordinator, reservation receipt, materialization permit, reader lease, callback anchor, worker executor, retirement collector or shutdown protocol was established.
+
+### 8.2 Decision and synchronization guard
+
+PR #6 and PR #18 remain separate, open Draft proposals. No merge, rebase, cherry-pick, branch update or file transfer was performed. The A0 versus Milestone A/B foundation choice remains unresolved; the recommendation in PR #18 is not owner approval.
+
+DEC-017/018, DEC-025/042 and DEC-043 remain the controlling product constraints. Standalone-first remains active; AU/VST3 host work remains deferred. Q-T01/Q-T03/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 and AC-AUD-028 remain open as applicable. Documentary readiness remains 7/66 and R1 acceptance/release-gate traceability remains 124/124; neither metric is promoted by this metadata correction.
+
+**Next task:** extend the symbol crosswalk only when a new implementation PR/head exists or a selected source line is explicitly authorized. Until then, the highest-value safe work is to maintain this source-pinned evidence boundary and avoid duplicating already indexed gap analyses.
