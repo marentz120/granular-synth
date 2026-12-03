@@ -28,6 +28,8 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 
 ## Active Phase 3 — Standalone
 
+- [PHASE3_SOURCE_REVISION_DELTA_AND_ACQUISITION_READINESS_RECONCILIATION.md](PHASE3_SOURCE_REVISION_DELTA_AND_ACQUISITION_READINESS_RECONCILIATION.md) — compares the 2026-12-02 commit-pinned evidence baseline with 2026-12-03 per-file branch-ref observations; explicitly non-atomic and not admissible as a claim-acquisition snapshot.
+
 - [PHASE3_CURRENT_IMPLEMENTATION_LINEAGE_AND_EVIDENCE_RECONCILIATION.md](PHASE3_CURRENT_IMPLEMENTATION_LINEAGE_AND_EVIDENCE_RECONCILIATION.md) — reconciles live PR #6/#7/#10/#18 metadata, corrects the SYNC-01 ancestry interpretation, and separates PR-authored/local verification claims from current GitHub status evidence; documentary only, no branch operation or gate closure.
 
 - [PHASE3_A0_AUTHORIZATION_AND_EVIDENCE_BOUNDARY_RECONCILIATION.md](PHASE3_A0_AUTHORIZATION_AND_EVIDENCE_BOUNDARY_RECONCILIATION.md) — reconciles the explicit A0-only owner authorization on PR #6 with PR #7 ancestry and reported CI evidence; records the clang-format failure and the hard stop before A1. Documentary audit; no later milestone authorized.
