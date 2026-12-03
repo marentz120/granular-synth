@@ -104,3 +104,24 @@ This audit does not choose between those options. It also does not infer that th
 - The 7/66 documentary readiness snapshot and 124/124 Phase 3 R1 acceptance/release-gate link count are unchanged. This source audit closes no readiness gate and does not claim tests passed.
 
 No code, DSP, Plugin Shell, UI, AU/VST3 host implementation, benchmark, hardware test, process-memory measurement, Phase 5 execution, merge, rebase or branch synchronization was performed.
+
+
+## 9. PR #13 requirements-source reconciliation (same run)
+
+A separate exact-ref read of `refs/pull/13/head` resolves part of the earlier 168-versus-172 ambiguity and also finds an internal stale summary:
+
+| Artifact | Blob SHA | Result |
+|---|---|---|
+| PR #6 requirements baseline | `198afc9c508ebb0b3cd70ea2d84a4aa90b47e502` | 168 table rows; four CR-001 IDs absent |
+| PR #13 requirements head | `16b20d678831690f4e7d43221250ff6699c005b6` | 172 table rows; 172 unique IDs; four CR-001 IDs present |
+| PR #13 decisions log | `9da8dca45df604e93d24d418160da722d7c15a1d` | DEC-057…DEC-060 present |
+
+A row-level parser over the requirement table found 172 unique requirement IDs. Normalizing the tier cell's annotated variants yields 128 R1, 27 L2, 9 L3 and 8 OPT. The four new IDs are each present and have R1 tier cells.
+
+However, PR #13's requirements file still contains historical §6/Phase-2 prose that says the inventory is 168 and totals 124 R1. The same file later explicitly says DEC-058/CR-001 adds four R1 rows and brings the inventory to 172. Its closing Phase-2 note also says §6 remains based on 168. Therefore:
+- PR #13's PR description's 172-row claim is supported by the actual requirement table, not merely by its description.
+- The file's old v1.0 change summary and §6/§8-era prose are stale and conflict with the later CR-001 reconciliation note.
+- PR #6 remains a distinct 168-row baseline; PR #13 has not been adopted into PR #6 by this audit.
+- The Phase 3 124/124 traceability statement is scoped to the PR #6 baseline. It must not be relabelled 128/128 until the new four IDs are mapped through the Phase 3 acceptance, interface, API-symbol, validation and gate artifacts.
+
+This is a documentation/source-lineage finding only. No requirement tier or decision was changed, and no merge/adoption was performed.
