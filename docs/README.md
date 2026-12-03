@@ -237,3 +237,5 @@ The following repository documents existed at the PR #6 head but were absent fro
 
 - [PHASE3_PR18_EXACT_HEAD_CI_AND_STACK_GOVERNANCE_AUDIT.md](PHASE3_PR18_EXACT_HEAD_CI_AND_STACK_GOVERNANCE_AUDIT.md) — exact-head check-run reconciliation for PR #18: macOS Release passed, macOS Debug was cancelled, and legacy commit status remains pending; separates local Linux evidence from macOS CI and records the unresolved A0/Milestone A build-line decision without choosing or merging either line.
 - [PHASE3_OWNER_LEGAL_RECEIPT_ENVELOPE_COMPLETENESS_MATRIX.md](PHASE3_OWNER_LEGAL_RECEIPT_ENVELOPE_COMPLETENESS_MATRIX.md) — six bounded owner/legal receipt envelopes with authority, scope, exclusions and downstream claims; preparation only, no decision or gate closure.
+
+- [PHASE3_SOURCE_LINEAGE_AND_R1_INVENTORY_DIVERGENCE_AUDIT.md](PHASE3_SOURCE_LINEAGE_AND_R1_INVENTORY_DIVERGENCE_AUDIT.md) — records the directly parsed 168-row Phase 3 requirements snapshot and the separate 172-row inventory reported by open PR #13; prevents carrying 124/124 traceability forward until the later source lineage and revised R1 denominator are independently verified.
