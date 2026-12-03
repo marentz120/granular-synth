@@ -53,3 +53,36 @@ DEC-043 Standalone-first remains the active execution boundary. AU/VST3 research
 ## 6. Actions not taken
 
 No branch ref was moved. No rebase, merge, retarget, cherry-pick, code change, DSP, Plugin Shell, AU/VST3 host implementation, benchmark, hardware test, or Phase 5 execution was performed.
+
+
+## 7. Exact-head CI update — 2026-12-03
+
+This section supersedes the exact-head CI statements in §§1, 3 and 5 above where they said no current-head run had been established.
+
+Fresh PR metadata and workflow-run lookup:
+
+| Item | Verified value |
+|---|---|
+| PR #6 head | `9523ec1b747b698fa4fdf04d25f71978bc0733db` |
+| PR #6 base | `main` @ `8229c15d457c05eb85f2d93093ad9ee418b9842a` |
+| PR #7 head | `96ecf43203509b75cbb4cbd8f7e44fe6d5cc0621` |
+| PR #7 base | `phase3/architecture-completion-audit` @ `f4c5285a9e51b9c855a099ce7d4ac0131a4472ea` |
+| PR #7 workflow run | [46118911899](https://github.com/marentz120/granular-synth/actions/runs/46118911899) — completed, success, queried by the exact PR #7 head SHA |
+| PR #10 head | `7e2b52e923bf7e1cb4123fdb6306a439cdbc47bf` |
+| PR #10 workflow run | [46134456692](https://github.com/marentz120/granular-synth/actions/runs/46134456692) — completed, success, queried by the exact PR #10 head SHA |
+
+The PR #7 run contains five completed successful jobs: clang-format (advisory), macOS 15 Intel ci-release, macOS 15 Intel ci-debug, macOS 15 ci-debug and macOS 15 ci-release. This is current-head CI evidence for that exact A0 commit. The formatter job is explicitly advisory; its successful job conclusion must not be rewritten as a strict required check or as a separately measured zero-violation count without inspecting its log semantics.
+
+The PR #10 run also has five successful jobs, but it validates the separate SYNC-01 integration head on the Phase 4 documentation base. It is not evidence that PR #6 or PR #7 has been synchronized to that tree.
+
+A fresh compare of branch refs reports `phase3/architecture-completion-audit` versus `phase3/a0-framework-free-build` as diverged: Phase 3 is 1,032 commits ahead and A0 is 10 commits ahead, with merge base `f4c5285a9e51b9c855a099ce7d4ac0131a4472ea`. The 10-commit A0 side is still not integrated into the current PR #6 branch. PR #7 remains open, Draft and unmerged; its mergeability is false in current metadata.
+
+**Updated disposition:** the earlier missing exact-head CI evidence is now satisfied for PR #7 head `96ecf432...`. The ancestry/synchronization decision remains unresolved and is independent of CI. No branch operation, merge, retarget, rebase, cherry-pick or code copy was performed. The 82-format-diagnostic historical note is superseded only as a statement of missing current-head CI; the advisory job's success is not a numeric formatter report.
+
+DECISIONS_LOG remains byte-identical at blob SHA `967a29083b3760f34bb5e46d15dcb659d4c2194e`. DEC-043 remains Standalone-first. Readiness remains 7/66 and R1 traceability 124/124; CI success does not close a Phase 3 product/readiness gate or authorize A1.
+
+## 8. Remaining actions
+
+1. Preserve the current A0 branch and its verified exact-head CI as independently reviewable evidence.
+2. Obtain owner direction before any ancestry-changing synchronization with current PR #6.
+3. Keep A1, DSP, Plugin Shell, AU/VST3 host engineering, benchmark, hardware validation and merge outside this authorization.
