@@ -29,6 +29,8 @@ Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/READ
 
 ## Active Phase 3 — Standalone
 
+- [PHASE3_IMMUTABLE_SOURCE_PINNED_ACQUISITION_BASELINE_2026-12-03.md](PHASE3_IMMUTABLE_SOURCE_PINNED_ACQUISITION_BASELINE_2026-12-03.md) — 14 source files re-fetched at exact PR #6 HEAD `47b7409ef6570fda53619bede05b53d17e490763`; immutable documentary provenance only, not EVID claim acceptance.
+
 - [PHASE3_SOURCE_REVISION_DELTA_AND_ACQUISITION_READINESS_RECONCILIATION.md](PHASE3_SOURCE_REVISION_DELTA_AND_ACQUISITION_READINESS_RECONCILIATION.md) — compares the 2026-12-02 commit-pinned evidence baseline with 2026-12-03 per-file branch-ref observations; explicitly non-atomic and not admissible as a claim-acquisition snapshot.
 
 - [PHASE3_CURRENT_IMPLEMENTATION_LINEAGE_AND_EVIDENCE_RECONCILIATION.md](PHASE3_CURRENT_IMPLEMENTATION_LINEAGE_AND_EVIDENCE_RECONCILIATION.md) — reconciles live PR #6/#7/#10/#18 metadata, corrects the SYNC-01 ancestry interpretation, and separates PR-authored/local verification claims from current GitHub status evidence; documentary only, no branch operation or gate closure.
