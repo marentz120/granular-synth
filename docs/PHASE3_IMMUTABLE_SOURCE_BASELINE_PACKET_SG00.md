@@ -37,8 +37,8 @@ The commit SHA pins the repository tree; each blob SHA pins the exact bytes of t
 - DECISIONS_LOG blob SHA: `967a29083b3760f34bb5e46d15dcb659d4c2194e`; unchanged from the previously recorded approved-decision baseline `967a29083b3760f34bb5e46d15dcb659d4c2194e`.
 - R1 Product Specification blob SHA: `b963facb75edccc229f21f6f895898bb8fa82c9d`.
 - Readiness Gate blob SHA: `3e8c79f668470e1e92aff529cdc7b8b821424a4c`; it contains the SG-00…SG-11 gate model and distinguishes Documented, Decision-ready, Approved, Implemented and Verified.
-- Architecture Traceability blob SHA: `77a90bcf51eaf022cd00a36cbb2c89b07e12b876`; the document describes a 124-row architecture mapping and explicitly states that mapping is not implementation or test evidence. Mechanical row scan found 0 rows matching the `REQ-*` table pattern; this scan is not a full semantic validation of all 124 links.
-- Claim/Evidence Manifest blob SHA: `25ed1ddfc9f4d3ae6f35e6eeebf30fdc30a64aea`; 0 unique EVID labels found by lexical scan (not a claim-closure result).
+- Architecture Traceability blob SHA: `77a90bcf51eaf022cd00a36cbb2c89b07e12b876`; the document describes a 124-row architecture mapping and explicitly states that mapping is not implementation or test evidence. The traceability table groups requirements by area rather than emitting one `REQ-*` row per requirement. Its 14 area counts sum to 124 (4+8+20+5+4+9+16+9+9+7+4+9+7+13); this verifies the document's stated inventory arithmetic, not 124 individual link targets or semantic referential integrity.
+- Claim/Evidence Manifest blob SHA: `25ed1ddfc9f4d3ae6f35e6eeebf30fdc30a64aea`; 30 distinct named EVID labels found by lexical scan (excluding the generic word `EVIDENCE`; not a claim-closure result).
 - Interface Contracts blob SHA: `99d9386075b1ccbe735318248846f425c6c0f0d3`; status remains proposed contracts, not approved public API or implementation.
 - Closure Dossier blob SHA: `d58dd825e1477498324127efdd143a285ecd2367`; current disposition keeps unresolved owner/platform/capacity/durability evidence open.
 
