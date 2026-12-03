@@ -34,3 +34,10 @@ Each detailed requirement must have a unique ID, source/evidence classification,
 - The exact-head workflow query returned no `pull_request` runs and the combined commit-status query returned no entries at review time; no CI result is inferred.
 - The packet records 124 as the sum of the 14 requirement-area inventory counts and 30 distinct named EVID labels; neither is represented as executed tests or closed claims.
 - DEC-043 Standalone-first remains active; AU/VST3 product scope is preserved while host-specific engineering/research remains deferred. No implementation, benchmark, hardware test, Phase 5 execution or merge is authorized.
+
+
+### Phase 3 SG-00 exact-head follow-up
+
+- `docs/PHASE3_SG00_EXACT_HEAD_REFERENTIAL_INTEGRITY_AND_REVISION_AUDIT.md` records the exact PR #6 head `279d8844dd6e0600c0dcf99058b1e628ed40ded2`, current controlling source blob SHAs, the 14-area/124-row inventory arithmetic, and the limits of what that mapping proves.
+- The earlier SG-00 packet remains a historical immutable snapshot at `1516c44871fffe51470306fce72dad8b17671ec0`; the follow-up does not rewrite history or claim a row-by-row pass.
+- DEC-004 product-format approval remains compatible with DEC-043 Standalone-first sequencing. AU/VST3 host engineering remains deferred. No implementation, benchmark, hardware test, merge or readiness closure is claimed.
