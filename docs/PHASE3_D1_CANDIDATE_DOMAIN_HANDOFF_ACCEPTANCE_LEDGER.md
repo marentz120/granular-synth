@@ -96,3 +96,53 @@ These are per-file blob identities observed on the branch during this run, not a
 - Documentary readiness: unchanged at 7/66.
 - R1 acceptance/release-gate links: unchanged at 124/124; links are not executed tests.
 - DECISIONS_LOG: unchanged; DEC-004/026/025/042/043 preserved.
+
+
+## 9. Live source-pin refresh — 2026-12-04
+
+This addendum refreshes the D1 evidence inputs against the currently observed
+`phase3/architecture-completion-audit` ref. The values below are **per-file blob
+identities**, not an atomic repository snapshot or a claim that all files came
+from one immutable commit. A formal D1→D2 receipt still requires a single exact
+commit pin and a repeat read at that commit.
+
+| Domain / authority | Current file | Observed blob SHA | Use and limitation |
+|---|---|---|---|
+| Cross-domain contract | `PHASE3_D1_CANDIDATE_DOMAIN_CONTRACT_CONSOLIDATION.md` | `afb420728a180913221165e19d8e108f792b86b0` | Shared identity, ownership and overlap rules; not a substitute for domain detail. |
+| Q-T05 / Q-T15 lifecycle | `SAMPLE_AND_STATE_LIFECYCLE_SPECIFICATION.md` | `c1f115e0f7ea3faaf66409762ece91cc90d6e0ed` | Sample/state lifecycle source; decoder-private workspace and finite maxima remain evidence gaps. |
+| Q-T12 candidate inventory | `PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md` | `ef2ca73bc47ba8a6fa1442385d9466b19cdabe05` | Candidate descriptor inventory only; not owner approval or final public host IDs. |
+| Q-T12 completeness | `PHASE3_R1_PARAMETER_FAMILY_INVENTORY_AND_QT12_COMPLETENESS_AUDIT.md` | `66c9a08b9c50e049910547c0504a7d7693932cad` | Candidate-family coverage; open semantic fields and final counts remain owner-gated. |
+| Q-T15 state I/O | `PHASE3_STATE_IO_SCHEDULING_AND_PEAK_MEMORY_ADMISSION_AUDIT.md` | `9ed1722d90c1e96b409c8a6207659e48ec8a5a8f` | Scheduling/peak-admission proposal; not durable-commit or crash-recovery evidence. |
+| Shared interfaces | `PHASE3_INTERFACE_CONTRACTS.md` | `99d9386075b1ccbe735318248846f425c6c0f0d3` | Cross-domain boundary vocabulary; not implementation proof. |
+| Shared resource vector | `PHASE3_D1_DOMAIN_RESOURCE_VECTOR_SYMBOLIC_INSTANTIATION.md` | `2b377becbfc23b5cc65f2df0bdacae498f21a0f8` | Symbolic terms only; no finite maxima are established. |
+| Capacity ownership | `PHASE3_CAPACITY_DIMENSION_OWNERSHIP_AND_SOURCE_CLOSURE_REGISTER.md` | `25c5f03acadac828a893dd05b4d9e5d1077cec0c` | Domain owner / shared-ledger responsibility and evidence-class rules. |
+| Product authority | `DECISIONS_LOG.md` | `967a29083b3760f34bb5e46d15dcb659d4c2194e` | Approved decisions; unchanged in this work. |
+
+### Refresh findings
+
+1. The previous §7 pin list was a historical acquisition set and must not be
+   represented as the current D1 source set. This addendum supersedes it for
+   current source discovery while preserving the historical record.
+2. Q-T05 and Q-T15 share the sample/state lifecycle source, but their evidence
+   claims remain separate: sample decode/residency versus document snapshot,
+   serialization, commit and recovery.
+3. Q-T12 now has two independently pinned candidate artifacts (manifest and
+   family-completeness audit). Neither resolves owner-gated semantics.
+4. Q-T06 remains **unclosed**: the current source set does not yet provide a
+   complete, independently pinned table-family inventory with finite retained
+   version/reader bounds and exact reclamation receipts. Do not infer these
+   from generic interface or resource-coordinator documents.
+5. Q-T05 opaque decoder workspace, Q-T07 finite enforced maxima, Q-T15 exact
+   container/codec/migration and durability, Q-T17 platform/device evidence,
+   AC-AUD-028 and multiple-open-document policy remain open.
+
+### Status effect
+
+- D1 source discovery: refreshed for the listed files.
+- D1→D2: **BLOCKED**; no atomic commit-level source packet and Q-T06 domain
+  source closure is still missing.
+- D2 numeric capacity, D3 owner receipts and D4 measurement: unchanged.
+- Readiness remains 7/66; R1 traceability remains 124/124 for the existing
+  168-requirement baseline only.
+- No product decision, owner receipt, API, capacity, test result or readiness
+  gate was changed. No measurement was performed or authorized.
