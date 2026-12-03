@@ -244,3 +244,5 @@ The following repository documents existed at the PR #6 head but were absent fro
 - [Phase 3 PR #13 requirements and decision lineage reconciliation](PHASE3_PR13_REQUIREMENTS_AND_DECISION_LINEAGE_RECONCILIATION.md) — exact blob-pinned comparison of the 168-row Phase 3 baseline with PR #13's 172-row / 128-R1 inventory and DEC-057…060; does not adopt or merge the dependent proposal.
 
 - `PHASE3_CANONICAL_REQUIREMENTS_AUTHORITY_AND_PR13_DELTA_BOUNDARY.md` — exact Phase 3 source snapshot, 168-row baseline, and explicit non-adoption boundary for the dependent PR #12/#13 172-row delta.
+
+- [PHASE3_QT17_DEVICE_TRANSITION_AND_CALLBACK_RELEASE_EVIDENCE_CROSSWALK.md](PHASE3_QT17_DEVICE_TRANSITION_AND_CALLBACK_RELEASE_EVIDENCE_CROSSWALK.md) — maps requested/negotiated device configuration, successor admission, callback entry closure, in-flight drain, audio-consumer/source-reader quiescence and retirement completion; source-pinned documentary synthesis only, no API or device promise selected.
