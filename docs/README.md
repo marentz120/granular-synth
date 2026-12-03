@@ -241,3 +241,5 @@ The following repository documents existed at the PR #6 head but were absent fro
 - [PHASE3_SOURCE_LINEAGE_AND_R1_INVENTORY_DIVERGENCE_AUDIT.md](PHASE3_SOURCE_LINEAGE_AND_R1_INVENTORY_DIVERGENCE_AUDIT.md) — records the directly parsed 168-row Phase 3 requirements snapshot and the separate 172-row inventory reported by open PR #13; prevents carrying 124/124 traceability forward until the later source lineage and revised R1 denominator are independently verified.
 
 - [Phase 3 PR #13 requirements and decision lineage reconciliation](PHASE3_PR13_REQUIREMENTS_AND_DECISION_LINEAGE_RECONCILIATION.md) — exact blob-pinned comparison of the 168-row Phase 3 baseline with PR #13's 172-row / 128-R1 inventory and DEC-057…060; does not adopt or merge the dependent proposal.
+
+- `PHASE3_CANONICAL_REQUIREMENTS_AUTHORITY_AND_PR13_DELTA_BOUNDARY.md` — exact Phase 3 source snapshot, 168-row baseline, and explicit non-adoption boundary for the dependent PR #12/#13 172-row delta.
