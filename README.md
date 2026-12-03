@@ -26,3 +26,11 @@ Detailed requirements for granular synthesis, sample management, layers, voices,
 
 ## 5. Requirement traceability
 Each detailed requirement must have a unique ID, source/evidence classification, priority, rationale, dependencies, and acceptance criteria.
+
+
+### Phase 3 immutable SG-00 source baseline
+
+- `PHASE3_IMMUTABLE_SOURCE_BASELINE_PACKET_SG00.md` pins PR #6 head `1516c44871fffe51470306fce72dad8b17671ec0` and the exact blob SHAs of the controlling product, decision, gate, traceability, evidence, interface and closure sources read at that commit.
+- The exact-head workflow query returned no `pull_request` runs and the combined commit-status query returned no entries at review time; no CI result is inferred.
+- The packet records 124 as the sum of the 14 requirement-area inventory counts and 30 distinct named EVID labels; neither is represented as executed tests or closed claims.
+- DEC-043 Standalone-first remains active; AU/VST3 product scope is preserved while host-specific engineering/research remains deferred. No implementation, benchmark, hardware test, Phase 5 execution or merge is authorized.
