@@ -147,3 +147,26 @@ This addendum supersedes earlier PR-head identifiers where they differ. Fresh Gi
 ### 9.3 Next task
 
 Continue documentary work only: produce a source-symbol-to-PRE-BND crosswalk pinned to the exact #18 head and current #6 revision, emphasizing negative boundaries—what the existing validation does not reserve, fence, drain or reclaim. Do not define a new implementation task until the owner-selected build foundation and explicit authorization are recorded.
+
+
+## 10. Live update — exact-head A0 CI and corrected ancestry counts (2026-12-03)
+
+This addendum supersedes stale PR-head values and comparison counts in earlier sections where they conflict with the live metadata below.
+
+| PR | Base | Head | State | Exact-head CI evidence |
+|---|---|---|---|---|
+| #6 | `main` @ `8229c15d457c05eb85f2d93093ad9ee418b9842a` | `phase3/architecture-completion-audit` @ `9523ec1b747b698fa4fdf04d25f71978bc0733db` | Open / Draft / unmerged | Not asserted by this A0 check |
+| #7 | `phase3/architecture-completion-audit` @ `f4c5285a9e51b9c855a099ce7d4ac0131a4472ea` | `phase3/a0-framework-free-build` @ `96ecf43203509b75cbb4cbd8f7e44fe6d5cc0621` | Open / Draft / unmerged; mergeable=false | Run [46118911899](https://github.com/marentz120/granular-synth/actions/runs/46118911899): 5/5 jobs completed successfully |
+| #10 | `phase4/ui-ux-specification` @ `fb11b4b43d91581208cf9d2120e8b7c66b6ea666` | `impl/integrated-phase4-a0` @ `7e2b52e923bf7e1cb4123fdb6306a439cdbc47bf` | Open / Draft / unmerged | Run [46134456692](https://github.com/marentz120/granular-synth/actions/runs/46134456692): 5/5 jobs completed successfully; separate Phase 4-based integration line |
+
+The PR #7 run jobs are clang-format (advisory), macOS 15 Intel ci-release, macOS 15 Intel ci-debug, macOS 15 ci-debug and macOS 15 ci-release. The advisory formatter job's success is recorded as its job conclusion only, not as a strict formatter gate or a zero-diagnostics measurement.
+
+A fresh branch-ref comparison reports Phase 3 ahead by 1,032 commits and A0 ahead by 10 commits, diverged from merge base `f4c5285a9e51b9c855a099ce7d4ac0131a4472ea`. This updates the older 1,030-commit figure. PR #10's successful run does not synchronize PR #6 or change PR #7 ancestry.
+
+**Disposition:** exact-head A0 CI is now evidenced; ancestry synchronization is still an owner decision. Preserve both branches and continue read-only reconciliation. No branch ref was changed, no merge/rebase/retarget/cherry-pick/code copy was performed, and no implementation or readiness claim was promoted.
+
+The DECISIONS_LOG blob SHA remains `967a29083b3760f34bb5e46d15dcb659d4c2194e`. DEC-043 Standalone-first remains in force; readiness remains 7/66 and R1 traceability 124/124. A0 CI does not authorize A1, DSP, Plugin Shell, AU/VST3 host work, benchmark or hardware testing.
+
+## 11. Next documentary task
+
+Refresh the source-symbol-to-PRE-BND crosswalk against exact PR #18 head `fb6ce0cd317aed1df29fefd83bae48582da872c4` and PR #6 head `9523ec1b747b698fa4fdf04d25f71978bc0733db`. Keep the comparison negative-boundary focused: frame-capacity validation and generation matching do not prove global reservation, allocation materialization, callback/reader quiescence, completion fencing, retirement or shutdown. Do not define a new implementation task or change branch ancestry without the required owner authorization.
