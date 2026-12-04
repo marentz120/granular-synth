@@ -1,6 +1,6 @@
 # Sampler Specification
 
-**Version:** 0.1 — Phase 2 working specification  
+**Version:** 0.2 — DEC-030/042 product-decision consistency reconciliation (2026-11-28)  
 **Status:** R1 product behavior specification; product scope decisions approved by DEC-030/037. No DSP implementation authorized.  
 **Authority:** GRANULAR_SYNTH_REQUIREMENTS.md GS-SMP-001…007 and GS-SMG-001…021; DEC-017…020, DEC-030 and DEC-037.  
 **Benchmark evidence:** GR_MEGA_FEATURE_MAP.md §4 and §9.3.
@@ -24,17 +24,19 @@ Sampler shares the layer's sample asset, sample flags, recording buffer, voice/e
 
 ## 3. Loop and release behavior
 
-The R1 requirement includes one-shot, loop, ping-pong and looped release. The manual's descriptions of the looped-release ON/OFF semantics conflict between pages 58–59 and 102–103. This specification deliberately does not choose one interpretation.
+The R1 requirement includes one-shot, loop, ping-pong and looped release. The manual's descriptions of Loop Release ON/OFF conflict between pages 58–59 and 102–103; GRANULAR SYNTH product behavior is settled by DEC-030 and does not claim verified benchmark parity.
 
 Required product-level outcomes:
 - One-shot playback stops at the Stop boundary.
 - Loop playback wraps within Loop Start and Loop End.
 - Ping-pong playback reverses direction at the loop boundaries.
-- Note-off follows the configured looped-release policy.
+- **Loop Release ON:** note-off leaves the playhead inside the active loop until the voice release completes.
+- **Loop Release OFF:** note-off exits the loop at the next valid loop boundary and continues toward the Stop boundary.
+- These are GRANULAR SYNTH product semantics under DEC-030, not a claim about verified GR-MEGA behavior.
 - A loop boundary change takes effect on the next note, consistent with the mapped benchmark description.
 - Loop boundary transitions must avoid clicks under GS-NFR-003.
 
-The exact meaning of looped-release ON and OFF must be settled through source verification or an explicit product decision before implementation.
+Looped-release ON/OFF semantics are answered by DEC-030. DSP transition details and click-safe boundary behavior remain implementation/validation work; the product behavior itself is not open.
 
 ## 4. Voice and envelope behavior
 
@@ -62,7 +64,7 @@ Sampler uses the common sample management model:
 - Use common waveform, crop flags and recording buffer controls.
 - Play the active recording buffer while recording (GS-SMG-009).
 - Per-layer recording and stereo master-mix recording are R1 (GS-SMG-020).
-- Per-layer and global Freeze are R1 product requirements (GS-SMG-021), but Freeze semantics are intentionally deferred to Phase 3. This document does not claim Freeze is a sampler loop, hold, buffer latch or playback stop.
+- Per-layer and global Freeze follow the approved Source Snapshot semantics in DEC-042 and `FREEZE_BEHAVIOR_SPECIFICATION.md`. Freeze changes the layer's source snapshot; it is not a Sampler-specific loop, voice hold or playback-stop mode. Sampler playback, voices, sequencer, modulation, transport and FX continue under the shared approved Freeze contract.
 
 ## 7. Persistence
 

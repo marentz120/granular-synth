@@ -57,6 +57,10 @@ Statuses: **Proposed**, **Approved**, **Rejected**, **Superseded**.
 
 | DEC-041 | Approve the Phase 2 R1 release-tier classification for all 168 GS requirements as recorded in GRANULAR_SYNTH_REQUIREMENTS.md v1.0 and R1_RELEASE_SCOPE_MATRIX.md | **Approved** | Product-management decision under the owner's explicit delegation (2026-11-27). This approves tier placement only; it does not approve unresolved technical values, architecture, measured resource budgets, or implementation. GS-SEQ-010 is L2; all other tier assignments follow the reconciled matrix. |
 
+| DEC-042 | R1 Freeze uses Source Snapshot semantics: capture the layer's current valid source region into an immutable snapshot; continue grains/voices, new notes, sequencer, MIDI, modulation, transport and FX; independent recording continues; thaw crossfades to the prior live/rolling source; global Freeze applies across all four layers at one logical boundary; static library samples report already static/disable redundant capture; Freeze state and snapshot persist under DEC-025; failure is safe and visible; panic does not thaw | **Approved** | Owner approved Option A as written on 2026-11-27. Product behavior only; numeric memory limits, capture duration, crossfade and implementation remain Phase 3/5 engineering work. See FREEZE_BEHAVIOR_SPECIFICATION.md v1.0. |
+
+| DEC-043 | Current execution priority is macOS Standalone only; AU/VST3 engineering and host research are deferred until the Standalone readiness gate | **Approved** | Owner-directed sequencing decision, 2026-11-28. This does not supersede DEC-004/DEC-026 approved R1 product-format scope; it changes the active work order only. See PHASE3_STANDALONE_FIRST_EXECUTION_SCOPE.md. |
+
 ## Decision record template
 - ID and date:
 - Decision and status:

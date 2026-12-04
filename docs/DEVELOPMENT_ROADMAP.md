@@ -1,7 +1,56 @@
 # Development Roadmap
 
 **Status:** Proposal; gated by research and owner approval. No phase is automatically authorized by this roadmap. Do not build all features in parallel or skip real-time validation.
-**Version:** 0.2 (Issue #1)
+**Version:** 1.8 (Q-T12 candidate descriptor manifest, 2026-11-28)
+
+## Change summary (v1.7 → v1.8)
+
+- Generated a 217-row candidate R1 semantic-parameter descriptor manifest and linked it to the Standalone registry audit, readiness gate, traceability and PREG design backlog.
+- Kept canonical grammar, composite scope, alias resolution, final counts and owner approval open; no registry or host IDs are approved.
+
+## Change summary (v1.6 → v1.7)
+
+- Explicitly deferred Q-T08 worker activation until post-R1 profiling and Q-T10/Q-T11 with Spectral L3; neither is an active R1 Standalone blocker.
+- Reconciled Q-T15 around the Standalone single-file project container (versioned header, UTF-8 manifest, binary chunks, completion footer); JSON remains a candidate manifest encoding, not an approved format.
+- Preserved the 124/124 acceptance-link closure and distinguished documented SG-00/SG-10 criteria from owner approvals, implementation and verification.
+
+## Change summary (v1.5 → v1.6)
+
+- Added the Standalone Closure Dossier: consolidated Q-T01…Q-T17 recommendations, owner/legal gates, parameter-registry manifest requirements and objective design-complete/verified exit rules.
+- Classified documentation coverage as complete (124/124 R1 acceptance/release-gate links) while preserving technical decisions, owner approvals, implementation and verification as separate open states.
+
+## Change summary (v1.4 → v1.5)
+
+- Added 71 R1 product-level acceptance criteria for requirement families that previously lacked direct AC-table rows.
+- Mechanically reconciled all 124 R1 requirement IDs: 121 direct AC-table links plus three explicit cross-domain release-gate-only NFRs; zero unlinked.
+- Updated the Standalone readiness gate and architecture completion audit to distinguish complete documentation traceability from unexecuted implementation/test evidence.
+
+## Change summary (v1.3 → v1.4)
+
+- Added the Standalone Architecture Readiness Gate with SG-00…SG-11 objective closure criteria, evidence-state definitions, current blockers and stop/go policy.
+- Reconciled stale Phase 2 Sampler and Audio/I/O wording with approved DEC-030 Loop Release and DEC-042 Source Snapshot Freeze behavior; no product scope/tier changed. AC-AUD-028 remains an owner-gated global-Freeze transaction detail.
+- Consolidated lifecycle, device/audio, decode/resource, MIDI/transport, persistence, parameter registry, controller-only, traceability and testability obligations into one owner-reviewable Phase 3 exit checklist.
+- Explicitly separated documented, decision-ready, approved, implemented and verified states; no gate is declared closed by the presence of a design document or planned fixture.
+
+## Change summary (v1.2 → v1.3)
+
+- Added a source-traceable R1 parameter-family inventory across granular, sampler, chord/scale, voice/envelopes/filters, recording/Freeze, modulation/macros, sequencer/performance and all seven R1 effect types.
+- Separated stored parameters from derived displays, MIDI/transport protocol state, UI view state and structural commands; documented known ranges/cardinalities without inventing missing defaults, curves or smoothing values.
+- Added explicit count-reconciliation rules and PREG-01…15 validation design. Q-T12 remains proposed; this is not the final generated registry or implementation evidence.
+
+## Change summary (v0.7 → v0.8)
+
+- Added the Standalone project persistence and recovery audit: a recommended single-file project-container direction, coherent recording/Freeze snapshots, generation-aware save commits, autosave/recovery, migration, asset relink/collect and failure fixtures. No exact byte format, codec, numeric limit or filesystem durability guarantee is approved.
+- Added the Standalone MIDI device/transport lifecycle audit: endpoint identity and reconnect generations, bounded MIDI ingress, one clock authority across Internal/MIDI Clock/Link, DEC-039 timeout semantics and controller-only acceptance fixtures. No MIDI API, clock thresholds or source-switch UX is approved.
+- Clarified that Standalone persistence is the active DEC-043 path; AU/VST3 state-stream and host-save work remains deferred.
+
+## Change summary (v0.2 → v0.3)
+
+- Expanded Phase 3 deliverables to include parameter identity, RT threading/ownership, sample/state lifecycle, plugin component/bus, Freeze behavior and 100% R1 architecture traceability specifications.
+- Added the Phase 3 architecture completion audit and platform/plugin evidence note as supporting review documents.
+- Clarified that proposed architecture documents and host research do not approve a framework, component topology, numeric resource budgets or implementation.
+- Added the R1 cross-module interface contract specification (IF-01…IF-12), the candidate API/service boundaries, and the signal-flow/recording-tap proposal.
+- Specified rolling-source retention leases for off-thread Freeze snapshots and a single bounded global Freeze transaction; added ring-wrap, lease-exhaustion and mixed-layer failure acceptance coverage.
 
 ## Change summary (v0.1 → v0.2)
 
@@ -11,6 +60,12 @@
 - Numeric thresholds marked *(proposed)* are placeholders for owner/ChatGPT approval in Phase 5.
 
 ---
+
+**Change summary (v0.9 → v1.0):** Added a DEC-043-aligned Standalone framework/macOS target decision brief. JUCE 8 remains the leading candidate, not an approved framework; the engine/core boundary, Universal 2 candidate, provisional macOS 12+ target, licence gate and minimal Standalone build-spike criteria are explicit. No implementation or platform target was approved.
+
+**Change summary (v1.0 → v1.1):** Added the Standalone audio-rate/decode/resource admission audit. It defines native-source-rate playback math, AudioToolbox-first WAV/AIFF/FLAC decode validation, negotiated device rate/buffer targets, deterministic global grain admission, exact six-minute sample payload arithmetic and 26 planned Standalone fixtures. No numeric grain/memory cap, device compatibility promise, decoder bit-depth promise, implementation or test pass is approved.
+
+**Change summary (v1.1 → v1.2):** Added the Standalone parameter registry/state contract audit. It defines the canonical string-ID working model, immutable descriptor contract, bounded real-time update ownership, MIDI Learn identity, state migration and 15 planned registry fixtures. Numeric plugin host IDs and host automation exposure remain deferred under DEC-043; no final ID grammar or implementation is approved.
 
 ## Phase overview and dependencies
 
@@ -76,23 +131,51 @@ flowchart LR
 5. Every R1 requirement in the six completed domains has at least one observable product-level acceptance criterion; architecture-dependent and numeric performance tests are explicitly carried to Phase 3/5.
 6. Requirements document is versioned 1.0. Create the repository tag `requirements-v1.0` only after the owner approves and merges the Phase 2 PR.
 
-**Explicitly deferred:** reference machine and host matrix (Q-P09/Q-P10), sample-rate/buffer feasibility (Q-T17), CPU/RAM/latency budgets (Q-T07 and related), framework/parameter/host-bus architecture (Q-T01…Q-T16), Freeze semantics and implementation; optional physical benchmark A/B work if a GR-MEGA unit becomes available (Q-P13). These are not Phase 2 blockers.
+**Explicitly deferred:** reference machine and host matrix (Q-P09/Q-P10), sample-rate/buffer feasibility (Q-T17), CPU/RAM/latency budgets (Q-T07 and related), framework/parameter/host-bus architecture (Q-T01…Q-T16), and Freeze implementation/resource limits. Freeze product semantics are approved by DEC-042; optional physical benchmark A/B work if a GR-MEGA unit becomes available (Q-P13) also remains deferred. These are not Phase 2 blockers.
   
 ---
 
 ## Phase 3 — DSP / application architecture
 
+**Active execution constraint (DEC-043, 2026-11-28):** Complete the macOS Standalone architecture first. AU/VST3 SDK research, component/bus decisions, host matrices, plugin prototypes and host-specific persistence/dirty-state investigations are deferred until the Standalone readiness gate. DEC-004/DEC-026 remain approved product-format scope; this is sequencing only. Prioritize Standalone lifecycle, audio-device reconfiguration, project/document persistence and recovery, MIDI Clock/controller connectivity, recording/Freeze persistence, UI workflow and Standalone acceptance/test traceability. Retain existing plugin documents as historical reference; do not treat them as active blockers.
+
+
 **Scope (v0.1):** Compare frameworks; design real-time audio architecture, DSP boundaries, sample management, parameter model and test strategy.
 
 **Depends on:** Phase 2 exit.
 
-**Deliverables:** DSP_ARCHITECTURE.md v1.0; parameter-ID scheme specification; threading/ownership model; memory budget; decision records for Q-T01…Q-T17.
+**Deliverables:**
+- `PHASE3_ARCHITECTURE_COMPLETION_AUDIT.md` — baseline review, stale-decision reconciliation, gaps and work sequence.
+- `PHASE3_STANDALONE_FRAMEWORK_AND_MACOS_TARGET_DECISION_BRIEF.md` — DEC-043-scoped JUCE/native macOS shell comparison, framework-free engine boundary, macOS/CPU target gates, licence review and minimal Standalone build-spike criteria.
+- `PHASE3_PLATFORM_AND_PLUGIN_RESEARCH.md` — current framework, licence, AU and VST3 evidence.
+- `DSP_ARCHITECTURE.md` v1.0 — approved module boundaries, signal flow, real-time model, host integration and resource policy.
+- `PARAMETER_ID_SPECIFICATION.md` v1.0 — stable IDs, host mapping, parameter metadata, automation and migration.
+- `PHASE3_R1_PARAMETER_DESCRIPTOR_MANIFEST_CANDIDATE.md` — Standalone R1 candidate semantic descriptor rows, scope/cardinality templates and independent modulation/MIDI eligibility classifications; review artifact only, not an approved registry.
+- `THREADING_AND_OWNERSHIP_SPECIFICATION.md` v1.0 — threads, queues, capacities, ownership, retirement and overload behavior.
+- `SAMPLE_AND_STATE_LIFECYCLE_SPECIFICATION.md` v1.0 — loading, recording, sample assets, embedded buffers and state recovery.
+- `PLUGIN_COMPONENT_AND_BUS_SPECIFICATION.md` v1.0 — Standalone/AU/VST3 components, buses, MIDI and host capability matrix.
+- `FREEZE_BEHAVIOR_SPECIFICATION.md` — approved Freeze behavior and state machine.
+- `PHASE3_ARCHITECTURE_TRACEABILITY.md` — every R1 requirement mapped to architecture modules/interfaces and validation obligations.
+- `PHASE3_INTERFACE_CONTRACTS.md` — cross-module contracts for host process, parameters, structural commands, snapshots, samples, recording, Freeze, transport, MIDI, audio routing, plugin state and deterministic rendering.
+- `PHASE3_API_AND_SIGNAL_FLOW_SPECIFICATION.md` — proposed framework-independent service boundaries, illustrative API/data contracts, render-block ordering, signal-flow graph, recording tap options, Freeze source-retention contract and global transaction semantics.
+- `PHASE3_STANDALONE_PROJECT_PERSISTENCE_AND_RECOVERY_AUDIT.md` — Standalone project container recommendation, coherent DEC-025/DEC-042 payload snapshots, generation-aware save/atomic replacement, autosave/recovery, schema migration, external-asset relink/collect and persistence failure fixtures; proposal only, no file-format implementation or durability claim.
+- `PHASE3_STANDALONE_MIDI_DEVICE_AND_TRANSPORT_LIFECYCLE_AUDIT.md` — Standalone MIDI endpoint identity/selection/reconnect, bounded MIDI ingress, single-authority Internal/MIDI Clock/Link transport, DEC-039 clock loss and controller-only acceptance fixtures; proposal only, no API/hardware test or timing thresholds.
+- `PHASE3_STANDALONE_DEVICE_AND_APP_LIFECYCLE_AUDIT.md` — Standalone application/document lifecycle, generation-safe device configuration, device-loss/privacy behavior, project save/autosave/recovery and DEC-025/DEC-042 validation fixtures; proposal only.
+- Updated `OPEN_QUESTIONS.md` and `DECISIONS_LOG.md` with final status of Q-T01…Q-T17 and related architecture decisions.
 
 **Measurable exit criteria**
 1. DEC-005 (framework) *Approved* or replaced; Q-T01–Q-T17 each *Approved*, *Rejected* or explicitly deferred with a phase.
 2. Parameter-ID scheme approved (Q-T12) — recorded as irreversible after first public release.
 3. CPU feasibility confirmed: grain-rendering cost per grain-sample measured on the reference machine and the default global grain budget fixed (Q-T07). *This needs a throwaway benchmark spike; it requires explicit owner authorization because it is code.*
-4. Every R1 requirement maps to at least one architecture module (traceability table, 100 % coverage).
+4. Every R1 requirement maps to at least one architecture module and interface (traceability table, 100% coverage of the 124 approved R1 rows); the cross-domain interfaces have documented ownership, timing, boundedness, failure and validation obligations (IF-01…IF-12).
+5. Every R1 row has class/API-level traceability, or the missing detail is explicitly deferred with a target phase and rationale. Domain-level grouping alone is not sufficient for an implementation-readiness claim.
+6. The API and signal-flow proposal is reconciled into one normative graph: voice/layer processing order, live-input/dry routing, per-layer/master recording taps, mute/solo behavior and output bus taps are either approved or explicitly deferred with an owner and rationale.
+6. Sample/state lifecycle implements the DEC-025 policy without changing it; Freeze semantics are explicitly approved and testable.
+7. **Standalone-first gate (DEC-043):** application/document lifecycle, device selection/configuration/loss/recovery, project persistence/autosave/recovery, Standalone transport/MIDI/controller lifecycle, and DEC-025/DEC-042 recording/Freeze persistence have explicit ownership, failure behavior and validation fixtures. AU/VST3 component/bus and host-specific decisions are explicitly deferred until the owner-approved Standalone readiness gate and do not block this gate.
+8. No stale Phase 2 product policy remains in the architecture documents; all proposed values are distinguished from measured results and approved decisions.
+9. Rolling-source Freeze/state readers have a bounded lifetime/retention contract, global Freeze cannot be split across render boundaries, and ring-wrap/lease-exhaustion/partial-failure tests are specified before implementation.
+10. Owner resolves whether mixed-preparation global Freeze applies the ready subset at one boundary or aborts all four layers (AC-AUD-028); no implementation assumes either behavior before that decision.
+11. Standalone app/device/document lifecycle transitions are generation-safe, preserve open-document state through device loss, prevent silent input substitution, and specify save-generation/atomic-commit/recovery outcomes; validation fixtures are linked to R1 requirements before implementation.
 
 ---
 
@@ -193,3 +276,10 @@ flowchart TD
 2. Third-party licence notices complete (0 unlicensed dependencies).
 3. User documentation covers every R1 feature.
 4. Owner release approval recorded in DECISIONS_LOG.md.
+
+
+### 2026-11-27 routing-default refinement
+- Added a consistent recommended R1 signal-flow contract across API, DSP, sample/state and plugin bus documents.
+- Recommended layer stems and layer outputs are post-FX/pre-fader; per-layer recording ignores fader/mute/solo; master capture is post-mix/pre-host-output; live input enters each layer before FX and also follows the required parallel dry-to-master path (GS-ARC-007).
+- Voice chain: engine + sub-oscillator → LPF → HPF (GS-ARC-007); amp-envelope/pan placement remains a validation detail.
+- These defaults remain architecture proposals pending host/UX validation; no product decision or implementation authorization is implied.

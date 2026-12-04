@@ -1,15 +1,15 @@
 # Audio, I/O and Recording Specification
 
-**Status:** Phase 2 product behavior specification; host/device implementation remains Phase 3.
+**Status:** Phase 2 product behavior specification; Standalone device/application architecture is refined by `PHASE3_STANDALONE_DEVICE_AND_APP_LIFECYCLE_AUDIT.md` and `PHASE3_STANDALONE_AUDIO_RATE_DECODE_AND_RESOURCE_ADMISSION_AUDIT.md`. Freeze semantics are approved by DEC-042. Plugin-specific work is deferred under DEC-043.
 **Authority:** DEC-020 and DEC-040; R1_PRODUCT_SPECIFICATION.md §3; GS-SMG-001…021; GS-PLT-003/006; GS-NFR-001…013; GR_MEGA_FEATURE_MAP.md §1.2 and §9.
 
 ## 1. Product behavior and scope
 
 - Standalone owns audio-device selection and device I/O.
-- Plugin builds receive audio/MIDI and expose audio outputs according to host-format support; exact AU/VST3 component and bus layout is Phase 3.
+- Plugin builds remain part of the approved product-format scope, but AU/VST3 implementation and host work are deferred until the Standalone readiness gate (DEC-043).
 - Live input is available independently to each of the four layers in Standalone and plugin contexts (DEC-020).
 - R1 supports recording each layer independently and recording the stereo master mix.
-- Each layer has an independently switchable Freeze and there is a global Freeze control. Exact Freeze capture/hold semantics are deferred to Phase 3 and are intentionally not specified here.
+- Each layer has an independently switchable Freeze and there is a global Freeze control. Source Snapshot semantics are approved by DEC-042 and specified in `FREEZE_BEHAVIOR_SPECIFICATION.md`; this document records I/O integration, not an alternative Freeze model.
 - Main stereo output and four stereo layer outputs are in the product requirements; exact host buses/device routing are Phase 3.
 - Audio processing is real-time safe: no blocking I/O, heap allocation, locks, logging or unbounded waits in the audio callback.
 
@@ -23,13 +23,13 @@ Product-level requirements:
 - On device loss, audio processing transitions to a safe stopped/silent state and informs the user; reconnect allows explicit recovery.
 - The application must not silently switch to an unintended input device and record private/unwanted audio.
 
-Exact device API, aggregate-device support, hot-swap behavior and macOS minimum version remain Phase 3.
+Exact device API, aggregate-device support, hot-swap behavior and macOS minimum version remain open. Standalone lifecycle states, generation-safe reconfiguration, device-loss behavior and recovery obligations are specified as proposals in `PHASE3_STANDALONE_DEVICE_AND_APP_LIFECYCLE_AUDIT.md`.
 
 ## 3. Live input routing and monitoring
 
 - Live input can be assigned to each layer independently.
 - Each layer has input level plus wet/dry controls for live-input processing (GS-SMG-012).
-- Live input is available as a source to the layer's engine and its FX send path, subject to the final signal-flow definition.
+- Live input feeds the layer engine/FX path and also follows the parallel dry path summed before the master required by GS-ARC-007. Per-layer wet/dry controls and gain staging must preserve this approved routing.
 - Input monitoring behavior must be explicit: monitor through the selected layer processing path; no hidden direct-monitor loopback is assumed.
 - Input channel mapping supports mono and stereo sources where available.
 - Mono live input is centered and available to both sides of stereo layer processing; explicit LL/RR duplication is not the default (DEC-040).
@@ -69,17 +69,17 @@ Not R1 by current tiering:
 
 - R1 input formats: WAV, AIFF and FLAC; mono or stereo; sample rates supported by the application/host are handled by the shared sample subsystem (GS-SMG-001).
 - WAV save/export is supported.
-- The current requirements propose 44.1–192 kHz and buffer sizes 16–4096 with variable block sizes (GS-PLT-003); these are proposed technical values, not yet architecture-approved.
+- The proposed validation set is 44.1/48/88.2/96/176.4/192 kHz and 16–4096-frame capacities with variable actual callback sizes (GS-PLT-003); these are test targets, not a promise that every device supports every combination. The engine uses the actual negotiated device rate and prepared maximum.
 - Musical behavior should remain consistent across sample rates (GS-NFR-010).
 - No sample-rate conversion or decoding may occur on the audio callback.
-- Decoder choice and resampling strategy remain Q-T04/Q-T16 Phase 3 decisions.
+- Q-T04 recommends preserving immutable source-rate assets with compensated playback increments; Q-T16 recommends AudioToolbox random-access decoding first. Both remain conditional on the Standalone fixture matrix. See `PHASE3_STANDALONE_AUDIO_RATE_DECODE_AND_RESOURCE_ADMISSION_AUDIT.md`.
 
 ## 7. Outputs and routing
 
 - Product output model includes stereo master and four stereo layer outputs.
 - In Standalone, user can route these outputs to available device channels where supported.
 - In plugin builds, exact output bus exposure and host compatibility are Phase 3 decisions.
-- Recording the stereo master mix captures the post-layer-mix stereo output at the defined master tap point; precise signal tap must be finalized in the signal-flow architecture.
+- Recording the stereo master mix captures the post-layer-mix stereo output at the defined master tap point, including the parallel dry live-input path required by GS-ARC-007; host/Standalone tap equivalence is a Phase 3 validation item.
 - Per-layer capture records that layer's signal at a consistent documented tap point, independent of other layers' mix level unless the product spec explicitly says otherwise.
 - No master-bus EQ/FX is R1; GS-FX-008 remains L3.
 
@@ -88,7 +88,7 @@ Not R1 by current tiering:
 - R1 requires four independently switchable layer Freeze controls and one global Freeze control.
 - Global Freeze applies to all four layers as a single user action.
 - Controller reachability is mandatory under GS-MID-008.
-- This spec does not define whether Freeze captures input, grains, playback heads, buffers, modulation, effects or sequencer state; does not define whether transport continues; and does not define release/thaw behavior. Those are Phase 3 architecture decisions, as explicitly required by GS-SMG-021 and DEC-020.
+- Freeze behavior is approved by DEC-042: Source Snapshot semantics; voices/notes/sequencer/MIDI/modulation/transport/FX continue; independent recording continues; thaw crossfades to the prior live/rolling source; global Freeze applies to all four layers; static library samples report already static; state persists under DEC-025. See `FREEZE_BEHAVIOR_SPECIFICATION.md`.
 
 ## 9. Real-time, overload and recovery
 
@@ -104,7 +104,7 @@ Not R1 by current tiering:
 - Standalone device selection, channel mapping and device-loss recovery.
 - Live input can be routed independently to each layer.
 - Input level and wet/dry controls function per layer.
-- Per-layer and global Freeze controls exist and are controller-reachable (semantics tested after Phase 3 definition).
+- Per-layer and global Source Snapshot Freeze controls exist and are controller-reachable; acceptance follows DEC-042 and AC-AUD-005/015…027. Mixed global-preparation failure policy remains the separate owner gate AC-AUD-028.
 - Per-layer capture and stereo master capture work independently.
 - One-shot, loop and scrolling recording work; AUTO/fixed buffer and mono/stereo initialization work.
 - Recording can be played/processed while active and safely retained/exported/discarded.
@@ -115,12 +115,17 @@ Not R1 by current tiering:
 
 ## 11. Open items
 
-- Q-P06 format-specific AU/VST3 live-input behavior and bus layout — Phase 3.
+- Q-P06 format-specific AU/VST3 live-input behavior and bus layout — deferred under DEC-043 until the Standalone readiness gate.
 - Q-T04/Q-T16 sample-rate conversion and decoder choices — Phase 3.
 - Q-T17 sample-rate/buffer support values and latency — proposed, require technical validation.
-- Q-P08 unsaved recording embedding in plugin state — product policy approved by DEC-025; serialization/size policy remains Phase 3.
+- DEC-025 unsaved recording persistence is required in the Standalone project/document; container encoding, size and durability policy remain Phase 3/5.
 - Exact recording start modes and scrolling-record distance controls.
 - Mono input behavior is set by DEC-040; exact channel mapping implementation remains Phase 3.
 - Exact signal tap points for per-layer and master recording.
-- Freeze semantics — explicitly Phase 3.
+- Freeze semantics are approved by DEC-042; numeric resource limits, mixed global-preparation failure policy (AC-AUD-028) and implementation remain Phase 3/5.
 - Numeric resource limits and overload thresholds — Phase 3/5.
+
+
+## 12. Standalone technical clarification — algorithmic versus device latency
+
+For R1 Granular and Sampler, zero added algorithmic latency means no intentional look-ahead or block-accumulation delay is introduced by the engine. It does not mean zero physical input/output latency: device, driver, safety offsets and hardware buffering remain. Report and measure these separately. The Standalone audio-rate audit defines the device-rate/buffer validation matrix and the required loopback evidence; no measured latency claim is currently available.

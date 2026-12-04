@@ -96,3 +96,10 @@ Standalone essential live-performance operations, including all sequencer functi
 ## 11. Acceptance intent
 
 Tests must cover per-layer channel routing, overlapping notes, MPE expression isolation, MIDI Learn/manual mapping, soft takeover, mapping conflicts/recovery, Program Change, MIDI Clock input and clock-loss handling per DEC-039, channel-mode messages, panic reachability and controller-only operation for the full essential-operation list. Host-format-specific behavior is tested after Phase 3 integration decisions.
+
+
+## 12. Standalone MIDI device and transport lifecycle — DEC-043
+
+For active macOS Standalone execution, see [PHASE3_STANDALONE_MIDI_DEVICE_AND_TRANSPORT_LIFECYCLE_AUDIT.md](PHASE3_STANDALONE_MIDI_DEVICE_AND_TRANSPORT_LIFECYCLE_AUDIT.md). It defines endpoint identity/selection, disconnect/reconnect generations, bounded event ingress, single clock authority, Internal/MIDI Clock/Link arbitration, DEC-039 timeout behavior and controller-only acceptance fixtures.
+
+This companion does not change product behavior in DEC-016/019/021/033/034/038/039. It does not select a MIDI API, clock estimator, jitter tolerance, tempo range, NRPN timeout, event capacity or source-switch UX. AU/VST3 host MIDI and host transport behavior remain deferred under DEC-043.
