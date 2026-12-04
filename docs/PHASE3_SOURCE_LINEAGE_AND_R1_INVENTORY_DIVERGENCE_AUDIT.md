@@ -62,3 +62,23 @@ This remains evidence of the proposed PR diff only. The connector did not provid
 4. Preserve DEC-043 execution order: Standalone first; AU/VST3 remain approved R1 formats, but host work stays deferred.
 
 No merge, rebase, branch synchronization, code, tests, benchmark, hardware test, DSP, Plugin Shell, AU/VST3 host implementation or Phase 5 execution was performed. No readiness gate is closed.
+
+
+## 2026-12-04 — immutable PR #13 metadata and patch reconciliation
+
+A fresh PR metadata read establishes:
+- PR #13 is **OPEN, Draft, unmerged**, base `docs/market-research-product-review` at `ff3578bf646c03e7195122c76d825615a8bfe5ef`, head `docs/cr001-canonical-reconciliation` at `f118b6e2447643a59f8dc686d9adf1fb6cc764e4`.
+- PR #13 explicitly depends on PR #12. Its current metadata reports 7 changed files, 7 commits and 92 additions / 22 deletions.
+- The exact changed-file list contains `docs/GRANULAR_SYNTH_REQUIREMENTS.md` and `docs/DECISIONS_LOG.md`, plus OPEN_QUESTIONS, PHASE5_DECISION_CLOSURE_REGISTER, PRODUCT_VISION, TESTING_STRATEGY and UI_UX_SPECIFICATION.
+
+The exact PR patch was fetched and inspected. It directly confirms:
+- Four added R1 IDs: `GS-CNT-001`, `GS-UI-008`, `GS-UI-009`, `GS-NFR-014`.
+- Existing requirement text changes: `GS-GRN-020`, `GS-MID-003`, `GS-UI-001`, `GS-UI-004`.
+- Revised count reconciliation: 128 R1 + 27 L2 + 9 L3 + 8 OPT = 172; area totals include CNT=1, UI=9 and NFR=14.
+- DEC-057…DEC-060 are added to the PR's decision-log patch as Approved. DEC-059 explicitly does not approve a fixed 30 FPS guarantee or one-UI-object-per-grain design. DEC-060 retains DEC-021's no-hardware-feedback boundary.
+
+**Lineage disposition:** PR #13 is a coherent *proposal branch snapshot*, not yet the Phase 3 canonical baseline. Its dependency PR #12 is not merged into PR #13's base, and PR #13 is not merged into `main` or the Phase 3 branch. PR #6 remains OPEN/Draft/unmerged at head `db849413be5477db801cb7b02faace2696bbd0aa`.
+
+The Phase 3 branch still contains the 168-row requirements blob `198afc9c508ebb0b3cd70ea2d84a4aa90b47e502` and DECISIONS_LOG blob `967a29083b3760f34bb5e46d15dcb659d4c2194e`. Thus DEC-057…060 are approved in the PR #13 proposal history but are not yet present in the Phase 3 decision-log snapshot. Do not silently apply them to Phase 3 or transfer the old 124/124 traceability claim to the 172-row proposal.
+
+**Remaining verification boundary:** the PR patch proves the additions and count-table edits, but this run did not independently parse the complete 172-row file at the PR head, nor recompute all 128 R1 acceptance, owner, IF, validation-family and API-symbol mappings. The next safe task is that full exact-head reconciliation after PR #12 dependency status is established. No merge, rebase, branch synchronization, implementation or owner decision is implied.
