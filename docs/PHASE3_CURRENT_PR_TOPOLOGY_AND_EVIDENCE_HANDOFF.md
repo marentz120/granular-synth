@@ -76,3 +76,48 @@ If the relevant implementation is not present on an accessible PR head, record t
 - Documentary readiness remains the recorded 7/66; R1 acceptance/release-gate traceability remains 124/124 for the canonical 168-row branch inventory. Neither is upgraded by this metadata refresh.
 
 No source code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution, merge or branch synchronization was performed.
+
+
+## 6. 2026-12-04 live metadata and CI evidence refresh
+
+This section supersedes the dated metadata values in §1 for the observation recorded here; it does not rewrite the historical observations above.
+
+### 6.1 Current PR metadata
+
+| PR | Head branch | Head SHA | Base branch | Base SHA | Current state |
+|---|---|---|---|---|---|
+| #6 Phase 3 architecture | `phase3/architecture-completion-audit` | `3929077aa69aff7fe52dd64a0b2486b7c55d9126` | `main` | `8229c15d457c05eb85f2d93093ad9ee418b9842a` | Open / Draft / Unmerged; 158 changed files |
+| #7 A0 framework-free build | `phase3/a0-framework-free-build` | `96ecf43203509b75cbb4cbd8f7e44fe6d5cc0621` | `phase3/architecture-completion-audit` | `f4c5285a9e51b9c855a099ce7d4ac0131a4472ea` | Open / Draft / Unmerged |
+| #10 SYNC-01 integrated A0 | `impl/integrated-phase4-a0` | `7e2b52e923bf7e1cb4123fdb6306a439cdbc47bf` | `phase4/ui-ux-specification` | `fb11b4b43d91581208cf9d2120e8b7c66b6ea666` | Open / Draft / Unmerged |
+| #14 Standalone core foundation | `implementation/standalone-core-foundation` | `7a9d4d84ce46a23186728eb582834e3186e74fed` | `phase3/architecture-completion-audit` | `9190eda69f65216b41fe9a38059b99106bc3c30c` | Open / Draft / Unmerged |
+| #15 Core domain types | `implementation/core-domain-types` | `defd61fb5b7bd2c1eb245b41b58a7069ee508f0c` | `implementation/standalone-core-foundation` | `7a9d4d84ce46a23186728eb582834e3186e74fed` | Open / Draft / Unmerged |
+| #16 Audio buffer views | `implementation/audio-buffer-views` | `5445c97cf715e30ea74787a1aee28f3caecff41d` | `implementation/core-domain-types` | `defd61fb5b7bd2c1eb245b41b58a7069ee508f0c` | Open / Draft / Unmerged |
+| #17 ProcessBlockView | `implementation/process-block-view` | `4247f9b64e9a7c198447adffb824d05b4510cfec` | `implementation/audio-buffer-views` | `5445c97cf715e30ea74787a1aee28f3caecff41d` | Open / Draft / Unmerged |
+| #18 RenderCapacity | `implementation/render-capacity` | `fb6ce0cd317aed1df29fefd83bae48582da872c4` | `implementation/process-block-view` | `4247f9b64e9a7c198447adffb824d05b4510cfec` | Open / Draft / Unmerged |
+
+The #14–#18 stack remains internally linear by exact base/head SHA equality. It remains separate from PR #6: no merge, rebase, cherry-pick or branch synchronization is implied. PR #7 and #10 remain separate A0 artifacts; their presence does not settle the duplicate-build-foundation decision.
+
+### 6.2 PR #18 CI evidence update
+
+The PR #18 conversation contains a maintainer-authored report for head `fb6ce0cd317aed1df29fefd83bae48582da872c4` and workflow run `46500843179`:
+
+- macOS 15 / Release: **PASS, 5/5** tests (`gs.build_smoke`, `gs.core_types`, `gs.audio_bus_views`, `gs.render_capacity`, `gs.process_block_views`).
+- macOS 15 / Debug: **not executed**; GitHub cancelled the queued job because of macOS arm64 hosted-runner capacity constraints.
+- Environment reported: macOS 15 arm64 runner image `20261123.0558.1`, Xcode 16.4, Apple clang 17.0.0, CMake 4.5.1.
+
+This is CI-runner evidence for that exact PR #18 head, not target-hardware validation, deployment-target approval, resource-budget measurement or proof for PRs #14–#17. The earlier Linux Debug/Release and sanitizer results remain PR-reported local evidence, not independently rerun in this audit.
+
+### 6.3 Source-audit handoff corrected
+
+The Resource Coordinator source-symbol audit is already present at the current PR #6 head as `PHASE3_RESOURCE_COORDINATOR_AND_RETIREMENT_SOURCE_SYMBOL_AUDIT.md`; the earlier §4 instruction to perform that audit is therefore superseded. The current evidence boundary is now:
+
+1. PR #18 establishes local frame-capacity, exact-generation and borrowed-bus-extent validation only.
+2. The current source audit records no global root reservation, materialization permit, allocation reconciliation, reader/callback quiescence or safe-reclamation implementation in the inspected PR #14–#18 stack.
+3. The build-foundation conflict remains owner-controlled: A0 (PR #7/#10) versus Milestone A (PR #14–#18). No default can be inferred, and no transfer/port/retirement action is authorized.
+4. Until that owner decision is made, continue only non-mutating source/evidence reconciliation on the selected Standalone scope; do not start Resource Coordinator implementation or claim its contracts are enforced.
+
+### 6.4 Scope and claims
+
+DEC-043 remains active: macOS Standalone only. AU/VST3 remain approved product formats under DEC-004/026, but host research and host engineering are deferred. The canonical Phase 3 requirements source remains 168 rows with the documented 124/124 acceptance/release-gate links; PR #13's 172-row proposal is a separate, unadopted lineage. This refresh closes no readiness gate and changes no product decision.
+
+No code, DSP, Plugin Shell, UI, AU/VST3 host work, benchmark, hardware test, process-memory measurement, Phase 5 execution, merge or branch synchronization was performed.
