@@ -5,6 +5,8 @@
 Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/README.md").
 
 | Document | Purpose | Status |
+| [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) | Active implementation milestone, build evidence and remaining gates | Milestone A in progress |
+| [BUILDING.md](../BUILDING.md) | Framework-independent C++20 build/test foundation and local commands | Milestone A in progress |
 |---|---|---|
 | [PHASE3_OWNER_DECISION_RECEIPT_PACKET.md](PHASE3_OWNER_DECISION_RECEIPT_PACKET.md) | Consolidated owner receipt templates for Q-P03/Q-L04/Q-T03/Q-P10/Q-T12/AC-AUD-028 and multiple-open-document policy; no decisions preselected | Prepared 2026-12-02; owner approval pending |
 - [PHASE3_QT17_PUBLIC_API_CONTRACT_EVIDENCE_ACQUISITION.md](PHASE3_QT17_PUBLIC_API_CONTRACT_EVIDENCE_ACQUISITION.md) — Apple public-API evidence for Core Audio IOProc/listener, Core MIDI receive/disconnect and AudioConverter callback/disposal; documents only stated semantics and does not claim an in-flight drain or select an API.

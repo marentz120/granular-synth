@@ -63,18 +63,20 @@ Do not skip gates without owner approval. Do not attempt to build the entire ins
 Maintain the project documents listed in docs/README.md. Keep docs/DECISIONS_LOG.md and docs/OPEN_QUESTIONS.md current.
 
 ## Current authorization
-Current phase: Phase 3 architecture completion and implementation preparation. Phase 2 product requirements and R1 release tiers are approved; Phase 3 remains an open Draft PR pending owner review.
+Current phase: Phase 3 architecture completion and incremental Standalone implementation. On 2026-11-28 the owner explicitly authorized implementation, builds, tests and hardware measurements. The first authorized increment is Milestone A (framework-independent C++20 build/test foundation) on `implementation/standalone-core-foundation`. Phase 2 product requirements and R1 release tiers remain authoritative; the architecture/implementation PRs remain unmerged pending review.
 
 Authorized:
 - Read and review the repository, requirements, decisions, architecture proposals and acceptance criteria.
 - Perform implementation-readiness analysis and identify contradictions, missing decisions, test gaps and build prerequisites.
 - Prepare implementation plans, test plans, code skeleton proposals and narrowly scoped prototype plans for owner review.
 - Update documentation and traceability on the authorized Phase 3 branch.
+- Implement the framework-independent C++20 core and headless build/test foundation; add macOS CI and execute the Milestone A verification workflow.
 
 Not authorized without explicit owner approval:
-- Production DSP, plugin shell, host adapter or UI implementation.
-- Framework/toolchain lock-in or public parameter-ID commitment.
-- Host prototype code, benchmark execution or performance measurement.
+- JUCE/AppKit application shell, audio-device integration, production DSP, host adapters or UI until their specific architecture gates are resolved.
+- Framework/toolchain lock-in, minimum macOS/Universal 2 commitment or public parameter-ID commitment.
+- Numeric CPU/RAM/grain limits or performance claims without approved-target measurements.
+- AU/VST3 implementation under the current DEC-043 Standalone-first boundary.
 - Scope expansion, PR merge or release/tag creation.
 
 Claude Code must first return an implementation-readiness report. It must wait for explicit owner authorization naming the milestone before editing production code. The handoff in `docs/CLAUDE_CODE_IMPLEMENTATION_HANDOFF.md` governs the proposed implementation workflow.
