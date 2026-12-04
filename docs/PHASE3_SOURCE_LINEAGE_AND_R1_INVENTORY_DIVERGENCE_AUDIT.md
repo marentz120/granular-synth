@@ -82,3 +82,65 @@ The exact PR patch was fetched and inspected. It directly confirms:
 The Phase 3 branch still contains the 168-row requirements blob `198afc9c508ebb0b3cd70ea2d84a4aa90b47e502` and DECISIONS_LOG blob `967a29083b3760f34bb5e46d15dcb659d4c2194e`. Thus DEC-057…060 are approved in the PR #13 proposal history but are not yet present in the Phase 3 decision-log snapshot. Do not silently apply them to Phase 3 or transfer the old 124/124 traceability claim to the 172-row proposal.
 
 **Remaining verification boundary:** the PR patch proves the additions and count-table edits, but this run did not independently parse the complete 172-row file at the PR head, nor recompute all 128 R1 acceptance, owner, IF, validation-family and API-symbol mappings. The next safe task is that full exact-head reconciliation after PR #12 dependency status is established. No merge, rebase, branch synchronization, implementation or owner decision is implied.
+
+
+## 2026-12-04 — immutable PR #13 head: full inventory and traceability delta
+
+This pass closes the prior source-retrieval gap using the exact PR metadata and commit-pinned file reads.
+
+### Immutable lineage
+
+- PR #12: OPEN / Draft / unmerged; base `docs/r1-parameter-contract-reconciliation` at `09a8503f807943e7e0c1ef044f54d8e88b47ba74`; head `docs/market-research-product-review` at `ff3578bf646c03e7195122c76d825615a8bfe5ef`.
+- PR #13: OPEN / Draft / unmerged; base PR #12's head `ff3578bf646c03e7195122c76d825615a8bfe5ef`; head `docs/cr001-canonical-reconciliation` at `f118b6e2447643a59f8dc686d9adf1fb6cc764e4`.
+- PR #13 requirements file fetched at that exact head: `docs/GRANULAR_SYNTH_REQUIREMENTS.md`, blob `16b20d678831690f4e7d43221250ff6699c005b6`.
+- PR #13 decisions file fetched at that exact head: `docs/DECISIONS_LOG.md`, blob `9da8dca45df604e93d24d418160da722d7c15a1d`.
+
+### Independent parse result
+
+A row-level parse of the complete requirements file at the immutable PR #13 head produced:
+
+| Check | Result |
+|---|---:|
+| Requirement rows | 172 |
+| Unique IDs | 172 |
+| Duplicate IDs | 0 |
+| R1 | 128 |
+| L2 | 27 |
+| L3 | 9 |
+| OPT | 8 |
+| Area totals | PLT 6, ARC 10, GRN 23, CHD 7, SLC 6, SMP 7, TAP 2, SPC 6, VOI 10, SMG 21, MOD 12, SEQ 12, MID 8, FX 8, PRS 10, CNT 1, UI 9, NFR 14 |
+
+The tier sum and area sum both reconcile to 172. This independently confirms the PR #13 description's inventory counts and uniqueness claim.
+
+### Four-new-ID downstream traceability check
+
+The following complete documents were fetched at the same immutable PR #13 head and checked for each new requirement ID:
+
+| New R1 ID | R1 Acceptance Criteria | R1 Requirements Mapping | Phase 3 Architecture Traceability | API Symbol Traceability | Testing Strategy |
+|---|---|---|---|---|---|
+| GS-CNT-001 | Missing | Missing | Missing | Missing | Present |
+| GS-UI-008 | Missing | Missing | Missing | Missing | Missing |
+| GS-UI-009 | Missing | Missing | Missing | Missing | Missing |
+| GS-NFR-014 | Missing | Missing | Missing | Missing | Missing |
+
+Pinned downstream files:
+- `R1_ACCEPTANCE_CRITERIA.md`: `45671ffec3fc8c6fb1511b63af0766a0cb4925ab`
+- `R1_REQUIREMENTS_MAPPING.md`: `113195e7db5f96b460df2f7c7d02bf982449864a`
+- `PHASE3_ARCHITECTURE_TRACEABILITY.md`: `defde2683995c7643adc0a455028a822ee8df5c4`
+- `PHASE3_API_SYMBOL_TRACEABILITY.md`: `60708ae27c975f2392d1efea9ac71695c3529e38`
+- `TESTING_STRATEGY.md`: `d30aef38c7c02819d380f434a4d3e3aceb277734`
+
+Interpretation: PR #13 reconciles the requirements inventory but does not yet propagate all four new R1 IDs through acceptance, ownership/mapping, architecture and API-symbol traceability. GS-CNT-001 has a testing-strategy mention, but that alone is not an acceptance criterion or architecture/API mapping. The other three IDs were not found in the fetched testing strategy either. This is a documentary coverage gap, not evidence of failed implementation or tests.
+
+### Decision consistency
+
+At the same PR #13 head, DEC-057…DEC-060 are present in the decisions log as Approved. The wording preserves the relevant constraints: DEC-058 does not imply Granular Slice in R1; DEC-059 permits truthful aggregation under load and does not require 30 FPS or one UI object per grain; DEC-060 keeps the DEC-021 prohibition on R1 MIDI hardware feedback. DEC-043 and the Phase 3 decision log remain untouched by this audit.
+
+### Updated disposition and next action
+
+1. Treat 172/172 unique IDs and 128 R1 as independently verified **for PR #13's proposed immutable snapshot only**.
+2. Do not carry the old 124/124 traceability claim onto this snapshot.
+3. The next highest-value action is a four-ID downstream traceability delta proposal: define product acceptance evidence for CNT/UI/NFR outcomes, assign owners/interfaces/validation families, and map only justified architecture/API symbols. Do not invent runtime symbols for content or reporting requirements.
+4. PR #13 remains a proposal dependent on PR #12; no canonical Phase 3 baseline is changed by this audit.
+
+No merge, rebase, implementation, test execution, benchmark, hardware test, DSP, Plugin Shell, AU/VST3 host work or readiness-gate closure was performed.
