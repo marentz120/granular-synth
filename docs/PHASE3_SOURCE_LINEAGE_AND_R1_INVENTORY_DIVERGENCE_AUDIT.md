@@ -41,3 +41,24 @@ DEC-043 remains controlling for execution order: no AU/VST3 host engineering is 
 - New engineering/readiness gates closed: **0**.
 - Owner decision required now: **none**. The next action is source retrieval and lineage verification, not a product choice.
 - Prohibited actions preserved: no merge, rebase, DSP, Plugin Shell, AU/VST3 host implementation, benchmark, hardware test or Phase 5 execution.
+
+
+## 2026-12-04 — PR #13 changed-file patch verification
+
+A fresh read-only inspection of PR #13's changed-file list and exact returned patches narrows the earlier evidence boundary:
+
+- The changed-file list confirms PR #13 changes both `docs/GRANULAR_SYNTH_REQUIREMENTS.md` and `docs/DECISIONS_LOG.md`, alongside OPEN_QUESTIONS, PRODUCT_VISION, TESTING_STRATEGY, UI_UX_SPECIFICATION and the Phase 5 decision register.
+- The requirements patch directly shows the addition of `GS-CNT-001`, `GS-UI-008`, `GS-UI-009` and `GS-NFR-014`; it also changes `GS-GRN-020`, `GS-MID-003`, `GS-UI-001` and `GS-UI-004`.
+- The same patch directly changes the stated reconciliation to 128 R1 + 27 L2 + 9 L3 + 8 OPT = 172 and adds CNT as an area. This is now **patch-verified PR content**, not merely a PR-description assertion.
+- The DECISIONS_LOG patch directly adds DEC-057…DEC-060 as Approved entries, including quality-first interpolation default qualification, factory-content categories, grain-visualization/Performance View/Fast First Sound outcomes, and per-mapping Relative mode with the DEC-021 no-hardware-feedback boundary.
+
+This remains evidence of the proposed PR diff only. The connector did not provide an immutable PR #13 head SHA or a full fetched head file in this inspection, and PR #13 is not adopted into the Phase 3 branch by this audit. Therefore the 172-row count has **not** been independently reparsed from the complete PR-head file, and the revised R1 acceptance denominator/traceability has not been recalculated.
+
+## Updated disposition
+
+1. Keep the Phase 3 canonical baseline at 168 rows / 124 R1 for its pinned source revision.
+2. Treat PR #13's four additions, edited requirements and DEC-057…060 as concrete, patch-verified proposal content, not as adopted Phase 3 authority.
+3. Next evidence step: obtain an immutable PR #13 head revision and complete requirements/decision files, parse all 172 rows and unique IDs, then recompute R1 acceptance, owner, IF, validation-family and API-symbol mappings against that exact revision.
+4. Preserve DEC-043 execution order: Standalone first; AU/VST3 remain approved R1 formats, but host work stays deferred.
+
+No merge, rebase, branch synchronization, code, tests, benchmark, hardware test, DSP, Plugin Shell, AU/VST3 host implementation or Phase 5 execution was performed. No readiness gate is closed.
