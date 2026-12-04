@@ -30,7 +30,7 @@ GitHub PR #13, **“docs: apply CR-001 decisions to canonical requirements”**,
 | `GS-UI-009` | UI | Performance View | Delta only |
 | `GS-NFR-014` | NFR | Grain visualization/performance-related product outcome | Delta only |
 
-PR #13 explicitly says it is intentionally dependent on PR #12. Its description also records DEC-057…DEC-060 and says no tests or benchmarks were executed. The PR search result exposes the PR description, but this audit did **not** independently fetch the PR #13 head tree or verify its file blobs. Therefore the 172/128 inventory and four IDs are recorded as **PR-reported**, not independently content-verified in this audit.
+PR #13 explicitly says it is intentionally dependent on PR #12. Its exact pull ref `refs/pull/13/head` was subsequently fetched and blob-pinned in `PHASE3_PR13_REQUIREMENTS_AND_DECISION_LINEAGE_RECONCILIATION.md`: requirements blob `16b20d678831690f4e7d43221250ff6699c005b6`, Decisions Log blob `9da8dca45df604e93d24d418160da722d7c15a1d`. That later audit verifies the 172-row / 128-R1 inventory, the four added IDs, and DEC-057…DEC-060 in the PR #13 source. This supersedes the earlier limitation recorded in this paragraph. The verification establishes the content of the dependent proposal only; it does not make that proposal canonical for Phase 3 or prove acceptance/architecture traceability for all 128 R1 rows.
 
 **No automatic adoption:** the Phase 3 branch's canonical requirements and Decisions Log remain unchanged. DEC-057…DEC-060 are not present in the Phase 3 Decisions Log snapshot above. They must not be described as approved on this branch merely because a dependent PR reports them.
 
@@ -57,6 +57,6 @@ The current Phase 3 API traceability document contains extensive cross-host and 
 
 ## 5. Next controlled action
 
-Perform a PR #12/#13 dependency review against their exact head SHAs and changed-file blobs. If the owner/review process accepts that stack, create a separate, explicit baseline-adoption change for Phase 3 and regenerate the row-level acceptance/architecture crosswalk from that exact adopted commit. Until then, retain the 168-row Phase 3 baseline and label 172/128 as a PR #13-reported downstream delta.
+Complete the schema-aware 128-R1 referential-integrity audit against acceptance criteria, primary owner, IF mapping, API-symbol mapping, validation family and evidence authority using the exact PR #13 pull-ref blobs. Separately review the PR #12 dependency and obtain the required owner/reviewer acceptance before any baseline-adoption change. Until then, retain the 168-row Phase 3 baseline and label 172/128 as a verified but non-canonical PR #13 proposal.
 
 **Status:** Documentary authority boundary clarified; no requirement, decision, acceptance link, or readiness gate was changed or closed.
