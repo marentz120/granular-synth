@@ -1,67 +1,59 @@
 # GRANULAR SYNTH — Implementation Status
 
 **Updated:** 2026-12-15  
-**Status:** Snapshot for owner and architecture review  
-**Source of truth:** GitHub repository and the linked pull requests. This file is not an approval receipt.
+**Owner approvals:** DEC-061, DEC-062 and DEC-063 approved by Adam on 2026-12-15.  
+**Active implementation line:** `implementation/standalone-core-mainline` (synchronized replacement for the former #14–#18 stack).  
+**Execution boundary:** macOS Standalone, framework-independent C++20 core only.
 
-## Current phase
+## Current state
 
-**Phase 3 — Architecture Closure.** Phases 1–2 are merged. Phase 3 remains open; PR #6 is Draft and unmerged. The 12 Standalone readiness gates SG-00…SG-11 are not approved.
+This branch is based on the consolidated documentation package branch and contains the complete Milestone A/B core source stack. The former implementation branches were based on an older Phase 3 commit and diverged from the current Phase 3 branch by 750 commits. Their code has been consolidated here to provide a clean, reviewable PR diff.
 
-## Current authorization
+## Implemented in this branch
 
-**APPROVED BY OWNER — DEC-061, DEC-062 and DEC-063 (2026-12-15).**
+- C++20 framework-independent `gs_core` interface target.
+- Shared compiler warning policy and warnings-as-errors CI presets.
+- Floating-point compiler constraints; no claim of engine-level determinism.
+- Mechanical no-framework include guard for public core headers.
+- Test-only global `new`/`delete` RtGuard instrumentation; not a real-time-safety proof.
+- CMake Debug/Release presets and macOS 15 CI workflow.
+- Core value types: `FrameCount`, `SampleOffset`, `Generation`, `LayerIndex`, `SampleRate`.
+- Borrowed mono/stereo audio bus views with extent validation.
+- Borrowed `ProcessBlockView` envelope with main/layer input/output views.
+- `RenderCapacity` with caller-supplied maximum and exact generation validation.
 
-Previously recorded owner authorization covers Milestone A's framework-independent C++20 build/test foundation. Existing PRs #14–#18 are Draft and unmerged. This status does not authorize new DSP, audio-engine, real-time queue, framework, device, host, UI, benchmark or product-feature work.
+## Test targets
 
-### Authorized under the previously recorded scope
-- Repository inspection and synchronization.
-- Existing-core build/test maintenance and CI execution.
-- Debug/Release validation of the existing framework-independent code.
-- Defect correction within the existing foundation.
-- Documentation and decision/traceability maintenance.
+Seven CTest entries are registered:
+- `gs.build_smoke`
+- `gs.core_types`
+- `gs.audio_bus_views`
+- `gs.render_capacity`
+- `gs.process_block_views`
+- `gs.rt_guard`
+- `gs.no_framework_in_core`
 
-### Next increment proposed
-**Milestone A — Foundation Synchronization and CI Validation**, limited to synchronizing PRs #14–#18 with the reviewed architecture baseline and obtaining macOS 15 Debug/Release CI evidence. **APPROVED — DEC-061.**
+The macOS 15 Debug and Release jobs must both complete successfully, and every CTest entry must pass, before this branch is called macOS-verified. Historical Linux GNU/Clang results remain separate from macOS evidence.
 
-Porting A0's RtGuard, warning configuration and no-framework guard is a separate proposal under **DEC-062 — APPROVED BY OWNER 2026-12-15**.
+## Explicitly not implemented
 
-## Pull request state (snapshot)
+No production DSP, audio callback, grain scheduler, sampler runtime, voice allocator, FX, sequencer runtime, audio device/MIDI integration, application shell/UI, parameter registry, persistence implementation, AU/VST3 code or measured performance budget.
 
-| PR | Work | State | Evidence / limitation |
-|---|---|---|---|
-| #6 | Phase 3 architecture documentation | Draft, unmerged | Documentation only; no readiness gate is approved. |
-| #14 | Milestone A C++20/CMake build foundation | Draft, unmerged | Linux local build/test evidence; original macOS 14 workflow runs were cancelled. |
-| #15 | Core domain value types | Draft, unmerged | Linux Debug/Release and Clang test evidence; no product DSP. |
-| #16 | Borrowed mono/stereo audio bus views | Draft, unmerged | Linux tests; no callback or audio-device integration. |
-| #17 | Borrowed process-block envelope | Draft, unmerged | Linux tests; no callback or real-time safety proof. |
-| #18 | Render capacity and generation validation | Draft, unmerged | Reported macOS 15 Release CI PASS (5/5); Debug run cancelled. Local GCC/Clang Debug/Release and sanitizer evidence is reported in the PR. |
+## Pull request status
 
-**Implemented:** framework-independent C++20 build/test foundation, domain value types, borrowed audio bus views, process-block view and render-capacity validation.
+- PR #19 — governance approvals: merged.
+- PR #20 — consolidated Phase 3 documentation package: Draft, awaiting review.
+- PR #24 — synchronized Milestone A/B code stack: Draft, awaiting macOS CI and code review.
+- PR #6 and PRs #14–#18: closed as superseded; source branches and history retained.
 
-**Not implemented:** production DSP, grain scheduler, sampler engine, audio callback, real-time queues, audio device/MIDI integration, UI, framework shell, persistence, AU/VST3 code or performance measurements.
+## Owner-approved decisions
 
-## Owner-approved governance decisions
-
-| ID | Proposal | Status |
+| ID | Decision | Status |
 |---|---|---|
-| DEC-061 | Canonical authorization and next synchronization/CI increment | Approved by owner 2026-12-15 |
-| DEC-062 | Keep Milestone A; port selected A0 safeguards | Approved by owner 2026-12-15 |
-| DEC-063 | Phase 3 documentation freeze and closure packaging | Approved by owner 2026-12-15 |
-| OD-01…OD-07 | Owner decision receipt packet | Awaiting owner decisions |
-| DEC-058…060 | CR-001 product/UX changes | Proposed only; not canonical approval |
+| DEC-061 | Canonical authorization and Milestone A synchronization/CI | Approved 2026-12-15 |
+| DEC-062 | Consolidate Milestone A and port bounded A0 safeguards | Approved 2026-12-15 |
+| DEC-063 | Freeze Phase 3 analysis-document production and consolidate closure package | Approved 2026-12-15 |
 
-## Phase 3 documentation policy — approved
+## Remaining gates
 
-No new PHASE3_* analysis documents. Consolidate into PHASE3_STANDALONE_CLOSURE_DOSSIER.md and DSP_ARCHITECTURE.md; preserve and index/archive the remaining source documents. Do not merge PR #6 as-is. **DEC-063 is APPROVED BY OWNER 2026-12-15.**
-
-## Progress accounting
-
-- Phases 1–2: merged.
-- Phase 3: open; no readiness gates approved.
-- Existing core foundation: implemented in Draft PRs #14–#18.
-- macOS validation: partial; PR #18 Release PASS reported, Debug pending/cancelled.
-- DSP/audio product behavior: not started.
-- R1 product completion: not measurable from documentation or core-type PRs.
-
-**Owner approval for DEC-061…063 is recorded. No merge of PR #6 or PR #14–#18 and no new DSP/product implementation is recorded by this status file.**
+Q-T01/Q-T03/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17 and SG-00…SG-11 remain open. No framework, supported OS/architecture promise, numeric resource limit, production audio behavior or readiness closure is implied by this foundation.

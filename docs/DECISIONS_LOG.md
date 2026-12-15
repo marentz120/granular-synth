@@ -86,11 +86,11 @@ Statuses: **Proposed**, **Approved**, **Rejected**, **Superseded**.
 **Owner:** Adam  
 **Proposed by:** Product Owner / Chief Technical Architect
 
-**Proposal:** Retain Milestone A (implementation/standalone-core-foundation, extended by PRs #15–#18) as the single implementation line. Retire A0 as a competing build foundation. Subject to approval, port only the useful A0 safeguards into Milestone A: the RtGuard test harness, strict warning configuration, no-framework guard and any CI/preset coverage not already present. Do not duplicate the root CMake project or introduce a framework.
+**Proposal:** Retain Milestone A as the single build foundation and consolidate the Milestone A/B core stack on `implementation/standalone-core-mainline`, based on the consolidated Phase 3 documentation package. Retire A0 and the former stacked implementation branches as competing work lines. Approved implementation: port only the useful A0 safeguards into the consolidated Milestone A/B branch: the RtGuard test harness, strict warning configuration, no-framework guard and any CI/preset coverage not already present. Do not duplicate the root CMake project or introduce a framework.
 
 **Rationale:** Two competing roots/CI definitions create drift. RtGuard and the no-framework guard are useful safeguards, but their integration must be reviewed against the current Milestone A layout and tested.
 
-**Owner approval:** Approved by Adam in ChatGPT on 2026-12-15. Proceed with a minimal, tested port of the listed safeguards into Milestone A; do not duplicate the root build.
+**Owner approval:** Approved by Adam in ChatGPT on 2026-12-15. Proceed with the minimal safeguard port in `implementation/standalone-core-mainline`; do not duplicate the root build. The former PRs #14–#18 were closed as superseded; their history remains available.
 
 ### DEC-063 — Phase 3 Documentation Freeze and Closure Packaging
 
