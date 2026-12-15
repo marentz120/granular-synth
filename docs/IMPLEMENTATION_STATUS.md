@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-15  
 **Owner approvals:** DEC-061, DEC-062 and DEC-063 approved by Adam on 2026-12-15.  
-**Active implementation line:** `implementation/standalone-core-mainline` (synchronized replacement for the former #14–#18 stack).  
+**Active implementation line:** `implementation/standalone-core-mainline-v2` (synchronized replacement for the former #14–#18 stack).  
 **Execution boundary:** macOS Standalone, framework-independent C++20 core only.
 
 ## Current state
@@ -43,8 +43,9 @@ No production DSP, audio callback, grain scheduler, sampler runtime, voice alloc
 
 - PR #19 — governance approvals: merged.
 - PR #20 — consolidated Phase 3 documentation package: Draft, awaiting review.
-- PR #22 — synchronized Milestone A/B code stack: Draft, awaiting macOS CI and code review.
+- PR #23 — synchronized Milestone A/B code stack: Draft, awaiting macOS CI and code review.
 - PR #6 and PRs #14–#18: closed as superseded; source branches and history retained.
+- PRs #21–#22: closed as superseded by the mainline PR chain.
 
 ## Owner-approved decisions
 
