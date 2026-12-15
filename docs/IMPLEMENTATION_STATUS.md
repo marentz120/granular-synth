@@ -1,66 +1,67 @@
 # GRANULAR SYNTH — Implementation Status
 
-**Updated:** 2026-11-28  
-**Owner authorization:** Explicitly granted for implementation, builds, tests and hardware measurements.  
-**Active branch:** `implementation/standalone-core-foundation`  
-**Execution scope:** macOS Standalone first (DEC-043); framework-independent core only until Q-T01/Q-T03 are resolved.
+**Updated:** 2026-12-15  
+**Status:** Snapshot for owner and architecture review  
+**Source of truth:** GitHub repository and the linked pull requests. This file is not an approval receipt.
 
-## Current milestone
+## Current phase
 
-### Milestone A — Build and test foundation
+**Phase 3 — Architecture Closure.** Phases 1–2 are merged. Phase 3 remains open; PR #6 is Draft and unmerged. The 12 Standalone readiness gates SG-00…SG-11 are not approved.
 
-**State:** Implemented locally; awaiting macOS CI evidence.
+## Current authorization
 
-Delivered:
-- Root CMake project with a framework-independent `gs_core` interface target.
-- C++20 compile-feature requirement and compiler-extension mode disabled.
-- Headless CTest smoke target.
-- Debug/Release macOS GitHub Actions workflow.
-- Build instructions and dependency-free baseline (no third-party runtime or test framework).
-- Owner authorization recorded in `CLAUDE.md` and the implementation handoff.
+**PENDING OWNER APPROVAL — DEC-061.**
 
-### Executed verification
+Previously recorded owner authorization covers Milestone A's framework-independent C++20 build/test foundation. Existing PRs #14–#18 are Draft and unmerged. This status does not authorize new DSP, audio-engine, real-time queue, framework, device, host, UI, benchmark or product-feature work.
 
-| Environment | Configuration | Result |
+### Authorized under the previously recorded scope
+- Repository inspection and synchronization.
+- Existing-core build/test maintenance and CI execution.
+- Debug/Release validation of the existing framework-independent code.
+- Defect correction within the existing foundation.
+- Documentation and decision/traceability maintenance.
+
+### Next increment proposed
+**Milestone A — Foundation Synchronization and CI Validation**, limited to synchronizing PRs #14–#18 with the reviewed architecture baseline and obtaining macOS 15 Debug/Release CI evidence. **PENDING OWNER APPROVAL — DEC-061.**
+
+Porting A0's RtGuard, warning configuration and no-framework guard is a separate proposal under **DEC-062 — PENDING OWNER APPROVAL**.
+
+## Pull request state (snapshot)
+
+| PR | Work | State | Evidence / limitation |
+|---|---|---|---|
+| #6 | Phase 3 architecture documentation | Draft, unmerged | Documentation only; no readiness gate is approved. |
+| #14 | Milestone A C++20/CMake build foundation | Draft, unmerged | Linux local build/test evidence; original macOS 14 workflow runs were cancelled. |
+| #15 | Core domain value types | Draft, unmerged | Linux Debug/Release and Clang test evidence; no product DSP. |
+| #16 | Borrowed mono/stereo audio bus views | Draft, unmerged | Linux tests; no callback or audio-device integration. |
+| #17 | Borrowed process-block envelope | Draft, unmerged | Linux tests; no callback or real-time safety proof. |
+| #18 | Render capacity and generation validation | Draft, unmerged | Reported macOS 15 Release CI PASS (5/5); Debug run cancelled. Local GCC/Clang Debug/Release and sanitizer evidence is reported in the PR. |
+
+**Implemented:** framework-independent C++20 build/test foundation, domain value types, borrowed audio bus views, process-block view and render-capacity validation.
+
+**Not implemented:** production DSP, grain scheduler, sampler engine, audio callback, real-time queues, audio device/MIDI integration, UI, framework shell, persistence, AU/VST3 code or performance measurements.
+
+## Decisions requiring owner approval
+
+| ID | Proposal | Status |
 |---|---|---|
-| GNU 14.2.0, CMake 3.31.6, Linux container | Debug configure/build + CTest | PASS — 1/1 |
-| GNU 14.2.0, CMake 3.31.6, Linux container | Release configure/build + CTest | PASS — 1/1 |
-| Clang 17.0.0, CMake 3.31.6, Linux container | Debug configure/build + CTest | PASS — 1/1 |
-| Clang 17.0.0, direct C++20 compile | Warning flags + smoke executable | PASS |
+| DEC-061 | Canonical authorization and next synchronization/CI increment | PENDING OWNER APPROVAL |
+| DEC-062 | Keep Milestone A; port selected A0 safeguards | PENDING OWNER APPROVAL |
+| DEC-063 | Phase 3 documentation freeze and closure packaging | PENDING OWNER APPROVAL |
+| OD-01…OD-07 | Owner decision receipt packet | Awaiting owner decisions |
+| DEC-058…060 | CR-001 product/UX changes | Proposed only; not canonical approval |
 
-The source was read back from the implementation branch and reproduced in the local test workspace before executing these commands. This is local compiler evidence, not a macOS runner result.
+## Phase 3 documentation policy proposal
 
-### CI status
-
-The macOS 14 Debug/Release GitHub Actions workflow is committed. The automatically created workflow runs were cancelled before useful job logs were available; no macOS build or test pass is claimed. A subsequent PR-targeted run is still required.
-
-## Explicitly not implemented
-
-- No JUCE, AppKit or SwiftUI dependency or application shell.
-- No CoreAudio/CoreMIDI device integration.
-- No production DSP, grain scheduler, sampler, voice engine or FX.
-- No parameter registry/public IDs.
-- No project persistence implementation.
-- No AU/VST3 code.
-- No hardware measurement or real-time safety claim.
-
-## Remaining architecture gates
-
-- Q-T01/Q-L04: framework and licence/legal approval.
-- Q-T03: minimum macOS and supported architecture approval.
-- Q-T07: measured global grain budget and deterministic overload limits.
-- Q-T12: complete semantic parameter descriptor manifest and owner review.
-- Q-T15: final container schema/codec/migration and durability evidence.
-- Q-T16/Q-T17: decoder/device-rate/buffer validation on approved macOS hardware.
-
-## Next implementation increment
-
-Milestone B begins with framework-independent core value types and validation tests only. It will not introduce parameter IDs, event-ordering policy, resource limits, a JUCE dependency or device APIs before their respective gates are closed.
+No new PHASE3_* analysis documents. Consolidate into PHASE3_STANDALONE_CLOSURE_DOSSIER.md and DSP_ARCHITECTURE.md; preserve and index/archive the remaining source documents. Do not merge PR #6 as-is. **DEC-063 is PENDING OWNER APPROVAL.**
 
 ## Progress accounting
 
-- Milestone A source/build foundation: implemented.
-- Local verification: 3 CMake build/test configurations passed, plus one direct Clang smoke compile.
-- macOS CI: pending.
-- Product implementation: initial foundation only; no audio product behavior yet.
-- Phase 3 / R1 release readiness: not closed.
+- Phases 1–2: merged.
+- Phase 3: open; no readiness gates approved.
+- Existing core foundation: implemented in Draft PRs #14–#18.
+- macOS validation: partial; PR #18 Release PASS reported, Debug pending/cancelled.
+- DSP/audio product behavior: not started.
+- R1 product completion: not measurable from documentation or core-type PRs.
+
+**No approval, merge or new product implementation is recorded by this status file.**
