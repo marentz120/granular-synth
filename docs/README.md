@@ -1,20 +1,42 @@
-# Project documentation index
+# GRANULAR SYNTH — Project Documentation
 
-Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/README.md").
+## Current execution boundary
+
+**macOS Standalone first** under DEC-043. AU/VST3 remain approved R1 product formats but their engineering and host research are deferred until the Standalone readiness gate. Phase 3 remains open.
+
+## Canonical product and engineering documents
 
 | Document | Purpose | Status |
 |---|---|---|
-| [PRODUCT_VISION.md](PRODUCT_VISION.md) | Product intent, benchmark and approved R1 scope | Updated 2026-11-27 |
-| [R1_PRODUCT_SPECIFICATION.md](R1_PRODUCT_SPECIFICATION.md) | Authoritative R1 product decisions and behavior | Approved product scope v1.0 |
-| [GR_MEGA_FEATURE_MAP.md](GR_MEGA_FEATURE_MAP.md) | Traceable GR-MEGA 1.8.d feature inventory with evidence classes | Phase 1 draft (Issue #1) |
-| [PHASE1_REFERENCE_SUMMARY.md](PHASE1_REFERENCE_SUMMARY.md) | Executive summary of the reference analysis | Phase 1 draft (Issue #1) |
-| [GRANULAR_SYNTH_REQUIREMENTS.md](GRANULAR_SYNTH_REQUIREMENTS.md) | Requirements with proposed tiers and traceability | Draft v0.5 |
-| [DSP_ARCHITECTURE.md](DSP_ARCHITECTURE.md) | Architecture options, RT model, framework comparison | Investigation v0.4 |
-| [UI_UX_SPECIFICATION.md](UI_UX_SPECIFICATION.md) | UI/UX specification | Discovery not started (Phase 4) |
-| [LIVE_PERFORMANCE_SPECIFICATION.md](LIVE_PERFORMANCE_SPECIFICATION.md) | Controller-only live-performance and R1 sequencer behavior; detailed UI/acceptance work remains later-phase | Product behavior approved v0.3; UI design pending |
-| [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) | Phases, dependencies, exit criteria, milestone plan | Proposal v0.2 |
-| [DECISIONS_LOG.md](DECISIONS_LOG.md) | Decision records and approval status | Living |
-| [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) | Current implementation scope, PR evidence and owner-gated next increment | Snapshot 2026-12-15 |
-| [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) | Owner decisions, technical decisions, evidence gaps | Living, v0.4 |
-| [R1_REQUIREMENTS_MAPPING.md](R1_REQUIREMENTS_MAPPING.md) | Initial audit mapping requirements against R1_PRODUCT_SPECIFICATION.md; findings and non-binding recommendations | Initial pass, findings addressed 2026-11-27 |
-| [TESTING_STRATEGY.md](TESTING_STRATEGY.md) | Test approach and release validation | Initial principles (Phase 5) |
+| [PRODUCT_VISION.md](PRODUCT_VISION.md) | Product intent and benchmark | Current product vision |
+| [R1_PRODUCT_SPECIFICATION.md](R1_PRODUCT_SPECIFICATION.md) | Approved R1 behavior and release scope | Approved |
+| [GRANULAR_SYNTH_REQUIREMENTS.md](GRANULAR_SYNTH_REQUIREMENTS.md) | Requirement inventory and release tiers | Canonical requirements |
+| [R1_ACCEPTANCE_CRITERIA.md](R1_ACCEPTANCE_CRITERIA.md) | Product-level acceptance criteria | Coverage complete; execution pending |
+| [DSP_ARCHITECTURE.md](DSP_ARCHITECTURE.md) | Consolidated DSP/application architecture and implementation boundary | Architecture proposal; technical gates open |
+| [PHASE3_STANDALONE_CLOSURE_DOSSIER.md](PHASE3_STANDALONE_CLOSURE_DOSSIER.md) | Canonical Phase 3 closure decisions, dependencies and evidence requirements | Phase 3 remains open |
+| [PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md](PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md) | SG-00…SG-11 objective readiness criteria | Gates remain open |
+| [DECISIONS_LOG.md](DECISIONS_LOG.md) | Product and technical decision authority | Living; DEC-061…063 approved |
+| [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) | Remaining owner and technical decisions | Living |
+| [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) | Current implementation and CI evidence | Updated 2026-12-15 |
+| [SOURCE_ARCHIVE_INDEX.md](SOURCE_ARCHIVE_INDEX.md) | Index of historical Phase 3 source documents preserved on the original branch | Archive; not an active work queue |
+
+## Supporting domain specifications
+
+- [AUDIO_IO_SPECIFICATION.md](AUDIO_IO_SPECIFICATION.md)
+- [FREEZE_BEHAVIOR_SPECIFICATION.md](FREEZE_BEHAVIOR_SPECIFICATION.md)
+- [MIDI_SPECIFICATION.md](MIDI_SPECIFICATION.md)
+- [SAMPLER_SPECIFICATION.md](SAMPLER_SPECIFICATION.md)
+- [SAMPLE_AND_STATE_LIFECYCLE_SPECIFICATION.md](SAMPLE_AND_STATE_LIFECYCLE_SPECIFICATION.md)
+- [THREADING_AND_OWNERSHIP_SPECIFICATION.md](THREADING_AND_OWNERSHIP_SPECIFICATION.md)
+- [PARAMETER_ID_SPECIFICATION.md](PARAMETER_ID_SPECIFICATION.md)
+- [LIVE_PERFORMANCE_SPECIFICATION.md](LIVE_PERFORMANCE_SPECIFICATION.md)
+
+## Governance and implementation
+
+- DEC-061…DEC-063 were approved by Adam on 2026-12-15.
+- Milestone A remains the single build foundation; A0 safeguards are being ported into it.
+- PR #19 (governance) is merged.
+- PR #6 and PRs #14–#18 remain unmerged pending technical review and CI evidence.
+- No production DSP, audio callback, device integration, framework shell or R1 sound-generation behavior is implemented yet.
+
+For the complete historical Phase 3 document inventory, use [SOURCE_ARCHIVE_INDEX.md](SOURCE_ARCHIVE_INDEX.md).
