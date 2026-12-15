@@ -63,20 +63,30 @@ Do not skip gates without owner approval. Do not attempt to build the entire ins
 Maintain the project documents listed in docs/README.md. Keep docs/DECISIONS_LOG.md and docs/OPEN_QUESTIONS.md current.
 
 ## Current authorization
-Current phase: Phase 3 architecture completion and incremental Standalone implementation. On 2026-11-28 the owner explicitly authorized implementation, builds, tests and hardware measurements. The first authorized increment is Milestone A (framework-independent C++20 build/test foundation) on `implementation/standalone-core-foundation`. Phase 2 product requirements and R1 release tiers remain authoritative; the architecture/implementation PRs remain unmerged pending review.
 
-Authorized:
-- Read and review the repository, requirements, decisions, architecture proposals and acceptance criteria.
-- Perform implementation-readiness analysis and identify contradictions, missing decisions, test gaps and build prerequisites.
-- Prepare implementation plans, test plans, code skeleton proposals and narrowly scoped prototype plans for owner review.
-- Update documentation and traceability on the authorized Phase 3 branch.
-- Implement the framework-independent C++20 core and headless build/test foundation; add macOS CI and execute the Milestone A verification workflow.
+**Status: PENDING OWNER APPROVAL — DEC-061.**
 
-Not authorized without explicit owner approval:
-- JUCE/AppKit application shell, audio-device integration, production DSP, host adapters or UI until their specific architecture gates are resolved.
-- Framework/toolchain lock-in, minimum macOS/Universal 2 commitment or public parameter-ID commitment.
-- Numeric CPU/RAM/grain limits or performance claims without approved-target measurements.
-- AU/VST3 implementation under the current DEC-043 Standalone-first boundary.
-- Scope expansion, PR merge or release/tag creation.
+**Current phase:** Phase 3 — Architecture Closure. Phases 1–2 are merged. Phase 3 remains open and unapproved; PR #6 is a Draft and must not be merged until its closure package and owner receipts are reviewed.
 
-Claude Code must first return an implementation-readiness report. It must wait for explicit owner authorization naming the milestone before editing production code. The handoff in `docs/CLAUDE_CODE_IMPLEMENTATION_HANDOFF.md` governs the proposed implementation workflow.
+**Previously recorded owner authorization:** Milestone A — the framework-independent C++20 build and test foundation, including builds and tests. This does not authorize DSP, audio-engine behavior, a framework, host integration, UI, benchmarks or hardware performance claims. Existing implementation PRs #14–#18 remain Draft and unmerged; their presence is not equivalent to acceptance or merge approval.
+
+**Authorized work under the existing scope:**
+- Repository inspection, documentation review and branch/PR synchronization.
+- Build-system maintenance and CI execution for the existing framework-independent core.
+- Debug/Release builds and tests for existing code, including macOS CI validation.
+- Stabilization and defect correction strictly within the existing core value-type, borrowed-view and render-capacity foundations.
+- Documentation consolidation, decision/approval tracking and requirements traceability.
+- Preparation of narrow implementation assignments for owner review.
+
+**Not authorized:**
+- Production DSP, audio callback or audio-engine implementation.
+- Grain scheduling, sampler, voices, effects, sequencer runtime or real-time queues.
+- JUCE, AppKit, SwiftUI, CoreAudio, CoreMIDI or any other framework/host/device integration.
+- Framework/toolchain lock-in or minimum macOS / architecture commitment.
+- Final public parameter IDs, parameter registry semantics or persistence schema.
+- Numeric CPU, memory, grain, voice or latency budgets; benchmark execution or performance claims.
+- AU/VST3 implementation, scope expansion, PR merge, release or tag creation.
+
+**Next Claude Code milestone proposed:** Milestone A — Foundation Synchronization and CI Validation. Scope is limited to synchronizing the existing PR #14–#18 stack against the reviewed architecture baseline and obtaining macOS 15 Debug/Release CI evidence. No new runtime feature is included. This assignment is **PENDING OWNER APPROVAL under DEC-061**. Porting A0 safeguards into Milestone A is separately **PENDING OWNER APPROVAL under DEC-062**.
+
+**Owner authority:** Adam has final authority. No recommendation, PR description, agent instruction or historical implementation constitutes approval of a new decision. Do not mark a proposal Approved until an explicit owner approval receipt is recorded.
