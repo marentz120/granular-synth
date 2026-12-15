@@ -7,9 +7,9 @@
 
 ## Current state
 
-This branch is based directly on the updated main branch after the Phase 3 documentation consolidation was merged in PR #20. It contains the complete Milestone A/B core source stack in a clean code-focused change.
+The Phase 3 documentation consolidation was merged to main in PR #20. The code-focused Milestone A/B core stack is proposed in PR #25, based directly on the updated main branch.
 
-## Implemented in this branch
+## Implemented in PR #25
 
 - C++20 framework-independent `gs_core` interface target.
 - Shared compiler warning policy and warnings-as-errors CI presets.
@@ -33,7 +33,7 @@ Seven CTest entries are registered:
 - `gs.rt_guard`
 - `gs.no_framework_in_core`
 
-The macOS 15 Debug and Release jobs must both complete successfully, and every CTest entry must pass, before this branch is called macOS-verified. Historical Linux GNU/Clang results remain separate from macOS evidence.
+GitHub Actions run #201 is queued for macOS 15 Debug and Release. Neither job is yet verified as passed. Both must complete successfully, with all seven CTest entries passing, before this branch is called macOS-verified. Historical Linux GNU/Clang results remain separate from macOS evidence.
 
 ## Explicitly not implemented
 
@@ -44,8 +44,8 @@ No production DSP, audio callback, grain scheduler, sampler runtime, voice alloc
 - PR #19 — governance approvals: merged.
 - PR #20 — consolidated Phase 3 documentation package: merged.
 - PR #25 — synchronized Milestone A/B code stack: Draft, awaiting macOS CI and code review.
-- PR #6 and PRs #14–#18: closed as superseded; source branches and history retained.
-- PRs #21–#24: closed as superseded by the final mainline PR chain.
+- PR #6, #7, #10, and #14–#18: closed as superseded; source branches and history retained.
+- PRs #21–#24: closed as superseded by PR #25.
 
 ## Owner-approved decisions
 
