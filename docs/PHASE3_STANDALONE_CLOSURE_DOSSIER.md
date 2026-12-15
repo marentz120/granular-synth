@@ -184,7 +184,7 @@ A candidate schema is not a durable container; a symbolic vector is not a finite
 2. Port A0 safeguards into that line without duplicating the root build: warning policy, floating-point compiler constraints, no-framework include guard, CMake presets/CI coverage and test-only RtGuard instrumentation.
 3. Validate the resulting foundation in macOS 15 Debug and Release. A queued workflow is not a pass; inspect both jobs and all CTest results.
 4. Freeze creation of additional Phase 3 analysis documents. Consolidate the authoritative architecture and closure status in this dossier and `DSP_ARCHITECTURE.md`; retain source artifacts through the source archive index.
-5. Keep PR #6 and implementation PRs #14–#18 unmerged until their own change sets, conflicts and evidence are reviewed. Governance PR #19 is merged.
+5. PR #6 and implementation PRs #14–#18 were closed as superseded after preserving their source branches. The consolidated documentation package is PR #20; the synchronized implementation stack is PR #22. Governance PR #19 is merged.
 
 ### Implementation evidence boundary
 The Milestone A code stack contains C++20 domain/process boundary primitives and build/test safeguards. It does not contain a production audio callback, DSP engine, grain scheduler, sampler runtime, real-time queue, device integration or UI. RtGuard instruments only global C++ `new`/`delete` in the test executable and is not a real-time-safety proof.
