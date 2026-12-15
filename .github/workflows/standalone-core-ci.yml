@@ -1,0 +1,45 @@
+name: Standalone Core CI
+
+on:
+  push:
+    branches:
+      - "implementation/**"
+  pull_request:
+    branches:
+      - main
+      - "phase3/architecture-completion-audit"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos-core:
+    timeout-minutes: 20
+    name: macOS 15 / ${{ matrix.preset }}
+    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        preset:
+          - ci-debug
+          - ci-release
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          clang++ --version
+          cmake --version
+
+      - name: Configure
+        run: cmake --preset ${{ matrix.preset }}
+
+      - name: Build
+        run: cmake --build --preset ${{ matrix.preset }} --parallel 2
+
+      - name: Test
+        run: ctest --preset ${{ matrix.preset }}
