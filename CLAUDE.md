@@ -85,7 +85,7 @@ Maintain the project documents listed in docs/README.md. Keep docs/DECISIONS_LOG
 - Framework/toolchain lock-in or minimum macOS / architecture commitment.
 - Final public parameter IDs, parameter registry semantics or persistence schema.
 - Numeric CPU, memory, grain, voice or latency budgets; benchmark execution or performance claims.
-- AU/VST3 implementation, scope expansion, merge of PR #20 or PR #22 without separate technical review, release or tag creation. PR #6 and PRs #14–#18 are closed as superseded; governance PR #19 is merged.
+- AU/VST3 implementation, scope expansion, merge of PR #20 or PR #23 without separate technical review, release or tag creation. PR #6 and PRs #14–#18 are closed as superseded; governance PR #19 is merged.
 
 **Next Claude Code milestone proposed:** Milestone A — Foundation Synchronization and CI Validation. Scope is limited to synchronizing the existing PR #14–#18 stack against the reviewed architecture baseline and obtaining macOS 15 Debug/Release CI evidence. No new runtime feature is included. This assignment is **APPROVED under DEC-061**. Porting the listed A0 safeguards into Milestone A is **APPROVED under DEC-062**, subject to the bounded scope and tests in the decision record.
 
