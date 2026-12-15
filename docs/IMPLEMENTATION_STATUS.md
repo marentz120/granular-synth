@@ -24,7 +24,7 @@ Previously recorded owner authorization covers Milestone A's framework-independe
 ### Next increment proposed
 **Milestone A — Foundation Synchronization and CI Validation**, limited to synchronizing PRs #14–#18 with the reviewed architecture baseline and obtaining macOS 15 Debug/Release CI evidence. **APPROVED — DEC-061.**
 
-Porting A0's RtGuard, warning configuration and no-framework guard is a separate proposal under **DEC-062 — PENDING OWNER APPROVAL**.
+Porting A0's RtGuard, warning configuration and no-framework guard is a separate proposal under **DEC-062 — APPROVED BY OWNER 2026-12-15**.
 
 ## Pull request state (snapshot)
 
@@ -41,7 +41,7 @@ Porting A0's RtGuard, warning configuration and no-framework guard is a separate
 
 **Not implemented:** production DSP, grain scheduler, sampler engine, audio callback, real-time queues, audio device/MIDI integration, UI, framework shell, persistence, AU/VST3 code or performance measurements.
 
-## Decisions requiring owner approval
+## Owner-approved governance decisions
 
 | ID | Proposal | Status |
 |---|---|---|
@@ -51,9 +51,9 @@ Porting A0's RtGuard, warning configuration and no-framework guard is a separate
 | OD-01…OD-07 | Owner decision receipt packet | Awaiting owner decisions |
 | DEC-058…060 | CR-001 product/UX changes | Proposed only; not canonical approval |
 
-## Phase 3 documentation policy proposal
+## Phase 3 documentation policy — approved
 
-No new PHASE3_* analysis documents. Consolidate into PHASE3_STANDALONE_CLOSURE_DOSSIER.md and DSP_ARCHITECTURE.md; preserve and index/archive the remaining source documents. Do not merge PR #6 as-is. **DEC-063 is PENDING OWNER APPROVAL.**
+No new PHASE3_* analysis documents. Consolidate into PHASE3_STANDALONE_CLOSURE_DOSSIER.md and DSP_ARCHITECTURE.md; preserve and index/archive the remaining source documents. Do not merge PR #6 as-is. **DEC-063 is APPROVED BY OWNER 2026-12-15.**
 
 ## Progress accounting
 
@@ -64,4 +64,4 @@ No new PHASE3_* analysis documents. Consolidate into PHASE3_STANDALONE_CLOSURE_D
 - DSP/audio product behavior: not started.
 - R1 product completion: not measurable from documentation or core-type PRs.
 
-**No approval, merge or new product implementation is recorded by this status file.**
+**Owner approval for DEC-061…063 is recorded. No merge of PR #6 or PR #14–#18 and no new DSP/product implementation is recorded by this status file.**
