@@ -23,12 +23,12 @@
 ## Supporting domain specifications
 
 - [AUDIO_IO_SPECIFICATION.md](AUDIO_IO_SPECIFICATION.md)
-- [FREEZE_BEHAVIOR_SPECIFICATION.md](FREEZE_BEHAVIOR_SPECIFICATION.md)
+- [FREEZE_BEHAVIOR_SPECIFICATION.md](https://github.com/marentz120/granular-synth/blob/phase3/architecture-completion-audit/docs/FREEZE_BEHAVIOR_SPECIFICATION.md)
 - [MIDI_SPECIFICATION.md](MIDI_SPECIFICATION.md)
 - [SAMPLER_SPECIFICATION.md](SAMPLER_SPECIFICATION.md)
-- [SAMPLE_AND_STATE_LIFECYCLE_SPECIFICATION.md](SAMPLE_AND_STATE_LIFECYCLE_SPECIFICATION.md)
-- [THREADING_AND_OWNERSHIP_SPECIFICATION.md](THREADING_AND_OWNERSHIP_SPECIFICATION.md)
-- [PARAMETER_ID_SPECIFICATION.md](PARAMETER_ID_SPECIFICATION.md)
+- [SAMPLE_AND_STATE_LIFECYCLE_SPECIFICATION.md](https://github.com/marentz120/granular-synth/blob/phase3/architecture-completion-audit/docs/SAMPLE_AND_STATE_LIFECYCLE_SPECIFICATION.md)
+- [THREADING_AND_OWNERSHIP_SPECIFICATION.md](https://github.com/marentz120/granular-synth/blob/phase3/architecture-completion-audit/docs/THREADING_AND_OWNERSHIP_SPECIFICATION.md)
+- [PARAMETER_ID_SPECIFICATION.md](https://github.com/marentz120/granular-synth/blob/phase3/architecture-completion-audit/docs/PARAMETER_ID_SPECIFICATION.md)
 - [LIVE_PERFORMANCE_SPECIFICATION.md](LIVE_PERFORMANCE_SPECIFICATION.md)
 
 ## Governance and implementation
@@ -36,7 +36,7 @@
 - DEC-061…DEC-063 were approved by Adam on 2026-12-15.
 - Milestone A remains the single build foundation; the bounded A0 safeguards and core-type/process-view work are consolidated on `implementation/standalone-core-mainline`.
 - PR #19 (governance) is merged.
-- PR #6 and PRs #14–#18 are closed as superseded. PR #20 is the consolidated documentation package; PR #22 is the synchronized implementation stack.
+- PR #6 and PRs #14–#18 are closed as superseded. PR #20 is the consolidated documentation package; PR #23 is the synchronized implementation stack.
 - No production DSP, audio callback, device integration, framework shell or R1 sound-generation behavior is implemented yet.
 
 For the complete historical Phase 3 document inventory, use [SOURCE_ARCHIVE_INDEX.md](SOURCE_ARCHIVE_INDEX.md).
