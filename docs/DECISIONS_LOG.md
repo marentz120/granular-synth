@@ -86,7 +86,7 @@ Statuses: **Proposed**, **Approved**, **Rejected**, **Superseded**.
 **Owner:** Adam  
 **Proposed by:** Product Owner / Chief Technical Architect
 
-**Proposal:** Retain Milestone A (implementation/standalone-core-foundation, extended by PRs #15–#18) as the single implementation line. Retire A0 as a competing build foundation. Subject to approval, port only the useful A0 safeguards into Milestone A: the RtGuard test harness, strict warning configuration, no-framework guard and any CI/preset coverage not already present. Do not duplicate the root CMake project or introduce a framework.
+**Proposal:** Retain Milestone A (implementation/standalone-core-foundation, extended by PRs #15–#18) as the single implementation line. Retire A0 as a competing build foundation. Approved implementation: port only the useful A0 safeguards into Milestone A: the RtGuard test harness, strict warning configuration, no-framework guard and any CI/preset coverage not already present. Do not duplicate the root CMake project or introduce a framework.
 
 **Rationale:** Two competing roots/CI definitions create drift. RtGuard and the no-framework guard are useful safeguards, but their integration must be reviewed against the current Milestone A layout and tested.
 
