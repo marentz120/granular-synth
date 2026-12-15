@@ -10,7 +10,7 @@
 
 ## Current authorization
 
-**PENDING OWNER APPROVAL — DEC-061.**
+**APPROVED BY OWNER — DEC-061, DEC-062 and DEC-063 (2026-12-15).**
 
 Previously recorded owner authorization covers Milestone A's framework-independent C++20 build/test foundation. Existing PRs #14–#18 are Draft and unmerged. This status does not authorize new DSP, audio-engine, real-time queue, framework, device, host, UI, benchmark or product-feature work.
 
@@ -22,7 +22,7 @@ Previously recorded owner authorization covers Milestone A's framework-independe
 - Documentation and decision/traceability maintenance.
 
 ### Next increment proposed
-**Milestone A — Foundation Synchronization and CI Validation**, limited to synchronizing PRs #14–#18 with the reviewed architecture baseline and obtaining macOS 15 Debug/Release CI evidence. **PENDING OWNER APPROVAL — DEC-061.**
+**Milestone A — Foundation Synchronization and CI Validation**, limited to synchronizing PRs #14–#18 with the reviewed architecture baseline and obtaining macOS 15 Debug/Release CI evidence. **APPROVED — DEC-061.**
 
 Porting A0's RtGuard, warning configuration and no-framework guard is a separate proposal under **DEC-062 — PENDING OWNER APPROVAL**.
 
@@ -45,9 +45,9 @@ Porting A0's RtGuard, warning configuration and no-framework guard is a separate
 
 | ID | Proposal | Status |
 |---|---|---|
-| DEC-061 | Canonical authorization and next synchronization/CI increment | PENDING OWNER APPROVAL |
-| DEC-062 | Keep Milestone A; port selected A0 safeguards | PENDING OWNER APPROVAL |
-| DEC-063 | Phase 3 documentation freeze and closure packaging | PENDING OWNER APPROVAL |
+| DEC-061 | Canonical authorization and next synchronization/CI increment | Approved by owner 2026-12-15 |
+| DEC-062 | Keep Milestone A; port selected A0 safeguards | Approved by owner 2026-12-15 |
+| DEC-063 | Phase 3 documentation freeze and closure packaging | Approved by owner 2026-12-15 |
 | OD-01…OD-07 | Owner decision receipt packet | Awaiting owner decisions |
 | DEC-058…060 | CR-001 product/UX changes | Proposed only; not canonical approval |
 
