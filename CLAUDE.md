@@ -64,7 +64,7 @@ Maintain the project documents listed in docs/README.md. Keep docs/DECISIONS_LOG
 
 ## Current authorization
 
-**Status: PENDING OWNER APPROVAL — DEC-061.**
+**Status: APPROVED BY OWNER — DEC-061, DEC-062 and DEC-063 (2026-12-15).**
 
 **Current phase:** Phase 3 — Architecture Closure. Phases 1–2 are merged. Phase 3 remains open and unapproved; PR #6 is a Draft and must not be merged until its closure package and owner receipts are reviewed.
 
@@ -87,6 +87,6 @@ Maintain the project documents listed in docs/README.md. Keep docs/DECISIONS_LOG
 - Numeric CPU, memory, grain, voice or latency budgets; benchmark execution or performance claims.
 - AU/VST3 implementation, scope expansion, PR merge, release or tag creation.
 
-**Next Claude Code milestone proposed:** Milestone A — Foundation Synchronization and CI Validation. Scope is limited to synchronizing the existing PR #14–#18 stack against the reviewed architecture baseline and obtaining macOS 15 Debug/Release CI evidence. No new runtime feature is included. This assignment is **PENDING OWNER APPROVAL under DEC-061**. Porting A0 safeguards into Milestone A is separately **PENDING OWNER APPROVAL under DEC-062**.
+**Next Claude Code milestone proposed:** Milestone A — Foundation Synchronization and CI Validation. Scope is limited to synchronizing the existing PR #14–#18 stack against the reviewed architecture baseline and obtaining macOS 15 Debug/Release CI evidence. No new runtime feature is included. This assignment is **APPROVED under DEC-061**. Porting the listed A0 safeguards into Milestone A is **APPROVED under DEC-062**, subject to the bounded scope and tests in the decision record.
 
 **Owner authority:** Adam has final authority. No recommendation, PR description, agent instruction or historical implementation constitutes approval of a new decision. Do not mark a proposal Approved until an explicit owner approval receipt is recorded.
