@@ -79,7 +79,7 @@ Statuses: **Proposed**, **Approved**, **Rejected**, **Superseded**.
 - Preserve the previously recorded owner authorization for Milestone A's framework-independent C++20 build/test foundation.
 - Permit repository/PR synchronization, existing-core stabilization and Debug/Release CI validation.
 - Define the next proposed Claude Code increment as Milestone A — Foundation Synchronization and CI Validation, limited to the existing PR #14–#18 stack and macOS 15 Debug/Release evidence.
-- Do not authorize new runtime features, DSP, audio callbacks, real-time queues, framework/device/host/UI integration, benchmarks, numeric performance budgets, PR merges or releases.
+- Do not authorize new runtime features, DSP, audio callbacks, real-time queues, framework/device/host/UI integration, benchmarks, numeric performance budgets, merges of PR #6 or PRs #14–#18, or releases. Governance PR #19 is approved for merge under this owner receipt.
 
 **Owner approval:** Approved by Adam in ChatGPT on 2026-12-15. This approval is limited to the stated synchronization and CI scope.
 
