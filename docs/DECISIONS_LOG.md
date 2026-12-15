@@ -57,6 +57,60 @@ Statuses: **Proposed**, **Approved**, **Rejected**, **Superseded**.
 
 | DEC-041 | Approve the Phase 2 R1 release-tier classification for all 168 GS requirements as recorded in GRANULAR_SYNTH_REQUIREMENTS.md v1.0 and R1_RELEASE_SCOPE_MATRIX.md | **Approved** | Product-management decision under the owner's explicit delegation (2026-11-27). This approves tier placement only; it does not approve unresolved technical values, architecture, measured resource budgets, or implementation. GS-SEQ-010 is L2; all other tier assignments follow the reconciled matrix. |
 
+
+
+---
+
+### DEC-061 — Canonical Authorization and Next Claude Code Milestone
+
+**Status:** PENDING OWNER APPROVAL  
+**Date:** 2026-12-15  
+**Owner:** Adam  
+**Proposed by:** Product Owner / Chief Technical Architect
+
+**Context:** The CLAUDE.md versions on main, the Phase 3 branch and the implementation branch contain conflicting statements about the current phase and implementation authorization.
+
+**Proposal:**
+- Establish Phase 3 — Architecture Closure as the current phase; Phase 3 remains open and unapproved.
+- Preserve the previously recorded owner authorization for Milestone A's framework-independent C++20 build/test foundation.
+- Permit repository/PR synchronization, existing-core stabilization and Debug/Release CI validation.
+- Define the next proposed Claude Code increment as Milestone A — Foundation Synchronization and CI Validation, limited to the existing PR #14–#18 stack and macOS 15 Debug/Release evidence.
+- Do not authorize new runtime features, DSP, audio callbacks, real-time queues, framework/device/host/UI integration, benchmarks, numeric performance budgets, PR merges or releases.
+
+**Owner approval:** Pending. This proposal does not extend the previously authorized Milestone A scope.
+
+### DEC-062 — Build Foundation Consolidation (A0 vs Milestone A)
+
+**Status:** PENDING OWNER APPROVAL  
+**Date:** 2026-12-15  
+**Owner:** Adam  
+**Proposed by:** Product Owner / Chief Technical Architect
+
+**Proposal:** Retain Milestone A (implementation/standalone-core-foundation, extended by PRs #15–#18) as the single implementation line. Retire A0 as a competing build foundation. Subject to approval, port only the useful A0 safeguards into Milestone A: the RtGuard test harness, strict warning configuration, no-framework guard and any CI/preset coverage not already present. Do not duplicate the root CMake project or introduce a framework.
+
+**Rationale:** Two competing roots/CI definitions create drift. RtGuard and the no-framework guard are useful safeguards, but their integration must be reviewed against the current Milestone A layout and tested.
+
+**Owner approval:** Pending. No A0 port is authorized by this proposal alone.
+
+### DEC-063 — Phase 3 Documentation Freeze and Closure Packaging
+
+**Status:** PENDING OWNER APPROVAL  
+**Date:** 2026-12-15  
+**Owner:** Adam  
+**Proposed by:** Product Owner / Chief Technical Architect
+
+**Proposal:**
+- Stop creating new PHASE3_* analysis documents.
+- Consolidate authoritative Phase 3 outcomes into PHASE3_STANDALONE_CLOSURE_DOSSIER.md and DSP_ARCHITECTURE.md.
+- Preserve all source material; index or archive superseded and duplicate documents rather than deleting history.
+- Pause any scheduled or automated process that posts Phase 3 documentation updates to PR #6.
+- Do not mark SG-00…SG-11 Approved without the relevant owner receipt and/or required implementation or test evidence.
+- Do not merge PR #6 as-is. After consolidation and review, replace its oversized change with a clean, reviewable consolidated change, preferably squash-merged after explicit owner approval.
+
+**Rationale:** The current blocker is owner decisions and missing evidence, not a lack of analysis documents.
+
+**Owner approval:** Pending.
+
 ## Decision record template
 - ID and date:
 - Decision and status:
