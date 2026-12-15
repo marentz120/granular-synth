@@ -728,7 +728,7 @@ This is sequencing clarification only. No owner receipt, finite capacity, platfo
 
 ## 50. Owner-approved Milestone A build evidence boundary — 2026-12-15
 
-DEC-061…DEC-063 are approved by the owner. Milestone A is authorized to synchronize and stabilize the existing framework-independent core and to port the bounded A0 safeguards. The synchronized implementation branch `implementation/standalone-core-mainline` contains compiler warning/determinism modules, Debug/Release presets, the no-framework include guard, test-only RtGuard instrumentation and a macOS 15 CI workflow.
+DEC-061…DEC-063 are approved by the owner. Milestone A is authorized to synchronize and stabilize the existing framework-independent core and to port the bounded A0 safeguards. The synchronized implementation branch `implementation/standalone-core-mainline-v2` contains compiler warning/determinism modules, Debug/Release presets, the no-framework include guard, test-only RtGuard instrumentation and a macOS 15 CI workflow.
 
 This is implementation evidence for the build/test foundation only. It does not satisfy the separate audio/device, sample/decode, resource-admission, parameter registry, persistence, UI or performance evidence required by SG-00…SG-11. RtGuard is limited to global C++ `new`/`delete` detection on the test thread and is not a real-time-safety proof.
 
