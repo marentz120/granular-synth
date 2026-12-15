@@ -5,9 +5,9 @@
 Referenced from `CLAUDE.md` ("Maintain the project documents listed in docs/README.md").
 
 | Document | Purpose | Status |
-| [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) | Active implementation milestone, build evidence and remaining gates | Milestone A in progress |
-| [BUILDING.md](../BUILDING.md) | Framework-independent C++20 build/test foundation and local commands | Milestone A in progress |
 |---|---|---|
+| [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) | Active implementation milestone, build evidence and remaining gates | Milestone A in progress |
+| [BUILDING.md](../BUILDING.md) | Framework-independent C++20 build/test foundation, CI presets and guard limitations | Milestone A in progress |
 | [PRODUCT_VISION.md](PRODUCT_VISION.md) | Product intent, benchmark and approved R1 scope | Updated 2026-11-27 |
 | [R1_PRODUCT_SPECIFICATION.md](R1_PRODUCT_SPECIFICATION.md) | Authoritative R1 product decisions and behavior | Approved product scope v1.0 |
 | [GR_MEGA_FEATURE_MAP.md](GR_MEGA_FEATURE_MAP.md) | Traceable GR-MEGA 1.8.d feature inventory with evidence classes | Phase 1 draft (Issue #1) |
