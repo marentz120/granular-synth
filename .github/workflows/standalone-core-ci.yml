@@ -15,15 +15,15 @@ permissions:
 
 jobs:
   macos-core:
-    timeout-minutes: 15
-    name: macOS 14 / ${{ matrix.build_type }}
-    runs-on: macos-14
+    timeout-minutes: 20
+    name: macOS 15 / ${{ matrix.preset }}
+    runs-on: macos-15
     strategy:
       fail-fast: false
       matrix:
-        build_type:
-          - Debug
-          - Release
+        preset:
+          - ci-debug
+          - ci-release
 
     steps:
       - name: Check out source
@@ -36,13 +36,10 @@ jobs:
           cmake --version
 
       - name: Configure
-        run: >-
-          cmake -S . -B build
-          -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
-          -DGS_BUILD_TESTS=ON
+        run: cmake --preset ${{ matrix.preset }}
 
       - name: Build
-        run: cmake --build build --config ${{ matrix.build_type }} --parallel 2
+        run: cmake --build --preset ${{ matrix.preset }} --parallel 2
 
       - name: Test
-        run: ctest --test-dir build -C ${{ matrix.build_type }} --output-on-failure
+        run: ctest --preset ${{ matrix.preset }}
