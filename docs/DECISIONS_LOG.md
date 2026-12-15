@@ -63,7 +63,7 @@ Statuses: **Proposed**, **Approved**, **Rejected**, **Superseded**.
 
 ### DEC-061 — Canonical Authorization and Next Claude Code Milestone
 
-**Status:** PENDING OWNER APPROVAL  
+**Status:** Approved  
 **Date:** 2026-12-15  
 **Owner:** Adam  
 **Proposed by:** Product Owner / Chief Technical Architect
@@ -77,11 +77,11 @@ Statuses: **Proposed**, **Approved**, **Rejected**, **Superseded**.
 - Define the next proposed Claude Code increment as Milestone A — Foundation Synchronization and CI Validation, limited to the existing PR #14–#18 stack and macOS 15 Debug/Release evidence.
 - Do not authorize new runtime features, DSP, audio callbacks, real-time queues, framework/device/host/UI integration, benchmarks, numeric performance budgets, PR merges or releases.
 
-**Owner approval:** Pending. This proposal does not extend the previously authorized Milestone A scope.
+**Owner approval:** Approved by Adam in ChatGPT on 2026-12-15. This approval is limited to the stated synchronization and CI scope.
 
 ### DEC-062 — Build Foundation Consolidation (A0 vs Milestone A)
 
-**Status:** PENDING OWNER APPROVAL  
+**Status:** Approved  
 **Date:** 2026-12-15  
 **Owner:** Adam  
 **Proposed by:** Product Owner / Chief Technical Architect
@@ -90,11 +90,11 @@ Statuses: **Proposed**, **Approved**, **Rejected**, **Superseded**.
 
 **Rationale:** Two competing roots/CI definitions create drift. RtGuard and the no-framework guard are useful safeguards, but their integration must be reviewed against the current Milestone A layout and tested.
 
-**Owner approval:** Pending. No A0 port is authorized by this proposal alone.
+**Owner approval:** Approved by Adam in ChatGPT on 2026-12-15. Proceed with a minimal, tested port of the listed safeguards into Milestone A; do not duplicate the root build.
 
 ### DEC-063 — Phase 3 Documentation Freeze and Closure Packaging
 
-**Status:** PENDING OWNER APPROVAL  
+**Status:** Approved  
 **Date:** 2026-12-15  
 **Owner:** Adam  
 **Proposed by:** Product Owner / Chief Technical Architect
@@ -109,7 +109,7 @@ Statuses: **Proposed**, **Approved**, **Rejected**, **Superseded**.
 
 **Rationale:** The current blocker is owner decisions and missing evidence, not a lack of analysis documents.
 
-**Owner approval:** Pending.
+**Owner approval:** Approved by Adam in ChatGPT on 2026-12-15.
 
 ## Decision record template
 - ID and date:
