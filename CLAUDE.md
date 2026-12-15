@@ -63,8 +63,30 @@ Do not skip gates without owner approval. Do not attempt to build the entire ins
 Maintain the project documents listed in docs/README.md. Keep docs/DECISIONS_LOG.md and docs/OPEN_QUESTIONS.md current.
 
 ## Current authorization
-Current phase: GR-MEGA reference research and product definition.
 
-Authorized: read public documentation, build a traceable feature map, draft requirements, architecture options, roadmap and risk analysis.
+**Status: APPROVED BY OWNER — DEC-061, DEC-062 and DEC-063 (2026-12-15).**
 
-Not yet authorized: production DSP implementation, framework lock-in, or scope expansion. Wait for technical review and owner approval before implementation.
+**Current phase:** Phase 3 — Architecture Closure. Phases 1–2 are merged. Phase 3 remains open and unapproved; PR #6 is a Draft and must not be merged until its closure package and owner receipts are reviewed.
+
+**Previously recorded owner authorization:** Milestone A — the framework-independent C++20 build and test foundation, including builds and tests. This does not authorize DSP, audio-engine behavior, a framework, host integration, UI, benchmarks or hardware performance claims. Existing implementation PRs #14–#18 remain Draft and unmerged; their presence is not equivalent to acceptance or merge approval.
+
+**Authorized work under the existing scope:**
+- Repository inspection, documentation review and branch/PR synchronization.
+- Build-system maintenance and CI execution for the existing framework-independent core.
+- Debug/Release builds and tests for existing code, including macOS CI validation.
+- Stabilization and defect correction strictly within the existing core value-type, borrowed-view and render-capacity foundations.
+- Documentation consolidation, decision/approval tracking and requirements traceability.
+- Preparation of narrow implementation assignments for owner review.
+
+**Not authorized:**
+- Production DSP, audio callback or audio-engine implementation.
+- Grain scheduling, sampler, voices, effects, sequencer runtime or real-time queues.
+- JUCE, AppKit, SwiftUI, CoreAudio, CoreMIDI or any other framework/host/device integration.
+- Framework/toolchain lock-in or minimum macOS / architecture commitment.
+- Final public parameter IDs, parameter registry semantics or persistence schema.
+- Numeric CPU, memory, grain, voice or latency budgets; benchmark execution or performance claims.
+- AU/VST3 implementation, scope expansion, PR merge, release or tag creation.
+
+**Next Claude Code milestone proposed:** Milestone A — Foundation Synchronization and CI Validation. Scope is limited to synchronizing the existing PR #14–#18 stack against the reviewed architecture baseline and obtaining macOS 15 Debug/Release CI evidence. No new runtime feature is included. This assignment is **APPROVED under DEC-061**. Porting the listed A0 safeguards into Milestone A is **APPROVED under DEC-062**, subject to the bounded scope and tests in the decision record.
+
+**Owner authority:** Adam has final authority. No recommendation, PR description, agent instruction or historical implementation constitutes approval of a new decision. Do not mark a proposal Approved until an explicit owner approval receipt is recorded.
