@@ -43,7 +43,7 @@ No production DSP, audio callback, grain scheduler, sampler runtime, voice alloc
 
 - PR #19 — governance approvals: merged.
 - PR #20 — consolidated Phase 3 documentation package: Draft, awaiting review.
-- PR #23 — synchronized Milestone A/B code stack: Draft, awaiting macOS CI and code review.
+- PR #24 — synchronized Milestone A/B code stack: Draft, awaiting macOS CI and code review.
 - PR #6 and PRs #14–#18: closed as superseded; source branches and history retained.
 
 ## Owner-approved decisions
