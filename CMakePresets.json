@@ -1,0 +1,53 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "GS_BUILD_TESTS": "ON"
+      }
+    },
+    {
+      "name": "ci-debug",
+      "inherits": "base",
+      "displayName": "CI Debug (warnings as errors)",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "GS_WERROR": "ON"
+      }
+    },
+    {
+      "name": "ci-release",
+      "inherits": "base",
+      "displayName": "CI Release (warnings as errors)",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "GS_WERROR": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "ci-debug", "configurePreset": "ci-debug" },
+    { "name": "ci-release", "configurePreset": "ci-release" }
+  ],
+  "testPresets": [
+    {
+      "name": "ci-debug",
+      "configurePreset": "ci-debug",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "ci-release",
+      "configurePreset": "ci-release",
+      "output": { "outputOnFailure": true }
+    }
+  ]
+}
