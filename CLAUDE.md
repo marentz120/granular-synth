@@ -68,7 +68,7 @@ Maintain the project documents listed in docs/README.md. Keep docs/DECISIONS_LOG
 
 **Current phase:** Phase 3 — Architecture Closure. Phases 1–2 are merged. The consolidated Phase 3 closure package was merged in PR #20. Phase 3 itself remains open; SG-00…SG-11 are not closed by the documentation package or the build foundation.
 
-**Previously recorded owner authorization:** Milestone A — framework-independent C++20 build/test foundation, including builds and tests. DEC-061/062 now authorize synchronization and stabilization of that foundation, the core value types and borrowed process-boundary views, the bounded A0 safeguard port, and macOS 15 Debug/Release CI validation on `implementation/standalone-core-final`. PR #25 is the active Draft implementation PR.
+**Previously recorded owner authorization:** Milestone A — framework-independent C++20 build/test foundation, including builds and tests. DEC-061/062 now authorize synchronization and stabilization of that foundation, the core value types and borrowed process-boundary views, the bounded A0 safeguard port, and macOS 15 Debug/Release CI validation on `implementation/standalone-core-mainline`. PR #25 is the active Draft implementation PR.
 
 **Authorized work:**
 - Repository inspection and synchronization.
