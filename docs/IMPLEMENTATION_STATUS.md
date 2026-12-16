@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-15  
 **Owner approvals:** DEC-061, DEC-062 and DEC-063 approved by Adam on 2026-12-15.  
-**Active implementation line:** `implementation/standalone-core-final`.  
+**Active implementation line:** `implementation/standalone-core-mainline`.  
 **Execution boundary:** macOS Standalone, framework-independent C++20 core only.
 
 ## Current state
