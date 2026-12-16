@@ -34,7 +34,7 @@
 ## Governance and implementation
 
 - DEC-061…DEC-063 were approved by Adam on 2026-12-15.
-- Milestone A remains the single build foundation; the bounded A0 safeguards and core-type/process-view work are consolidated on `implementation/standalone-core-final`.
+- Milestone A remains the single build foundation; the bounded A0 safeguards and core-type/process-view work are consolidated on `implementation/standalone-core-mainline`.
 - PR #19 (governance) is merged.
 - PR #6, #7, #10 and PRs #14–#18 are closed as superseded. PR #20 is the consolidated documentation package; PR #25 is the synchronized implementation stack.
 - No production DSP, audio callback, device integration, framework shell or R1 sound-generation behavior is implemented yet.
