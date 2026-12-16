@@ -16,7 +16,7 @@ constexpr auto rejected = RuntimeLifecycleTransition::Rejected;
 
 int fail(const char* message)
 {
-    std::cerr << message << '\\n';
+    std::cerr << message << '\n';
     return 1;
 }
 
@@ -117,6 +117,6 @@ int main()
         return fail("generation identity changed during lifecycle transitions");
     }
 
-    std::cout << "Runtime lifecycle state-machine tests passed\\n";
+    std::cout << "Runtime lifecycle state-machine tests passed\n";
     return 0;
 }
