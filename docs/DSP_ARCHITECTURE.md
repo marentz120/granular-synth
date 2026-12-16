@@ -556,7 +556,7 @@ The owner-approved implementation increment is limited to the framework-independ
 
 The build foundation now includes shared compiler-warning policy, floating-point compiler constraints, CMake Debug/Release presets, a mechanical public-core no-framework include guard and test-only global `new`/`delete` RtGuard instrumentation. RtGuard does not prove that a future audio callback is real-time safe.
 
-The synchronized code stack is consolidated in PR #25 on `implementation/standalone-core-final`; it comprises value types and borrowed process-boundary views, including render-capacity and generation validation. These are core foundations, not a running synthesizer. No production DSP, audio callback, grain scheduler, sampler runtime, voice engine, FX, sequencer runtime, CoreAudio/CoreMIDI integration, application UI or performance measurement is evidenced by those PRs.
+The synchronized code stack is consolidated in PR #25 on `implementation/standalone-core-mainline`; it comprises value types and borrowed process-boundary views, including render-capacity and generation validation. These are core foundations, not a running synthesizer. No production DSP, audio callback, grain scheduler, sampler runtime, voice engine, FX, sequencer runtime, CoreAudio/CoreMIDI integration, application UI or performance measurement is evidenced by those PRs.
 
 **Build/CI evidence must be stated per environment.** Linux GNU/Clang results are not macOS results. The macOS 15 Debug and Release workflow in PR #25 is the active validation path; only completed green jobs with their CTest output count as macOS build evidence. CI runner selection does not approve a minimum macOS deployment target, Universal 2 architecture or hardware support promise.
 
