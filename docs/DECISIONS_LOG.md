@@ -137,3 +137,36 @@ Statuses: **Proposed**, **Approved**, **Rejected**, **Superseded**.
 **Implementation policy:** Work on a separate branch based on the reviewed foundation branch. Keep PR #25 unchanged and unmerged. Submit the lifecycle increment as a separate PR for CI and review. No merge or release is authorized by DEC-064.
 
 **Owner approval:** Explicitly approved by Adam in ChatGPT on 2026-12-16.
+
+
+### DEC-065 — Bounded Runtime Ownership Transfer
+
+**Status:** Approved  
+**Date:** 2026-12-18  
+**Owner:** Adam
+
+**Context:** DEC-064 delivered the value-only lifecycle state model but did not authorize resource ownership, pointer publication, atomic synchronization or bounded queues. The owner has now explicitly approved the next bounded ownership/transfer increment.
+
+**Decision:** For the initial single-render-thread architecture, use two independent fixed-capacity Single-Producer/Single-Consumer (SPSC) ownership-transfer channels:
+1. Publication: one non-render producer (Control, after Loader preparation completes) transfers a fully prepared immutable generation handle to Render.
+2. Retirement: Render transfers a generation it has stopped reading to Housekeeping, which is the sole consumer and performs reclamation.
+
+The channel uses a compile-time-capacity ring buffer with one sentinel slot and std::atomic<std::size_t> indices. Producer publication uses release ordering; consumer observation uses acquire ordering. Consumer slot release uses release ordering; producer reuse observes it with acquire ordering. Compilation requires std::atomic<std::size_t>::is_always_lock_free.
+
+**Alternatives considered:**
+- Mutex queue: rejected because Render may block.
+- Atomic shared ownership/reference counting: deferred because final-owner destruction can occur on Render and lock-free guarantees/lifetime behavior are not sufficiently explicit.
+- Hazard pointers/epoch reclamation: deferred as unnecessary complexity for the initial single-reader topology; reconsider if concurrency topology expands.
+- Fixed-capacity SPSC: selected because each handoff has one defined producer and one defined consumer, with bounded O(1) transfer and explicit ownership movement.
+
+**Included:** Generic move-only handle transfer primitive; compile-time capacity parameter; full/empty behavior; producer ownership preservation on full; FIFO transfer; concurrent SPSC stress test; Debug/Release CI.
+
+**Constraints:** Exactly one producer and one consumer per channel for its lifetime. Control/Loader must funnel publication through one producer. Queue operations do not allocate storage; RT use additionally requires a non-allocating, non-blocking handle move and moved-from destructor. Queue destruction and any cleanup of queued handles must occur only after both contexts stop and outside Render.
+
+**Not decided:** Production queue capacities, memory/resource budgets, admission limits, overflow/fallback policy, pending-candidate count, render activation coordinator, shutdown controller, and hardware/device integration. If retirement transfer is full, Render must retain the active generation and defer activation; it must not block, allocate, destroy or overwrite the active handle. Production admission policy requires SG-05/Q-T07 evidence.
+
+**Explicit exclusions:** DSP, audio callback, CoreAudio/CoreMIDI, framework/device/host/UI integration, multiple render threads, numeric resource budgets, and any claim that this primitive proves complete real-time safety.
+
+**Implementation policy:** Separate branch and PR stacked on the reviewed lifecycle increment; PR #25 and PR #28 remain unchanged and unmerged. No merge or release is authorized.
+
+**Owner approval:** Explicitly approved by Adam in ChatGPT on 2026-12-18.
