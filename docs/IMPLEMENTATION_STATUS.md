@@ -1,13 +1,13 @@
 # GRANULAR SYNTH — Implementation Status
 
-**Updated:** 2026-12-15  
+**Updated:** 2026-12-18  
 **Owner approvals:** DEC-061, DEC-062 and DEC-063 approved by Adam on 2026-12-15.  
-**Active implementation line:** `implementation/standalone-core-mainline`.  
+**Active implementation line:** `implementation/audio-path-contract-v0`.  
 **Execution boundary:** macOS Standalone, framework-independent C++20 core only.
 
 ## Current state
 
-The Phase 3 documentation consolidation was merged to main in PR #20. The code-focused Milestone A/B core stack is proposed in PR #25, based directly on the updated main branch.
+The Phase 3 documentation consolidation was merged to main in PR #20. The implementation stack now contains the standalone C++20 foundation (PR #25), runtime lifecycle model (PR #28), SPSC ownership transfer (PR #29), bounded activation/shutdown coordinator (PR #30), and framework-independent Audio Path block contract (PR #31). PRs #25 and #28–#31 remain separate Draft pull requests; none has been merged or released.
 
 ## Implemented in PR #25
 
@@ -21,31 +21,48 @@ The Phase 3 documentation consolidation was merged to main in PR #20. The code-f
 - Borrowed mono/stereo audio bus views with extent validation.
 - Borrowed `ProcessBlockView` envelope with main/layer input/output views.
 - `RenderCapacity` with caller-supplied maximum and exact generation validation.
+ 
+## Implemented in PR #28–#31
+
+- PR #28 / DEC-064: value-only generation lifecycle state model with legal-transition validation.
+- PR #29 / DEC-065: fixed-capacity SPSC ownership-transfer queue with release/acquire ordering, producer ownership preservation on full, and concurrent stress coverage.
+- PR #30 / DEC-066: one-active/one-pending activation coordinator, bounded Render-boundary work, retirement backpressure, stop acknowledgment and quiescent shutdown handoff.
+- PR #30 verification: 50,000-generation concurrent producer/render/housekeeping stress test; exactly-once destruction ledger; Linux ThreadSanitizer.
+- PR #31 / DEC-067: header-only Audio Path entry utility around ProcessBlockView; noexcept processor contract; deterministic silence on processor failure; zero-frame no-op behavior; selected allocation instrumentation.
+
 
 ## Test targets
 
-Seven CTest entries are registered:
+Eleven CTest entries are registered:
 - `gs.build_smoke`
 - `gs.core_types`
 - `gs.audio_bus_views`
 - `gs.render_capacity`
 - `gs.process_block_views`
+- `gs.runtime_lifecycle`
+- `gs.spsc_transfer_queue`
+- `gs.runtime_activation_coordinator`
+- `gs.audio_process_contract`
 - `gs.rt_guard`
 - `gs.no_framework_in_core`
 
-GitHub Actions run #201 is queued for macOS 15 Debug and Release. Neither job is yet verified as passed. Both must complete successfully, with all seven CTest entries passing, before this branch is called macOS-verified. Historical Linux GNU/Clang results remain separate from macOS evidence.
+The latest PR #31 head is undergoing macOS 15 Debug/Release CI and Linux ThreadSanitizer. Do not claim exact-head success until all jobs complete and test logs are inspected. PR #30's latest base head was verified by run #256 (macOS Debug/Release and Linux ThreadSanitizer all passed).
 
 ## Explicitly not implemented
 
-No production DSP, audio callback, grain scheduler, sampler runtime, voice allocator, FX, sequencer runtime, audio device/MIDI integration, application shell/UI, parameter registry, persistence implementation, AU/VST3 code or measured performance budget.
+No production DSP algorithms, hardware audio callback/device adapter, CoreAudio/CoreMIDI, grain scheduler, sampler runtime, voice allocator, FX, sequencer runtime, application shell/UI, parameter registry, persistence implementation, AU/VST3 code, output aliasing policy, supported sample-rate/buffer matrix, or measured performance budget. The Audio Path entry contract is not a hardware callback and does not prove complete RT safety.
 
 ## Pull request status
 
 - PR #19 — governance approvals: merged.
 - PR #20 — consolidated Phase 3 documentation package: merged.
-- PR #25 — synchronized Milestone A/B code stack: Draft, awaiting macOS CI and code review.
-- PR #6, #7, #10, and #14–#18: closed as superseded; source branches and history retained.
-- PRs #21–#24: closed as superseded by PR #25.
+- PR #25 — standalone core foundation: Draft, open, unmerged.
+- PR #28 — runtime generation lifecycle: Draft, open, unmerged.
+- PR #29 — SPSC ownership transfer: Draft, open, unmerged.
+- PR #30 — bounded activation/retirement/shutdown coordinator: Draft, open, unmerged.
+- PR #31 — framework-independent Audio Path entry contract: Draft, open, unmerged.
+- PR #6, #7, #10, #14–#18, and #21–#24: closed/superseded; history retained.
+- No merge or release is authorized.
 
 ## Owner-approved decisions
 
@@ -54,6 +71,10 @@ No production DSP, audio callback, grain scheduler, sampler runtime, voice alloc
 | DEC-061 | Canonical authorization and Milestone A synchronization/CI | Approved 2026-12-15 |
 | DEC-062 | Consolidate Milestone A and port bounded A0 safeguards | Approved 2026-12-15 |
 | DEC-063 | Freeze Phase 3 analysis-document production and consolidate closure package | Approved 2026-12-15 |
+| DEC-064 | Bounded runtime generation lifecycle state model | Approved 2026-12-16 |
+| DEC-065 | Bounded SPSC runtime ownership transfer | Approved 2026-12-18 |
+| DEC-066 | Bounded activation, retirement and shutdown coordination | Implementation authorized within proposal boundaries |
+| DEC-067 | Framework-independent Audio Path block-processing entry contract | Approved 2026-12-18 |
 
 ## Remaining gates
 

@@ -73,6 +73,16 @@ if(BUILD_TESTING AND GS_BUILD_TESTS)
     target_link_libraries(gs_runtime_activation_coordinator_tests PRIVATE GranularSynth::Core)
     add_test(NAME gs.runtime_activation_coordinator COMMAND gs_runtime_activation_coordinator_tests)
 
+    add_executable(gs_audio_process_contract_tests
+        tests/audio_process_contract_tests.cpp
+        tests/support/src/RtGuard.cpp
+    )
+    target_include_directories(gs_audio_process_contract_tests PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/support/include"
+    )
+    target_link_libraries(gs_audio_process_contract_tests PRIVATE GranularSynth::Core)
+    add_test(NAME gs.audio_process_contract COMMAND gs_audio_process_contract_tests)
+
     # Test-only global new/delete instrumentation. It is not production code or a
     # real-time-safety proof; see tests/support/include/gs/test/RtGuard.h.
     add_executable(gs_rt_guard_tests
