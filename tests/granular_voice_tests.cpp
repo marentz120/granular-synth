@@ -1,0 +1,137 @@
+#include "granular/engine/granular_voice.hpp"
+#include "gs/test/RtGuard.h"
+#include <array>
+#include <iostream>
+#include <span>
+
+namespace {
+using granular::core::FrameCount;
+using granular::core::GrainState;
+using granular::core::GranularVoice;
+using granular::core::SampleBufferView;
+
+int fail(const char* message) { std::cerr << message << '\n'; return 1; }
+bool near(float a, float b, float tolerance = 1.0e-5F) noexcept {
+    return std::abs(a - b) <= tolerance;
+}
+std::optional<SampleBufferView> mono_sample(const std::array<float, 5>& pcm) {
+    return SampleBufferView::create(
+        {std::span<const float>{pcm}, std::span<const float>{}}, 1U, FrameCount{pcm.size()});
+}
+
+int test_single_grain_render() {
+    const std::array<float, 5> pcm{1, 2, 3, 4, 5};
+    const std::array<float, 3> window{1, 1, 1};
+    std::array<GrainState, 2> grains{};
+    const auto sample = mono_sample(pcm);
+    if (!sample) return fail("mono sample fixture failed");
+    auto voice = GranularVoice::create(
+        *sample, grains, window, 0U, 5U, 3U, 4U, 0.0, 0.0, 1.0);
+    if (!voice) return fail("granular voice creation failed");
+    std::array<float, 3> left{};
+    std::array<float, 3> right{};
+    if (!voice->render_add(left, right))
+        return fail("granular render rejected equal-sized output spans");
+    for (std::size_t i = 0U; i < 3U; ++i) {
+        const float expected = static_cast<float>(i + 1U);
+        if (!near(left[i], expected) || !near(right[i], expected))
+            return fail("single grain output did not match sample playback");
+    }
+    if (voice->active_grain_count() != 0U)
+        return fail("grain did not retire at its declared duration");
+    return 0;
+}
+
+int test_overlapping_grains_and_capacity_backpressure() {
+    const std::array<float, 5> pcm{1, 2, 3, 4, 5};
+    const std::array<float, 3> window{1, 1, 1};
+    std::array<GrainState, 1> grains{};
+    const auto sample = mono_sample(pcm);
+    if (!sample) return fail("capacity fixture failed");
+    auto voice = GranularVoice::create(
+        *sample, grains, window, 0U, 5U, 3U, 1U, 0.0, 1.0, 0.0);
+    if (!voice) return fail("capacity voice creation failed");
+    std::array<float, 2> left{};
+    std::array<float, 2> right{};
+    if (!voice->render_add(left, right))
+        return fail("capacity render failed");
+    if (voice->dropped_spawn_count() != 1U)
+        return fail("full grain storage did not deterministically drop one spawn");
+    if (voice->active_grain_count() != 1U)
+        return fail("grain capacity was exceeded or active grain was lost");
+    return 0;
+}
+
+int test_stereo_and_window_shape() {
+    const std::array<float, 5> left_pcm{1, 1, 1, 1, 1};
+    const std::array<float, 5> right_pcm{2, 2, 2, 2, 2};
+    const auto sample = SampleBufferView::create(
+        {std::span<const float>{left_pcm}, std::span<const float>{right_pcm}},
+        2U, FrameCount{5U});
+    const std::array<float, 3> window{0, 1, 0};
+    std::array<GrainState, 1> grains{};
+    if (!sample) return fail("stereo sample fixture failed");
+    auto voice = GranularVoice::create(
+        *sample, grains, window, 0U, 5U, 3U, 4U, 0.0, 0.0, 0.0);
+    if (!voice) return fail("stereo voice creation failed");
+    std::array<float, 3> left{};
+    std::array<float, 3> right{};
+    if (!voice->render_add(left, right))
+        return fail("stereo render failed");
+    if (left[0] != 0.0F || left[1] != 1.0F || left[2] != 0.0F
+        || right[0] != 0.0F || right[1] != 2.0F || right[2] != 0.0F)
+        return fail("stereo channels or grain window were not applied independently");
+    return 0;
+}
+
+int test_reset_and_rt_allocation_guard() {
+    const std::array<float, 5> pcm{1, 2, 3, 4, 5};
+    const std::array<float, 3> window{1, 1, 1};
+    std::array<GrainState, 2> grains{};
+    const auto sample = mono_sample(pcm);
+    if (!sample) return fail("reset fixture failed");
+    auto voice = GranularVoice::create(
+        *sample, grains, window, 0U, 5U, 3U, 4U, 0.0, 0.0, 1.0);
+    if (!voice) return fail("reset voice creation failed");
+    std::array<float, 3> left{};
+    std::array<float, 3> right{};
+    gs::test::resetRealtimeViolations();
+    {
+        gs::test::RealtimeSectionGuard guard;
+        if (!voice->render_add(left, right))
+            return fail("guarded render failed");
+    }
+    if (gs::test::realtimeViolationCount() != 0U)
+        return fail("granular render triggered selected allocation/deallocation guard");
+    voice->reset();
+    if (voice->active_grain_count() != 0U || voice->dropped_spawn_count() != 0U)
+        return fail("granular reset did not clear runtime state");
+    return 0;
+}
+
+int test_invalid_configuration() {
+    const std::array<float, 5> pcm{1, 2, 3, 4, 5};
+    const std::array<float, 3> window{0, 1, 0};
+    std::array<GrainState, 1> grains{};
+    const auto sample = mono_sample(pcm);
+    if (!sample) return fail("invalid config fixture failed");
+    const std::array<float, 2> bad_window{0, 2};
+    if (GranularVoice::create(*sample, grains, window, 0U, 5U, 0U, 1U, 0, 0, 1)
+        || GranularVoice::create(*sample, grains, window, 0U, 5U, 1U, 0U, 0, 0, 1)
+        || GranularVoice::create(*sample, grains, window, 0U, 5U, 1U, 1U, 5, 0, 1)
+        || GranularVoice::create(*sample, grains, bad_window, 0U, 5U, 1U, 1U, 0, 0, 1))
+        return fail("invalid granular voice configuration was accepted");
+    return 0;
+}
+} // namespace
+
+int main() {
+    if (test_single_grain_render() != 0
+        || test_overlapping_grains_and_capacity_backpressure() != 0
+        || test_stereo_and_window_shape() != 0
+        || test_reset_and_rt_allocation_guard() != 0
+        || test_invalid_configuration() != 0)
+        return 1;
+    std::cout << "Granular voice tests passed\n";
+    return 0;
+}

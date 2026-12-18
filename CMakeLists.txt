@@ -91,6 +91,16 @@ if(BUILD_TESTING AND GS_BUILD_TESTS)
     target_link_libraries(gs_sampler_playback_cursor_tests PRIVATE GranularSynth::Core)
     add_test(NAME gs.sampler_playback_cursor COMMAND gs_sampler_playback_cursor_tests)
 
+    add_executable(gs_granular_voice_tests
+        tests/granular_voice_tests.cpp
+        tests/support/src/RtGuard.cpp
+    )
+    target_include_directories(gs_granular_voice_tests PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/support/include"
+    )
+    target_link_libraries(gs_granular_voice_tests PRIVATE GranularSynth::Core)
+    add_test(NAME gs.granular_voice COMMAND gs_granular_voice_tests)
+
     # Test-only global new/delete instrumentation. It is not production code or a
     # real-time-safety proof; see tests/support/include/gs/test/RtGuard.h.
     add_executable(gs_rt_guard_tests

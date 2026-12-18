@@ -4,6 +4,7 @@
 #include <cmath>
 #include <iostream>
 #include <span>
+#include <limits>
 
 namespace {
 using granular::core::CubicHermiteInterpolator;
@@ -62,7 +63,7 @@ int test_boundaries_and_invalid_positions() {
         || CubicHermiteInterpolator::read(samples, 2.0) != 6.0F
         || CubicHermiteInterpolator::read(samples, 8.0) != 6.0F)
         return fail("interpolation boundary extension was not clamped");
-    if (CubicHermiteInterpolator::read(samples, NAN) != 0.0F
+    if (CubicHermiteInterpolator::read(samples, std::numeric_limits<double>::quiet_NaN()) != 0.0F
         || CubicHermiteInterpolator::read(std::span<const float>{}, 0.0) != 0.0F)
         return fail("invalid or empty interpolation input was not silent");
     return 0;
