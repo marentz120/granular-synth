@@ -43,7 +43,7 @@ jobs:
 
       - name: Test
         run: ctest --preset ${{ matrix.preset }}
-\n
+
   linux-thread-sanitizer:
     timeout-minutes: 20
     name: Linux / ThreadSanitizer
