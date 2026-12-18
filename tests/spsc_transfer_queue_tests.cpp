@@ -1,4 +1,5 @@
 #include "granular/core/spsc_transfer_queue.hpp"
+#include "gs/test/RtGuard.h"
 
 #include <atomic>
 #include <cstddef>
@@ -6,6 +7,7 @@
 #include <iostream>
 #include <memory>
 #include <thread>
+#include <utility>
 #include <utility>
 
 namespace
@@ -52,6 +54,43 @@ int test_capacity_and_ownership()
     if (queue.try_pop())
     {
         return fail("empty queue returned an item");
+    }
+
+    return 0;
+}
+
+
+int test_render_path_selected_allocation_guard()
+{
+    SpscTransferQueue<std::uint64_t, 2U> queue;
+    bool operations_succeeded = true;
+
+    gs::test::resetRealtimeViolations();
+    {
+        gs::test::RealtimeSectionGuard guard;
+        std::uint64_t first = 101U;
+        std::uint64_t second = 202U;
+        std::uint64_t rejected = 303U;
+
+        operations_succeeded = queue.try_push(std::move(first))
+            && queue.try_push(std::move(second))
+            && !queue.try_push(std::move(rejected));
+
+        const auto popped_first = queue.try_pop();
+        const auto popped_second = queue.try_pop();
+        operations_succeeded = operations_succeeded
+            && popped_first.has_value() && *popped_first == 101U
+            && popped_second.has_value() && *popped_second == 202U
+            && !queue.try_pop().has_value();
+    }
+
+    if (!operations_succeeded)
+    {
+        return fail("render-path guard fixture observed incorrect queue behavior");
+    }
+    if (gs::test::realtimeViolationCount() != 0U)
+    {
+        return fail("SPSC queue operations triggered selected allocation/deallocation guard");
     }
 
     return 0;
@@ -113,6 +152,10 @@ int test_single_producer_consumer_stress()
 int main()
 {
     if (test_capacity_and_ownership() != 0)
+    {
+        return 1;
+    }
+    if (test_render_path_selected_allocation_guard() != 0)
     {
         return 1;
     }
