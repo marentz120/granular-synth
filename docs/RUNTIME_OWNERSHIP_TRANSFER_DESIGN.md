@@ -55,6 +55,7 @@ The first code slice adds:
 - Exact-capacity/full behavior and producer ownership preservation tests.
 - FIFO move-only ownership transfer tests.
 - Concurrent single-producer/single-consumer stress test.
+- A test-only `RtGuard` fixture verifies queue operations trigger no selected global `new`/`delete` instrumentation while guarded; this is not a complete RT-safety proof.
 - Compile-time requirement for always-lock-free `size_t` atomics.
 - Debug/Release CI coverage.
 
