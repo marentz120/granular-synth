@@ -78,7 +78,7 @@ int test_single_producer_consumer_stress()
     });
 
     std::uint64_t expected = 0U;
-    while (expected < item_count)
+    while (expected < kItemCount)
     {
         auto item = queue.try_pop();
         if (!item)
@@ -96,7 +96,7 @@ int test_single_producer_consumer_stress()
     }
 
     producer.join();
-    if (failed.load(std::memory_order_relaxed) || expected != item_count)
+    if (failed.load(std::memory_order_relaxed) || expected != kItemCount)
     {
         return fail("SPSC concurrent transfer stress failed");
     }
