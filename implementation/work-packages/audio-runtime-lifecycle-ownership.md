@@ -1,10 +1,10 @@
 # Audio Runtime Lifecycle & Ownership — Work Package
 
-**Status:** Prepared for owner/architecture review; not an implementation authorization.  
-**Date:** 2026-12-15  
+**Status:** Partially authorized under DEC-064/065; this remains the architecture and acceptance baseline.  
+**Date:** 2026-12-18  
 **Target:** GRANULAR SYNTH R1, macOS Standalone, framework-independent C++ core  
 **Planning branch:** `planning/audio-runtime-lifecycle-ownership`  
-**Prerequisite:** PR #25 must pass macOS 15 Debug and Release CI and complete technical review before this work can enter implementation.
+**Baseline evidence:** PR #28 CI passed on macOS 15 Debug and Release, including the consolidated foundation and lifecycle state-model source. PR #25 and PR #28 remain open and unmerged. PR #29 is the separate DEC-065 ownership-transfer implementation.
 
 ## 1. Purpose
 
@@ -17,12 +17,12 @@ This package deliberately does **not** implement DSP, an audio callback, CoreAud
 This package follows the current repository baseline:
 
 - DEC-043: active execution boundary is macOS Standalone; this does not remove approved future AU/VST3 product scope.
-- DEC-061/062: authorization is limited to the consolidated C++20 foundation, safeguards and CI validation.
+- DEC-061/062: establish the consolidated C++20 foundation, safeguards and CI baseline. DEC-064 and DEC-065 explicitly extend implementation authority for the bounded lifecycle model and first ownership-transfer increment.
 - DEC-063: Phase 3 analysis-document production is frozen; authoritative architecture and closure status remain in the consolidated dossier and DSP architecture.
-- PR #25: no production runtime feature is authorized by the current implementation PR.
+- PR #25: foundation only; no runtime feature is implemented there. PR #28 adds the lifecycle state model; PR #29 adds the first bounded ownership-transfer primitive.
 - SG-00…SG-11 remain open. A proposed contract or planned fixture is not approval, implementation or verification.
 
-**Implementation is blocked** until the owner explicitly authorizes the next implementation increment and the applicable architecture gates and unresolved decisions are dispositioned. This package must not be used to infer approval of Q-T01/Q-T03/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17, AC-AUD-028, framework selection, device APIs, numeric resource budgets, or public parameter/persistence contracts.
+**Authorization boundary:** DEC-064 authorizes only the value-only lifecycle state model. DEC-065 authorizes only the initial fixed-capacity, compile-time-parameterized SPSC ownership-transfer primitive for the single-render-thread topology. The remaining runtime integration is still gated. Neither decision approves Q-T01/Q-T03/Q-T07/Q-T12/Q-T15/Q-T16/Q-T17, AC-AUD-028, framework selection, device APIs, production queue capacities, numeric resource budgets, or public parameter/persistence contracts.
 
 ## 3. Scope
 
@@ -33,13 +33,13 @@ This package follows the current repository baseline:
 3. Safe handoff of fully prepared immutable runtime state to the render context.
 4. Retirement protocol that prevents destruction while the render context may still reference an object.
 5. Shutdown ordering and failure behavior at the lifecycle boundary.
-6. Deterministic, headless test fixtures for lifecycle and ownership once implementation is authorized.
+6. Deterministic, headless test fixtures for each explicitly authorized lifecycle and ownership increment.
 
 ### Explicitly excluded
 
 - Any production audio processing or callback.
 - CoreAudio/CoreMIDI, JUCE, AppKit, SwiftUI or other platform/framework integration.
-- Queue capacities, memory limits, grain/voice counts, CPU budgets or latency promises.
+- Production queue capacities, memory limits, grain/voice counts, CPU budgets or latency promises. The SPSC primitive accepts a compile-time capacity parameter; no production value is selected.
 - Final command schema, public API names, parameter IDs, state serialization format or project container schema.
 - Sample decoding, SRC, Freeze capture semantics, recording, MIDI ingress, effects, sequencer or UI behavior.
 - Parallel render workers; the current architecture direction is a single render thread for initial R1, subject to the Q-T08 disposition and later profiling.
@@ -193,15 +193,15 @@ Acceptance requires all applicable fixtures to pass in Debug and Release on the 
 | SG-11 | Reproducible test evidence | Approve test harness, toolchain and reference matrix |
 | Q-T01 / Q-T03 | Framework and supported platform baseline | Resolve before shell/device integration; this package remains framework-free |
 
-## 12. Implementation sequence after authorization
+## 12. Implementation sequence and current disposition
 
-1. Add lifecycle state types and transition validation in the framework-free core.
-2. Add deterministic fake-context tests for all legal/illegal state transitions.
-3. Implement candidate ownership and publication handoff with a selected, reviewed bounded mechanism.
-4. Implement render-side activation/relinquishment without DSP or platform integration.
-5. Implement non-RT reclamation and shutdown coordination.
-6. Add concurrency, failure-injection, stress and render-path instrumentation tests.
-7. Review memory accounting and queue bounds against Q-T07/SG-05 before accepting the increment.
+1. **Lifecycle state types and transition validation:** implemented in PR #28; Debug/Release CI passed.
+2. **Deterministic lifecycle tests:** implemented in PR #28.
+3. **Bounded ownership-transfer primitive:** implemented as the first DEC-065 slice in PR #29; CI and independent review are pending.
+4. **Render-side activation/relinquishment:** not yet implemented; must preserve the active handle if retirement transfer cannot accept it.
+5. **Non-RT reclamation and shutdown coordination:** not yet implemented; teardown must follow acknowledged render stop.
+6. **Concurrency, failure-injection, stress and render-path instrumentation:** initial SPSC stress test is in PR #29; broader race/failure/RT-context evidence remains open.
+7. **Production memory accounting, queue capacities and admission policy:** remain gated by Q-T07/SG-05 and measured workload evidence.
 
 Each step should be a small commit and independently reviewable. No new dependency or framework should be introduced.
 
@@ -215,8 +215,9 @@ Each step should be a small commit and independently reviewable. No new dependen
 - [x] Real-time invariants and evidence limitations stated.
 - [x] Fifteen acceptance fixtures specified.
 - [x] Dependencies and authorization gates mapped.
-- [ ] Owner approves implementation scope.
-- [ ] PR #25 passes CI and technical review.
-- [ ] Runtime implementation and tests completed after authorization.
+- [x] Owner approves the bounded DEC-064/065 increments; broader runtime integration remains gated.
+- [x] Foundation and lifecycle source pass macOS 15 Debug/Release CI on PR #28 head.
+- [ ] PR #29 ownership-transfer CI and independent review complete.
+- [ ] Render activation, retirement integration, Housekeeping reclamation and shutdown coordination implemented and verified.
 
-**Completion statement:** The planning/work-package deliverable is complete. The runtime itself is not implemented, tested or approved by this document.
+**Completion statement:** This package remains the architecture/acceptance baseline. The lifecycle state model is implemented and CI-verified; the initial SPSC transfer primitive is implemented with CI pending. A complete runtime, audio callback, hardware audio behavior and full real-time-safety proof are not yet implemented or verified.
