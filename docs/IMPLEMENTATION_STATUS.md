@@ -66,10 +66,11 @@ CI is commit-scoped. PR descriptions record exact HEAD SHAs and run IDs. The lat
 - PR #29 HEAD `ae6c920d28e0dc2e1e299f833d730b10d99e9a5d`: run #238 passed Debug and Release, 9/9 each.
 - PR #30 HEAD `856d1d7e1d763d97f1fc25c9719620874ec9d926`: run #256 passed Debug and Release, 10/10 each; Linux TSan selected concurrency tests passed 2/2.
 - PR #31 HEAD `b97bc2e854408efb6d5c311b8c337b179ff8b7c2`: run #267 Release passed 11/11; Linux TSan selected concurrency tests passed 2/2; Debug remained queued.
-- PR #32 HEAD `16dc6cf9a1390c426c7cdb4640c3d15b0ff2560b`: run #276 Linux TSan passed the selected concurrency tests 2/2 and compiled the DSP test target; macOS Debug/Release remained queued.
-- PR #33 HEAD `a9a602ac73c8f845370b198dc66f22c16f4de0ce`: run #284 Linux TSan passed the selected concurrency tests 2/2 and compiled the DSP and Sampler test targets; macOS Debug/Release remained queued.
+- PR #32 HEAD `e2aef855207774a60e5279498bcd79cd849701ee`: run #307 Linux TSan passed the selected concurrency tests 2/2; macOS Debug/Release remain queued.
+- PR #33 HEAD `d2956671244c058b405bfe5c2eef4c7056f96207`: run #309 Linux TSan passed the selected concurrency tests 2/2 and compiled DSP/Sampler targets; macOS Debug/Release remain queued. The previous Debug failure on parent HEAD `a9a602ac73c8f845370b198dc66f22c16f4de0ce` was caused by float-valued `NAN`/`INFINITY` macros under Apple Clang `-Wdouble-promotion`; both call sites are now explicitly double-typed.
+- PR #38 HEAD `841e8903a3b158823dd139ecb9681ff4c3dcab52`: run #319 macOS Debug/Release are queued; the one-line C++20 target-feature correction for canonical mainline is not yet verified.
 
-The documentation correction creates a new PR #33 head; prior CI is parent-commit evidence only. New exact-head CI is required. Linux TSan currently runs only `gs.spsc_transfer_queue` and `gs.runtime_activation_coordinator`; it does not execute all thirteen CTests. RtGuard and TSan are partial evidence, not proof of complete real-time safety.
+Linux TSan currently runs only `gs.spsc_transfer_queue` and `gs.runtime_activation_coordinator`; it does not execute all thirteen CTests. RtGuard and TSan are partial evidence, not proof of complete real-time safety.
 
 ## Explicitly not implemented
 
@@ -86,6 +87,9 @@ No complete Sampler or Granular engine, grain scheduler, voice allocator, four-l
 - PR #31 — framework-independent Audio Path entry contract: Draft, open, unmerged.
 - PR #32 — Audio Engine DSP primitives: Draft, open, unmerged.
 - PR #33 — Sampler one-shot playback cursor: Draft, open, unmerged.
+- PR #38 — canonical mainline C++20 RtGuard target fix: Draft, open, unmerged. PR #37 was closed as a duplicate because its `fix/**` branch name did not trigger the repository's `implementation/**` push workflow.
+
+PR #25 still targets `main`, while DEC-062 identifies `implementation/standalone-core-mainline` as the canonical implementation line. PR #38 repairs the separate mainline C++20 compile failure; it does not retarget or consolidate the PR #25 stack.
 
 The owner's standing merge authorization permits merge only when all relevant exact-head CI passes, the required independent review is recorded, and no material risk or decision blocker remains. No Release or publication is authorized.
 
