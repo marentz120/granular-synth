@@ -34,13 +34,14 @@ public:
 
         const auto index = static_cast<std::size_t>(position);
         const auto next_index = index + 1U;
-        const auto previous_index = index <= first_frame ? first_frame : index - 1U;
-        const auto next_next_index = next_index >= last_frame ? last_frame : next_index + 1U;
-
-        const double ym1 = static_cast<double>(samples[previous_index]);
         const double y0 = static_cast<double>(samples[index]);
         const double y1 = static_cast<double>(samples[next_index]);
-        const double y2 = static_cast<double>(samples[next_next_index]);
+        const double ym1 = index <= first_frame
+            ? (2.0 * y0 - y1)
+            : static_cast<double>(samples[index - 1U]);
+        const double y2 = next_index >= last_frame
+            ? (2.0 * y1 - y0)
+            : static_cast<double>(samples[next_index + 1U]);
         const double t = position - static_cast<double>(index);
         const double t2 = t * t;
         const double t3 = t2 * t;
