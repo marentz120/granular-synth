@@ -171,6 +171,14 @@ struct DestructionLedger
 
 struct TrackedPayload
 {
+    TrackedPayload(std::size_t value, DestructionLedger* target) noexcept
+        : id(value), ledger(target)
+    {
+    }
+
+    TrackedPayload(const TrackedPayload&) = delete;
+    TrackedPayload& operator=(const TrackedPayload&) = delete;
+
     std::size_t id;
     DestructionLedger* ledger;
 
@@ -220,7 +228,7 @@ int test_concurrent_activation_retirement_and_shutdown_stress()
     std::thread producer([&runtime, &ledger] {
         for (std::size_t id = 0U; id < transfer_count; ++id)
         {
-            auto candidate = std::make_unique<TrackedPayload>(TrackedPayload{id, &ledger});
+            auto candidate = std::make_unique<TrackedPayload>(id, &ledger);
             while (!runtime.try_publish(std::move(candidate)))
                 std::this_thread::yield();
         }
