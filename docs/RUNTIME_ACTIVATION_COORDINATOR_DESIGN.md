@@ -64,5 +64,16 @@ The headless tests cover:
 - Shutdown acknowledgment and transfer of active/pending handles after acknowledgment.
 - Publication queue drain only after producer-stop declaration and Render acknowledgment.
 - Selected allocation/deallocation guard around representative coordinator operations.
+- Concurrent 50,000-generation stress across one Publication producer, one Render consumer, and one Retirement consumer.
+- Per-generation destruction ledger verifies every generation is destroyed exactly once after quiescent shutdown.
+- Linux ThreadSanitizer execution of both SPSC queue and activation coordinator concurrent tests.
 
-Pending gates: macOS Debug and Release CI on the exact PR head, full CTest pass, independent review, and follow-up concurrency/shutdown stress review. No merge or release is authorized.
+## Verification — PR head 55c2090f4ae30fb06f151bf5ee8bc9ec7f21ff29
+
+Workflow run [#253](https://github.com/marentz120/granular-synth/actions/runs/50354441223) completed successfully:
+- macOS 15 Debug: configure, build, and CTest passed.
+- macOS 15 Release: configure, build, and CTest passed.
+- Ubuntu 24.04 ThreadSanitizer: build passed; both concurrent ownership tests passed (2/2) with no ThreadSanitizer report.
+- The coordinator stress test completed 50,000 ownership transfers and verified exactly-once destruction for every generation.
+
+Remaining gates: independent technical review and governance disposition. ThreadSanitizer and selected RtGuard coverage do not establish complete real-time safety or validate a hardware audio callback. No merge or release is authorized.
