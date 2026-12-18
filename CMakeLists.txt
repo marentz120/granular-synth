@@ -54,6 +54,12 @@ if(BUILD_TESTING AND GS_BUILD_TESTS)
     add_test(NAME gs.runtime_lifecycle COMMAND gs_runtime_lifecycle_tests)
 
     add_executable(gs_spsc_transfer_queue_tests tests/spsc_transfer_queue_tests.cpp)
+    target_include_directories(gs_spsc_transfer_queue_tests PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/support/include"
+    )
+    target_sources(gs_spsc_transfer_queue_tests PRIVATE
+        tests/support/src/RtGuard.cpp
+    )
     target_link_libraries(gs_spsc_transfer_queue_tests PRIVATE GranularSynth::Core)
     add_test(NAME gs.spsc_transfer_queue COMMAND gs_spsc_transfer_queue_tests)
 
