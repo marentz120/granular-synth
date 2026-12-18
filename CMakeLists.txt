@@ -58,6 +58,7 @@ if(BUILD_TESTING AND GS_BUILD_TESTS)
     target_include_directories(gs_rt_guard_tests PRIVATE
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/support/include"
     )
+    target_compile_features(gs_rt_guard_tests PRIVATE cxx_std_20)
     target_link_libraries(gs_rt_guard_tests PRIVATE gs_warnings gs_determinism)
     add_test(NAME gs.rt_guard COMMAND gs_rt_guard_tests)
 
