@@ -20,7 +20,7 @@ R1 has four independent layers. Each layer selects Granular or Sampler. The engi
 ## Module progression
 
 1. DSP primitives: immutable sample views, interpolation, windows, deterministic RNG and sample-position math.
-2. Sampler vertical slice: playback head, pitch-as-rate, one-shot/wrap/bounce, reverse, loop-boundary and release semantics. The first cursor increment currently covers one-shot forward/reverse playback; looping and voice release are subsequent increments.
+2. Sampler vertical slice: playback head, pitch-as-rate, one-shot/wrap/bounce, reverse, loop-boundary and release semantics. The playback cursor now covers one-shot forward/reverse plus wrap and bounce loop modes. Loop Release integration with voice-envelope lifecycle remains a subsequent increment.
 3. Granular vertical slice: grain state, window snapshots, deterministic spawn scheduling, caller-supplied grain storage and stereo accumulation.
 4. Voice/layer runtime: caller-supplied voice storage, note lifecycle, deterministic voice allocation/stealing, envelopes and per-layer engine selection.
 5. Four-layer engine render: independent layer state, stereo layer outputs and master mix.
@@ -48,7 +48,7 @@ This is the first internal Standard-quality implementation candidate from DSP_AR
 
 ## Explicit non-goals of this slice
 
-No owning SampleBuffer, file decoder, sample-rate conversion, complete Sampler engine, loop/bounce cursor, Grain scheduler, Voice allocator, production capacity, global grain budget, supported sample-rate/buffer matrix, device callback, CoreAudio/CoreMIDI, framework, UI, plugin adapter or complete real-time-safety claim.
+No owning SampleBuffer, file decoder, sample-rate conversion, Loop Release/voice-envelope integration, polyphonic Sampler engine, Grain scheduler, Voice allocator, production capacity, global grain budget, supported sample-rate/buffer matrix, device callback, CoreAudio/CoreMIDI, framework, UI, plugin adapter or complete real-time-safety claim.
 
 ## Acceptance criteria
 
