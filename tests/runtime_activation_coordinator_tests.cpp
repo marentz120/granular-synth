@@ -1,9 +1,14 @@
 #include "granular/core/runtime_activation_coordinator.hpp"
 #include "gs/test/RtGuard.h"
 
+#include <array>
+#include <atomic>
+#include <chrono>
+#include <cstddef>
 #include <cstdint>
 #include <iostream>
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace
@@ -42,7 +47,6 @@ int test_initial_activation_and_retirement_backpressure()
     if (!runtime.try_publish(std::move(c)) || c)
         return fail("publication did not transfer C");
 
-    // Retirement capacity is one. B occupies the slot until Housekeeping drains A.
     if (runtime.render_boundary() != RenderBoundaryResult::Activated)
         return fail("C should activate after A was drained");
     auto retired_b = runtime.try_take_retired();
@@ -54,8 +58,6 @@ int test_initial_activation_and_retirement_backpressure()
     if (!runtime.try_publish(std::move(d)) || !runtime.try_publish(std::move(e)))
         return fail("could not fill publication queue");
 
-    // The first boundary retires C and activates D; the next leaves D active and E pending
-    // only if retirement is full. Fill it with C, then verify backpressure on next boundary.
     if (runtime.render_boundary() != RenderBoundaryResult::Activated)
         return fail("D activation failed");
     if (runtime.render_boundary() != RenderBoundaryResult::DeferredRetirementFull)
@@ -100,7 +102,6 @@ int test_publication_full_preserves_owner_and_shutdown_handoff()
     if (runtime.take_pending_after_stop())
         return fail("unexpected pending handle");
 
-    // A second published candidate remains queued until producer join and quiescent handoff.
     if (runtime.try_take_published_after_stop())
         return fail("publication drained before producer stop was declared");
     runtime.mark_publication_producer_stopped_after_join();
@@ -112,7 +113,6 @@ int test_publication_full_preserves_owner_and_shutdown_handoff()
 
     return 0;
 }
-
 
 int test_shutdown_preserves_active_and_pending()
 {
@@ -145,6 +145,122 @@ int test_shutdown_preserves_active_and_pending()
     auto retired = runtime.try_take_retired();
     if (!retired || !*retired || **retired != 20)
         return fail("shutdown fixture lost its previously retired generation");
+    return 0;
+}
+
+struct DestructionLedger
+{
+    static constexpr std::size_t count = 50000U;
+    std::array<std::atomic<unsigned>, count> destructions{};
+
+    void record(std::size_t id) noexcept
+    {
+        destructions[id].fetch_add(1U, std::memory_order_relaxed);
+    }
+
+    [[nodiscard]] bool exactly_once() const noexcept
+    {
+        for (const auto& count_for_id : destructions)
+        {
+            if (count_for_id.load(std::memory_order_relaxed) != 1U)
+                return false;
+        }
+        return true;
+    }
+};
+
+struct TrackedPayload
+{
+    std::size_t id;
+    DestructionLedger* ledger;
+
+    ~TrackedPayload() noexcept
+    {
+        ledger->record(id);
+    }
+};
+
+int test_concurrent_activation_retirement_and_shutdown_stress()
+{
+    constexpr std::size_t transfer_count = DestructionLedger::count;
+    using StressCoordinator =
+        granular::core::RuntimeActivationCoordinator<std::unique_ptr<TrackedPayload>, 64U, 64U>;
+
+    StressCoordinator runtime;
+    DestructionLedger ledger{};
+    std::atomic<std::size_t> activated{0U};
+    std::atomic<bool> housekeeping_stop{false};
+
+    std::thread housekeeping([&runtime, &housekeeping_stop] {
+        while (!housekeeping_stop.load(std::memory_order_acquire))
+        {
+            auto retired = runtime.try_take_retired();
+            if (!retired)
+                std::this_thread::yield();
+        }
+
+        while (runtime.try_take_retired())
+        {
+        }
+    });
+
+    std::thread render([&runtime, &activated] {
+        for (;;)
+        {
+            const auto result = runtime.render_boundary();
+            if (result == RenderBoundaryResult::Activated)
+                activated.fetch_add(1U, std::memory_order_release);
+            else if (result == RenderBoundaryResult::StopAcknowledged)
+                break;
+            else
+                std::this_thread::yield();
+        }
+    });
+
+    std::thread producer([&runtime, &ledger] {
+        for (std::size_t id = 0U; id < transfer_count; ++id)
+        {
+            auto candidate = std::make_unique<TrackedPayload>(TrackedPayload{id, &ledger});
+            while (!runtime.try_publish(std::move(candidate)))
+                std::this_thread::yield();
+        }
+    });
+
+    producer.join();
+
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(10);
+    while (activated.load(std::memory_order_acquire) < transfer_count
+        && std::chrono::steady_clock::now() < deadline)
+    {
+        std::this_thread::yield();
+    }
+    const bool all_activated = activated.load(std::memory_order_acquire) == transfer_count;
+
+    runtime.request_stop();
+    render.join();
+
+    auto active = runtime.take_active_after_stop();
+    auto pending = runtime.take_pending_after_stop();
+    active.reset();
+    pending.reset();
+
+    runtime.mark_publication_producer_stopped_after_join();
+    while (runtime.try_take_published_after_stop())
+    {
+    }
+
+    housekeeping_stop.store(true, std::memory_order_release);
+    housekeeping.join();
+
+    while (runtime.try_take_retired())
+    {
+    }
+
+    if (!all_activated)
+        return fail("concurrent stress timed out before every candidate activated");
+    if (!ledger.exactly_once())
+        return fail("concurrent stress lost or duplicated a generation handle");
+
     return 0;
 }
 
@@ -183,6 +299,8 @@ int main()
     if (test_publication_full_preserves_owner_and_shutdown_handoff() != 0)
         return 1;
     if (test_shutdown_preserves_active_and_pending() != 0)
+        return 1;
+    if (test_concurrent_activation_retirement_and_shutdown_stress() != 0)
         return 1;
     if (test_selected_render_allocation_guard() != 0)
         return 1;
