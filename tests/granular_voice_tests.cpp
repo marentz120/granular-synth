@@ -51,8 +51,8 @@ int test_overlapping_grains_and_capacity_backpressure() {
     auto voice = GranularVoice::create(
         *sample, grains, window, 0U, 5U, 3U, 1U, 0.0, 1.0, 0.0);
     if (!voice) return fail("capacity voice creation failed");
-    std::array<float, 3> left{};
-    std::array<float, 3> right{};
+    std::array<float, 2> left{};
+    std::array<float, 2> right{};
     if (!voice->render_add(left, right))
         return fail("capacity render failed");
     if (voice->dropped_spawn_count() != 1U)
