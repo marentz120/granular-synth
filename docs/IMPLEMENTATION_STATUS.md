@@ -36,10 +36,12 @@ All evidence below is tied to the exact PR head SHA and GitHub Actions run. macO
 |---|---|---:|---|---|---:|
 | #25 | `43276e706027730d27840a35d95c13ce68510c34` | [49772782692](https://github.com/marentz120/granular-synth/actions/runs/49772782692) | Pass | Pass | 7/7 each |
 | #28 | `01ea62a3538e833af4c1064e639f4bf6fcd9ef4b` | [49819579480](https://github.com/marentz120/granular-synth/actions/runs/49819579480) | Pass | Pass | 8/8 each |
-| #29 | `ae6c920d28e0dc2e1e299f833d730b10d99e9a5d` | [50339252979](https://github.com/marentz120/granular-synth/actions/runs/50339252979) | Pass | Release rerun in progress | 9/9 Debug |
+| #29 | `ae6c920d28e0dc2e1e299f833d730b10d99e9a5d` | [50339252979](https://github.com/marentz120/granular-synth/actions/runs/50339252979), targeted Release rerun | Pass | Pass | 9/9 each |
 | #30 | `6980551bdba9166102062bc799cc63067a5ef0dc` | [50342179471](https://github.com/marentz120/granular-synth/actions/runs/50342179471) | Pass | Pass | 10/10 each |
 
-PR #29's Release job was cancelled in its first attempt and has been rerun as an individual job; do not call PR #29 fully CI-verified until that Release rerun completes successfully. Earlier failed or cancelled runs on superseded SHAs are not evidence against the latest head.
+PR #29's first Release attempt was cancelled; the individual rerun completed successfully and its log confirms 9/9 tests passed. The current code head is verified in both configurations. Earlier failed or cancelled runs on superseded SHAs are not evidence against the latest head.
+
+The status-document refresh commit `aeb57c31de27fdefbb52d93c0040fc64fb4c7303` was also validated by run [50345648462](https://github.com/marentz120/granular-synth/actions/runs/50345648462), with 7/7 CTest passing in both Debug and Release.
 
 ## Review status
 
