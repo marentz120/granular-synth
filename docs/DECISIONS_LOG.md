@@ -170,3 +170,18 @@ The channel uses a compile-time-capacity ring buffer with one sentinel slot and 
 **Implementation policy:** Separate branch and PR stacked on the reviewed lifecycle increment; PR #25 and PR #28 remain unchanged and unmerged. No merge or release is authorized.
 
 **Owner approval:** Explicitly approved by Adam in ChatGPT on 2026-12-18.
+
+
+### DEC-066 — Bounded Render Activation, Retirement and Shutdown Coordination
+
+**Status:** Proposed architecture record; bounded implementation authorized under owner's standing execution delegation on 2026-12-18.  
+**Date:** 2026-12-18  
+**Owner:** Adam
+
+**Context:** DEC-065 established the two SPSC ownership-transfer channels but left the Render-side activation coordinator and shutdown handoff unimplemented. The owner instructed the project to proceed with meaningful implementation without requesting per-step approval, while reporting material blockers and risks.
+
+**Implementation boundary:** Implement the bounded coordinator described in `docs/RUNTIME_ACTIVATION_COORDINATOR_DESIGN.md`: one active handle, at most one pending handle, at most one Publication pop and one Retirement push per Render boundary, safe deferral when Retirement is full, lock-free stop request/acknowledgment, and quiescent Publication consumer handoff after producer join and Render acknowledgment.
+
+**Not authorized or decided:** Production queue capacities, admission/resource budgets, stale-generation ordering, audio callback/device/framework integration, DSP, CoreAudio/CoreMIDI, UI, persistence, or a complete real-time-safety claim. No merge or release is authorized.
+
+**Execution note:** The standing delegation authorizes implementation within this exact bounded proposal; it does not convert unresolved product/resource decisions into approved values. Any scope expansion or materially different architecture remains a blocker to report to the owner.

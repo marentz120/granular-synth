@@ -63,6 +63,16 @@ if(BUILD_TESTING AND GS_BUILD_TESTS)
     target_link_libraries(gs_spsc_transfer_queue_tests PRIVATE GranularSynth::Core)
     add_test(NAME gs.spsc_transfer_queue COMMAND gs_spsc_transfer_queue_tests)
 
+    add_executable(gs_runtime_activation_coordinator_tests
+        tests/runtime_activation_coordinator_tests.cpp
+        tests/support/src/RtGuard.cpp
+    )
+    target_include_directories(gs_runtime_activation_coordinator_tests PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/support/include"
+    )
+    target_link_libraries(gs_runtime_activation_coordinator_tests PRIVATE GranularSynth::Core)
+    add_test(NAME gs.runtime_activation_coordinator COMMAND gs_runtime_activation_coordinator_tests)
+
     # Test-only global new/delete instrumentation. It is not production code or a
     # real-time-safety proof; see tests/support/include/gs/test/RtGuard.h.
     add_executable(gs_rt_guard_tests
