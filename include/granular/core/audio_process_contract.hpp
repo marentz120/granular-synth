@@ -3,6 +3,7 @@
 #include "granular/core/process_block_view.hpp"
 
 #include <algorithm>
+#include <cstddef>
 #include <type_traits>
 
 namespace granular::core
