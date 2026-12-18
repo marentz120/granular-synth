@@ -64,29 +64,12 @@ Maintain the project documents listed in docs/README.md. Keep docs/DECISIONS_LOG
 
 ## Current authorization
 
-**Status: APPROVED BY OWNER — DEC-061, DEC-062 and DEC-063 (2026-12-15).**
+**Owner-approved implementation scope:** DEC-061/062/063 remain the governance and foundation history. DEC-064 through DEC-067 authorize runtime lifecycle, ownership transfer, activation coordination and the Audio Path contract. DEC-068 (2026-12-18) supersedes the previous prohibition on production DSP and authorizes incremental implementation of the R1 framework-independent C++20 audio engine through tested vertical slices.
 
-**Current phase:** Phase 3 — Architecture Closure. Phases 1–2 are merged. The consolidated Phase 3 closure package was merged in PR #20. Phase 3 itself remains open; SG-00…SG-11 are not closed by the documentation package or the build foundation.
+**Current target:** a headless engine core for four independent layers, each selecting Granular or Sampler. Work proceeds in small branches and PRs: DSP primitives → Sampler → Granular → voice/layer runtime → four-layer render → offline renderer → measured resource/RT validation.
 
-**Previously recorded owner authorization:** Milestone A — framework-independent C++20 build/test foundation, including builds and tests. DEC-061/062 now authorize synchronization and stabilization of that foundation, the core value types and borrowed process-boundary views, the bounded A0 safeguard port, and macOS 15 Debug/Release CI validation on `implementation/standalone-core-mainline`. PR #25 is the active Draft implementation PR.
+**Standing constraints:** no render-thread allocation/deallocation, locks, waits, I/O, logging or UI/framework calls. Decode, preparation, allocation and reclamation remain off-render. Resource capacities must be caller-supplied/prepared; do not invent production voice/grain/CPU/RAM budgets or supported sample-rate/buffer guarantees. No CoreAudio/CoreMIDI, device callback, framework, app UI or AU/VST3 adapter within the engine milestone.
 
-**Authorized work:**
-- Repository inspection and synchronization.
-- Framework-independent C++20 core build/test maintenance.
-- Existing domain value types, borrowed bus/process views and render-capacity validation.
-- Warning policy, floating-point compiler constraints, no-framework include guard, CMake presets and test-only RtGuard instrumentation.
-- Debug/Release builds and CI validation on macOS 15.
-- Documentation and requirements/evidence traceability within the approved scope.
+**Merge authority:** Adam granted standing permission to merge future PRs when relevant CI passes, required independent review is present, and no material unresolved risk remains. Do not fabricate independent review. No Release, publication or version tag is authorized.
 
-**Not authorized:**
-- Production DSP, audio callback or audio-engine implementation.
-- Grain scheduling, sampler, voices, effects, sequencer runtime or real-time queues.
-- JUCE, AppKit, SwiftUI, CoreAudio, CoreMIDI or other framework/host/device integration.
-- Framework/toolchain lock-in or minimum macOS / architecture commitment.
-- Final public parameter IDs, parameter registry semantics or persistence schema.
-- Numeric CPU, memory, grain, voice or latency budgets; benchmark execution or performance claims.
-- AU/VST3 implementation, scope expansion, merge of PR #25 before CI and technical review, release or tag creation.
-
-**Next implementation increment:** complete macOS 15 Debug and Release CI for PR #25, inspect all seven CTest results, and resolve any build/test defects within the existing framework-independent scope. No new runtime feature is included.
-
-**Owner authority:** Adam has final authority. DEC-061…063 are recorded as owner-approved in `docs/DECISIONS_LOG.md`. Do not infer approval of any later scope from these decisions.
+**Workflow:** inspect source and decisions first; use dedicated branches and small commits; add tests with every implementation; run exact-head macOS Debug/Release and relevant Linux TSan; report exact evidence, limitations and progress in Hebrew. Do not skip acceptance gates or claim full real-time safety without evidence.
