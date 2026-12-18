@@ -1,6 +1,7 @@
 #include "granular/engine/four_layer_audio_engine.hpp"
 #include "gs/test/RtGuard.h"
 #include <array>
+#include <cmath>
 #include <iostream>
 #include <optional>
 #include <span>
@@ -25,10 +26,12 @@ struct Fixture {
         const auto main_bus = AudioBusView::create(
             {std::span<float>{main[0]}, std::span<float>{main[1]}}, 2U, count);
         if (!main_bus) return std::nullopt;
-        std::array<AudioBusView, kLayerCount> outputs{};
-        std::array<ConstAudioBusView, kLayerCount> inputs{};
         const auto empty_input = ConstAudioBusView::create({}, 0U, count);
         if (!empty_input) return std::nullopt;
+        std::array<AudioBusView, kLayerCount> outputs{
+            *main_bus, *main_bus, *main_bus, *main_bus};
+        std::array<ConstAudioBusView, kLayerCount> inputs{
+            *empty_input, *empty_input, *empty_input, *empty_input};
         for (std::size_t i = 0U; i < kLayerCount; ++i) {
             const auto bus = AudioBusView::create(
                 {std::span<float>{layer[i][0]}, std::span<float>{layer[i][1]}}, 2U, count);
