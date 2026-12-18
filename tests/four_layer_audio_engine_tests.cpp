@@ -77,7 +77,7 @@ int test_four_layer_sampler_mix() {
         LayerEngine::sampler(*sampler1), LayerEngine::silent()};
     auto engine = FourLayerAudioEngine::create(layers, fixture.make_scratch());
     if (!engine) return fail("four-layer engine creation failed");
-    if (!process_audio_block(*engine, *block)) return fail("four-layer render failed");
+    if (process_audio_block(*engine, *block) != AudioProcessResult::Processed) return fail("four-layer render failed");
 
     for (std::size_t i = 0U; i < frames; ++i) {
         const float a = static_cast<float>(i + 1U);
@@ -108,7 +108,7 @@ int test_granular_layer_and_silent_outputs() {
         LayerEngine::silent(), LayerEngine::granular(*granular),
         LayerEngine::silent(), LayerEngine::silent()};
     auto engine = FourLayerAudioEngine::create(layers, fixture.make_scratch());
-    if (!engine || !process_audio_block(*engine, *block))
+    if (!engine || process_audio_block(*engine, *block) != AudioProcessResult::Processed)
         return fail("granular layer render failed");
     for (std::size_t i = 0U; i < frames; ++i) {
         const float expected = static_cast<float>(i + 1U);
@@ -133,7 +133,7 @@ int test_rt_guard_and_alias_rejection() {
     gs::test::resetRealtimeViolations();
     {
         gs::test::RealtimeSectionGuard guard;
-        if (!process_audio_block(*engine, *block))
+        if (process_audio_block(*engine, *block) != AudioProcessResult::Processed)
             return fail("guarded engine process failed");
     }
     if (gs::test::realtimeViolationCount() != 0U)
