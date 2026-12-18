@@ -7,6 +7,7 @@
 #include <optional>
 #include <span>
 #include <type_traits>
+#include <utility>
 
 namespace
 {
@@ -55,24 +56,28 @@ struct Fixture
         if (!main)
             return std::nullopt;
 
-        std::array<AudioBusView, kLayerCount> outputs{};
-        for (std::size_t layer = 0U; layer < kLayerCount; ++layer)
-        {
-            const auto output = AudioBusView::create(
-                {std::span<float>{layer_samples[layer][0]},
-                 std::span<float>{layer_samples[layer][1]}},
-                2U,
-                frames);
-            if (!output)
-                return std::nullopt;
-            outputs[layer] = *output;
-        }
+        const auto output0 = AudioBusView::create(
+            {std::span<float>{layer_samples[0][0]}, std::span<float>{layer_samples[0][1]}},
+            2U, frames);
+        const auto output1 = AudioBusView::create(
+            {std::span<float>{layer_samples[1][0]}, std::span<float>{layer_samples[1][1]}},
+            2U, frames);
+        const auto output2 = AudioBusView::create(
+            {std::span<float>{layer_samples[2][0]}, std::span<float>{layer_samples[2][1]}},
+            2U, frames);
+        const auto output3 = AudioBusView::create(
+            {std::span<float>{layer_samples[3][0]}, std::span<float>{layer_samples[3][1]}},
+            2U, frames);
+        if (!output0 || !output1 || !output2 || !output3)
+            return std::nullopt;
+        const std::array<AudioBusView, kLayerCount> outputs{
+            *output0, *output1, *output2, *output3};
 
         const auto empty_input = ConstAudioBusView::create({}, 0U, frames);
         if (!empty_input)
             return std::nullopt;
-        std::array<ConstAudioBusView, kLayerCount> layer_inputs{};
-        layer_inputs.fill(*empty_input);
+        const std::array<ConstAudioBusView, kLayerCount> layer_inputs{
+            *empty_input, *empty_input, *empty_input, *empty_input};
 
         const auto sample_rate = SampleRate::from_hz(48000.0);
         const auto capacity = RenderCapacity::create(FrameCount{Frames == 0U ? 1U : Frames}, generation);
