@@ -26,3 +26,16 @@
 
 ## Release validation
 Define supported macOS versions, hardware, hosts and measurable thresholds before release. Record build configuration, commands, results, environment and known limitations for every milestone.
+
+
+## Audio Path contract tests (DEC-067)
+
+The framework-independent Audio Path entry utility is validated with headless tests:
+- A successful processor is invoked exactly once and its fully written outputs are preserved.
+- A processor that partially writes and then reports failure results in silence across every active main/layer output channel.
+- Inactive output buses are skipped and their backing storage is not touched.
+- A zero-frame block is accepted without invoking the processor or accessing sample memory.
+- Compile-time constraints reject potentially throwing processors.
+- Selected global allocation/deallocation instrumentation covers the wrapper failure path; this remains partial evidence, not a complete RT-safety proof.
+
+The current CI matrix runs macOS 15 Debug and Release, plus Linux ThreadSanitizer for the concurrent SPSC and runtime activation tests. The Audio Path contract tests are included in both macOS CTest configurations. Hardware callbacks, device-loss behavior, supported sample-rate/buffer-size matrices, latency, and DSP acceptance tests remain future work.
