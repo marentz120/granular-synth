@@ -21,7 +21,7 @@ R1 has four independent layers. Each layer selects Granular or Sampler. The engi
 
 1. DSP primitives: immutable sample views, interpolation, windows, deterministic RNG and sample-position math.
 2. Sampler vertical slice: playback head, pitch-as-rate, one-shot/wrap/bounce, reverse, loop-boundary and release semantics. The playback cursor now covers one-shot forward/reverse plus wrap and bounce loop modes. Loop Release integration with voice-envelope lifecycle remains a subsequent increment.
-3. Granular vertical slice: grain state, window snapshots, deterministic spawn scheduling, caller-supplied grain storage and stereo accumulation.
+3. Granular vertical slice: grain state, window snapshots, deterministic spawn scheduling, caller-supplied grain storage and stereo accumulation. The first kernel now renders overlapping grains from caller-prepared storage and a caller-supplied window table; full parameterization and musical spawn modes remain future slices.
 4. Voice/layer runtime: caller-supplied voice storage, note lifecycle, deterministic voice allocation/stealing, envelopes and per-layer engine selection.
 5. Four-layer engine render: independent layer state, stereo layer outputs and master mix.
 6. Offline renderer and golden tests: deterministic seeded renders and audio-quality checks.
