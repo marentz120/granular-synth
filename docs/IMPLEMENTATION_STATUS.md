@@ -2,12 +2,12 @@
 
 **Updated:** 2026-12-18  
 **Owner approvals:** DEC-061, DEC-062 and DEC-063 approved by Adam on 2026-12-15.  
-**Active implementation line:** `implementation/sampler-loops-v0`.  
+**Active implementation line:** `implementation/granular-engine-v0`.  
 **Execution boundary:** macOS Standalone, framework-independent C++20 core only.
 
 ## Current state
 
-The owner authorized incremental R1 audio-engine implementation under DEC-068. PR #32 begins the engine with immutable sample views and cubic interpolation primitives. PR #33 adds a single-head Sampler playback cursor with one-shot forward/reverse, wrap and bounce modes plus crop/loop-bounded cubic reads. Loop Release, voice envelopes and polyphony remain incomplete.
+The owner authorized incremental R1 audio-engine implementation under DEC-068. PR #32 begins the engine with immutable sample views and cubic interpolation primitives. PR #33 adds a single-head Sampler playback cursor with one-shot, wrap and bounce modes. PR #35 adds a bounded granular voice kernel with caller-owned grain storage, deterministic spawn cadence, window-table playback, stereo accumulation and drop-on-capacity-exhaustion.
 
 The Phase 3 documentation consolidation was merged to main in PR #20. The implementation stack now contains the standalone C++20 foundation (PR #25), runtime lifecycle model (PR #28), SPSC ownership transfer (PR #29), bounded activation/shutdown coordinator (PR #30), and framework-independent Audio Path block contract (PR #31). PRs #25 and #28–#31 remain separate Draft pull requests; none has been merged or released.
 
@@ -35,7 +35,7 @@ The Phase 3 documentation consolidation was merged to main in PR #20. The implem
 
 ## Test targets
 
-Thirteen CTest entries are registered:
+Fourteen CTest entries are registered:
 - `gs.build_smoke`
 - `gs.core_types`
 - `gs.audio_bus_views`
@@ -47,6 +47,7 @@ Thirteen CTest entries are registered:
 - `gs.audio_process_contract`
 - `gs.dsp_primitives`
 - `gs.sampler_playback_cursor`
+- `gs.granular_voice`
 - `gs.rt_guard`
 - `gs.no_framework_in_core`
 
@@ -54,7 +55,7 @@ The latest PR #31 head is undergoing macOS 15 Debug/Release CI and Linux ThreadS
 
 ## Explicitly not implemented
 
-No complete polyphonic Sampler or Granular engine, Loop Release/voice-envelope integration, grain scheduler, voice allocator, hardware audio callback/device adapter, CoreAudio/CoreMIDI, FX, sequencer runtime, application shell/UI, parameter registry, persistence implementation, AU/VST3 code, output aliasing policy, supported sample-rate/buffer matrix, or measured performance budget. PR #32 adds DSP primitives; PR #33 adds a single-head playback cursor with one-shot, wrap and bounce modes. The Audio Path entry contract is not a hardware callback and does not prove complete RT safety.
+No complete polyphonic Sampler or Granular engine, Loop Release/voice-envelope integration, full musical grain scheduler/parameter model, voice allocator, hardware audio callback/device adapter, CoreAudio/CoreMIDI, FX, sequencer runtime, application shell/UI, parameter registry, persistence implementation, AU/VST3 code, output aliasing policy, supported sample-rate/buffer matrix, or measured performance budget. PR #32 adds DSP primitives; PR #33 adds a single-head playback cursor with one-shot, wrap and bounce modes. The Audio Path entry contract is not a hardware callback and does not prove complete RT safety.
 
 ## Pull request status
 
