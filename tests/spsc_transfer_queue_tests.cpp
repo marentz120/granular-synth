@@ -6,11 +6,14 @@
 #include <iostream>
 #include <memory>
 #include <thread>
+#include <utility>
 
 namespace
 {
 
 using granular::core::SpscTransferQueue;
+
+constexpr std::uint64_t kItemCount = 50000U;
 
 int fail(const char* message)
 {
@@ -56,12 +59,11 @@ int test_capacity_and_ownership()
 
 int test_single_producer_consumer_stress()
 {
-    constexpr std::uint64_t item_count = 50000U;
     SpscTransferQueue<std::unique_ptr<std::uint64_t>, 64U> queue;
     std::atomic<bool> failed{false};
 
     std::thread producer([&queue, &failed]() {
-        for (std::uint64_t value = 0U; value < item_count; ++value)
+        for (std::uint64_t value = 0U; value < kItemCount; ++value)
         {
             auto item = std::make_unique<std::uint64_t>(value);
             while (!queue.try_push(std::move(item)))
