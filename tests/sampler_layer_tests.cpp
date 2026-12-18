@@ -32,7 +32,7 @@ int test_adsr_stages() {
 }
 
 int test_sampler_layer_note_lifecycle_and_capacity() {
-    const std::array<float, 6> pcm{1, 1, 1, 1, 1, 1};
+    const std::array<float, 4> pcm{1, 1, 1, 1};
     const auto sample = SampleBufferView::create(
         {std::span<const float>{pcm}, std::span<const float>{}}, 1U, FrameCount{pcm.size()});
     const auto envelope = EnvelopeParameters::create(0U, 0U, 1.0F, 2U);
