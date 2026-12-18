@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-18  
 **Owner approvals:** DEC-061, DEC-062 and DEC-063 approved by Adam on 2026-12-15.  
-**Active implementation line:** `implementation/granular-voice-layer-v0`.  
+**Active implementation line:** `implementation/offline-render-v0`.  
 **Execution boundary:** macOS Standalone, framework-independent C++20 core only.
 
 ## Current state
@@ -35,7 +35,7 @@ The Phase 3 documentation consolidation was merged to main in PR #20. The implem
 
 ## Test targets
 
-Seventeen CTest entries are registered:
+Eighteen CTest entries are registered:
 - `gs.build_smoke`
 - `gs.core_types`
 - `gs.audio_bus_views`
@@ -51,6 +51,7 @@ Seventeen CTest entries are registered:
 - `gs.four_layer_audio_engine`
 - `gs.sampler_layer`
 - `gs.granular_layer`
+- `gs.offline_render`
 - `gs.rt_guard`
 - `gs.no_framework_in_core`
 
@@ -58,7 +59,7 @@ The latest PR #31 head is undergoing macOS 15 Debug/Release CI and Linux ThreadS
 
 ## Explicitly not implemented
 
-No Sampler Loop Release, full musical grain parameter model, approved voice-stealing policy/MPE, hardware audio callback/device adapter, CoreAudio/CoreMIDI, FX, sequencer runtime, application shell/UI, parameter registry, persistence implementation, AU/VST3 code, supported sample-rate/buffer matrix, or measured performance budget. The four-layer mixer rejects overlapping scratch/output spans but does not prove all adapter-level aliasing policies. PR #32 adds DSP primitives; PR #33 adds a single-head playback cursor with one-shot, wrap and bounce modes. The Audio Path entry contract is not a hardware callback and does not prove complete RT safety.
+No Sampler Loop Release, full musical grain parameter model, approved voice-stealing policy/MPE, hardware audio callback/device adapter, CoreAudio/CoreMIDI, FX, sequencer runtime, application shell/UI, parameter registry, persistence implementation, AU/VST3 code, supported sample-rate/buffer matrix, or measured performance budget. The offline render test validates deterministic Sampler continuity across variable block sizes; it is not a measured performance or audio-quality certification. The four-layer mixer rejects overlapping scratch/output spans but does not prove all adapter-level aliasing policies. PR #32 adds DSP primitives; PR #33 adds a single-head playback cursor with one-shot, wrap and bounce modes. The Audio Path entry contract is not a hardware callback and does not prove complete RT safety.
 
 ## Pull request status
 
