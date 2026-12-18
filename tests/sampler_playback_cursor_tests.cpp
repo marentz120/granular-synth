@@ -168,6 +168,8 @@ int test_invalid_loop_ranges() {
 int main() {
     if (test_forward_reverse_one_shot() != 0 || test_fractional_increment_and_crop() != 0
         || test_wrap_forward_and_reverse() != 0 || test_bounce_forward_and_reverse() != 0
+        || test_loop_release_off_exits_at_next_boundary() != 0
+        || test_loop_release_on_waits_for_release_complete() != 0
         || test_invalid_loop_ranges() != 0)
         return 1;
     std::cout << "Sampler loop playback tests passed\n";
