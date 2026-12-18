@@ -2,6 +2,7 @@
 #include <array>
 #include <cmath>
 #include <iostream>
+#include <limits>
 #include <span>
 
 namespace {
@@ -99,7 +100,7 @@ int test_invalid_cursor_arguments() {
         || SamplerPlaybackCursor::create(*sample, 0U, 6U, 0.0, 1.0)
         || SamplerPlaybackCursor::create(*sample, 0U, 5U, -1.0, 1.0)
         || SamplerPlaybackCursor::create(*sample, 0U, 5U, 0.0, 0.0)
-        || SamplerPlaybackCursor::create(*sample, 0U, 5U, 0.0, INFINITY))
+        || SamplerPlaybackCursor::create(*sample, 0U, 5U, 0.0, std::numeric_limits<double>::infinity()))
         return fail("invalid sampler cursor arguments were accepted");
     return 0;
 }
