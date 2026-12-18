@@ -2,7 +2,7 @@
 
 **Execution basis:** DEC-065 plus the owner's 2026-12-18 standing instruction to proceed with meaningful implementation without per-step approval.  
 **Scope reference:** DEC-066 proposal, implemented only within its stated boundaries.  
-**Status:** Initial implementation in progress; CI and independent review pending.
+**Status:** Implementation and automated verification complete on PR head c09215e15f6c913e8e8f0ed330d7de1d61b7175a; independent technical review and governance disposition remain pending.
 
 ## 1. Responsibility split
 
