@@ -8,7 +8,6 @@
 #include <memory>
 #include <thread>
 #include <utility>
-#include <utility>
 
 namespace
 {
@@ -58,7 +57,6 @@ int test_capacity_and_ownership()
 
     return 0;
 }
-
 
 int test_render_path_selected_allocation_guard()
 {
