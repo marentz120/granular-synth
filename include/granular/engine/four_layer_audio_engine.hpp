@@ -2,6 +2,7 @@
 #include "granular/core/audio_process_contract.hpp"
 #include "granular/engine/granular_voice.hpp"
 #include "granular/engine/sampler_playback_cursor.hpp"
+#include "granular/engine/sampler_layer.hpp"
 #include <algorithm>
 #include <array>
 #include <cstddef>
@@ -12,7 +13,7 @@
 
 namespace granular::core {
 
-enum class LayerEngineKind { Silent, Sampler, Granular };
+enum class LayerEngineKind { Silent, Sampler, SamplerLayer, Granular };
 
 // Non-owning selector for one already-prepared engine voice.
 class LayerEngine final {
@@ -23,6 +24,10 @@ public:
         return LayerEngine{LayerEngineKind::Sampler, &cursor, nullptr};
     }
 
+    [[nodiscard]] static LayerEngine sampler_layer(SamplerLayer& layer) noexcept {
+        return LayerEngine{LayerEngineKind::SamplerLayer, nullptr, nullptr, &layer};
+    }
+
     [[nodiscard]] static LayerEngine granular(GranularVoice& voice) noexcept {
         return LayerEngine{LayerEngineKind::Granular, nullptr, &voice};
     }
@@ -31,12 +36,14 @@ private:
     friend class FourLayerAudioEngine;
     constexpr LayerEngine() noexcept = default;
     constexpr LayerEngine(
-        LayerEngineKind kind, SamplerPlaybackCursor* sampler, GranularVoice* granular) noexcept
-        : kind_{kind}, sampler_{sampler}, granular_{granular} {}
+        LayerEngineKind kind, SamplerPlaybackCursor* sampler, GranularVoice* granular,
+        SamplerLayer* sampler_layer = nullptr) noexcept
+        : kind_{kind}, sampler_{sampler}, granular_{granular}, sampler_layer_{sampler_layer} {}
 
     LayerEngineKind kind_{LayerEngineKind::Silent};
     SamplerPlaybackCursor* sampler_{nullptr};
     GranularVoice* granular_{nullptr};
+    SamplerLayer* sampler_layer_{nullptr};
 };
 
 struct LayerRenderScratch final {
@@ -54,6 +61,7 @@ public:
     {
         for (const auto& layer : layers) {
             if ((layer.kind_ == LayerEngineKind::Sampler && layer.sampler_ == nullptr)
+                || (layer.kind_ == LayerEngineKind::SamplerLayer && layer.sampler_layer_ == nullptr)
                 || (layer.kind_ == LayerEngineKind::Granular && layer.granular_ == nullptr))
                 return std::nullopt;
         }
@@ -120,6 +128,9 @@ public:
                     left[frame] = sample_left;
                     right[frame] = sample_right;
                 }
+            } else if (engine.kind_ == LayerEngineKind::SamplerLayer) {
+                if (!engine.sampler_layer_->render_add(left, right))
+                    return false;
             } else if (engine.kind_ == LayerEngineKind::Granular) {
                 if (!engine.granular_->render_add(left, right))
                     return false;
