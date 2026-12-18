@@ -24,7 +24,7 @@ R1 has four independent layers. Each layer selects Granular or Sampler. The engi
 3. Granular vertical slice: grain state, window snapshots, deterministic spawn scheduling, caller-supplied grain storage and stereo accumulation. The first kernel now renders overlapping grains from caller-prepared storage and a caller-supplied window table; full parameterization and musical spawn modes remain future slices.
 4. Voice/layer runtime: caller-supplied voice storage, note lifecycle, deterministic voice allocation/stealing, envelopes and per-layer engine selection. Sampler and Granular now each have caller-sized note layers with sample-frame ADSR and deterministic note rejection when full; no unapproved stealing policy is applied.
 5. Four-layer engine render: independent layer state, stereo layer outputs and master mix. A first headless mixer now routes prepared Sampler/Granular voice kernels through four independent layer buses and a master sum using caller-supplied scratch buffers.
-6. Offline renderer and golden tests: deterministic seeded renders and audio-quality checks.
+6. Offline renderer and golden tests: deterministic seeded renders and audio-quality checks. A headless golden test now renders a Sampler voice across different consecutive block sizes and verifies sample continuity and stereo output.
 7. Resource/RT validation: allocation guard, TSan where concurrency exists, long-run tests and measured performance on a declared reference machine before numeric promises.
 
 Sequencer, effects, recording/Freeze, device adapters, UI and AU/VST3 integration remain separate workstreams.
