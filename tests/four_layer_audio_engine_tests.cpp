@@ -120,6 +120,38 @@ int test_granular_layer_and_silent_outputs() {
     return 0;
 }
 
+
+int test_polyphonic_sampler_layer_in_engine() {
+    constexpr std::size_t frames = 2U;
+    Fixture<frames> fixture;
+    auto block = fixture.make_block();
+    if (!block) return fail("polyphonic sampler block fixture failed");
+    const std::array<float, 4> pcm{2, 2, 2, 2};
+    const auto sample = SampleBufferView::create(
+        {std::span<const float>{pcm}, std::span<const float>{}}, 1U, FrameCount{pcm.size()});
+    const auto envelope = EnvelopeParameters::create(0U, 0U, 1.0F, 0U);
+    if (!sample || !envelope) return fail("polyphonic sampler fixtures failed");
+    auto cursor = SamplerPlaybackCursor::create(*sample, 0U, pcm.size(), 0.0, 1.0);
+    if (!cursor) return fail("polyphonic sampler cursor failed");
+    std::array<SamplerVoice, 2> voices{};
+    auto sampler_layer = SamplerLayer::create(voices);
+    if (!sampler_layer || !sampler_layer->note_on(60U, *cursor, *envelope))
+        return fail("polyphonic sampler note-on failed");
+    const std::array<LayerEngine, kLayerCount> layers{
+        LayerEngine::silent(), LayerEngine::sampler_layer(*sampler_layer),
+        LayerEngine::silent(), LayerEngine::silent()};
+    auto engine = FourLayerAudioEngine::create(layers, fixture.make_scratch());
+    if (!engine || process_audio_block(*engine, *block) != AudioProcessResult::Processed)
+        return fail("polyphonic sampler layer render failed");
+    for (std::size_t i = 0U; i < frames; ++i) {
+        if (!near(fixture.layer[1][0][i], 2.0F)
+            || !near(fixture.main[0][i], 2.0F)
+            || !near(fixture.main[1][i], 2.0F))
+            return fail("polyphonic sampler layer did not reach the engine outputs");
+    }
+    return 0;
+}
+
 int test_rt_guard_and_alias_rejection() {
     constexpr std::size_t frames = 4U;
     Fixture<frames> fixture;
@@ -152,6 +184,7 @@ int test_rt_guard_and_alias_rejection() {
 int main() {
     if (test_four_layer_sampler_mix() != 0
         || test_granular_layer_and_silent_outputs() != 0
+        || test_polyphonic_sampler_layer_in_engine() != 0
         || test_rt_guard_and_alias_rejection() != 0)
         return 1;
     std::cout << "Four-layer audio engine tests passed\n";
