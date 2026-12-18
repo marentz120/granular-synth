@@ -111,6 +111,10 @@ if(BUILD_TESTING AND GS_BUILD_TESTS)
     target_link_libraries(gs_four_layer_audio_engine_tests PRIVATE GranularSynth::Core)
     add_test(NAME gs.four_layer_audio_engine COMMAND gs_four_layer_audio_engine_tests)
 
+    add_executable(gs_sampler_layer_tests tests/sampler_layer_tests.cpp)
+    target_link_libraries(gs_sampler_layer_tests PRIVATE GranularSynth::Core)
+    add_test(NAME gs.sampler_layer COMMAND gs_sampler_layer_tests)
+
     # Test-only global new/delete instrumentation. It is not production code or a
     # real-time-safety proof; see tests/support/include/gs/test/RtGuard.h.
     add_executable(gs_rt_guard_tests
