@@ -11,20 +11,31 @@ namespace granular::core {
 class CubicHermiteInterpolator final {
 public:
     [[nodiscard]] static float read(std::span<const float> samples, double position) noexcept {
-        if (samples.empty() || !std::isfinite(position))
+        if (samples.empty())
             return 0.0F;
-        if (position <= 0.0)
-            return samples.front();
+        return read(samples, position, 0U, samples.size() - 1U);
+    }
 
-        const auto last_index = samples.size() - 1U;
-        const auto last_position = static_cast<double>(last_index);
-        if (position >= last_position)
-            return samples.back();
+    // Reads only within the inclusive [first_frame, last_frame] crop. This prevents
+    // interpolation taps from leaking across a user's sample crop boundary.
+    [[nodiscard]] static float read(
+        std::span<const float> samples,
+        double position,
+        std::size_t first_frame,
+        std::size_t last_frame) noexcept
+    {
+        if (samples.empty() || !std::isfinite(position)
+            || first_frame > last_frame || last_frame >= samples.size())
+            return 0.0F;
+        if (position <= static_cast<double>(first_frame))
+            return samples[first_frame];
+        if (position >= static_cast<double>(last_frame))
+            return samples[last_frame];
 
         const auto index = static_cast<std::size_t>(position);
         const auto next_index = index + 1U;
-        const auto previous_index = index == 0U ? 0U : index - 1U;
-        const auto next_next_index = next_index >= last_index ? last_index : next_index + 1U;
+        const auto previous_index = index <= first_frame ? first_frame : index - 1U;
+        const auto next_next_index = next_index >= last_frame ? last_frame : next_index + 1U;
 
         const double ym1 = static_cast<double>(samples[previous_index]);
         const double y0 = static_cast<double>(samples[index]);
