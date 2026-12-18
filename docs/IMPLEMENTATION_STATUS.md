@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-18  
 **Owner approvals:** DEC-061, DEC-062 and DEC-063 approved by Adam on 2026-12-15.  
-**Active implementation line:** `implementation/offline-render-v0`.  
+**Active implementation line:** `implementation/sampler-loop-release-v0`.  
 **Execution boundary:** macOS Standalone, framework-independent C++20 core only.
 
 ## Current state
@@ -59,7 +59,7 @@ The latest PR #31 head is undergoing macOS 15 Debug/Release CI and Linux ThreadS
 
 ## Explicitly not implemented
 
-No Sampler Loop Release, full musical grain parameter model, approved voice-stealing policy/MPE, hardware audio callback/device adapter, CoreAudio/CoreMIDI, FX, sequencer runtime, application shell/UI, parameter registry, persistence implementation, AU/VST3 code, supported sample-rate/buffer matrix, or measured performance budget. The offline render test validates deterministic Sampler continuity across variable block sizes; it is not a measured performance or audio-quality certification. The four-layer mixer rejects overlapping scratch/output spans but does not prove all adapter-level aliasing policies. PR #32 adds DSP primitives; PR #33 adds a single-head playback cursor with one-shot, wrap and bounce modes. The Audio Path entry contract is not a hardware callback and does not prove complete RT safety.
+Full musical grain parameter model, approved voice-stealing policy/MPE, hardware audio callback/device adapter, CoreAudio/CoreMIDI, FX, sequencer runtime, application shell/UI, parameter registry, persistence implementation, AU/VST3 code, supported sample-rate/buffer matrix, and measured performance budget remain outstanding. The offline render test validates deterministic Sampler continuity across variable block sizes; it is not a measured performance or audio-quality certification. The four-layer mixer rejects overlapping scratch/output spans but does not prove all adapter-level aliasing policies. PR #32 adds DSP primitives; PR #33 adds a single-head playback cursor with one-shot, wrap and bounce modes. The Audio Path entry contract is not a hardware callback and does not prove complete RT safety.
 
 ## Pull request status
 
