@@ -1,41 +1,49 @@
 # GRANULAR SYNTH — Implementation Status
 
 **Updated:** 2026-12-18  
-**Owner approvals:** DEC-061, DEC-062 and DEC-063 approved by Adam on 2026-12-15.  
+**Owner approvals:** DEC-061/062/063 (2026-12-15), DEC-064 (2026-12-16), DEC-065/067/068 (2026-12-18); DEC-066 implementation remains bounded by its proposal.  
 **Active implementation line:** `implementation/sampler-playback-v0`.  
-**Execution boundary:** macOS Standalone, framework-independent C++20 core only.
+**Execution boundary:** framework-independent C++20 core; no device/framework/UI integration.
 
 ## Current state
 
-The owner authorized incremental R1 audio-engine implementation under DEC-068. PR #32 begins the engine with immutable sample views and cubic interpolation primitives. PR #33 adds a single-head Sampler one-shot playback cursor with forward/reverse and crop-bounded cubic reads. This is not yet a complete Sampler or Granular engine.
+The owner authorized incremental R1 audio-engine implementation under DEC-068. PR #32 adds immutable non-owning sample views and cubic interpolation. PR #33 adds a single-head Sampler one-shot playback cursor with forward/reverse and crop-bounded interpolation. These are initial primitives, not a complete Sampler or Granular engine.
 
-The Phase 3 documentation consolidation was merged to main in PR #20. The implementation stack now contains the standalone C++20 foundation (PR #25), runtime lifecycle model (PR #28), SPSC ownership transfer (PR #29), bounded activation/shutdown coordinator (PR #30), and framework-independent Audio Path block contract (PR #31). PRs #25 and #28–#31 remain separate Draft pull requests; none has been merged or released.
+The implementation stack is intentionally chained:
+- PR #25: standalone C++20 foundation.
+- PR #28: value-only generation lifecycle.
+- PR #29: bounded SPSC ownership transfer.
+- PR #30: bounded activation/retirement/shutdown coordination.
+- PR #31: framework-independent Audio Path entry contract.
+- PR #32: sample views and DSP interpolation primitives.
+- PR #33: Sampler one-shot playback cursor.
+
+All remain separate Draft PRs; none of these PRs has been merged or released.
 
 ## Implemented in PR #25
 
-- C++20 framework-independent `gs_core` interface target.
-- Shared compiler warning policy and warnings-as-errors CI presets.
-- Floating-point compiler constraints; no claim of engine-level determinism.
-- Mechanical no-framework include guard for public core headers.
-- Test-only global `new`/`delete` RtGuard instrumentation; not a real-time-safety proof.
-- CMake Debug/Release presets and macOS 15 CI workflow.
-- Core value types: `FrameCount`, `SampleOffset`, `Generation`, `LayerIndex`, `SampleRate`.
-- Borrowed mono/stereo audio bus views with extent validation.
-- Borrowed `ProcessBlockView` envelope with main/layer input/output views.
-- `RenderCapacity` with caller-supplied maximum and exact generation validation.
- 
+- Framework-independent C++20 `gs_core`, warning policy and deterministic compiler settings.
+- Mechanical no-framework include guard.
+- Test-only global new/delete RtGuard instrumentation; not a real-time-safety proof.
+- Core value types, borrowed mono/stereo audio bus views, ProcessBlockView and caller-supplied RenderCapacity.
+
 ## Implemented in PR #28–#31
 
-- PR #28 / DEC-064: value-only generation lifecycle state model with legal-transition validation.
-- PR #29 / DEC-065: fixed-capacity SPSC ownership-transfer queue with release/acquire ordering, producer ownership preservation on full, and concurrent stress coverage.
-- PR #30 / DEC-066: one-active/one-pending activation coordinator, bounded Render-boundary work, retirement backpressure, stop acknowledgment and quiescent shutdown handoff.
-- PR #30 verification: 50,000-generation concurrent producer/render/housekeeping stress test; exactly-once destruction ledger; Linux ThreadSanitizer.
-- PR #31 / DEC-067: header-only Audio Path entry utility around ProcessBlockView; noexcept processor contract; deterministic silence on processor failure; zero-frame no-op behavior; selected allocation instrumentation.
+- PR #28 / DEC-064: value-only generation lifecycle state model.
+- PR #29 / DEC-065: fixed-capacity SPSC ownership transfer with release/acquire ordering and producer ownership preservation on full.
+- PR #30 / DEC-066: one-active/one-pending activation coordinator, bounded Render-boundary work, retirement backpressure, stop acknowledgement and quiescent shutdown handoff.
+- PR #31 / DEC-067: synchronous noexcept block-processing entry, failure silencing and zero-frame no-op behavior.
 
+## Implemented in PR #32–#33
 
-## Test targets
+- PR #32 / DEC-068: immutable, non-owning mono/stereo SampleBufferView over caller-prepared float PCM.
+- PR #32: stateless four-point Catmull-Rom cubic interpolation with deterministic endpoint clamping.
+- PR #33: single-head one-shot Sampler cursor, forward/reverse playback, caller-supplied source-frame increment, fractional reads and crop-bounded interpolation.
+- No owning sample storage, decoding, sample-rate conversion, production capacities or resource budgets are included.
 
-Thirteen CTest entries are registered:
+## CTest inventory
+
+Thirteen CTest entries are registered on the PR #33 stack:
 - `gs.build_smoke`
 - `gs.core_types`
 - `gs.audio_bus_views`
@@ -50,11 +58,22 @@ Thirteen CTest entries are registered:
 - `gs.rt_guard`
 - `gs.no_framework_in_core`
 
-The latest PR #31 head is undergoing macOS 15 Debug/Release CI and Linux ThreadSanitizer. Do not claim exact-head success until all jobs complete and test logs are inspected. PR #30's latest base head was verified by run #256 (macOS Debug/Release and Linux ThreadSanitizer all passed).
+## CI evidence and limits
+
+CI is commit-scoped. PR descriptions record exact HEAD SHAs and run IDs. The latest observed state before this documentation-only correction:
+- PR #25 HEAD `6ce9fe3502c4e0cad6521c7044b47f28bef6c11e`: PR run #249 passed macOS Debug and Release, 7/7 each.
+- PR #28 HEAD `01ea62a3538e833af4c1064e639f4bf6fcd9ef4b`: run #226 passed Debug and Release, 8/8 each.
+- PR #29 HEAD `ae6c920d28e0dc2e1e299f833d730b10d99e9a5d`: run #238 passed Debug and Release, 9/9 each.
+- PR #30 HEAD `856d1d7e1d763d97f1fc25c9719620874ec9d926`: run #256 passed Debug and Release, 10/10 each; Linux TSan selected concurrency tests passed 2/2.
+- PR #31 HEAD `b97bc2e854408efb6d5c311b8c337b179ff8b7c2`: run #267 Release passed 11/11; Linux TSan selected concurrency tests passed 2/2; Debug remained queued.
+- PR #32 HEAD `16dc6cf9a1390c426c7cdb4640c3d15b0ff2560b`: run #276 Linux TSan passed the selected concurrency tests 2/2 and compiled the DSP test target; macOS Debug/Release remained queued.
+- PR #33 HEAD `a9a602ac73c8f845370b198dc66f22c16f4de0ce`: run #284 Linux TSan passed the selected concurrency tests 2/2 and compiled the DSP and Sampler test targets; macOS Debug/Release remained queued.
+
+The documentation correction creates a new PR #33 head; prior CI is parent-commit evidence only. New exact-head CI is required. Linux TSan currently runs only `gs.spsc_transfer_queue` and `gs.runtime_activation_coordinator`; it does not execute all thirteen CTests. RtGuard and TSan are partial evidence, not proof of complete real-time safety.
 
 ## Explicitly not implemented
 
-No complete Sampler or Granular engine, grain scheduler, voice allocator, hardware audio callback/device adapter, CoreAudio/CoreMIDI, FX, sequencer runtime, application shell/UI, parameter registry, persistence implementation, AU/VST3 code, output aliasing policy, supported sample-rate/buffer matrix, or measured performance budget. PR #32 adds DSP primitives; PR #33 adds a one-shot playback cursor only. Loop/bounce, envelopes, polyphony and granular scheduling remain incomplete. The Audio Path entry contract is not a hardware callback and does not prove complete RT safety.
+No complete Sampler or Granular engine, grain scheduler, voice allocator, four-layer renderer, offline renderer, owning sample storage, decoder, sample-rate converter, hardware audio callback/device adapter, CoreAudio/CoreMIDI, FX, sequencer runtime, application shell/UI, parameter registry, persistence, AU/VST3, supported sample-rate/buffer matrix, or measured performance budget.
 
 ## Pull request status
 
@@ -64,9 +83,11 @@ No complete Sampler or Granular engine, grain scheduler, voice allocator, hardwa
 - PR #28 — runtime generation lifecycle: Draft, open, unmerged.
 - PR #29 — SPSC ownership transfer: Draft, open, unmerged.
 - PR #30 — bounded activation/retirement/shutdown coordinator: Draft, open, unmerged.
-- PR #31 — framework-independent Audio Path entry contract: Draft, open, unmerged.\n- PR #32 — Audio Engine DSP primitives: Draft, open, unmerged.\n- PR #33 — Sampler one-shot playback cursor: Draft, open, unmerged.
-- PR #6, #7, #10, #14–#18, and #21–#24: closed/superseded; history retained.
-- No merge or release is authorized.
+- PR #31 — framework-independent Audio Path entry contract: Draft, open, unmerged.
+- PR #32 — Audio Engine DSP primitives: Draft, open, unmerged.
+- PR #33 — Sampler one-shot playback cursor: Draft, open, unmerged.
+
+The owner's standing merge authorization permits merge only when all relevant exact-head CI passes, the required independent review is recorded, and no material risk or decision blocker remains. No Release or publication is authorized.
 
 ## Owner-approved decisions
 
@@ -78,7 +99,8 @@ No complete Sampler or Granular engine, grain scheduler, voice allocator, hardwa
 | DEC-064 | Bounded runtime generation lifecycle state model | Approved 2026-12-16 |
 | DEC-065 | Bounded SPSC runtime ownership transfer | Approved 2026-12-18 |
 | DEC-066 | Bounded activation, retirement and shutdown coordination | Implementation authorized within proposal boundaries |
-| DEC-067 | Framework-independent Audio Path block-processing entry contract | Approved 2026-12-18 |\n| DEC-068 | Owner-authorized incremental R1 audio-engine implementation | Approved 2026-12-18 |
+| DEC-067 | Framework-independent Audio Path block-processing entry contract | Approved 2026-12-18 |
+| DEC-068 | Owner-authorized incremental R1 audio-engine implementation | Approved 2026-12-18 |
 
 ## Remaining gates
 
