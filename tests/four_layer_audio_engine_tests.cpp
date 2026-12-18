@@ -152,6 +152,40 @@ int test_polyphonic_sampler_layer_in_engine() {
     return 0;
 }
 
+
+int test_granular_layer_in_engine() {
+    constexpr std::size_t frames = 2U;
+    Fixture<frames> fixture;
+    auto block = fixture.make_block();
+    if (!block) return fail("granular layer engine block fixture failed");
+    const std::array<float, 4> pcm{2, 2, 2, 2};
+    const std::array<float, 2> window{1, 1};
+    const auto sample = SampleBufferView::create(
+        {std::span<const float>{pcm}, std::span<const float>{}}, 1U, FrameCount{pcm.size()});
+    const auto envelope = EnvelopeParameters::create(0U, 0U, 1.0F, 0U);
+    if (!sample || !envelope) return fail("granular layer engine fixtures failed");
+    std::array<GrainState, 4> storage{};
+    auto voice = GranularVoice::create(*sample, storage, window, 0U, pcm.size(), 4U, 4U, 0, 0, 0);
+    if (!voice) return fail("granular layer engine voice preparation failed");
+    std::array<GranularVoice, 1> voices{*voice};
+    auto granular_layer = GranularLayer::create(voices);
+    if (!granular_layer || !granular_layer->note_on(60U, *envelope))
+        return fail("granular layer engine note-on failed");
+    const std::array<LayerEngine, kLayerCount> layers{
+        LayerEngine::silent(), LayerEngine::silent(),
+        LayerEngine::granular_layer(*granular_layer), LayerEngine::silent()};
+    auto engine = FourLayerAudioEngine::create(layers, fixture.make_scratch());
+    if (!engine || process_audio_block(*engine, *block) != AudioProcessResult::Processed)
+        return fail("granular layer engine process failed");
+    for (std::size_t i = 0U; i < frames; ++i) {
+        if (!near(fixture.layer[2][0][i], 2.0F)
+            || !near(fixture.main[0][i], 2.0F)
+            || !near(fixture.main[1][i], 2.0F))
+            return fail("granular layer did not route to layer and master outputs");
+    }
+    return 0;
+}
+
 int test_rt_guard_and_alias_rejection() {
     constexpr std::size_t frames = 4U;
     Fixture<frames> fixture;
@@ -185,6 +219,7 @@ int main() {
     if (test_four_layer_sampler_mix() != 0
         || test_granular_layer_and_silent_outputs() != 0
         || test_polyphonic_sampler_layer_in_engine() != 0
+        || test_granular_layer_in_engine() != 0
         || test_rt_guard_and_alias_rejection() != 0)
         return 1;
     std::cout << "Four-layer audio engine tests passed\n";
