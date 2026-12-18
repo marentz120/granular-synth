@@ -125,6 +125,10 @@ if(BUILD_TESTING AND GS_BUILD_TESTS)
     target_link_libraries(gs_granular_layer_tests PRIVATE GranularSynth::Core)
     add_test(NAME gs.granular_layer COMMAND gs_granular_layer_tests)
 
+    add_executable(gs_offline_render_tests tests/offline_render_tests.cpp)
+    target_link_libraries(gs_offline_render_tests PRIVATE GranularSynth::Core)
+    add_test(NAME gs.offline_render COMMAND gs_offline_render_tests)
+
     # Test-only global new/delete instrumentation. It is not production code or a
     # real-time-safety proof; see tests/support/include/gs/test/RtGuard.h.
     add_executable(gs_rt_guard_tests
