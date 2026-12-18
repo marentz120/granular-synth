@@ -139,6 +139,14 @@ struct PartialFailureProcessor
     }
 };
 
+struct FailureWithoutWritesProcessor
+{
+    bool operator()(ProcessBlockView&) noexcept
+    {
+        return false;
+    }
+};
+
 struct ThrowingProcessor
 {
     bool operator()(ProcessBlockView&)
@@ -216,6 +224,55 @@ int test_failure_silences_every_output()
     return 0;
 }
 
+int test_inactive_outputs_are_not_accessed()
+{
+    Fixture<16U> fixture;
+    fixture.fill_outputs(8.0F);
+    auto baseline = fixture.make_block();
+    if (!baseline)
+        return fail("inactive-output baseline block fixture failed");
+
+    const auto inactive_bus = AudioBusView::create({}, 0U, baseline->frames());
+    if (!inactive_bus)
+        return fail("inactive output bus fixture failed");
+
+    auto layer_outputs = baseline->layer_outputs();
+    layer_outputs[1] = *inactive_bus;
+    auto block = ProcessBlockView::create(
+        *inactive_bus,
+        layer_outputs,
+        baseline->input_buses(),
+        baseline->layer_inputs(),
+        baseline->frames(),
+        baseline->sample_rate(),
+        baseline->capacity(),
+        baseline->capacity().generation(),
+        baseline->context());
+    if (!block)
+        return fail("ProcessBlockView rejected inactive output buses");
+
+    FailureWithoutWritesProcessor processor{};
+    if (process_audio_block(processor, *block)
+        != AudioProcessResult::ProcessorFailedSilenced)
+        return fail("inactive-output failure path returned an unexpected result");
+
+    for (const auto& channel : fixture.main_samples)
+        for (const auto sample : channel)
+            if (sample != 8.0F)
+                return fail("inactive main output storage was accessed");
+
+    for (std::size_t layer = 0U; layer < kLayerCount; ++layer)
+    {
+        const float expected = layer == 1U ? 8.0F : 0.0F;
+        for (const auto& channel : fixture.layer_samples[layer])
+            for (const auto sample : channel)
+                if (sample != expected)
+                    return fail("inactive layer output was accessed or active output was not cleared");
+    }
+
+    return 0;
+}
+
 int test_zero_frame_is_noop()
 {
     Fixture<0U> fixture;
@@ -263,6 +320,8 @@ int main()
     if (test_successful_full_block_write() != 0)
         return 1;
     if (test_failure_silences_every_output() != 0)
+        return 1;
+    if (test_inactive_outputs_are_not_accessed() != 0)
         return 1;
     if (test_zero_frame_is_noop() != 0)
         return 1;
