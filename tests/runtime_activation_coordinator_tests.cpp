@@ -113,6 +113,41 @@ int test_publication_full_preserves_owner_and_shutdown_handoff()
     return 0;
 }
 
+
+int test_shutdown_preserves_active_and_pending()
+{
+    Coordinator runtime;
+    auto a = std::make_unique<int>(20);
+    if (!runtime.try_publish(std::move(a))
+        || runtime.render_boundary() != RenderBoundaryResult::Activated)
+        return fail("shutdown fixture failed to activate A");
+
+    auto b = std::make_unique<int>(21);
+    if (!runtime.try_publish(std::move(b))
+        || runtime.render_boundary() != RenderBoundaryResult::Activated)
+        return fail("shutdown fixture failed to activate B");
+
+    auto c = std::make_unique<int>(22);
+    if (!runtime.try_publish(std::move(c))
+        || runtime.render_boundary() != RenderBoundaryResult::DeferredRetirementFull)
+        return fail("shutdown fixture failed to retain pending C");
+
+    runtime.request_stop();
+    if (runtime.render_boundary() != RenderBoundaryResult::StopAcknowledged)
+        return fail("shutdown fixture did not acknowledge stop");
+
+    auto active = runtime.take_active_after_stop();
+    auto pending = runtime.take_pending_after_stop();
+    if (!active || !*active || **active != 21
+        || !pending || !*pending || **pending != 22)
+        return fail("shutdown did not transfer both active and pending handles");
+
+    auto retired = runtime.try_take_retired();
+    if (!retired || !*retired || **retired != 20)
+        return fail("shutdown fixture lost its previously retired generation");
+    return 0;
+}
+
 int test_selected_render_allocation_guard()
 {
     using GuardedCoordinator =
@@ -146,6 +181,8 @@ int main()
     if (test_initial_activation_and_retirement_backpressure() != 0)
         return 1;
     if (test_publication_full_preserves_owner_and_shutdown_handoff() != 0)
+        return 1;
+    if (test_shutdown_preserves_active_and_pending() != 0)
         return 1;
     if (test_selected_render_allocation_guard() != 0)
         return 1;
