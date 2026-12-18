@@ -2,12 +2,12 @@
 
 **Updated:** 2026-12-18  
 **Owner approvals:** DEC-061, DEC-062 and DEC-063 approved by Adam on 2026-12-15.  
-**Active implementation line:** `implementation/audio-engine-core-v0`.  
+**Active implementation line:** `implementation/sampler-playback-v0`.  
 **Execution boundary:** macOS Standalone, framework-independent C++20 core only.
 
 ## Current state
 
-The owner authorized incremental R1 audio-engine implementation under DEC-068. PR #32 begins the engine with immutable sample views and cubic interpolation primitives; this is not yet a complete Sampler or Granular engine.
+The owner authorized incremental R1 audio-engine implementation under DEC-068. PR #32 begins the engine with immutable sample views and cubic interpolation primitives. PR #33 adds a single-head Sampler one-shot playback cursor with forward/reverse and crop-bounded cubic reads. This is not yet a complete Sampler or Granular engine.
 
 The Phase 3 documentation consolidation was merged to main in PR #20. The implementation stack now contains the standalone C++20 foundation (PR #25), runtime lifecycle model (PR #28), SPSC ownership transfer (PR #29), bounded activation/shutdown coordinator (PR #30), and framework-independent Audio Path block contract (PR #31). PRs #25 and #28–#31 remain separate Draft pull requests; none has been merged or released.
 
@@ -35,7 +35,7 @@ The Phase 3 documentation consolidation was merged to main in PR #20. The implem
 
 ## Test targets
 
-Twelve CTest entries are registered:
+Thirteen CTest entries are registered:
 - `gs.build_smoke`
 - `gs.core_types`
 - `gs.audio_bus_views`
@@ -46,6 +46,7 @@ Twelve CTest entries are registered:
 - `gs.runtime_activation_coordinator`
 - `gs.audio_process_contract`
 - `gs.dsp_primitives`
+- `gs.sampler_playback_cursor`
 - `gs.rt_guard`
 - `gs.no_framework_in_core`
 
@@ -53,7 +54,7 @@ The latest PR #31 head is undergoing macOS 15 Debug/Release CI and Linux ThreadS
 
 ## Explicitly not implemented
 
-No complete Sampler or Granular engine, grain scheduler, voice allocator, hardware audio callback/device adapter, CoreAudio/CoreMIDI, FX, sequencer runtime, application shell/UI, parameter registry, persistence implementation, AU/VST3 code, output aliasing policy, supported sample-rate/buffer matrix, or measured performance budget. PR #32 adds only the first DSP primitives. The Audio Path entry contract is not a hardware callback and does not prove complete RT safety.
+No complete Sampler or Granular engine, grain scheduler, voice allocator, hardware audio callback/device adapter, CoreAudio/CoreMIDI, FX, sequencer runtime, application shell/UI, parameter registry, persistence implementation, AU/VST3 code, output aliasing policy, supported sample-rate/buffer matrix, or measured performance budget. PR #32 adds DSP primitives; PR #33 adds a one-shot playback cursor only. Loop/bounce, envelopes, polyphony and granular scheduling remain incomplete. The Audio Path entry contract is not a hardware callback and does not prove complete RT safety.
 
 ## Pull request status
 
@@ -63,7 +64,7 @@ No complete Sampler or Granular engine, grain scheduler, voice allocator, hardwa
 - PR #28 — runtime generation lifecycle: Draft, open, unmerged.
 - PR #29 — SPSC ownership transfer: Draft, open, unmerged.
 - PR #30 — bounded activation/retirement/shutdown coordinator: Draft, open, unmerged.
-- PR #31 — framework-independent Audio Path entry contract: Draft, open, unmerged.\n- PR #32 — Audio Engine DSP primitives: Draft, open, unmerged.
+- PR #31 — framework-independent Audio Path entry contract: Draft, open, unmerged.\n- PR #32 — Audio Engine DSP primitives: Draft, open, unmerged.\n- PR #33 — Sampler one-shot playback cursor: Draft, open, unmerged.
 - PR #6, #7, #10, #14–#18, and #21–#24: closed/superseded; history retained.
 - No merge or release is authorized.
 
