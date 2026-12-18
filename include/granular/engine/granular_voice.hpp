@@ -1,4 +1,5 @@
 #pragma once
+#include "granular/core/adsr_envelope.hpp"
 #include "granular/core/interpolation.hpp"
 #include <cmath>
 #include <cstddef>
@@ -43,7 +44,6 @@ public:
             if (!std::isfinite(value) || value < 0.0F || value > 1.0F)
                 return std::nullopt;
         }
-
         for (auto& grain : grain_storage)
             grain = GrainState{};
 
@@ -53,17 +53,47 @@ public:
             scan_increment, playback_increment};
     }
 
-    // Adds one block to caller-provided stereo output spans. The spans must be disjoint.
-    // Existing output contents are preserved and the voice contribution is accumulated.
+    [[nodiscard]] bool note_on(
+        std::uint8_t note, EnvelopeParameters envelope) noexcept
+    {
+        if (active_)
+            return false;
+        clear_runtime();
+        envelope_.note_on(envelope);
+        envelope_enabled_ = true;
+        gate_open_ = true;
+        active_ = true;
+        note_ = note;
+        return true;
+    }
+
+    void note_off() noexcept {
+        if (!active_ || !gate_open_)
+            return;
+        gate_open_ = false;
+        if (!envelope_enabled_) {
+            stop();
+            return;
+        }
+        envelope_.note_off();
+    }
+
+    // Adds a block to caller-provided stereo output spans. The spans must be disjoint.
     [[nodiscard]] bool render_add(
         std::span<float> output_left,
         std::span<float> output_right) noexcept
     {
         if (output_left.size() != output_right.size())
             return false;
+        if (!active_)
+            return true;
 
         for (std::size_t frame = 0U; frame < output_left.size(); ++frame) {
-            if (samples_until_spawn_ == 0U) {
+            if (!gate_open_ && envelope_enabled_ && !envelope_.is_active()) {
+                stop();
+                break;
+            }
+            if (gate_open_ && samples_until_spawn_ == 0U) {
                 spawn_grain();
                 samples_until_spawn_ = spawn_interval_frames_;
             }
@@ -77,9 +107,8 @@ public:
                 const double source_position = grain.start_position
                     + static_cast<double>(grain.age_frames) * playback_increment_;
                 const float window_value = window_[window_index(grain.age_frames)];
-                const auto left_samples = sample_.channel(0U);
                 const float left_sample = CubicHermiteInterpolator::read_periodic(
-                    left_samples, source_position, sample_start_, sample_stop_);
+                    sample_.channel(0U), source_position, sample_start_, sample_stop_);
                 float right_sample = left_sample;
                 if (sample_.channel_count() == 2U) {
                     right_sample = CubicHermiteInterpolator::read_periodic(
@@ -94,22 +123,39 @@ public:
                     grain.active = false;
             }
 
-            output_left[frame] += sum_left;
-            output_right[frame] += sum_right;
+            const float gain = envelope_enabled_ ? envelope_.next_sample() : 1.0F;
+            output_left[frame] += sum_left * gain;
+            output_right[frame] += sum_right * gain;
 
             if (samples_until_spawn_ > 0U)
                 --samples_until_spawn_;
+
+            if (!gate_open_ && envelope_enabled_ && !envelope_.is_active()) {
+                stop();
+                break;
+            }
         }
         return true;
     }
 
     void reset() noexcept {
-        for (auto& grain : grain_storage_)
-            grain = GrainState{};
-        samples_until_spawn_ = 0U;
-        scan_position_ = initial_scan_position_;
-        dropped_spawn_count_ = 0U;
+        clear_runtime();
+        gate_open_ = true;
+        envelope_enabled_ = false;
+        active_ = true;
+        note_ = 0U;
     }
+
+    void stop() noexcept {
+        clear_runtime();
+        gate_open_ = false;
+        envelope_enabled_ = false;
+        active_ = false;
+        note_ = 0U;
+    }
+
+    [[nodiscard]] bool is_active() const noexcept { return active_; }
+    [[nodiscard]] std::uint8_t note() const noexcept { return note_; }
 
     [[nodiscard]] std::size_t active_grain_count() const noexcept {
         std::size_t count = 0U;
@@ -147,13 +193,22 @@ private:
     {
     }
 
+    void clear_runtime() noexcept {
+        for (auto& grain : grain_storage_)
+            grain = GrainState{};
+        samples_until_spawn_ = 0U;
+        scan_position_ = initial_scan_position_;
+        dropped_spawn_count_ = 0U;
+        envelope_.reset();
+    }
+
     [[nodiscard]] std::size_t window_index(std::size_t age) const noexcept {
         if (grain_size_frames_ <= 1U || window_.size() <= 1U)
             return 0U;
         const double normalized = static_cast<double>(age)
             / static_cast<double>(grain_size_frames_ - 1U);
-        const double index = normalized * static_cast<double>(window_.size() - 1U);
-        return static_cast<std::size_t>(index);
+        return static_cast<std::size_t>(
+            normalized * static_cast<double>(window_.size() - 1U));
     }
 
     void spawn_grain() noexcept {
@@ -164,7 +219,6 @@ private:
                 break;
             }
         }
-
         if (free_grain == nullptr) {
             ++dropped_spawn_count_;
         } else {
@@ -192,6 +246,11 @@ private:
     double playback_increment_{1.0};
     std::size_t samples_until_spawn_{0U};
     std::uint64_t dropped_spawn_count_{0U};
+    AdsrEnvelope envelope_{};
+    std::uint8_t note_{0U};
+    bool gate_open_{true};
+    bool envelope_enabled_{false};
+    bool active_{true};
 };
 
 } // namespace granular::core
