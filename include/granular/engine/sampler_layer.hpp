@@ -109,10 +109,12 @@ public:
     [[nodiscard]] bool note_on(
         std::uint8_t note,
         SamplerPlaybackCursor cursor,
-        EnvelopeParameters envelope) noexcept
+        EnvelopeParameters envelope,
+        bool loop_release_enabled = false) noexcept
     {
         for (auto& voice : voices_) {
-            if (!voice.is_active() && voice.start(note, cursor, envelope))
+            if (!voice.is_active()
+                && voice.start(note, cursor, envelope, loop_release_enabled))
                 return true;
         }
         ++rejected_note_count_;
