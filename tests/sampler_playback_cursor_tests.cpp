@@ -102,7 +102,7 @@ int test_bounce_forward_and_reverse() {
 
 int test_loop_release_off_exits_at_next_boundary() {
     const std::array<float, 6> pcm{0, 1, 2, 3, 4, 5};
-    const auto sample = mono_sample(std::array<float, 6>{0, 1, 2, 3, 4, 5});
+    const auto sample = mono_sample(pcm);
     if (!sample) return fail("Loop Release OFF sample fixture failed");
     auto cursor = SamplerPlaybackCursor::create_looping(
         *sample, 0U, 6U, 1U, 4U, 2.0, 1.0, SamplerPlaybackMode::Wrap);
