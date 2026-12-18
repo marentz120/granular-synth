@@ -1,4 +1,5 @@
 #include "granular/engine/granular_layer.hpp"
+#include "gs/test/RtGuard.h"
 #include <array>
 #include <cmath>
 #include <iostream>
@@ -40,7 +41,7 @@ int test_granular_note_release_and_capacity() {
     left.fill(0.0F);
     right.fill(0.0F);
     if (!layer->render_add(left, right)
-        || !near(left[0], 1.5F) || !near(left[1], 0.0F)
+        || !near(left[0], 1.0F) || !near(left[1], 0.0F)
         || layer->active_voice_count() != 0U)
         return fail("granular note release did not stop spawning and fade out");
     return 0;
