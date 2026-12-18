@@ -47,7 +47,7 @@ if(BUILD_TESTING AND GS_BUILD_TESTS)
 
     add_executable(gs_process_block_view_tests tests/process_block_view_tests.cpp)
     target_link_libraries(gs_process_block_view_tests PRIVATE GranularSynth::Core)
-    add_test(NAME gs.process_block_views COMMAND gs_process_block_tests)
+    add_test(NAME gs.process_block_views COMMAND gs_process_block_view_tests)
 
     add_executable(gs_runtime_lifecycle_tests tests/runtime_lifecycle_tests.cpp)
     target_link_libraries(gs_runtime_lifecycle_tests PRIVATE GranularSynth::Core)
