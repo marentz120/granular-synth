@@ -1,0 +1,112 @@
+#include "granular/engine/sampler_layer.hpp"
+#include <array>
+#include <cmath>
+#include <iostream>
+#include <span>
+
+namespace {
+using namespace granular::core;
+
+int fail(const char* message) { std::cerr << message << '\n'; return 1; }
+bool near(float a, float b, float tolerance = 1.0e-5F) noexcept {
+    return std::abs(a - b) <= tolerance;
+}
+
+int test_adsr_stages() {
+    const auto parameters = EnvelopeParameters::create(2U, 2U, 0.5F, 2U);
+    if (!parameters) return fail("ADSR parameter validation failed");
+    AdsrEnvelope envelope;
+    envelope.note_on(*parameters);
+    if (!near(envelope.next_sample(), 0.5F)
+        || !near(envelope.next_sample(), 1.0F)
+        || !near(envelope.next_sample(), 0.75F)
+        || !near(envelope.next_sample(), 0.5F)
+        || envelope.stage() != EnvelopeStage::Sustain)
+        return fail("ADSR attack/decay/sustain progression mismatch");
+    envelope.note_off();
+    if (!near(envelope.next_sample(), 0.25F)
+        || !near(envelope.next_sample(), 0.0F)
+        || envelope.is_active())
+        return fail("ADSR release progression mismatch");
+    return 0;
+}
+
+int test_sampler_layer_note_lifecycle_and_capacity() {
+    const std::array<float, 6> pcm{1, 1, 1, 1, 1, 1};
+    const auto sample = SampleBufferView::create(
+        {std::span<const float>{pcm}, std::span<const float>{}}, 1U, FrameCount{pcm.size()});
+    const auto envelope = EnvelopeParameters::create(0U, 0U, 1.0F, 2U);
+    if (!sample || !envelope) return fail("sampler layer fixtures failed");
+    auto cursor = SamplerPlaybackCursor::create(*sample, 0U, pcm.size(), 0.0, 1.0);
+    if (!cursor) return fail("sampler cursor fixture failed");
+
+    std::array<SamplerVoice, 1> voices{};
+    auto layer = SamplerLayer::create(voices);
+    if (!layer) return fail("sampler layer creation failed");
+    if (!layer->note_on(60U, *cursor, *envelope))
+        return fail("sampler layer rejected first note");
+    if (layer->note_on(64U, *cursor, *envelope))
+        return fail("sampler layer exceeded caller-supplied voice capacity");
+    if (layer->rejected_note_count() != 1U || layer->active_voice_count() != 1U)
+        return fail("sampler layer capacity accounting mismatch");
+
+    std::array<float, 2> left{};
+    std::array<float, 2> right{};
+    if (!layer->render_add(left, right)
+        || !near(left[0], 1.0F) || !near(left[1], 1.0F))
+        return fail("sampler layer did not render the active voice");
+    layer->note_off(60U);
+
+    left.fill(0.0F);
+    right.fill(0.0F);
+    if (!layer->render_add(left, right)
+        || !near(left[0], 0.5F) || !near(left[1], 0.0F)
+        || layer->active_voice_count() != 0U)
+        return fail("sampler layer note-off/release lifecycle mismatch");
+    return 0;
+}
+
+int test_note_off_matching_and_zero_release() {
+    const std::array<float, 4> pcm{2, 2, 2, 2};
+    const auto sample = SampleBufferView::create(
+        {std::span<const float>{pcm}, std::span<const float>{}}, 1U, FrameCount{pcm.size()});
+    const auto envelope = EnvelopeParameters::create(0U, 0U, 1.0F, 0U);
+    if (!sample || !envelope) return fail("zero-release fixtures failed");
+    auto cursor = SamplerPlaybackCursor::create(*sample, 0U, pcm.size(), 0.0, 1.0);
+    if (!cursor) return fail("zero-release cursor fixture failed");
+    std::array<SamplerVoice, 2> voices{};
+    auto layer = SamplerLayer::create(voices);
+    if (!layer || !layer->note_on(60U, *cursor, *envelope)
+        || !layer->note_on(61U, *cursor, *envelope))
+        return fail("two-voice sampler layer setup failed");
+    layer->note_off(60U);
+    if (layer->active_voice_count() != 2U)
+        return fail("note-off deactivated voice before render");
+    std::array<float, 1> left{};
+    std::array<float, 1> right{};
+    if (!layer->render_add(left, right) || !near(left[0], 2.0F))
+        return fail("note-off did not affect only the matching note");
+    return 0;
+}
+
+int test_invalid_envelope_parameters() {
+    if (EnvelopeParameters::create(0U, 0U, -0.1F, 0U)
+        || EnvelopeParameters::create(0U, 0U, 1.1F, 0U)
+        || EnvelopeParameters::create(0U, 0U, NAN, 0U))
+        return fail("invalid ADSR sustain level was accepted");
+    std::array<SamplerVoice, 0> empty{};
+    if (SamplerLayer::create(std::span<SamplerVoice>{empty}))
+        return fail("zero-capacity sampler layer was accepted");
+    return 0;
+}
+} // namespace
+
+int main() {
+    if (test_adsr_stages() != 0
+        || test_sampler_layer_note_lifecycle_and_capacity() != 0
+        || test_note_off_matching_and_zero_release() != 0
+        || test_invalid_envelope_parameters() != 0)
+        return 1;
+    std::cout << "Sampler layer tests passed\n";
+    return 0;
+}
