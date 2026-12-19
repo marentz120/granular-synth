@@ -209,13 +209,17 @@ int test_repeated_four_layer_lifecycle_golden() {
         if (!first_block || !second_block)
             return fail("four-layer lifecycle block preparation failed");
 
+        AudioProcessResult first_result{};
+        AudioProcessResult second_result{};
         gs::test::resetRealtimeViolations();
         {
             gs::test::RealtimeSectionGuard guard;
-            if (process_audio_block(*engine, *first_block) != AudioProcessResult::Processed
-                || process_audio_block(*engine, *second_block) != AudioProcessResult::Processed)
-                return fail("four-layer lifecycle render failed");
+            first_result = process_audio_block(*engine, *first_block);
+            second_result = process_audio_block(*engine, *second_block);
         }
+        if (first_result != AudioProcessResult::Processed
+            || second_result != AudioProcessResult::Processed)
+            return fail("four-layer lifecycle render failed");
         if (gs::test::realtimeViolationCount() != 0U)
             return fail("four-layer render triggered selected allocation/deallocation guard");
         if (sampler_layer->active_voice_count() > sampler_voices.size()
