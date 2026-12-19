@@ -109,6 +109,44 @@ int test_reset_and_rt_allocation_guard() {
     return 0;
 }
 
+
+int test_repeated_reset_render_lifecycle() {
+    const std::array<float, 5> pcm{1, 2, 3, 4, 5};
+    const std::array<float, 3> window{1, 1, 1};
+    std::array<GrainState, 2> grains{};
+    const auto sample = mono_sample(pcm);
+    if (!sample) return fail("lifecycle stress sample fixture failed");
+    auto voice = GranularVoice::create(
+        *sample, grains, window, 0U, 5U, 3U, 2U, 0.0, 1.0, 1.0);
+    if (!voice) return fail("lifecycle stress voice creation failed");
+
+    constexpr std::size_t iterations = 1024U;
+    const std::array<float, 3> expected{1.0F, 2.0F, 5.0F};
+    for (std::size_t iteration = 0U; iteration < iterations; ++iteration) {
+        voice->reset();
+        std::array<float, 3> left{};
+        std::array<float, 3> right{};
+        gs::test::resetRealtimeViolations();
+        {
+            gs::test::RealtimeSectionGuard guard;
+            if (!voice->render_add(left, right))
+                return fail("lifecycle stress render failed");
+        }
+        if (gs::test::realtimeViolationCount() != 0U)
+            return fail("repeated granular render triggered selected allocation/deallocation guard");
+        if (voice->active_grain_count() > grains.size())
+            return fail("repeated granular lifecycle exceeded caller-owned grain storage");
+        for (std::size_t frame = 0U; frame < expected.size(); ++frame) {
+            if (!near(left[frame], expected[frame]) || !near(right[frame], expected[frame]))
+                return fail("repeated granular reset/render output was not deterministic");
+        }
+    }
+    voice->reset();
+    if (voice->active_grain_count() != 0U || voice->dropped_spawn_count() != 0U)
+        return fail("final granular reset did not reclaim caller-owned runtime state");
+    return 0;
+}
+
 int test_invalid_configuration() {
     const std::array<float, 5> pcm{1, 2, 3, 4, 5};
     const std::array<float, 3> window{0, 1, 0};
@@ -130,6 +168,7 @@ int main() {
         || test_overlapping_grains_and_capacity_backpressure() != 0
         || test_stereo_and_window_shape() != 0
         || test_reset_and_rt_allocation_guard() != 0
+        || test_repeated_reset_render_lifecycle() != 0
         || test_invalid_configuration() != 0)
         return 1;
     std::cout << "Granular voice tests passed\n";
