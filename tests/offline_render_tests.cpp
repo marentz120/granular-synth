@@ -294,12 +294,14 @@ int test_four_layer_note_off_release_completion() {
     BlockFixture<2U> attack_block;
     auto attack = attack_block.make_block();
     if (!attack) return fail("four-layer pre-release block creation failed");
+    AudioProcessResult attack_result{};
     gs::test::resetRealtimeViolations();
     {
         gs::test::RealtimeSectionGuard guard;
-        if (process_audio_block(*engine, *attack) != AudioProcessResult::Processed)
-            return fail("four-layer pre-release render failed");
+        attack_result = process_audio_block(*engine, *attack);
     }
+    if (attack_result != AudioProcessResult::Processed)
+        return fail("four-layer pre-release render failed");
     if (gs::test::realtimeViolationCount() != 0U)
         return fail("four-layer pre-release render allocated or deallocated");
 
@@ -312,12 +314,14 @@ int test_four_layer_note_off_release_completion() {
     BlockFixture<2U> release_block;
     auto release = release_block.make_block();
     if (!release) return fail("four-layer release block creation failed");
+    AudioProcessResult release_result{};
     gs::test::resetRealtimeViolations();
     {
         gs::test::RealtimeSectionGuard guard;
-        if (process_audio_block(*engine, *release) != AudioProcessResult::Processed)
-            return fail("four-layer release render failed");
+        release_result = process_audio_block(*engine, *release);
     }
+    if (release_result != AudioProcessResult::Processed)
+        return fail("four-layer release render failed");
     if (gs::test::realtimeViolationCount() != 0U)
         return fail("four-layer release render allocated or deallocated");
 
