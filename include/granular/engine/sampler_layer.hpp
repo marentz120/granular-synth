@@ -13,7 +13,8 @@ public:
     [[nodiscard]] bool start(
         std::uint8_t note,
         SamplerPlaybackCursor cursor,
-        EnvelopeParameters envelope) noexcept
+        EnvelopeParameters envelope,
+        bool loop_release_enabled = false) noexcept
     {
         if (active_ || !cursor.is_active())
             return false;
@@ -22,6 +23,8 @@ public:
         envelope_.note_on(envelope);
         active_ = true;
         released_ = false;
+        loop_release_enabled_ = loop_release_enabled;
+        release_completion_sent_ = false;
         return true;
     }
 
@@ -29,6 +32,8 @@ public:
         if (!active_ || released_)
             return;
         released_ = true;
+        if (cursor_)
+            cursor_->note_off(loop_release_enabled_);
         envelope_.note_off();
     }
 
@@ -51,7 +56,12 @@ public:
             const float gain = envelope_.next_sample();
             output_left[frame] += left * gain;
             output_right[frame] += right * gain;
-            if (released_ && !envelope_.is_active()) {
+            if (released_ && loop_release_enabled_ && !envelope_.is_active()
+                && !release_completion_sent_) {
+                cursor_->release_complete();
+                release_completion_sent_ = true;
+            }
+            if (!cursor_->is_active()) {
                 reset();
                 break;
             }
@@ -67,6 +77,8 @@ public:
         envelope_.reset();
         active_ = false;
         released_ = false;
+        loop_release_enabled_ = false;
+        release_completion_sent_ = false;
         note_ = 0U;
     }
 
@@ -76,6 +88,8 @@ private:
     std::uint8_t note_{0U};
     bool active_{false};
     bool released_{false};
+    bool loop_release_enabled_{false};
+    bool release_completion_sent_{false};
 };
 
 // Fixed-capacity Sampler layer. The caller owns the voice pool; a full pool rejects
@@ -95,10 +109,12 @@ public:
     [[nodiscard]] bool note_on(
         std::uint8_t note,
         SamplerPlaybackCursor cursor,
-        EnvelopeParameters envelope) noexcept
+        EnvelopeParameters envelope,
+        bool loop_release_enabled = false) noexcept
     {
         for (auto& voice : voices_) {
-            if (!voice.is_active() && voice.start(note, cursor, envelope))
+            if (!voice.is_active()
+                && voice.start(note, cursor, envelope, loop_release_enabled))
                 return true;
         }
         ++rejected_note_count_;
