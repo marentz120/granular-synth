@@ -23,8 +23,9 @@ Render-path constraints: no allocation/deallocation, locks, waits, I/O, logging,
 - PR #34: Sampler wrap/bounce loops. HEAD `487aea2916d972c45bbe2e69a06de36554a31698`; Run #50401936381 passed macOS 15 Debug/Release and Linux TSan. Its branch currently registers 13 CTest targets; this is a slice-level result, not the full 18-target integration result.
 - PR #35: bounded Granular kernel.
 - PR #36: four-layer render and master mixer.
-- PR #37: caller-capacity Sampler voice layer and sample-frame ADSR note lifecycle.
-- PR #39: Sampler voice/layer increment.
+- PR #37: closed, unmerged DEC-062 Mainline C++20 safeguard attempt; superseded by PR #38.
+- PR #38: open Draft DEC-062 Mainline C++20 safeguard; exact-head CI still requires verification.
+- PR #39: caller-capacity Sampler voice layer and sample-frame ADSR note lifecycle.
 - PR #40: Granular voice/layer increment.
 - PR #41: deterministic headless offline rendering.
 - PR #42: DEC-030 Sampler Loop Release ON/OFF integration.
@@ -34,7 +35,7 @@ Render-path constraints: no allocation/deallocation, locks, waits, I/O, logging,
 PR #42 HEAD before this status-document update:
 `3ff118454abddb8063129855756958de5be0ec86`
 
-Run #50382285679 was fetched for that exact commit SHA. Its macOS 15 Debug and Release jobs both completed Configure, Build and Test successfully. Both logs explicitly report `100% tests passed out of 18`. Linux ThreadSanitizer completed successfully, including the SPSC ownership and activation-coordinator concurrency tests.
+Run #50410704540 was fetched for that exact commit SHA. Its macOS 15 Debug and Release jobs both completed Configure, Build and Test successfully. Both logs explicitly report `100% tests passed out of 18`. Linux ThreadSanitizer completed successfully, including the SPSC ownership and activation-coordinator concurrency tests.
 
 The 18 registered CTest targets are:
 - `gs.build_smoke`
@@ -56,7 +57,7 @@ The 18 registered CTest targets are:
 - `gs.rt_guard`
 - `gs.no_framework_in_core`
 
-This is CI evidence for the tested commit, not a complete real-time-safety proof, audio-quality certification, device playback test, or performance guarantee. The documentation-only commit containing this status update creates a new PR #42 HEAD; exact-head CI must be rerun before claiming that the new HEAD is verified.
+This is CI evidence for the tested commit, not a complete real-time-safety proof, audio-quality certification, device playback test, or performance guarantee. The current status-document content is included in the tested PR #42 HEAD above; Run #50410704540 is exact-head CI evidence.
 
 ## Current review and integration gates
 
