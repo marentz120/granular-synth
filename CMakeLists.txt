@@ -126,6 +126,9 @@ if(BUILD_TESTING AND GS_BUILD_TESTS)
     add_test(NAME gs.granular_layer COMMAND gs_granular_layer_tests)
 
     add_executable(gs_offline_render_tests tests/offline_render_tests.cpp)
+    target_include_directories(gs_offline_render_tests PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/support/include"
+    )
     target_link_libraries(gs_offline_render_tests PRIVATE GranularSynth::Core)
     add_test(NAME gs.offline_render COMMAND gs_offline_render_tests)
 
