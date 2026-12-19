@@ -7,7 +7,7 @@
 
 namespace {
 using namespace granular::core;
-int fail(const char* message) { std::cerr << message << '\\n'; return 1; }
+int fail(const char* message) { std::cerr << message << '\n'; return 1; }
 bool near(float a, float b, float tolerance = 1.0e-6F) noexcept {
     return std::abs(a - b) <= tolerance;
 }
@@ -159,6 +159,6 @@ int main() {
     if (test_variable_block_offline_render() != 0
         || test_deterministic_granular_offline_golden() != 0)
         return 1;
-    std::cout << "Offline render tests passed\\n";
+    std::cout << "Offline render tests passed\n";
     return 0;
 }
