@@ -1,4 +1,5 @@
 #include "granular/engine/four_layer_audio_engine.hpp"
+#include "gs/test/RtGuard.h"
 #include <array>
 #include <cmath>
 #include <iostream>
