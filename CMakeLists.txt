@@ -125,7 +125,10 @@ if(BUILD_TESTING AND GS_BUILD_TESTS)
     target_link_libraries(gs_granular_layer_tests PRIVATE GranularSynth::Core)
     add_test(NAME gs.granular_layer COMMAND gs_granular_layer_tests)
 
-    add_executable(gs_offline_render_tests tests/offline_render_tests.cpp)
+    add_executable(gs_offline_render_tests
+        tests/offline_render_tests.cpp
+        tests/support/src/RtGuard.cpp
+    )
     target_include_directories(gs_offline_render_tests PRIVATE
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/support/include"
     )
