@@ -251,12 +251,79 @@ int test_repeated_four_layer_lifecycle_golden() {
     return 0;
 }
 
+
+int test_four_layer_note_off_release_completion() {
+    const std::array<float, 4> pcm{1, 1, 1, 1};
+    const std::array<float, 3> window{1, 1, 1};
+    const auto sample = SampleBufferView::create(
+        {std::span<const float>{pcm}, std::span<const float>{}}, 1U, FrameCount{pcm.size()});
+    const auto envelope = EnvelopeParameters::create(0U, 0U, 1.0F, 2U);
+    if (!sample || !envelope)
+        return fail("four-layer release fixtures failed");
+
+    auto cursor = SamplerPlaybackCursor::create(*sample, 0U, pcm.size(), 0.0, 1.0);
+    std::array<SamplerVoice, 1> sampler_voices{};
+    auto sampler_layer = SamplerLayer::create(sampler_voices);
+    std::array<GrainState, 8> grains{};
+    auto prepared_granular = GranularVoice::create(
+        *sample, grains, window, 0U, pcm.size(), 8U, 1U, 0.0, 0.0, 0.0);
+    if (!cursor || !sampler_layer || !prepared_granular)
+        return fail("four-layer release voice preparation failed");
+    std::array<GranularVoice, 1> granular_voices{*prepared_granular};
+    auto granular_layer = GranularLayer::create(granular_voices);
+    if (!granular_layer
+        || !sampler_layer->note_on(60U, *cursor, *envelope)
+        || !granular_layer->note_on(61U, *envelope))
+        return fail("four-layer release note-on failed");
+
+    std::array<std::array<float, 5>, kLayerCount> scratch_left{};
+    std::array<std::array<float, 5>, kLayerCount> scratch_right{};
+    std::array<LayerRenderScratch, kLayerCount> scratch{};
+    for (std::size_t layer = 0U; layer < kLayerCount; ++layer) {
+        scratch[layer] = {
+            std::span<float>{scratch_left[layer]},
+            std::span<float>{scratch_right[layer]}};
+    }
+    const std::array<LayerEngine, kLayerCount> layers{
+        LayerEngine::sampler_layer(*sampler_layer),
+        LayerEngine::granular_layer(*granular_layer),
+        LayerEngine::silent(), LayerEngine::silent()};
+    auto engine = FourLayerAudioEngine::create(layers, scratch);
+    if (!engine) return fail("four-layer release engine creation failed");
+
+    BlockFixture<2U> attack_block;
+    auto attack = attack_block.make_block();
+    if (!attack || process_audio_block(*engine, *attack) != AudioProcessResult::Processed)
+        return fail("four-layer pre-release render failed");
+    if (!near(attack_block.main[0][0], 2.0F)
+        || !near(attack_block.main[0][1], 3.0F))
+        return fail("four-layer pre-release golden output mismatch");
+
+    sampler_layer->note_off(60U);
+    granular_layer->note_off(61U);
+    BlockFixture<2U> release_block;
+    auto release = release_block.make_block();
+    if (!release || process_audio_block(*engine, *release) != AudioProcessResult::Processed)
+        return fail("four-layer release render failed");
+    if (!near(release_block.main[0][0], 1.5F)
+        || !near(release_block.main[0][1], 0.0F)
+        || !near(release_block.main[1][0], 1.5F)
+        || !near(release_block.main[1][1], 0.0F))
+        return fail("four-layer ADSR release golden output mismatch");
+    if (sampler_layer->active_voice_count() != 0U
+        || granular_layer->active_voice_count() != 0U
+        || granular_voices[0].active_grain_count() != 0U)
+        return fail("four-layer voices or grains were not retired after release");
+    return 0;
+}
+
 } // namespace
 
 int main() {
     if (test_variable_block_offline_render() != 0
         || test_deterministic_granular_offline_golden() != 0
-        || test_repeated_four_layer_lifecycle_golden() != 0)
+        || test_repeated_four_layer_lifecycle_golden() != 0
+        || test_four_layer_note_off_release_completion() != 0)
         return 1;
     std::cout << "Offline render tests passed\n";
     return 0;
