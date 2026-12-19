@@ -153,11 +153,109 @@ int test_deterministic_granular_offline_golden() {
     return 0;
 }
 
+
+int test_repeated_four_layer_lifecycle_golden() {
+    const std::array<float, 5> pcm{1, 2, 3, 4, 5};
+    const std::array<float, 3> window{1, 1, 1};
+    std::array<GrainState, 2> grains{};
+    const auto sample = SampleBufferView::create(
+        {std::span<const float>{pcm}, std::span<const float>{}}, 1U, FrameCount{pcm.size()});
+    if (!sample) return fail("four-layer lifecycle sample fixture failed");
+
+    std::array<SamplerVoice, 1> sampler_voices{};
+    auto sampler_layer = SamplerLayer::create(sampler_voices);
+    auto prepared_granular = GranularVoice::create(
+        *sample, grains, window, 0U, pcm.size(), 3U, 2U, 0.0, 1.0, 1.0);
+    if (!sampler_layer || !prepared_granular)
+        return fail("four-layer lifecycle preparation failed");
+    std::array<GranularVoice, 1> granular_voices{*prepared_granular};
+    auto granular_layer = GranularLayer::create(granular_voices);
+    const auto envelope = EnvelopeParameters::create(0U, 0U, 1.0F, 0U);
+    if (!granular_layer || !envelope)
+        return fail("four-layer lifecycle layer preparation failed");
+
+    std::array<std::array<float, 5>, kLayerCount> scratch_left{};
+    std::array<std::array<float, 5>, kLayerCount> scratch_right{};
+    std::array<LayerRenderScratch, kLayerCount> scratch{};
+    for (std::size_t layer = 0U; layer < kLayerCount; ++layer) {
+        scratch[layer] = {
+            std::span<float>{scratch_left[layer]},
+            std::span<float>{scratch_right[layer]}};
+    }
+    const std::array<LayerEngine, kLayerCount> layers{
+        LayerEngine::sampler_layer(*sampler_layer),
+        LayerEngine::granular_layer(*granular_layer),
+        LayerEngine::silent(), LayerEngine::silent()};
+    auto engine = FourLayerAudioEngine::create(layers, scratch);
+    if (!engine) return fail("four-layer lifecycle engine creation failed");
+
+    constexpr std::size_t iterations = 1024U;
+    std::array<float, 5> golden_left{};
+    std::array<float, 5> golden_right{};
+    for (std::size_t iteration = 0U; iteration < iterations; ++iteration) {
+        sampler_layer->reset();
+        granular_layer->reset();
+        const auto cursor = SamplerPlaybackCursor::create(
+            *sample, 0U, pcm.size(), 0.0, 1.0);
+        if (!cursor || !sampler_layer->note_on(60U, *cursor, *envelope)
+            || !granular_layer->note_on(61U, *envelope))
+            return fail("four-layer lifecycle note activation failed");
+
+        BlockFixture<2U> first;
+        BlockFixture<3U> second;
+        auto first_block = first.make_block();
+        auto second_block = second.make_block();
+        if (!first_block || !second_block)
+            return fail("four-layer lifecycle block preparation failed");
+
+        gs::test::resetRealtimeViolations();
+        {
+            gs::test::RealtimeSectionGuard guard;
+            if (process_audio_block(*engine, *first_block) != AudioProcessResult::Processed
+                || process_audio_block(*engine, *second_block) != AudioProcessResult::Processed)
+                return fail("four-layer lifecycle render failed");
+        }
+        if (gs::test::realtimeViolationCount() != 0U)
+            return fail("four-layer render triggered selected allocation/deallocation guard");
+        if (sampler_layer->active_voice_count() > sampler_voices.size()
+            || granular_layer->active_voice_count() > granular_voices.size()
+            || granular_voices[0].active_grain_count() > grains.size())
+            return fail("four-layer lifecycle exceeded caller-owned storage");
+
+        const std::array<float, 5> rendered_left{
+            first.main[0][0], first.main[0][1],
+            second.main[0][0], second.main[0][1], second.main[0][2]};
+        const std::array<float, 5> rendered_right{
+            first.main[1][0], first.main[1][1],
+            second.main[1][0], second.main[1][1], second.main[1][2]};
+        if (iteration == 0U) {
+            golden_left = rendered_left;
+            golden_right = rendered_right;
+        } else {
+            for (std::size_t frame = 0U; frame < rendered_left.size(); ++frame) {
+                if (!near(rendered_left[frame], golden_left[frame])
+                    || !near(rendered_right[frame], golden_right[frame]))
+                    return fail("four-layer lifecycle golden output was not repeatable");
+            }
+        }
+        sampler_layer->note_off(60U);
+        granular_layer->note_off(61U);
+    }
+    sampler_layer->reset();
+    granular_layer->reset();
+    if (sampler_layer->active_voice_count() != 0U
+        || granular_layer->active_voice_count() != 0U
+        || granular_voices[0].active_grain_count() != 0U)
+        return fail("four-layer lifecycle final reset did not clear runtime state");
+    return 0;
+}
+
 } // namespace
 
 int main() {
     if (test_variable_block_offline_render() != 0
-        || test_deterministic_granular_offline_golden() != 0)
+        || test_deterministic_granular_offline_golden() != 0
+        || test_repeated_four_layer_lifecycle_golden() != 0)
         return 1;
     std::cout << "Offline render tests passed\n";
     return 0;
