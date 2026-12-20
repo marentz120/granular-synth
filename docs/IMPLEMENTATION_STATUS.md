@@ -27,6 +27,7 @@ Render-path constraints: no allocation/deallocation, locks, waits, I/O, logging,
 - PR #41: deterministic headless offline rendering.
 - PR #42: DEC-030 Sampler Loop Release ON/OFF integration.
 - PR #48: test-only RT Guard coverage for ADSR and repeated four-layer lifecycle renders, plus CI trigger support for stacked implementation branches. No production DSP or resource budget changed.
+- PR #49: documentation-only exact-head and validation-status update.
 
 ## Exact-head PR snapshot — 2026-12-20
 
@@ -45,10 +46,23 @@ All listed PRs were fetched from GitHub during this update. They remain open, Dr
 | #41 | `4f57b09457d23d91476d90f65fc10f98e64e08a9` | `f0a1b12953f726b35e700d44ee1a630cb1420734` |
 | #42 | `e68f857e449e3a7189d009992923c131a8ac3149` | `45f8723813055a9ac01be39f562f8c1453544a6f` |
 | #48 | `6146bcdaab6915f700af06131134425e5bad709b` | `8eff05025c9a878b89997fd8d99d859d12b18e6b` |
+| #49 (prior head) | `a603b19b70c718a2bc145da07b3f07b5fd99a833` | `6146bcdaab6915f700af06131134425e5bad709b` |
 
 The user-supplied PR #42 SHA `a5df5a491ada0609f91daf642f48a2b748f11e86` is an earlier historical reference, not the current PR #42 head or its current base.
 
 ## CI evidence
+
+### PR #42 exact HEAD
+
+Commit: `e68f857e449e3a7189d009992923c131a8ac3149`
+
+- Push Run #358: [50431932428](https://github.com/marentz120/granular-synth/actions/runs/50431932428) — all three jobs completed successfully.
+- Push Run #359: [50437898715](https://github.com/marentz120/granular-synth/actions/runs/50437898715) — all three jobs completed successfully.
+- macOS 15 Debug: 18/18 CTest targets.
+- macOS 15 Release: 18/18 CTest targets.
+- Linux ThreadSanitizer: 2/2 targeted concurrency tests.
+
+The PR #42 Release-specific test additions currently exercise Loop Release ON/OFF only on forward Wrap with unit increment. Existing playback tests separately cover forward/reverse Wrap and Bounce, but the release-specific matrix does not yet combine ON/OFF with Bounce, reverse playback, and non-unit increments. This is an open validation gap, not a confirmed production defect. Verify boundary exit position and subsequent one-shot stop behavior before closing this gate. The gap was recorded in the PR #42 conversation on 2026-12-20.
 
 ### PR #48 exact HEAD
 
@@ -56,6 +70,17 @@ Commit: `6146bcdaab6915f700af06131134425e5bad709b`
 
 - Push Run #372: [50559579638](https://github.com/marentz120/granular-synth/actions/runs/50559579638) — all three jobs completed successfully.
 - Pull Request Run #373: [50559642236](https://github.com/marentz120/granular-synth/actions/runs/50559642236) — all three jobs completed successfully.
+- A later Push Run #374: [50581044839](https://github.com/marentz120/granular-synth/actions/runs/50581044839) — all three jobs completed successfully.
+- macOS 15 Debug: 18/18 CTest targets.
+- macOS 15 Release: 18/18 CTest targets.
+- Linux ThreadSanitizer: 2/2 targeted concurrency tests.
+
+### PR #49 exact HEAD before this documentation refresh
+
+Commit: `a603b19b70c718a2bc145da07b3f07b5fd99a833`
+
+- Push Run #375: [50581048416](https://github.com/marentz120/granular-synth/actions/runs/50581048416) — all three jobs completed successfully.
+- Pull Request Run #376: [50581053884](https://github.com/marentz120/granular-synth/actions/runs/50581053884) — all three jobs completed successfully.
 - macOS 15 Debug: 18/18 CTest targets.
 - macOS 15 Release: 18/18 CTest targets.
 - Linux ThreadSanitizer: 2/2 targeted concurrency tests.
@@ -80,9 +105,7 @@ The 18 registered CTest targets are:
 - `gs.rt_guard`
 - `gs.no_framework_in_core`
 
-Linux TSan is intentionally scoped by the current workflow to `gs.spsc_transfer_queue` and `gs.runtime_activation_coordinator`; it is not an 18-target TSan run.
-
-Earlier slice PRs register fewer CTest targets. Their test counts must not be compared as if each historical slice were the final 18-target integration.
+Linux TSan is intentionally scoped by the current workflow to `gs.spsc_transfer_queue` and `gs.runtime_activation_coordinator`; it is not an 18-target TSan run. Earlier slice PRs register fewer CTest targets; their test counts must not be compared as if each historical slice were the final 18-target integration.
 
 ## RT safety limits and remaining risks
 
@@ -101,7 +124,7 @@ Do not claim device playback, complete RT safety, audio-quality certification, o
 
 ## Review and release policy
 
-PRs #31–#36 and #39–#42, plus PR #48, remain open and Draft. No independent external review is recorded for PR #48. Keep the stack open until independent review exists, exact-head CI is complete, and no open risk remains. Preserve all existing base branches.
+PRs #31–#36 and #39–#42, plus PRs #48 and #49, remain open and Draft. GitHub currently reports no formal review submissions or inline review threads on PR #42, #48, or #49. Keep the stack open until independent review exists, exact-head CI is complete, and no open risk remains. Preserve all existing base branches.
 
 No Release is authorized.
 
