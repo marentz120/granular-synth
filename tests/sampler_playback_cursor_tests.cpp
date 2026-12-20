@@ -148,6 +148,36 @@ int test_loop_release_on_waits_for_release_complete() {
     return 0;
 }
 
+
+int test_loop_release_reverse_bounce_non_unit_increment() {
+    const std::array<float, 6> pcm{0, 1, 2, 3, 4, 5};
+    const auto sample = mono_sample(pcm);
+    if (!sample) return fail("reverse Bounce Release sample fixture failed");
+
+    for (const bool release_enabled : {false, true}) {
+        auto cursor = SamplerPlaybackCursor::create_looping(
+            *sample, 0U, 6U, 1U, 4U, 4.0, -2.0, SamplerPlaybackMode::Bounce);
+        if (!cursor) return fail("reverse Bounce Release cursor creation failed");
+        cursor->note_off(release_enabled);
+        if (release_enabled)
+            cursor->release_complete();
+
+        float left = 0.0F;
+        float right = 0.0F;
+        if (!cursor->next_frame(left, right) || !near(left, 2.0F))
+            return fail("reverse Bounce Release initial frame mismatch");
+        if (!cursor->is_looping())
+            return fail("reverse Bounce Release did not leave the loop at the boundary");
+        if (!cursor->next_frame(left, right) || !near(left, 2.0F))
+            return fail("reverse Bounce Release lost the non-unit boundary overshoot");
+        if (!cursor->next_frame(left, right) || !near(left, 0.0F))
+            return fail("reverse Bounce Release did not continue in one-shot direction");
+        if (cursor->is_active())
+            return fail("reverse Bounce Release did not stop at the crop boundary");
+    }
+    return 0;
+}
+
 int test_invalid_loop_ranges() {
     const std::array<float, 6> pcm{0, 1, 2, 3, 4, 5};
     const auto sample = mono_sample(pcm);
@@ -170,6 +200,7 @@ int main() {
         || test_wrap_forward_and_reverse() != 0 || test_bounce_forward_and_reverse() != 0
         || test_loop_release_off_exits_at_next_boundary() != 0
         || test_loop_release_on_waits_for_release_complete() != 0
+        || test_loop_release_reverse_bounce_non_unit_increment() != 0
         || test_invalid_loop_ranges() != 0)
         return 1;
     std::cout << "Sampler loop playback tests passed\n";
