@@ -8,6 +8,7 @@ on:
     branches:
       - main
       - "phase3/architecture-completion-audit"
+      - "implementation/**"
   workflow_dispatch:
 
 permissions:
