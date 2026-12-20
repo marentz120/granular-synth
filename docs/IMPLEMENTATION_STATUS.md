@@ -161,3 +161,14 @@ No Release is authorized.
 ## Explicit non-goals
 
 Hardware/device callbacks, CoreAudio/CoreMIDI, JUCE or other frameworks, UI, AU/VST3 adapters, sequencer, effects, recording/Freeze, release packaging, numeric resource budgets, and supported sample-rate/buffer guarantees remain outside R1 engine scope.
+
+
+## PR #49 current exact-head CI — 2026-12-20 18:30 UTC
+
+Commit: `d9f4de701712afd0c8251d30312a3e66eb1aadb0`
+
+- Push Run #381: [50663393799](https://github.com/marentz120/granular-synth/actions/runs/50663393799) — macOS 15 Debug, macOS 15 Release, and Linux ThreadSanitizer all completed successfully.
+- Pull Request Run #382: [50663400378](https://github.com/marentz120/granular-synth/actions/runs/50663400378) — all three jobs completed successfully.
+- Both macOS jobs explicitly report 18/18 CTest targets passed in Debug and Release.
+- Linux TSan explicitly reports 2/2 targeted concurrency tests passed: `gs.spsc_transfer_queue` and `gs.runtime_activation_coordinator`.
+- No retry was needed. This evidence is attached to the exact PR #49 head above; the PR remains Draft pending independent review and remaining RT/Loop Release validation.
