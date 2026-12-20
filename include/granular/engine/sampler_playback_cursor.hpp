@@ -202,7 +202,7 @@ private:
                 }
                 if (loop_phase_ > distance && next_phase <= distance) {
                     enter_one_shot(
-                        static_cast<double>(loop_start_) + distance + (distance - next_phase));
+                        static_cast<double>(loop_start_) + next_phase);
                     return;
                 }
             }
