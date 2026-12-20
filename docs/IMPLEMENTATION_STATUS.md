@@ -49,8 +49,13 @@ All listed PRs were fetched from GitHub during this update. They remain open, Dr
 | #40 | `22fcd6cd7454dd194d37af5d4948fe0837aa0e0d` | `ff7da330f0c89abf3290e85af52deae2eeb497a2` |
 | #41 | `4f57b09457d23d91476d90f65fc10f98e64e08a9` | `f0a1b12953f726b35e700d44ee1a630cb1420734` |
 | #42 | `e68f857e449e3a7189d009992923c131a8ac3149` | `45f8723813055a9ac01be39f562f8c1453544a6f` |
+| #43 | `5beddeb70d6f87791552c4251c6a6d2e9ad895df` | `e68f857e449e3a7189d009992923c131a8ac3149` |
+| #44 | `ab5bdc508499d18a0040d2fcff2916b1568aa624` | `5beddeb70d6f87791552c4251c6a6d2e9ad895df` |
+| #45 | `3f0398bea2d705db797bf6c72eb41af0281f6bea` | `ab5bdc508499d18a0040d2fcff2916b1568aa624` |
+| #46 | `8eff05025c9a878b89997fd8d99d859d12b18e6b` | `3f0398bea2d705db797bf6c72eb41af0281f6bea` |
 | #48 | `6146bcdaab6915f700af06131134425e5bad709b` | `8eff05025c9a878b89997fd8d99d859d12b18e6b` |
-| #49 (prior head) | `a603b19b70c718a2bc145da07b3f07b5fd99a833` | `6146bcdaab6915f700af06131134425e5bad709b` |
+| #49 (previous head) | `a603b19b70c718a2bc145da07b3f07b5fd99a833` | `6146bcdaab6915f700af06131134425e5bad709b` |
+| #49 (current head) | `303a4827fcd11f8017daae17d7ef952aaa7c30a2` | `6146bcdaab6915f700af06131134425e5bad709b` |
 
 The user-supplied PR #42 SHA `a5df5a491ada0609f91daf642f48a2b748f11e86` is an earlier historical reference, not the current PR #42 head or its current base.
 
@@ -121,6 +126,16 @@ The 18 registered CTest targets are:
 - `gs.no_framework_in_core`
 
 Linux TSan is intentionally scoped by the current workflow to `gs.spsc_transfer_queue` and `gs.runtime_activation_coordinator`; it is not an 18-target TSan run. Earlier slice PRs register fewer CTest targets; their test counts must not be compared as if each historical slice were the final 18-target integration.
+
+### PR #49 current exact HEAD — 2026-12-20
+
+Commit: `303a4827fcd11f8017daae17d7ef952aaa7c30a2`
+
+- Push Run #379: [50656936942](https://github.com/marentz120/granular-synth/actions/runs/50656936942) — Linux TSan, macOS 15 Debug and macOS 15 Release jobs all completed successfully.
+- Pull Request Run #380: [50656940406](https://github.com/marentz120/granular-synth/actions/runs/50656940406) — all three jobs completed successfully.
+- Both macOS jobs completed Configure, Build and Test successfully; the Linux job completed Configure, Build and targeted concurrency tests successfully.
+- The available job-step summaries confirm successful Test steps. Exact per-run CTest totals were not exposed in the retrieved job summaries, so no 18/18 claim is made for this new head.
+- No retry was needed.
 
 ## RT safety limits and remaining risks
 
