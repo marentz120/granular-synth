@@ -95,10 +95,69 @@ int test_variable_block_offline_render() {
     return 0;
 }
 
+int test_deterministic_granular_offline_golden() {
+    const std::array<float, 5> pcm{1, 2, 3, 4, 5};
+    const std::array<float, 3> window{1, 1, 1};
+    std::array<GrainState, 2> grain_storage{};
+    const auto sample = SampleBufferView::create(
+        {std::span<const float>{pcm}, std::span<const float>{}}, 1U, FrameCount{pcm.size()});
+    if (!sample) return fail("granular offline sample fixture failed");
+
+    auto prepared_voice = GranularVoice::create(
+        *sample, grain_storage, window, 0U, pcm.size(), 3U, 2U, 0.0, 1.0, 1.0);
+    if (!prepared_voice) return fail("granular offline voice preparation failed");
+    std::array<GranularVoice, 1> voices{*prepared_voice};
+    auto granular_layer = GranularLayer::create(voices);
+    const auto envelope = EnvelopeParameters::create(0U, 0U, 1.0F, 0U);
+    if (!granular_layer || !envelope || !granular_layer->note_on(60U, *envelope))
+        return fail("granular offline layer activation failed");
+
+    std::array<std::array<float, 5>, kLayerCount> scratch_left{};
+    std::array<std::array<float, 5>, kLayerCount> scratch_right{};
+    std::array<LayerRenderScratch, kLayerCount> scratch{};
+    for (std::size_t layer = 0U; layer < kLayerCount; ++layer) {
+        scratch[layer] = {
+            std::span<float>{scratch_left[layer]},
+            std::span<float>{scratch_right[layer]}};
+    }
+    const std::array<LayerEngine, kLayerCount> layers{
+        LayerEngine::granular_layer(*granular_layer), LayerEngine::silent(),
+        LayerEngine::silent(), LayerEngine::silent()};
+    auto engine = FourLayerAudioEngine::create(layers, scratch);
+    if (!engine) return fail("granular offline engine creation failed");
+
+    BlockFixture<2U> first;
+    BlockFixture<3U> second;
+    auto first_block = first.make_block();
+    auto second_block = second.make_block();
+    if (!first_block || !second_block)
+        return fail("granular offline blocks failed");
+    if (process_audio_block(*engine, *first_block) != AudioProcessResult::Processed
+        || process_audio_block(*engine, *second_block) != AudioProcessResult::Processed)
+        return fail("granular offline block processing failed");
+
+    const std::array<float, 5> rendered{
+        first.main[0][0], first.main[0][1],
+        second.main[0][0], second.main[0][1], second.main[0][2]};
+    const std::array<float, 5> expected{1.0F, 2.0F, 5.0F, 3.0F, 7.0F};
+    for (std::size_t frame = 0U; frame < expected.size(); ++frame) {
+        if (!near(rendered[frame], expected[frame]))
+            return fail("deterministic granular golden output changed");
+        const float right = frame < 2U
+            ? (frame == 0U ? first.main[1][0] : first.main[1][1])
+            : (frame == 2U ? second.main[1][0]
+                : (frame == 3U ? second.main[1][1] : second.main[1][2]));
+        if (!near(right, expected[frame]))
+            return fail("granular offline output is not deterministic stereo mono-centering");
+    }
+    return 0;
+}
+
 } // namespace
 
 int main() {
-    if (test_variable_block_offline_render() != 0)
+    if (test_variable_block_offline_render() != 0
+        || test_deterministic_granular_offline_golden() != 0)
         return 1;
     std::cout << "Offline render tests passed\n";
     return 0;
