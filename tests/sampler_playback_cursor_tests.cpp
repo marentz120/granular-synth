@@ -166,7 +166,7 @@ int test_loop_release_reverse_bounce_non_unit_increment() {
         float right = 0.0F;
         if (!cursor->next_frame(left, right) || !near(left, 2.0F))
             return fail("reverse Bounce Release initial frame mismatch");
-        if (!cursor->is_looping())
+        if (cursor->is_looping())
             return fail("reverse Bounce Release did not leave the loop at the boundary");
         if (!cursor->next_frame(left, right) || !near(left, 2.0F))
             return fail("reverse Bounce Release lost the non-unit boundary overshoot");
