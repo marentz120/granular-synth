@@ -1,15 +1,14 @@
 # GRANULAR SYNTH — Implementation Status
 
-**Updated:** 2026-12-19
-**Owner approvals:** DEC-061 through DEC-068 are recorded in `docs/DECISIONS_LOG.md`; DEC-068 authorizes incremental R1 engine implementation.
-**Active implementation line:** `implementation/sampler-loop-release-v0`
+**Updated:** 2026-12-20  
+**Owner approvals:** DEC-061 through DEC-068 are recorded in `docs/DECISIONS_LOG.md`; DEC-068 authorizes incremental R1 engine implementation. DEC-030 governs Sampler Loop Release ON/OFF.  
 **Execution boundary:** Framework-independent C++20 engine core; headless validation only.
 
-## R1 scope
+## R1 scope and runtime contract
 
 Four independent layers, each selecting Sampler or Granular. Caller-owned/prepared bounded voice and grain storage. Sample-frame ADSR and note lifecycle. Four-layer stereo master mix. Deterministic headless offline rendering.
 
-Render-path constraints: no allocation/deallocation, locks, waits, I/O, logging, UI, or framework calls. Sample decoding, preparation, allocation and reclamation remain outside Render through the bounded ownership-transfer model. Capacities remain caller-supplied; no numeric CPU/RAM/voice/grain budgets or supported sample-rate/buffer guarantees are established.
+Render-path constraints: no allocation/deallocation, locks, waits, I/O, logging, UI, or framework calls. Sample decoding, preparation, allocation and reclamation remain outside Render. Capacities remain caller-supplied; no numeric CPU/RAM/voice/grain budgets or supported sample-rate/buffer guarantees are established.
 
 ## Implemented stack
 
@@ -20,22 +19,46 @@ Render-path constraints: no allocation/deallocation, locks, waits, I/O, logging,
 - PR #31 / DEC-067: framework-independent Audio Path block contract.
 - PR #32: immutable sample views and cubic interpolation primitives.
 - PR #33: Sampler one-shot playback cursor.
-- PR #34: Sampler wrap/bounce loops. HEAD `487aea2916d972c45bbe2e69a06de36554a31698`; Run #50401936381 passed macOS 15 Debug/Release and Linux TSan. Its branch currently registers 13 CTest targets; this is a slice-level result, not the full 18-target integration result.
+- PR #34: Sampler wrap/bounce loops.
 - PR #35: bounded Granular kernel.
-- PR #36: four-layer render and master mixer.
-- PR #37: closed, unmerged DEC-062 Mainline C++20 safeguard attempt; superseded by PR #38.
-- PR #38: open Draft DEC-062 Mainline C++20 safeguard; exact-head CI still requires verification.
+- PR #36: four-layer render and master mixer; earlier build failure was addressed by commit `a699d9fe70db1a5011840bf531f1d4aefa9666e2`.
 - PR #39: caller-capacity Sampler voice layer and sample-frame ADSR note lifecycle.
 - PR #40: Granular voice/layer increment.
 - PR #41: deterministic headless offline rendering.
 - PR #42: DEC-030 Sampler Loop Release ON/OFF integration.
+- PR #48: test-only RT Guard coverage for ADSR and repeated four-layer lifecycle renders, plus CI trigger support for stacked implementation branches. No production DSP or resource budget changed.
 
-## Exact-head integration evidence
+## Exact-head PR snapshot — 2026-12-20
 
-PR #42 HEAD before this status-document update:
-`3ff118454abddb8063129855756958de5be0ec86`
+All listed PRs were fetched from GitHub during this update. They remain open, Draft and unmerged.
 
-Run #50410704540 was fetched for that exact commit SHA. Its macOS 15 Debug and Release jobs both completed Configure, Build and Test successfully. Both logs explicitly report `100% tests passed out of 18`. Linux ThreadSanitizer completed successfully, including the SPSC ownership and activation-coordinator concurrency tests.
+| PR | Head SHA | Base SHA |
+|---|---|---|
+| #31 | `b97bc2e854408efb6d5c311b8c337b179ff8b7c2` | `856d1d7e1d763d97f1fc25c9719620874ec9d926` |
+| #32 | `e2aef855207774a60e5279498bcd79cd849701ee` | `b97bc2e854408efb6d5c311b8c337b179ff8b7c2` |
+| #33 | `e19a744de8a3307b2c65f2ee7d86f6e9de636eb2` | `16dc6cf9a1390c426c7cdb4640c3d15b0ff2560b` |
+| #34 | `487aea2916d972c45bbe2e69a06de36554a31698` | `a9a602ac73c8f845370b198dc66f22c16f4de0ce` |
+| #35 | `47e667defde4f2a2a3a2c0ba11d0f4665b8873ef` | `6123f5df0c87b4dcdb1dc1fe7e278b4756e6b4ab` |
+| #36 | `04be22b6670fbce942b4d08e556959d75b73eb2b` | `5ef5f1e9c6c3c59eb71a6c0244de4674dbe1e0f6` |
+| #39 | `2033355c6516615b6c51fa116529ee1bc977a163` | `a699d9fe70db1a5011840bf531f1d4aefa9666e2` |
+| #40 | `22fcd6cd7454dd194d37af5d4948fe0837aa0e0d` | `ff7da330f0c89abf3290e85af52deae2eeb497a2` |
+| #41 | `4f57b09457d23d91476d90f65fc10f98e64e08a9` | `f0a1b12953f726b35e700d44ee1a630cb1420734` |
+| #42 | `e68f857e449e3a7189d009992923c131a8ac3149` | `45f8723813055a9ac01be39f562f8c1453544a6f` |
+| #48 | `6146bcdaab6915f700af06131134425e5bad709b` | `8eff05025c9a878b89997fd8d99d859d12b18e6b` |
+
+The user-supplied PR #42 SHA `a5df5a491ada0609f91daf642f48a2b748f11e86` is an earlier historical reference, not the current PR #42 head or its current base.
+
+## CI evidence
+
+### PR #48 exact HEAD
+
+Commit: `6146bcdaab6915f700af06131134425e5bad709b`
+
+- Push Run #372: [50559579638](https://github.com/marentz120/granular-synth/actions/runs/50559579638) — all three jobs completed successfully.
+- Pull Request Run #373: [50559642236](https://github.com/marentz120/granular-synth/actions/runs/50559642236) — all three jobs completed successfully.
+- macOS 15 Debug: 18/18 CTest targets.
+- macOS 15 Release: 18/18 CTest targets.
+- Linux ThreadSanitizer: 2/2 targeted concurrency tests.
 
 The 18 registered CTest targets are:
 - `gs.build_smoke`
@@ -57,22 +80,31 @@ The 18 registered CTest targets are:
 - `gs.rt_guard`
 - `gs.no_framework_in_core`
 
-This is CI evidence for the tested commit, not a complete real-time-safety proof, audio-quality certification, device playback test, or performance guarantee. The current status-document content is included in the tested PR #42 HEAD above; Run #50410704540 is exact-head CI evidence.
+Linux TSan is intentionally scoped by the current workflow to `gs.spsc_transfer_queue` and `gs.runtime_activation_coordinator`; it is not an 18-target TSan run.
 
-## Current review and integration gates
+Earlier slice PRs register fewer CTest targets. Their test counts must not be compared as if each historical slice were the final 18-target integration.
 
-The requested PR stack (#31–#36 and #39–#42) remains open and Draft. No independent external review is recorded for PR #42. Do not merge until the required independent review exists and the exact current HEAD has complete relevant CI with no open risk.
+## RT safety limits and remaining risks
 
-The PR stack is intentionally chained; preserve every existing base branch. No Release is authorized.
+The test-only RtGuard instruments selected global C++ `new/delete` operators. It does not independently prove absence of direct `malloc/free`, locks, waits, I/O, logging, or all blocking system calls throughout the production render call graph.
 
-## Explicitly outside R1 engine scope
+The current offline tests place guarded render calls inside the guard and inspect results after leaving it. This is useful regression evidence, not a complete RT-safety proof.
 
-Hardware/device callbacks, CoreAudio/CoreMIDI, JUCE or other frameworks, UI, AU/VST3 adapters, sequencer, effects, recording/Freeze, release packaging, numeric resource budgets and supported sample-rate/buffer guarantees.
+Remaining gates:
+- Independent external review of the integrated engine and Loop Release behavior.
+- Production Render Call Graph audit for allocation/deallocation, locks, waits, I/O and logging.
+- Loop Release boundary coverage across Wrap/Bounce and forward/reverse playback, including non-unit increments.
+- Headless golden-output and long-run validation on the final integration head.
+- Full 18-target macOS Debug/Release and targeted Linux TSan on the exact final integration head.
 
-## Remaining gates
+Do not claim device playback, complete RT safety, audio-quality certification, or measured performance without separate evidence.
 
-- Obtain an independent review of the integrated engine/Loop Release behavior.
-- Inspect Loop Release boundary behavior across Wrap/Bounce and forward/reverse playback, including non-unit increments.
-- Re-run full 18-target macOS Debug/Release and Linux TSan on the exact final integration HEAD.
-- Perform headless golden-output and long-run validation; distinguish these from CI smoke tests.
-- Do not claim device playback, full RT safety, or measured performance without separate evidence.
+## Review and release policy
+
+PRs #31–#36 and #39–#42, plus PR #48, remain open and Draft. No independent external review is recorded for PR #48. Keep the stack open until independent review exists, exact-head CI is complete, and no open risk remains. Preserve all existing base branches.
+
+No Release is authorized.
+
+## Explicit non-goals
+
+Hardware/device callbacks, CoreAudio/CoreMIDI, JUCE or other frameworks, UI, AU/VST3 adapters, sequencer, effects, recording/Freeze, release packaging, numeric resource budgets, and supported sample-rate/buffer guarantees remain outside R1 engine scope.
