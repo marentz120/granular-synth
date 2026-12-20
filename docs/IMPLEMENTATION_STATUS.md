@@ -26,6 +26,10 @@ Render-path constraints: no allocation/deallocation, locks, waits, I/O, logging,
 - PR #40: Granular voice/layer increment.
 - PR #41: deterministic headless offline rendering.
 - PR #42: DEC-030 Sampler Loop Release ON/OFF integration.
+- PR #43: deterministic Granular offline golden render across variable block boundaries.
+- PR #44: repeated Granular lifecycle stress with caller-owned storage and selected allocation/deallocation guard.
+- PR #45: repeated four-layer Sampler/Granular lifecycle stress across 1,024 cycles.
+- PR #46: four-layer Note Off → ADSR Release → voice/grain retirement integration test.
 - PR #48: test-only RT Guard coverage for ADSR and repeated four-layer lifecycle renders, plus CI trigger support for stacked implementation branches. No production DSP or resource budget changed.
 - PR #49: documentation-only exact-head and validation-status update.
 
@@ -64,7 +68,18 @@ Commit: `e68f857e449e3a7189d009992923c131a8ac3149`
 
 The PR #42 Release-specific test additions currently exercise Loop Release ON/OFF only on forward Wrap with unit increment. Existing playback tests separately cover forward/reverse Wrap and Bounce, but the release-specific matrix does not yet combine ON/OFF with Bounce, reverse playback, and non-unit increments. This is an open validation gap, not a confirmed production defect. Verify boundary exit position and subsequent one-shot stop behavior before closing this gate. The gap was recorded in the PR #42 conversation on 2026-12-20.
 
-### PR #48 exact HEAD
+### PR #43–#46 exact-head CI evidence
+
+| PR | Head SHA | Push runs | macOS 15 Debug/Release | Linux TSan |
+|---|---|---|---|---|
+| #43 | `5beddeb70d6f87791552c4251c6a6d2e9ad895df` | #361, #362 | all jobs success | success |
+| #44 | `ab5bdc508499d18a0040d2fcff2916b1568aa624` | #363, #364 | all jobs success | success |
+| #45 | `3f0398bea2d705db797bf6c72eb41af0281f6bea` | #368, #369 | all jobs success | success |
+| #46 | `8eff05025c9a878b89997fd8d99d859d12b18e6b` | #370 | all jobs success | success |
+
+The exact-head workflow-run records were fetched on 2026-12-20. Each listed run reports successful completion for macOS 15 Debug, macOS 15 Release and Linux ThreadSanitizer. The PR-event query returned no separate pull_request run for these four SHAs; the successful push runs are the recorded exact-head evidence. These run records establish job success; the exact per-run CTest counts should be taken from the corresponding job logs, not inferred from the PR descriptions.
+
+## PR #48 exact HEAD
 
 Commit: `6146bcdaab6915f700af06131134425e5bad709b`
 
