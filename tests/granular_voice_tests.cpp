@@ -214,7 +214,7 @@ int test_per_note_increment_validation_and_reset_fallback() {
     if (!sample || !envelope) return fail("per-note increment fixtures failed");
 
     auto voice = GranularVoice::create(
-        *sample, grains, window, 0U, pcm.size(), 2U, 10U, 0.0, 0.0, 1.0);
+        *sample, grains, window, 0U, pcm.size(), 2U, 10U, 1.0, 0.0, 1.0);
     if (!voice) return fail("per-note increment voice creation failed");
     voice->stop();
 
@@ -224,7 +224,7 @@ int test_per_note_increment_validation_and_reset_fallback() {
     std::array<float, 2> left{};
     std::array<float, 2> right{};
     if (!voice->render_add(left, right)
-        || !near(left[0], 1.0F) || !near(left[1], 2.0F))
+        || !near(left[0], 2.0F) || !near(left[1], 3.0F))
         return fail("reset did not restore the prepared playback increment fallback");
 
     voice->stop();
@@ -242,7 +242,7 @@ int test_per_note_increment_validation_and_reset_fallback() {
     left.fill(0.0F);
     right.fill(0.0F);
     if (!voice->render_add(left, right)
-        || !near(left[0], 1.0F) || !near(left[1], 1.0F))
+        || !near(left[0], 2.0F) || !near(left[1], 2.0F))
         return fail("zero per-note increment did not preserve a stationary grain");
 
     voice->note_off();
@@ -255,7 +255,7 @@ int test_per_note_increment_validation_and_reset_fallback() {
     left.fill(0.0F);
     right.fill(0.0F);
     if (!voice->render_add(left, right)
-        || !near(left[0], 1.0F) || !near(left[1], 1.5F))
+        || !near(left[0], 2.0F) || !near(left[1], 2.5F))
         return fail("reused Granular voice did not apply its new playback increment");
     voice->stop();
 
