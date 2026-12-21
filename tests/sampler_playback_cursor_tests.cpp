@@ -252,6 +252,33 @@ int test_loop_release_forward_wrap_non_unit_increment() {
     return 0;
 }
 
+int test_loop_release_reverse_bounce_reflected_half_non_unit_increment() {
+    const std::array<float, 6> pcm{0, 1, 2, 3, 4, 5};
+    const auto sample = mono_sample(pcm);
+    if (!sample) return fail("reverse reflected Bounce Release sample fixture failed");
+
+    for (const bool release_enabled : {false, true}) {
+        auto cursor = SamplerPlaybackCursor::create_looping(
+            *sample, 0U, 6U, 1U, 4U, 3.5, -2.0, SamplerPlaybackMode::Bounce);
+        if (!cursor) return fail("reverse reflected Bounce Release cursor creation failed");
+        cursor->note_off(release_enabled);
+        if (release_enabled)
+            cursor->release_complete();
+
+        float left = 0.0F;
+        float right = 0.0F;
+        if (!cursor->next_frame(left, right) || !near(left, 2.5F))
+            return fail("reverse reflected Bounce Release initial frame mismatch");
+        if (cursor->is_looping())
+            return fail("reverse reflected Bounce Release did not exit at the reverse boundary");
+        if (!cursor->next_frame(left, right) || !near(left, 1.5F))
+            return fail("reverse reflected Bounce Release did not preserve overshoot");
+        if (cursor->is_active())
+            return fail("reverse reflected Bounce Release did not stop at the crop boundary");
+    }
+    return 0;
+}
+
 int test_invalid_loop_ranges() {
     const std::array<float, 6> pcm{0, 1, 2, 3, 4, 5};
     const auto sample = mono_sample(pcm);
@@ -278,6 +305,7 @@ int main() {
         || test_loop_release_reverse_wrap_non_unit_increment() != 0
         || test_loop_release_forward_bounce_non_unit_increment() != 0
         || test_loop_release_forward_wrap_non_unit_increment() != 0
+        || test_loop_release_reverse_bounce_reflected_half_non_unit_increment() != 0
         || test_invalid_loop_ranges() != 0)
         return 1;
     std::cout << "Sampler loop playback tests passed\n";
