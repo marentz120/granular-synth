@@ -59,9 +59,14 @@ public:
 
         const auto last_frame = stop_frame - 1U;
         const double relative = position - static_cast<double>(first_frame);
-        double phase = std::fmod(relative, static_cast<double>(length));
+        const double period = static_cast<double>(length);
+        double phase = std::fmod(relative, period);
         if (phase < 0.0)
-            phase += static_cast<double>(length);
+            phase += period;
+        // Adding a tiny negative phase to period can round to period itself.
+        // Keep the wrapped position inside [first_frame, stop_frame).
+        if (phase >= period)
+            phase = 0.0;
         const double wrapped_position = static_cast<double>(first_frame) + phase;
         const auto index = static_cast<std::size_t>(wrapped_position);
         const auto offset = index - first_frame;
