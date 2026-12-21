@@ -169,6 +169,9 @@ private:
             loop_phase_ = std::fmod(next_phase, length);
             if (loop_phase_ < 0.0)
                 loop_phase_ += length;
+            // Avoid representing the exclusive loop_stop boundary after rounding.
+            if (loop_phase_ >= length)
+                loop_phase_ = 0.0;
             return;
         }
 
