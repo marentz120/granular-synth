@@ -1,8 +1,15 @@
 # Render Call-Graph Audit — R1 Audio Engine
 
 **Date:** 2026-12-21  
-**Scope:** Static source inspection of the current framework-independent production Render path at PR #49 head `2ea325364b1e61acbbee97b5f3382b16fd966712`.  
-**Status:** Initial source audit; not a real-time-safety certification.
+**Render-path source snapshot:** PR #49 head `2ea325364b1e61acbbee97b5f3382b16fd966712`.  
+**Current documentation/tooling snapshot:** PR #51 head `73c41616bf9a2e0b4a134581c8d7c8423da8b544`.  
+**Status:** Static source audit with an explicit change-impact record; not a real-time-safety certification.
+
+## 0. Audit scope and subsequent changes
+
+The call graph and work-bound findings below were inspected against the production Render implementation at PR #49. PR #50 adds a preparation-only PCM validator, its tests, and the first mechanical source-token guard; its diff does not change the production Render implementation. PR #51 extends that guard and updates this audit/documentation; it also does not change DSP, Sampler, Granular, ownership, or Render behavior. Accordingly, the call-graph findings remain applicable to the unchanged Render implementation, while the guard inventory below reflects PR #51. This is not a claim that every production source file was re-audited at PR #51 HEAD.
+
+The PCM validator must remain in Loader/Housekeeping preparation and must never be called from Render. The token guard remains a spelling-based regression check, not a substitute for call-graph review or platform/runtime evidence.
 
 ## 1. Audited entry and call graph
 
