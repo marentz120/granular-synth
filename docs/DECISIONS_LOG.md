@@ -333,3 +333,29 @@ The channel uses a compile-time-capacity ring buffer with one sentinel slot and 
 **Explicit exclusions:** No additional index buffer, heap storage, numeric resource budget, spawn admission change, DSP change, device/framework integration, or performance guarantee.
 
 **Owner authorization:** Implemented under Adam's standing autonomous R1 engineering delegation and DEC-071.
+
+### DEC-073 — Per-Note Granular Playback Increment
+
+**Status:** Approved by owner for implementation (2026-12-21).  
+**Date:** 2026-12-21  
+**Owner:** Adam
+
+**Context:** Review finding B-3 identified that Granular playback used one prepared-voice increment for every note. The engine therefore could not express different note pitches within one polyphonic Granular layer.
+
+**Decision:**
+- Make the source-frames-per-output-frame playback increment an explicit argument to each Granular note-on.
+- `GranularLayer::note_on(note, envelope, playback_increment)` forwards the supplied value to the selected `GranularVoice`.
+- Keep the prepared voice's existing increment as a fallback for direct kernel rendering paths that do not activate a note through `GranularLayer`; each layer note-on overrides it for that note.
+- Accept finite positive, zero, and negative increments, preserving existing forward, stationary, and reverse playback semantics. Reject non-finite values before mutating voice runtime state.
+- Keep pitch-to-ratio conversion, MIDI note mapping, tuning, key tracking, pitch bend and MPE policy outside the framework-independent Granular kernel. Callers supply the already-resolved increment.
+- The increment applies to all active grains owned by the voice, including grains spawned after note-on; a voice cannot be re-pitched through another note-on while active.
+
+**Acceptance:**
+- Two simultaneous notes on the same layer render with distinct increments and produce deterministic, independently pitched sample trajectories.
+- Non-finite increments are rejected without consuming a voice.
+- Existing granular, layer, four-layer, offline golden, Debug/Release, RT guard and sanitizer tests pass.
+- No allocation, lock, wait, I/O or logging is introduced in Render.
+
+**Explicit exclusions:** No MIDI pitch conversion, tuning table, key tracking, pitch bend, MPE event routing, sample-rate conversion policy, new DSP interpolation mode, numeric resource budget, device/framework integration or UI.
+
+**Owner authorization:** Explicit approval in chat on 2026-12-21 ("ok") for the recommendation to expose a caller-supplied per-note playback increment.
