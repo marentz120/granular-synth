@@ -3,6 +3,7 @@
 **Date:** 2026-12-21  
 **Render-path source snapshot:** PR #49 head `2ea325364b1e61acbbee97b5f3382b16fd966712`.  
 **Current documentation/tooling snapshot:** PR #51 head `73c41616bf9a2e0b4a134581c8d7c8423da8b544`.  
+**Active-grain index implementation snapshot:** commit `15961543b01505803781de7bc085c8b7e7f9ab7d`.  
 **Status:** Static source audit with an explicit change-impact record; not a real-time-safety certification.
 
 ## 0. Audit scope and subsequent changes
@@ -77,7 +78,7 @@ The active-index implementation replaces the per-frame full-pool scan with an in
 ## 5. Prioritized follow-up
 
 1. **Capacity admission:** define and validate prepared-instance admission limits only after reference-hardware measurements and owner approval. Until then, caller-supplied capacities remain explicit and no product budget is invented.
-2. **Granular retirement cost:** evaluate an active-index structure or another bounded retirement representation to avoid scanning the entire grain pool on a release-completion path. Any replacement must preserve deterministic behavior and be tested against current golden outputs.
+2. **Granular active-grain traversal:** DEC-071 replaces per-frame full-pool scans with an ordered active-grain chain and makes retirement unlink O(1). The first-free-slot search on spawn remains linear in the supplied pool; benchmark before considering a separate free-slot index.
 3. **Platform evidence:** add supported-platform checks for allocation families and synchronization/blocking APIs beyond selected global new/delete instrumentation.
 4. **Performance harness:** measure Sampler, Granular and four-layer worst-case candidates on the approved reference machine before asserting CPU feasibility.
 5. **Ownership integration:** connect prepared sample assets to the existing generation publication/retirement path before any file decoder or device callback is introduced.
