@@ -349,6 +349,7 @@ The channel uses a compile-time-capacity ring buffer with one sentinel slot and 
 - Accept finite positive, zero, and negative increments, preserving existing forward, stationary, and reverse playback semantics. Reject non-finite values before mutating voice runtime state.
 - Keep pitch-to-ratio conversion, MIDI note mapping, tuning, key tracking, pitch bend and MPE policy outside the framework-independent Granular kernel. Callers supply the already-resolved increment.
 - The increment applies to all active grains owned by the voice, including grains spawned after note-on; a voice cannot be re-pitched through another note-on while active.
+- `reset()` and `stop()` restore the prepared default increment so a later direct-kernel render does not inherit the previous note's override.
 
 **Acceptance:**
 - Two simultaneous notes on the same layer render with distinct increments and produce deterministic, independently pitched sample trajectories.
