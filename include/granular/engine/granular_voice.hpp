@@ -4,15 +4,22 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <limits>
 #include <optional>
 #include <span>
 
 namespace granular::core {
 
 struct GrainState final {
+    static constexpr std::size_t kNoIndex = std::numeric_limits<std::size_t>::max();
+
     double start_position{0.0};
     std::size_t age_frames{0U};
     bool active{false};
+
+    // Intrusive active-list link, maintained by GranularVoice. Do not mutate while
+    // this storage is attached to a prepared voice.
+    std::size_t next_active_index{kNoIndex};
 };
 
 // Deterministic, caller-capacity-bounded granular voice kernel.
@@ -100,9 +107,12 @@ public:
 
             float sum_left = 0.0F;
             float sum_right = 0.0F;
-            for (auto& grain : grain_storage_) {
-                if (!grain.active)
-                    continue;
+            // Visit active grains only. The intrusive list is kept in ascending
+            // storage-index order to preserve the legacy floating-point accumulation order.
+            std::size_t* active_link = &active_head_index_;
+            while (*active_link != GrainState::kNoIndex) {
+                const std::size_t grain_index = *active_link;
+                auto& grain = grain_storage_[grain_index];
 
                 const double source_position = grain.start_position
                     + static_cast<double>(grain.age_frames) * playback_increment_;
@@ -119,8 +129,14 @@ public:
                 sum_right += right_sample * window_value;
 
                 ++grain.age_frames;
-                if (grain.age_frames >= grain_size_frames_)
-                    grain.active = false;
+                if (grain.age_frames >= grain_size_frames_) {
+                    // Unlink in O(1); keep active_link at the same predecessor so the
+                    // next node is visited without skipping it.
+                    *active_link = grain.next_active_index;
+                    grain = GrainState{};
+                } else {
+                    active_link = &grain.next_active_index;
+                }
             }
 
             const float gain = envelope_enabled_ ? envelope_.next_sample() : 1.0F;
@@ -159,9 +175,10 @@ public:
 
     [[nodiscard]] std::size_t active_grain_count() const noexcept {
         std::size_t count = 0U;
-        for (const auto& grain : grain_storage_) {
-            if (grain.active)
-                ++count;
+        for (std::size_t index = active_head_index_;
+             index != GrainState::kNoIndex;
+             index = grain_storage_[index].next_active_index) {
+            ++count;
         }
         return count;
     }
@@ -194,8 +211,13 @@ private:
     }
 
     void clear_runtime() noexcept {
-        for (auto& grain : grain_storage_)
-            grain = GrainState{};
+        std::size_t index = active_head_index_;
+        while (index != GrainState::kNoIndex) {
+            const std::size_t next = grain_storage_[index].next_active_index;
+            grain_storage_[index] = GrainState{};
+            index = next;
+        }
+        active_head_index_ = GrainState::kNoIndex;
         samples_until_spawn_ = 0U;
         scan_position_ = initial_scan_position_;
         dropped_spawn_count_ = 0U;
@@ -213,16 +235,28 @@ private:
 
     void spawn_grain() noexcept {
         GrainState* free_grain = nullptr;
-        for (auto& grain : grain_storage_) {
-            if (!grain.active) {
-                free_grain = &grain;
+        std::size_t free_index = 0U;
+        for (std::size_t index = 0U; index < grain_storage_.size(); ++index) {
+            if (!grain_storage_[index].active) {
+                free_grain = &grain_storage_[index];
+                free_index = index;
                 break;
             }
         }
         if (free_grain == nullptr) {
             ++dropped_spawn_count_;
         } else {
-            *free_grain = GrainState{scan_position_, 0U, true};
+            *free_grain = GrainState{
+                scan_position_, 0U, true, GrainState::kNoIndex};
+
+            // Keep the active list sorted by storage index. This reproduces the
+            // legacy grain accumulation order even after a low slot is reused.
+            std::size_t* active_link = &active_head_index_;
+            while (*active_link != GrainState::kNoIndex && *active_link < free_index) {
+                active_link = &grain_storage_[*active_link].next_active_index;
+            }
+            free_grain->next_active_index = *active_link;
+            *active_link = free_index;
         }
 
         const double range = static_cast<double>(sample_stop_ - sample_start_);
@@ -244,6 +278,7 @@ private:
     double scan_position_{0.0};
     double scan_increment_{0.0};
     double playback_increment_{1.0};
+    std::size_t active_head_index_{GrainState::kNoIndex};
     std::size_t samples_until_spawn_{0U};
     std::uint64_t dropped_spawn_count_{0U};
     AdsrEnvelope envelope_{};
