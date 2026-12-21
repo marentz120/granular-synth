@@ -117,16 +117,32 @@ int test_release_completion_retires_voice_for_all_playback_modes() {
                 return fail("release-retirement voice start failed");
             layer->note_off(60U);
 
-            std::array<float, 2> left{};
-            std::array<float, 2> right{};
-            if (!layer->render_add(left, right))
+            std::array<float, 4> left{};
+            std::array<float, 4> right{};
+            if (!loop_release) {
+                left[2] = 9.0F;
+                left[3] = 9.0F;
+                right[2] = 9.0F;
+                right[3] = 9.0F;
+            }
+            const std::size_t render_frames = loop_release ? 2U : 4U;
+            if (!layer->render_add(
+                    std::span<float>{left.data(), render_frames},
+                    std::span<float>{right.data(), render_frames}))
                 return fail("release render failed");
             if (loop_release) {
                 if (layer->active_voice_count() != 1U)
                     return fail("Loop Release voice retired before its loop-exit tail");
             } else {
+                const float expected_first = mode == SamplerPlaybackMode::OneShot ? 0.0F : 1.5F;
+                if (!near(left[0], expected_first) || !near(left[1], 0.0F)
+                    || !near(right[0], expected_first) || !near(right[1], 0.0F))
+                    return fail("Sampler voice did not render exactly the configured release frames");
                 if (layer->active_voice_count() != 0U)
                     return fail("non-loop-release voice did not retire at release completion");
+                if (!near(left[2], 9.0F) || !near(left[3], 9.0F)
+                    || !near(right[2], 9.0F) || !near(right[3], 9.0F))
+                    return fail("Sampler modified frames after release-completion retirement");
                 if (!layer->note_on(62U, *cursor, *envelope, false))
                     return fail("released sampler voice was not reusable");
             }
