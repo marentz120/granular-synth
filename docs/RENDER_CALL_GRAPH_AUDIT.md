@@ -37,7 +37,7 @@ If the processor reports failure, process_audio_block clears active channels in 
 
 The inspected production methods use stack values, fixed std::array storage, borrowed std::span views, arithmetic, bounded loops, std::fill/std::copy, and floating-point math. No direct calls to heap allocation/deallocation, mutexes, waits, file I/O, console output or logging were found in the inspected Render call graph.
 
-The new gs.realtime_core_guard adds a conservative source-token regression scan for common blocking, I/O, logging and C allocation APIs. It complements, but does not replace, this audit.
+The new gs.realtime_core_guard adds a conservative source-token regression scan for common blocking, I/O, logging and C allocation APIs. It complements, but does not replace, this audit. The inventory was expanded under DEC-070 to include additional standard synchronization primitives (shared locks, condition_variable_any, jthread, barrier, latch, counting_semaphore and atomic wait/notify), explicit C++ new/delete, aligned allocation entry points and syslog calls. The expanded scan remains spelling-based and is not a proof against aliases, wrappers, indirect calls or platform APIs.
 
 ## 3. Work bounds and unresolved constraints
 
