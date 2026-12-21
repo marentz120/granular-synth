@@ -119,10 +119,17 @@ int test_release_completion_retires_voice_for_all_playback_modes() {
 
             std::array<float, 2> left{};
             std::array<float, 2> right{};
-            if (!layer->render_add(left, right) || layer->active_voice_count() != 0U)
-                return fail("release completion did not free the voice within release_frames");
-            if (!layer->note_on(62U, *cursor, *envelope, loop_release))
-                return fail("released sampler voice was not reusable");
+            if (!layer->render_add(left, right))
+                return fail("release render failed");
+            if (loop_release) {
+                if (layer->active_voice_count() != 1U)
+                    return fail("Loop Release voice retired before its loop-exit tail");
+            } else {
+                if (layer->active_voice_count() != 0U)
+                    return fail("non-loop-release voice did not retire at release completion");
+                if (!layer->note_on(62U, *cursor, *envelope, false))
+                    return fail("released sampler voice was not reusable");
+            }
         }
     }
     return 0;
