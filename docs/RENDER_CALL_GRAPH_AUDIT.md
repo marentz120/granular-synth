@@ -56,12 +56,15 @@ The new gs.realtime_core_guard adds a conservative source-token regression scan 
 | Sampler voices per layer | Caller-owned span length | Finite for a prepared instance, but no approved global maximum |
 | Granular voices per layer | Caller-owned span length | Finite for a prepared instance, but no approved global maximum |
 | Grains per voice | Caller-owned span length | Finite for a prepared instance, but no approved global maximum |
-| Granular spawn search | Linear scan of grain storage | Occurs on Render; cost scales with supplied grain capacity |
-| Granular retirement/reset | clear_runtime scans the full grain storage | Can occur from Render after envelope completion; cost scales with supplied grain capacity |
+| Granular per-frame accumulation | Every rendered frame scans the full `grain_storage_` span for each active GranularVoice | Render work scales with frames × grain capacity, including inactive slots |
+| Granular spawn search | Linear scan of grain storage for the first inactive slot | Occurs on each scheduled spawn; cost scales with supplied grain capacity |
+| Granular retirement/reset | `clear_runtime` scans the full grain storage | Can occur from Render when the envelope completes; adds a capacity-scaled cleanup pass |
 | Interpolation / loop phase | Fixed arithmetic plus std::fmod | Platform libm timing has not been measured |
 | Failure silencing | At most five buses × two channels | Fixed by the bus contract |
 
 The code is structurally finite for a prepared instance because its spans have fixed extents during the call. It does not yet have approved numeric maxima for voices, grains, frames or aggregate work. Therefore no worst-case execution-time or CPU-headroom claim can be made.
+
+For a `GranularLayer` with `V` prepared voices, `F` frames in the current block, and `Gᵢ` grain slots in voice `i`, the current render traversal performs a full grain-span scan on every frame of every voice. Its dominant grain-iteration term is therefore proportional to `F × ΣGᵢ` (or `O(F × V × G)` when capacities are uniform), even when most slots are inactive. Scheduled spawn searches and release-completion cleanup add further capacity-scaled passes. These are finite for a prepared instance, but the API currently admits caller-supplied capacities without product maxima; no WCET or CPU-headroom claim follows from finiteness alone.
 
 ## 4. Real-time evidence limits
 
