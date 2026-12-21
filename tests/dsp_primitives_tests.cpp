@@ -69,6 +69,24 @@ int test_boundaries_and_invalid_positions() {
     return 0;
 }
 
+int test_periodic_wrap_rounding_boundaries() {
+    const std::array<float, 8> samples{0, 1, 2, 3, 4, 5, 6, 7};
+    const std::array<double, 8> positions{
+        -1.0e-12, -1.0e-16, -5.55e-17, -1.0e-17,
+        0.0, 1.0e-17, 1.0e-16, 1.0e-12};
+    for (const double position : positions) {
+        const float value = CubicHermiteInterpolator::read_periodic(
+            samples, position, 0U, samples.size());
+        if (!std::isfinite(value))
+            return fail("periodic interpolation produced a non-finite boundary value");
+    }
+    const float rounded_negative = CubicHermiteInterpolator::read_periodic(
+        samples, -5.55e-17, 0U, samples.size());
+    if (!near(rounded_negative, samples[0]))
+        return fail("negative epsilon wrapped to the exclusive stop frame");
+    return 0;
+}
+
 int test_view_interpolation() {
     const std::array<float, 4> left{0.0F, 1.0F, 2.0F, 3.0F};
     const std::array<float, 4> right{3.0F, 2.0F, 1.0F, 0.0F};
@@ -88,6 +106,7 @@ int main() {
     if (test_views() != 0 || test_invalid_views() != 0
         || test_cubic_interpolation() != 0
         || test_boundaries_and_invalid_positions() != 0
+        || test_periodic_wrap_rounding_boundaries() != 0
         || test_view_interpolation() != 0)
         return 1;
     std::cout << "DSP primitive tests passed\n";
