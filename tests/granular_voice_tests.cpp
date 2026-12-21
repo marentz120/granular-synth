@@ -216,6 +216,7 @@ int test_per_note_increment_validation_and_reset_fallback() {
     auto voice = GranularVoice::create(
         *sample, grains, window, 0U, pcm.size(), 2U, 10U, 0.0, 0.0, 1.0);
     if (!voice) return fail("per-note increment voice creation failed");
+    voice->stop();
 
     if (!voice->note_on(60U, *envelope, 2.0))
         return fail("finite per-note playback increment was rejected");
