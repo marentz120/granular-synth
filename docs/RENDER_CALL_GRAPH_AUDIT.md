@@ -56,15 +56,15 @@ The new gs.realtime_core_guard adds a conservative source-token regression scan 
 | Sampler voices per layer | Caller-owned span length | Finite for a prepared instance, but no approved global maximum |
 | Granular voices per layer | Caller-owned span length | Finite for a prepared instance, but no approved global maximum |
 | Grains per voice | Caller-owned span length | Finite for a prepared instance, but no approved global maximum |
-| Granular per-frame accumulation | Every rendered frame scans the full `grain_storage_` span for each active GranularVoice | Render work scales with frames × grain capacity, including inactive slots |
-| Granular spawn search | Linear scan of grain storage for the first inactive slot | Occurs on each scheduled spawn; cost scales with supplied grain capacity |
-| Granular retirement/reset | `clear_runtime` scans the full grain storage | Can occur from Render when the envelope completes; adds a capacity-scaled cleanup pass |
+| Granular per-frame accumulation | Traverses an intrusive active-grain chain, not inactive slots | O(active grains) per frame; chain is kept in ascending storage-index order to preserve accumulation order |
+| Granular spawn search | Linear scan for the first inactive slot, then sorted active-chain insertion | Occurs on each scheduled spawn; remains capacity-scaled by the supplied grain pool |
+| Granular retirement/reset | Retirement unlinks a grain in O(1); `clear_runtime` walks active grains only | Cost scales with active grains, not the entire grain pool |
 | Interpolation / loop phase | Fixed arithmetic plus std::fmod | Platform libm timing has not been measured |
 | Failure silencing | At most five buses × two channels | Fixed by the bus contract |
 
 The code is structurally finite for a prepared instance because its spans have fixed extents during the call. It does not yet have approved numeric maxima for voices, grains, frames or aggregate work. Therefore no worst-case execution-time or CPU-headroom claim can be made.
 
-For a `GranularLayer` with `V` prepared voices, `F` frames in the current block, and `Gᵢ` grain slots in voice `i`, the current render traversal performs a full grain-span scan on every frame of every voice. Its dominant grain-iteration term is therefore proportional to `F × ΣGᵢ` (or `O(F × V × G)` when capacities are uniform), even when most slots are inactive. Scheduled spawn searches and release-completion cleanup add further capacity-scaled passes. These are finite for a prepared instance, but the API currently admits caller-supplied capacities without product maxima; no WCET or CPU-headroom claim follows from finiteness alone.
+The active-index implementation replaces the per-frame full-pool scan with an intrusive active-grain chain stored in each `GrainState`. The chain is maintained in ascending storage-index order, preserving the legacy floating-point accumulation order after slot reuse. Per-frame grain traversal and release cleanup now scale with active grains; scheduled spawn still scans the caller-supplied pool to find the first inactive slot and inserts the slot into the ordered chain. Thus spawn cost remains capacity-scaled, and no WCET or CPU-headroom claim follows without approved admission limits and measurement.
 
 ## 4. Real-time evidence limits
 
