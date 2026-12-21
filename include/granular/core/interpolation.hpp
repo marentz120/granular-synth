@@ -67,15 +67,17 @@ public:
         // Keep the wrapped position inside [first_frame, stop_frame).
         if (phase >= period)
             phase = 0.0;
-        const double wrapped_position = static_cast<double>(first_frame) + phase;
-        const auto index = static_cast<std::size_t>(wrapped_position);
-        const auto offset = index - first_frame;
+        // Convert the bounded relative phase before adding first_frame. Adding
+        // first_frame first can round a value just below stop_frame up to the
+        // exclusive boundary when the crop starts at a non-zero frame.
+        const auto offset = static_cast<std::size_t>(phase);
+        const auto index = first_frame + offset;
         const auto previous = offset == 0U ? last_frame : index - 1U;
         const auto next = offset + 1U == length ? first_frame : index + 1U;
         const auto next_next = offset + 2U >= length
             ? first_frame + ((offset + 2U) % length)
             : index + 2U;
-        const double t = wrapped_position - static_cast<double>(index);
+        const double t = phase - static_cast<double>(offset);
         return interpolate(
             static_cast<double>(samples[previous]),
             static_cast<double>(samples[index]),
