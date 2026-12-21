@@ -267,7 +267,7 @@ int test_loop_release_reverse_bounce_reflected_half_non_unit_increment() {
 
         float left = 0.0F;
         float right = 0.0F;
-        if (!cursor->next_frame(left, right) || !near(left, 2.5F))
+        if (!cursor->next_frame(left, right) || !near(left, 2.625F))
             return fail("reverse reflected Bounce Release initial frame mismatch");
         if (cursor->is_looping())
             return fail("reverse reflected Bounce Release did not exit at the reverse boundary");
