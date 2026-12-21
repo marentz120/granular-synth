@@ -13,11 +13,8 @@ enum class SamplerPlaybackMode { OneShot, Wrap, Bounce };
 class SamplerPlaybackCursor final {
 public:
     [[nodiscard]] static std::optional<SamplerPlaybackCursor> create(
-        SampleBufferView sample,
-        std::size_t start_frame,
-        std::size_t stop_frame,
-        double initial_position,
-        double playback_increment) noexcept
+        SampleBufferView sample, std::size_t start_frame, std::size_t stop_frame,
+        double initial_position, double playback_increment) noexcept
     {
         if (!valid_crop(sample, start_frame, stop_frame)
             || !std::isfinite(initial_position) || !std::isfinite(playback_increment)
@@ -31,14 +28,9 @@ public:
     }
 
     [[nodiscard]] static std::optional<SamplerPlaybackCursor> create_looping(
-        SampleBufferView sample,
-        std::size_t crop_start,
-        std::size_t crop_stop,
-        std::size_t loop_start,
-        std::size_t loop_stop,
-        double initial_position,
-        double playback_increment,
-        SamplerPlaybackMode mode) noexcept
+        SampleBufferView sample, std::size_t crop_start, std::size_t crop_stop,
+        std::size_t loop_start, std::size_t loop_stop, double initial_position,
+        double playback_increment, SamplerPlaybackMode mode) noexcept
     {
         if (!valid_crop(sample, crop_start, crop_stop)
             || loop_start < crop_start || loop_start >= loop_stop || loop_stop > crop_stop
@@ -51,6 +43,28 @@ public:
         return SamplerPlaybackCursor{
             sample, crop_start, crop_stop, initial_position, playback_increment,
             mode, loop_start, loop_stop};
+    }
+
+    // Loop Release ON waits for the voice envelope to finish before requesting loop exit.
+    // OFF requests exit immediately; in both cases playback exits at the next valid loop boundary.
+    void note_off(bool loop_release_enabled) noexcept {
+        if (!is_looping() || exit_loop_pending_ || wait_for_release_complete_)
+            return;
+        if (loop_release_enabled)
+            wait_for_release_complete_ = true;
+        else
+            exit_loop_pending_ = true;
+    }
+
+    void release_complete() noexcept {
+        if (wait_for_release_complete_) {
+            wait_for_release_complete_ = false;
+            exit_loop_pending_ = true;
+        }
+    }
+
+    [[nodiscard]] bool is_looping() const noexcept {
+        return active_ && mode_ != SamplerPlaybackMode::OneShot;
     }
 
     // Produces one stereo frame. Mono assets are centered by equal-level duplication.
@@ -102,7 +116,7 @@ public:
         if (mode_ == SamplerPlaybackMode::Wrap)
             return static_cast<double>(loop_start_) + loop_phase_;
 
-        const double distance = static_cast<double>(loop_stop_ - loop_start_ - 1U);
+        const double distance = bounce_distance();
         if (distance <= 0.0)
             return static_cast<double>(loop_start_);
         return loop_phase_ <= distance
@@ -116,14 +130,19 @@ private:
         return start < stop && stop <= sample.frames().value;
     }
 
-    SamplerPlaybackCursor(
-        SampleBufferView sample, std::size_t crop_start, std::size_t crop_stop,
-        double initial_position, double increment, SamplerPlaybackMode mode,
-        std::size_t loop_start, std::size_t loop_stop) noexcept
-        : sample_{sample}, start_frame_{crop_start}, stop_frame_{crop_stop},
-          position_{initial_position}, playback_increment_{increment}, mode_{mode},
-          loop_start_{loop_start}, loop_stop_{loop_stop},
-          loop_phase_{initial_position - static_cast<double>(loop_start)} {}
+    [[nodiscard]] double bounce_distance() const noexcept {
+        return static_cast<double>(loop_stop_ - loop_start_ - 1U);
+    }
+
+    void enter_one_shot(double next_position) noexcept {
+        mode_ = SamplerPlaybackMode::OneShot;
+        position_ = next_position;
+        exit_loop_pending_ = false;
+        wait_for_release_complete_ = false;
+        active_ = std::isfinite(position_)
+            && position_ >= static_cast<double>(start_frame_)
+            && position_ < static_cast<double>(stop_frame_);
+    }
 
     void advance() noexcept {
         if (mode_ == SamplerPlaybackMode::OneShot) {
@@ -134,19 +153,74 @@ private:
             return;
         }
 
-        loop_phase_ += playback_increment_;
-        const double distance = static_cast<double>(loop_stop_ - loop_start_);
-        const double period = mode_ == SamplerPlaybackMode::Wrap
-            ? distance
-            : 2.0 * static_cast<double>(loop_stop_ - loop_start_ - 1U);
-        if (period <= 0.0) {
-            loop_phase_ = 0.0;
+        if (mode_ == SamplerPlaybackMode::Wrap) {
+            const double length = static_cast<double>(loop_stop_ - loop_start_);
+            const double next_phase = loop_phase_ + playback_increment_;
+            if (exit_loop_pending_) {
+                if (playback_increment_ > 0.0 && next_phase >= length) {
+                    enter_one_shot(static_cast<double>(loop_stop_) + (next_phase - length));
+                    return;
+                }
+                if (playback_increment_ < 0.0 && next_phase < 0.0) {
+                    enter_one_shot(static_cast<double>(loop_start_) + next_phase);
+                    return;
+                }
+            }
+            loop_phase_ = std::fmod(next_phase, length);
+            if (loop_phase_ < 0.0)
+                loop_phase_ += length;
             return;
         }
-        loop_phase_ = std::fmod(loop_phase_, period);
+
+        const double distance = bounce_distance();
+        if (distance <= 0.0) {
+            if (exit_loop_pending_) {
+                enter_one_shot(static_cast<double>(loop_start_) + playback_increment_);
+            } else {
+                loop_phase_ = 0.0;
+            }
+            return;
+        }
+
+        const double period = 2.0 * distance;
+        const double next_phase = loop_phase_ + playback_increment_;
+        if (exit_loop_pending_) {
+            if (playback_increment_ > 0.0) {
+                if (loop_phase_ < distance && next_phase >= distance) {
+                    enter_one_shot(
+                        static_cast<double>(loop_start_) + distance + (next_phase - distance));
+                    return;
+                }
+                if (loop_phase_ >= distance && next_phase >= period) {
+                    enter_one_shot(static_cast<double>(loop_start_) - (next_phase - period));
+                    return;
+                }
+            } else {
+                if (loop_phase_ <= distance && next_phase < 0.0) {
+                    enter_one_shot(static_cast<double>(loop_start_) + next_phase);
+                    return;
+                }
+                if (loop_phase_ > distance && next_phase <= distance) {
+                    enter_one_shot(
+                        static_cast<double>(loop_start_) + next_phase);
+                    return;
+                }
+            }
+        }
+
+        loop_phase_ = std::fmod(next_phase, period);
         if (loop_phase_ < 0.0)
             loop_phase_ += period;
     }
+
+    SamplerPlaybackCursor(
+        SampleBufferView sample, std::size_t crop_start, std::size_t crop_stop,
+        double initial_position, double increment, SamplerPlaybackMode mode,
+        std::size_t loop_start, std::size_t loop_stop) noexcept
+        : sample_{sample}, start_frame_{crop_start}, stop_frame_{crop_stop},
+          position_{initial_position}, playback_increment_{increment}, mode_{mode},
+          loop_start_{loop_start}, loop_stop_{loop_stop},
+          loop_phase_{initial_position - static_cast<double>(loop_start)} {}
 
     SampleBufferView sample_;
     std::size_t start_frame_{0U};
@@ -158,6 +232,8 @@ private:
     std::size_t loop_stop_{0U};
     double loop_phase_{0.0};
     bool active_{true};
+    bool exit_loop_pending_{false};
+    bool wait_for_release_complete_{false};
 };
 
 } // namespace granular::core
