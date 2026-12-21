@@ -243,6 +243,19 @@ int test_per_note_increment_validation_and_reset_fallback() {
     if (!voice->render_add(left, right)
         || !near(left[0], 1.0F) || !near(left[1], 1.0F))
         return fail("zero per-note increment did not preserve a stationary grain");
+
+    voice->note_off();
+    std::array<float, 1> retirement_left{};
+    std::array<float, 1> retirement_right{};
+    if (!voice->render_add(retirement_left, retirement_right) || voice->is_active())
+        return fail("released Granular voice did not become reusable");
+    if (!voice->note_on(64U, *envelope, 0.5))
+        return fail("retired Granular voice could not be reused with a new increment");
+    left.fill(0.0F);
+    right.fill(0.0F);
+    if (!voice->render_add(left, right)
+        || !near(left[0], 1.0F) || !near(left[1], 1.5F))
+        return fail("reused Granular voice did not apply its new playback increment");
     voice->stop();
 
     std::array<GrainState, 2> reverse_grains{};
