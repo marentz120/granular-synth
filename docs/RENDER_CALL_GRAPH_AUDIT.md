@@ -3,7 +3,7 @@
 **Date:** 2026-12-21  
 **Render-path source snapshot:** PR #49 head `2ea325364b1e61acbbee97b5f3382b16fd966712`.  
 **Current documentation/tooling snapshot:** PR #51 head `73c41616bf9a2e0b4a134581c8d7c8423da8b544`.  
-**Active-grain index implementation snapshot:** commit `15961543b01505803781de7bc085c8b7e7f9ab7d`.  
+**Active-grain index implementation snapshot:** code commit `6269f301efd16e7ae8502d2fa597c6fa06d2c31f`.  
 **Status:** Static source audit with an explicit change-impact record; not a real-time-safety certification.
 
 ## 0. Audit scope and subsequent changes
