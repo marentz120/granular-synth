@@ -281,3 +281,28 @@ The channel uses a compile-time-capacity ring buffer with one sentinel slot and 
 **Explicit exclusions:** No numeric resource budget, capacity policy, platform timing guarantee, decoder, device callback, framework, UI, plugin adapter, or complete RT-safety claim.
 
 **Owner authorization:** Implemented under Adam's standing autonomous R1 engineering delegation and the approved DEC-068/DEC-069 boundaries.
+
+### DEC-071 — Active-Grain Index for Granular Render Traversal
+
+**Status:** Approved for incremental implementation under the owner's standing R1 engineering delegation.  
+**Date:** 2026-12-21  
+**Owner:** Adam
+
+**Context:** Direct inspection found that GranularVoice::render_add scanned every caller-provided grain slot on every rendered frame, including inactive slots. This made the dominant grain traversal proportional to block frames multiplied by the full grain-pool capacity, even at low active-grain counts. Release cleanup also scanned the full pool.
+
+**Decision:**
+- Maintain an intrusive singly linked active-grain chain using one index link stored in each GrainState; do not add heap allocation or require a separate caller-owned index buffer.
+- Keep the active chain sorted by grain-storage index. This preserves the existing accumulation order and avoids changing floating-point output when a low-index slot is reused.
+- Render traverses active grains only. Grain retirement unlinks in O(1); reset/stop clears active entries only.
+- Keep deterministic first-inactive-slot selection on spawn. The spawn path remains capacity-scaled and is not claimed to be constant-time.
+- Treat the link field as internal voice-maintained state; callers must not mutate grain storage while it is attached to a prepared voice.
+
+**Acceptance:**
+- Existing granular voice, layer and four-layer/offline golden tests remain unchanged and pass.
+- Add a slot-reuse regression with cancellation-sensitive sample values to prove ascending storage-index accumulation order is preserved.
+- Existing selected RT allocation guard remains green; no allocation, lock, wait, I/O or logging is introduced in Render.
+- macOS Debug/Release and Linux selected ThreadSanitizer tests pass on exact HEAD.
+
+**Explicit exclusions:** No numeric grain/voice/block capacity, CPU budget, WCET guarantee, scheduling policy, sample ownership change, or device/framework integration.
+
+**Owner authorization:** Implemented under Adam's standing autonomous R1 engineering delegation and the approved DEC-068 through DEC-070 boundaries.
