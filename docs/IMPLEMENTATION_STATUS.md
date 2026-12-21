@@ -172,3 +172,41 @@ Commit: `d9f4de701712afd0c8251d30312a3e66eb1aadb0`
 - Both macOS jobs explicitly report 18/18 CTest targets passed in Debug and Release.
 - Linux TSan explicitly reports 2/2 targeted concurrency tests passed: `gs.spsc_transfer_queue` and `gs.runtime_activation_coordinator`.
 - No retry was needed. This evidence is attached to the exact PR #49 head above; the PR remains Draft pending independent review and remaining RT/Loop Release validation.
+
+## Current follow-up snapshot — 2026-12-21 10:29 UTC
+
+This section supersedes earlier historical PR #42 status entries above for current-state reporting. Historical SHAs and run records remain retained as audit history.
+
+### PR #42 current exact HEAD
+
+- Current PR head: `10def56dc2ed4b270360299ab7abd0287f1ae415`
+- Head branch: `implementation/sampler-loop-release-v0`
+- Base branch: `implementation/offline-render-v0`
+- Base SHA reported by the PR: `45f8723813055a9ac01be39f562f8c1453544a6f`
+- Push Run #393: [50743330580](https://github.com/marentz120/granular-synth/actions/runs/50743330580), created 2026-12-21 06:29:33 UTC.
+- Run #393 completed successfully: macOS 15 Debug 18/18 CTest, macOS 15 Release 18/18 CTest, and Linux ThreadSanitizer 2/2 targeted concurrency tests.
+- Exact-head workflow-run lookup returned no separate `pull_request` event for this SHA. The successful Push run is the exact-head evidence; no duplicate run was started.
+- PR #42 remains open and Draft. Its review-submissions and inline-review-comment endpoints currently return empty lists. Independent review is still missing.
+
+The current Loop Release test additions on this head cover Forward Wrap (+2), Reverse Wrap (-2), Forward Bounce (+2), and Reverse Bounce (-2), each with Loop Release ON/OFF. The reflected-half Reverse Bounce regression is included. These tests passed as part of Run #393.
+
+### Current stacked validation PRs
+
+The following PR heads and their recorded exact-head Push/PR workflow results were re-fetched from GitHub on 2026-12-21:
+
+| PR | Current head SHA | Base SHA | Exact-head workflow evidence |
+|---|---|---|---|
+| #43 | `5beddeb70d6f87791552c4251c6a6d2e9ad895df` | `e68f857e449e3a7189d009992923c131a8ac3149` | Push runs 361/362: all three jobs successful |
+| #44 | `ab5bdc508499d18a0040d2fcff2916b1568aa624` | `5beddeb70d6f87791552c4251c6a6d2e9ad895df` | Push runs 363/364: all three jobs successful |
+| #45 | `3f0398bea2d705db797bf6c72eb41af0281f6bea` | `ab5bdc508499d18a0040d2fcff2916b1568aa624` | Push runs 368/369: all three jobs successful |
+| #46 | `8eff05025c9a878b89997fd8d99d859d12b18e6b` | `3f0398bea2d705db797bf6c72eb41af0281f6bea` | Push run 370: all three jobs successful |
+| #48 | `6146bcdaab6915f700af06131134425e5bad709b` | `8eff05025c9a878b89997fd8d99d859d12b18e6b` | Push runs 372/374 and PR run 373: all three jobs successful |
+| #49 | `609ea6c7889495be2d76462d71ddf84e4816ff16` | `6146bcdaab6915f700af06131134425e5bad709b` | Push run 383 and PR run 384: all three jobs successful |
+
+For PRs #43–#46 and current PR #49 head, the fetched workflow job summaries establish successful Configure/Build/Test and Linux TSan steps where applicable. Do not infer an exact 18/18 CTest count unless the corresponding job log explicitly reports it. PR #48's recorded evidence explicitly reports 18/18 Debug, 18/18 Release, and 2/2 TSan.
+
+### Current RT-safety and review limits
+
+PR #48's RtGuard instruments selected global C++ `new/delete` operators. It does not prove absence of direct `malloc/free`, locks, waits, I/O, logging, or blocking calls throughout every production render call path. A complete production Render Call Graph audit remains open.
+
+PR #49 and PR #42 currently have no formal review submissions or inline review comments. No independent reviewer is recorded. Keep the stacked PRs open and Draft until independent review, complete RT-safety audit, final exact-head integration validation, and all other acceptance gates are satisfied. Preserve existing base branches. No merge or release is authorized by this status update.
