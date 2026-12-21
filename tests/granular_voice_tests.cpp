@@ -1,6 +1,8 @@
 #include "granular/engine/granular_voice.hpp"
 #include "gs/test/RtGuard.h"
 #include <array>
+#include <cmath>
+#include <limits>
 #include <iostream>
 #include <span>
 
@@ -202,6 +204,63 @@ int test_reverse_playback_fractional_wrap_boundaries() {
     return 0;
 }
 
+
+int test_per_note_increment_validation_and_reset_fallback() {
+    const std::array<float, 5> pcm{1, 2, 3, 4, 5};
+    const std::array<float, 2> window{1, 1};
+    const auto sample = mono_sample(pcm);
+    const auto envelope = granular::core::EnvelopeParameters::create(0U, 0U, 1.0F, 0U);
+    std::array<GrainState, 2> grains{};
+    if (!sample || !envelope) return fail("per-note increment fixtures failed");
+
+    auto voice = GranularVoice::create(
+        *sample, grains, window, 0U, pcm.size(), 2U, 10U, 0.0, 0.0, 1.0);
+    if (!voice) return fail("per-note increment voice creation failed");
+
+    if (!voice->note_on(60U, *envelope, 2.0))
+        return fail("finite per-note playback increment was rejected");
+    voice->reset();
+    std::array<float, 2> left{};
+    std::array<float, 2> right{};
+    if (!voice->render_add(left, right)
+        || !near(left[0], 1.0F) || !near(left[1], 2.0F))
+        return fail("reset did not restore the prepared playback increment fallback");
+
+    voice->stop();
+    const std::array<double, 3> invalid_increments{
+        std::numeric_limits<double>::quiet_NaN(),
+        std::numeric_limits<double>::infinity(),
+        -std::numeric_limits<double>::infinity()};
+    for (const double increment : invalid_increments) {
+        if (voice->note_on(61U, *envelope, increment) || voice->is_active())
+            return fail("non-finite per-note increment activated or consumed a voice");
+    }
+
+    if (!voice->note_on(62U, *envelope, 0.0))
+        return fail("stationary per-note playback increment was rejected");
+    left.fill(0.0F);
+    right.fill(0.0F);
+    if (!voice->render_add(left, right)
+        || !near(left[0], 1.0F) || !near(left[1], 1.0F))
+        return fail("zero per-note increment did not preserve a stationary grain");
+    voice->stop();
+
+    std::array<GrainState, 2> reverse_grains{};
+    auto reverse_voice = GranularVoice::create(
+        *sample, reverse_grains, window, 0U, pcm.size(), 2U, 10U, 4.0, 0.0, 1.0);
+    if (!reverse_voice || !reverse_voice->note_on(63U, *envelope, -1.0))
+        return fail("negative per-note playback increment was rejected");
+    left.fill(0.0F);
+    right.fill(0.0F);
+    if (!reverse_voice->render_add(left, right)
+        || !near(left[0], 5.0F) || !near(left[1], 4.0F))
+        return fail("negative per-note increment did not render reverse playback");
+
+    if (reverse_voice->note_on(64U, *envelope, 1.0))
+        return fail("active voice accepted a second note-on and changed its increment");
+    return 0;
+}
+
 int test_invalid_configuration() {
     const std::array<float, 5> pcm{1, 2, 3, 4, 5};
     const std::array<float, 3> window{0, 1, 0};
@@ -226,6 +285,7 @@ int main() {
         || test_repeated_reset_render_lifecycle() != 0
         || test_active_index_preserves_slot_order_after_reuse() != 0
         || test_reverse_playback_fractional_wrap_boundaries() != 0
+        || test_per_note_increment_validation_and_reset_fallback() != 0
         || test_invalid_configuration() != 0)
         return 1;
     std::cout << "Granular voice tests passed\n";
