@@ -38,13 +38,13 @@ public:
         std::size_t spawn_interval_frames,
         double initial_scan_position,
         double scan_increment,
-        double playback_increment) noexcept
+        double default_playback_increment) noexcept
     {
         if (sample_start >= sample_stop || sample_stop > sample.frames().value
             || grain_storage.empty() || window.empty()
             || grain_size_frames == 0U || spawn_interval_frames == 0U
             || !std::isfinite(initial_scan_position)
-            || !std::isfinite(scan_increment) || !std::isfinite(playback_increment)
+            || !std::isfinite(scan_increment) || !std::isfinite(default_playback_increment)
             || initial_scan_position < static_cast<double>(sample_start)
             || initial_scan_position >= static_cast<double>(sample_stop))
             return std::nullopt;
@@ -59,15 +59,18 @@ public:
         return GranularVoice{
             sample, grain_storage, window, sample_start, sample_stop,
             grain_size_frames, spawn_interval_frames, initial_scan_position,
-            scan_increment, playback_increment};
+            scan_increment, default_playback_increment};
     }
 
+    // playback_increment is source frames per output frame; callers supply the
+    // per-note pitch ratio (including reverse/zero increments where supported).
     [[nodiscard]] bool note_on(
-        std::uint8_t note, EnvelopeParameters envelope) noexcept
+        std::uint8_t note, EnvelopeParameters envelope, double playback_increment) noexcept
     {
-        if (active_)
+        if (active_ || !std::isfinite(playback_increment))
             return false;
         clear_runtime();
+        playback_increment_ = playback_increment;
         envelope_.note_on(envelope);
         envelope_enabled_ = true;
         gate_open_ = true;
@@ -202,7 +205,7 @@ private:
         std::size_t spawn_interval_frames,
         double initial_scan_position,
         double scan_increment,
-        double playback_increment) noexcept
+        double default_playback_increment) noexcept
         : sample_{sample}, grain_storage_{grain_storage}, window_{window},
           sample_start_{sample_start}, sample_stop_{sample_stop},
           grain_size_frames_{grain_size_frames},
@@ -210,7 +213,7 @@ private:
           initial_scan_position_{initial_scan_position},
           scan_position_{initial_scan_position},
           scan_increment_{scan_increment},
-          playback_increment_{playback_increment}
+          playback_increment_{default_playback_increment}
     {
     }
 
