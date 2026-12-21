@@ -128,6 +128,40 @@ int test_release_completion_retires_voice_for_all_playback_modes() {
     return 0;
 }
 
+int test_loop_release_layer_waits_then_exits_loop() {
+    const std::array<float, 8> pcm{0, 1, 2, 3, 4, 5, 6, 7};
+    const auto sample = SampleBufferView::create(
+        {std::span<const float>{pcm}, std::span<const float>{}}, 1U, FrameCount{pcm.size()});
+    const auto envelope = EnvelopeParameters::create(0U, 0U, 1.0F, 2U);
+    if (!sample || !envelope) return fail("Loop Release layer fixtures failed");
+    auto cursor = SamplerPlaybackCursor::create_looping(
+        *sample, 0U, pcm.size(), 1U, 4U, 2.0, 1.0, SamplerPlaybackMode::Wrap);
+    if (!cursor) return fail("Loop Release layer cursor creation failed");
+    std::array<SamplerVoice, 1> voices{};
+    auto layer = SamplerLayer::create(voices);
+    if (!layer || !layer->note_on(60U, *cursor, *envelope, true))
+        return fail("Loop Release layer voice start failed");
+
+    std::array<float, 2> left{};
+    std::array<float, 2> right{};
+    if (!layer->render_add(left, right) || !near(left[0], 2.0F) || !near(left[1], 3.0F))
+        return fail("Loop Release initial loop output mismatch");
+    layer->note_off(60U);
+    left.fill(0.0F); right.fill(0.0F);
+    if (!layer->render_add(left, right) || !near(left[0], 2.0F) || !near(left[1], 0.0F))
+        return fail("Loop Release envelope did not complete while looping");
+    if (layer->active_voice_count() != 1U)
+        return fail("Loop Release voice retired before leaving its loop");
+    left.fill(0.0F); right.fill(0.0F);
+    if (!layer->render_add(left, right) || !layer->active_voice_count()
+        || !near(left[0], 0.0F) || !near(left[1], 0.0F))
+        return fail("Loop Release tail should remain silent while leaving the loop");
+    left.fill(0.0F); right.fill(0.0F);
+    if (!layer->render_add(left, right) || layer->active_voice_count() != 0U)
+        return fail("Loop Release voice did not retire after the one-shot tail");
+    return 0;
+}
+
 int test_invalid_envelope_parameters() {
     if (EnvelopeParameters::create(0U, 0U, -0.1F, 0U)
         || EnvelopeParameters::create(0U, 0U, 1.1F, 0U)
@@ -145,6 +179,7 @@ int main() {
         || test_sampler_layer_note_lifecycle_and_capacity() != 0
         || test_note_off_matching_and_zero_release() != 0
         || test_release_completion_retires_voice_for_all_playback_modes() != 0
+        || test_loop_release_layer_waits_then_exits_loop() != 0
         || test_invalid_envelope_parameters() != 0)
         return 1;
     std::cout << "Sampler layer tests passed\n";
