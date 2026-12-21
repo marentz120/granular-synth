@@ -180,6 +180,28 @@ int test_active_index_preserves_slot_order_after_reuse() {
     return 0;
 }
 
+int test_reverse_playback_fractional_wrap_boundaries() {
+    const std::array<float, 8> pcm{0, 1, 2, 3, 4, 5, 6, 7};
+    const std::array<float, 4> window{1, 1, 1, 1};
+    std::array<GrainState, 8> grains{};
+    const auto sample = SampleBufferView::create(
+        {std::span<const float>{pcm}, std::span<const float>{}},
+        1U, FrameCount{pcm.size()});
+    if (!sample) return fail("reverse-playback sample fixture failed");
+    auto voice = GranularVoice::create(
+        *sample, grains, window, 0U, pcm.size(), 4U, 1U, 0.3, -0.1, -0.1);
+    if (!voice) return fail("reverse-playback voice preparation failed");
+    std::array<float, 8> left{};
+    std::array<float, 8> right{};
+    if (!voice->render_add(left, right))
+        return fail("reverse-playback render failed");
+    for (std::size_t i = 0U; i < left.size(); ++i) {
+        if (!std::isfinite(left[i]) || !std::isfinite(right[i]))
+            return fail("reverse-playback produced a non-finite sample");
+    }
+    return 0;
+}
+
 int test_invalid_configuration() {
     const std::array<float, 5> pcm{1, 2, 3, 4, 5};
     const std::array<float, 3> window{0, 1, 0};
@@ -203,6 +225,7 @@ int main() {
         || test_reset_and_rt_allocation_guard() != 0
         || test_repeated_reset_render_lifecycle() != 0
         || test_active_index_preserves_slot_order_after_reuse() != 0
+        || test_reverse_playback_fractional_wrap_boundaries() != 0
         || test_invalid_configuration() != 0)
         return 1;
     std::cout << "Granular voice tests passed\n";
