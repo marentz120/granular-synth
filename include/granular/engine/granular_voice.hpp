@@ -136,6 +136,8 @@ public:
                     // next node is visited without skipping it.
                     *active_link = grain.next_active_index;
                     grain = GrainState{};
+                    if (grain_index < first_free_index_)
+                        first_free_index_ = grain_index;
                 } else {
                     active_link = &grain.next_active_index;
                 }
@@ -220,6 +222,7 @@ private:
             index = next;
         }
         active_head_index_ = GrainState::kNoIndex;
+        first_free_index_ = 0U;
         samples_until_spawn_ = 0U;
         scan_position_ = initial_scan_position_;
         dropped_spawn_count_ = 0U;
@@ -237,8 +240,8 @@ private:
 
     void spawn_grain() noexcept {
         GrainState* free_grain = nullptr;
-        std::size_t free_index = 0U;
-        for (std::size_t index = 0U; index < grain_storage_.size(); ++index) {
+        std::size_t free_index = first_free_index_;
+        for (std::size_t index = first_free_index_; index < grain_storage_.size(); ++index) {
             if (!grain_storage_[index].active) {
                 free_grain = &grain_storage_[index];
                 free_index = index;
@@ -250,6 +253,13 @@ private:
         } else {
             *free_grain = GrainState{
                 scan_position_, 0U, true, GrainState::kNoIndex};
+
+            // Advance the free cursor to the next known inactive slot. Every slot
+            // below the cursor is active until retirement moves the cursor backward.
+            first_free_index_ = free_index + 1U;
+            while (first_free_index_ < grain_storage_.size()
+                && grain_storage_[first_free_index_].active)
+                ++first_free_index_;
 
             // Keep the active list sorted by storage index. This reproduces the
             // legacy grain accumulation order even after a low slot is reused.
@@ -281,6 +291,8 @@ private:
     double scan_increment_{0.0};
     double playback_increment_{1.0};
     std::size_t active_head_index_{GrainState::kNoIndex};
+    // Lowest slot known to be inactive; retirement moves it backward as needed.
+    std::size_t first_free_index_{0U};
     std::size_t samples_until_spawn_{0U};
     std::uint64_t dropped_spawn_count_{0U};
     AdsrEnvelope envelope_{};
