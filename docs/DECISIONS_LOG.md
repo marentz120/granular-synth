@@ -295,7 +295,7 @@ The channel uses a compile-time-capacity ring buffer with one sentinel slot and 
 - Keep the active chain sorted by grain-storage index. This preserves the existing accumulation order and avoids changing floating-point output when a low-index slot is reused.
 - Render traverses active grains only. Grain retirement unlinks in O(1); reset/stop clears active entries only.
 - Keep deterministic first-inactive-slot selection on spawn. The spawn path remains capacity-scaled and is not claimed to be constant-time.
-- Treat the link field as internal voice-maintained state; callers must not mutate grain storage while it is attached to a prepared voice.
+- Treat the link field as internal voice-maintained state; callers must not mutate grain storage while it is attached to a prepared voice, copy a running voice, or operate concurrent copies over the same storage.
 
 **Acceptance:**
 - Existing granular voice, layer and four-layer/offline golden tests remain unchanged and pass.
