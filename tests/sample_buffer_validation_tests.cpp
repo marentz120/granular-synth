@@ -62,9 +62,32 @@ int test_reports_first_non_finite_mono_sample()
     return 0;
 }
 
+int test_reports_positive_infinity_mono_sample()
+{
+    const std::array<float, 3> pcm{
+        0.0F,
+        std::numeric_limits<float>::infinity(),
+        std::numeric_limits<float>::quiet_NaN()
+    };
+    const auto sample = SampleBufferView::create(
+        {std::span<const float>{pcm}, std::span<const float>{}},
+        1U,
+        FrameCount{pcm.size()});
+    if (!sample)
+        return fail("positive-infinity mono fixture creation failed");
+
+    const auto result = validate_sample_pcm(*sample);
+    if (result.status != SamplePcmValidationStatus::NonFiniteSample
+        || result.channel_index != 0U
+        || result.frame_index != 1U)
+        return fail("mono validation did not report positive infinity");
+
+    return 0;
+}
+
 int test_reports_stereo_channel_and_frame()
 {
-    const std::array<float, 3> left{0.0F, 0.5F, -0.5F};
+    const std::array<float, 4> left{0.0F, 0.5F, -0.5F, 0.25F};
     const std::array<float, 4> right{
         0.0F,
         0.25F,
@@ -92,6 +115,7 @@ int main()
 {
     if (test_valid_mono_and_stereo() != 0
         || test_reports_first_non_finite_mono_sample() != 0
+        || test_reports_positive_infinity_mono_sample() != 0
         || test_reports_stereo_channel_and_frame() != 0)
         return 1;
 
