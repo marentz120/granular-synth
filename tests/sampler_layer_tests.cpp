@@ -169,8 +169,8 @@ int test_loop_release_layer_waits_then_exits_loop() {
     // the caller's block is untouched after retirement.
     std::array<float, 7> tail_left{};
     std::array<float, 7> tail_right{};
-    tail_left.fill(9.0F);
-    tail_right.fill(9.0F);
+    tail_left[6] = 9.0F;
+    tail_right[6] = 9.0F;
     if (!layer->render_add(tail_left, tail_right))
         return fail("Loop Release one-shot tail render failed");
     for (std::size_t frame = 0U; frame < 6U; ++frame) {
