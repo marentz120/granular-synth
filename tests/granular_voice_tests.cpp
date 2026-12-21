@@ -262,7 +262,10 @@ int test_per_note_increment_validation_and_reset_fallback() {
     std::array<GrainState, 2> reverse_grains{};
     auto reverse_voice = GranularVoice::create(
         *sample, reverse_grains, window, 0U, pcm.size(), 2U, 10U, 4.0, 0.0, 1.0);
-    if (!reverse_voice || !reverse_voice->note_on(63U, *envelope, -1.0))
+    if (!reverse_voice)
+        return fail("negative per-note voice preparation failed");
+    reverse_voice->stop();
+    if (!reverse_voice->note_on(63U, *envelope, -1.0))
         return fail("negative per-note playback increment was rejected");
     left.fill(0.0F);
     right.fill(0.0F);
