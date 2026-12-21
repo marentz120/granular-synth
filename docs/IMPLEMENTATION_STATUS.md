@@ -225,3 +225,8 @@ The next engine slice adds two independent safeguards without changing playback 
 - DEC-069 records the scope and limitations.
 
 PR #50 is a Draft implementation slice stacked on PR #49. Exact-head CI and independent review are pending.
+
+
+### Render call-graph audit — 2026-12-21
+
+Added RENDER_CALL_GRAPH_AUDIT.md. The source inspection found no direct forbidden API calls in the reviewed production Render path. It identified caller-capacity-scaled voice/grain loops, full grain-pool scans on spawn/retirement, unmeasured libm timing and incomplete indirect/platform API coverage as remaining risks. This is not a complete RT-safety proof. See DEC-069 and the audit document.
