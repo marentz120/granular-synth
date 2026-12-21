@@ -58,14 +58,14 @@ The new gs.realtime_core_guard adds a conservative source-token regression scan 
 | Granular voices per layer | Caller-owned span length | Finite for a prepared instance, but no approved global maximum |
 | Grains per voice | Caller-owned span length | Finite for a prepared instance, but no approved global maximum |
 | Granular per-frame accumulation | Traverses an intrusive active-grain chain, not inactive slots | O(active grains) per frame; chain is kept in ascending storage-index order to preserve accumulation order |
-| Granular spawn search | Linear scan for the first inactive slot, then sorted active-chain insertion | Occurs on each scheduled spawn; remains capacity-scaled by the supplied grain pool |
+| Granular spawn search | Scan begins at a cached lowest-known-free slot, then advances the cursor over active slots; sorted active-chain insertion remains | Avoids rescanning a known-active prefix; worst-case scan and ordered insertion remain capacity/active-count scaled |
 | Granular retirement/reset | Retirement unlinks a grain in O(1); `clear_runtime` walks active grains only | Cost scales with active grains, not the entire grain pool |
 | Interpolation / loop phase | Fixed arithmetic plus std::fmod | Platform libm timing has not been measured |
 | Failure silencing | At most five buses × two channels | Fixed by the bus contract |
 
 The code is structurally finite for a prepared instance because its spans have fixed extents during the call. It does not yet have approved numeric maxima for voices, grains, frames or aggregate work. Therefore no worst-case execution-time or CPU-headroom claim can be made.
 
-The active-index implementation replaces the per-frame full-pool scan with an intrusive active-grain chain stored in each `GrainState`. The chain is maintained in ascending storage-index order, preserving the legacy floating-point accumulation order after slot reuse. Per-frame grain traversal and release cleanup now scale with active grains; scheduled spawn still scans the caller-supplied pool to find the first inactive slot and inserts the slot into the ordered chain. Thus spawn cost remains capacity-scaled, and no WCET or CPU-headroom claim follows without approved admission limits and measurement.
+The active-index implementation replaces the per-frame full-pool scan with an intrusive active-grain chain stored in each `GrainState`. The chain is maintained in ascending storage-index order, preserving the legacy floating-point accumulation order after slot reuse. Per-frame grain traversal and release cleanup now scale with active grains. Spawn uses a cached lowest-known-free cursor: it scans forward from that cursor, and retirement moves the cursor backward when a lower slot becomes free. This avoids rescanning a prefix known to be active, while worst-case free-slot search and ordered active-chain insertion remain capacity/active-count scaled. No WCET or CPU-headroom claim follows without approved admission limits and measurement.
 
 ## 4. Real-time evidence limits
 
