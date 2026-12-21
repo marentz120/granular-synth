@@ -87,6 +87,35 @@ int test_periodic_wrap_rounding_boundaries() {
     return 0;
 }
 
+int test_periodic_wrap_nonzero_crop_boundaries() {
+    const std::array<float, 164> samples = [] {
+        std::array<float, 164> values{};
+        for (std::size_t i = 0U; i < values.size(); ++i)
+            values[i] = static_cast<float>(i);
+        return values;
+    }();
+    constexpr std::size_t first = 100U;
+    constexpr std::size_t stop = 164U;
+    constexpr double length = static_cast<double>(stop - first);
+
+    // Probe representable positions immediately below several wrapped crop
+    // boundaries. The returned sample must always be finite and in-range.
+    for (int cycle = -2; cycle <= 2; ++cycle) {
+        const double boundary = static_cast<double>(first)
+            + static_cast<double>(cycle) * length;
+        double position = std::nextafter(boundary, -std::numeric_limits<double>::infinity());
+        for (int step = 0; step < 8; ++step) {
+            const float value = CubicHermiteInterpolator::read_periodic(
+                samples, position, first, stop);
+            if (!std::isfinite(value) || value < static_cast<float>(first - 1U)
+                || value > static_cast<float>(stop))
+                return fail("periodic interpolation escaped a non-zero crop at a wrap boundary");
+            position = std::nextafter(position, -std::numeric_limits<double>::infinity());
+        }
+    }
+    return 0;
+}
+
 int test_view_interpolation() {
     const std::array<float, 4> left{0.0F, 1.0F, 2.0F, 3.0F};
     const std::array<float, 4> right{3.0F, 2.0F, 1.0F, 0.0F};
@@ -107,6 +136,7 @@ int main() {
         || test_cubic_interpolation() != 0
         || test_boundaries_and_invalid_positions() != 0
         || test_periodic_wrap_rounding_boundaries() != 0
+        || test_periodic_wrap_nonzero_crop_boundaries() != 0
         || test_view_interpolation() != 0)
         return 1;
     std::cout << "DSP primitive tests passed\n";

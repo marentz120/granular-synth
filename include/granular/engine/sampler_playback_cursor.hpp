@@ -214,6 +214,9 @@ private:
         loop_phase_ = std::fmod(next_phase, period);
         if (loop_phase_ < 0.0)
             loop_phase_ += period;
+        // Keep the reflected phase in the half-open period after rounding.
+        if (loop_phase_ >= period)
+            loop_phase_ = 0.0;
     }
 
     SamplerPlaybackCursor(

@@ -119,12 +119,95 @@ int test_release_completion_retires_voice_for_all_playback_modes() {
 
             std::array<float, 2> left{};
             std::array<float, 2> right{};
-            if (!layer->render_add(left, right) || layer->active_voice_count() != 0U)
-                return fail("release completion did not free the voice within release_frames");
-            if (!layer->note_on(62U, *cursor, *envelope, loop_release))
-                return fail("released sampler voice was not reusable");
+            if (!layer->render_add(left, right))
+                return fail("release render failed");
+            if (loop_release) {
+                if (layer->active_voice_count() != 1U)
+                    return fail("Loop Release voice retired before its loop-exit tail");
+            } else {
+                if (layer->active_voice_count() != 0U)
+                    return fail("non-loop-release voice did not retire at release completion");
+                if (!layer->note_on(62U, *cursor, *envelope, false))
+                    return fail("released sampler voice was not reusable");
+            }
         }
     }
+    return 0;
+}
+
+int test_loop_release_layer_waits_then_exits_loop() {
+    const std::array<float, 8> pcm{0, 1, 2, 3, 4, 5, 6, 7};
+    const auto sample = SampleBufferView::create(
+        {std::span<const float>{pcm}, std::span<const float>{}}, 1U, FrameCount{pcm.size()});
+    const auto envelope = EnvelopeParameters::create(0U, 0U, 1.0F, 2U);
+    if (!sample || !envelope) return fail("Loop Release layer fixtures failed");
+    auto cursor = SamplerPlaybackCursor::create_looping(
+        *sample, 0U, pcm.size(), 1U, 4U, 2.0, 1.0, SamplerPlaybackMode::Wrap);
+    if (!cursor) return fail("Loop Release layer cursor creation failed");
+    std::array<SamplerVoice, 1> voices{};
+    auto layer = SamplerLayer::create(voices);
+    if (!layer || !layer->note_on(60U, *cursor, *envelope, true))
+        return fail("Loop Release layer voice start failed");
+
+    std::array<float, 1> left{};
+    std::array<float, 1> right{};
+    if (!layer->render_add(left, right) || !near(left[0], 2.0F))
+        return fail("Loop Release initial loop output mismatch");
+
+    layer->note_off(60U);
+    std::array<float, 2> release_left{};
+    std::array<float, 2> release_right{};
+    if (!layer->render_add(release_left, release_right)
+        || !near(release_left[0], 1.5F) || !near(release_left[1], 0.0F))
+        return fail("Loop Release envelope output/completion mismatch");
+    if (layer->active_voice_count() != 1U)
+        return fail("Loop Release voice retired before leaving its loop");
+
+    // After envelope completion, the cursor must finish the loop and its one-shot
+    // tail. It retires on the frame that reads the final crop sample (frame 5).
+    // The following frame is deliberately prefilled to prove the remainder of
+    // the caller's block is untouched after retirement.
+    std::array<float, 7> tail_left{};
+    std::array<float, 7> tail_right{};
+    tail_left[6] = 9.0F;
+    tail_right[6] = 9.0F;
+    if (!layer->render_add(tail_left, tail_right))
+        return fail("Loop Release one-shot tail render failed");
+    for (std::size_t frame = 0U; frame < 6U; ++frame) {
+        if (!near(tail_left[frame], 0.0F) || !near(tail_right[frame], 0.0F))
+            return fail("Loop Release tail was not silent after envelope completion");
+    }
+    if (!near(tail_left[6], 9.0F) || !near(tail_right[6], 9.0F))
+        return fail("Sampler modified block frames after voice retirement");
+    if (layer->active_voice_count() != 0U)
+        return fail("Loop Release voice did not retire on the final crop frame");
+    return 0;
+}
+
+
+int test_loop_release_off_exits_at_boundary_and_plays_tail() {
+    const std::array<float, 8> pcm{0, 1, 2, 3, 4, 5, 6, 7};
+    const auto sample = SampleBufferView::create(
+        {std::span<const float>{pcm}, std::span<const float>{}}, 1U, FrameCount{pcm.size()});
+    const auto envelope = EnvelopeParameters::create(0U, 0U, 1.0F, 4U);
+    if (!sample || !envelope) return fail("Loop Release OFF fixtures failed");
+    auto cursor = SamplerPlaybackCursor::create_looping(
+        *sample, 0U, pcm.size(), 1U, 4U, 2.0, 1.0, SamplerPlaybackMode::Wrap);
+    if (!cursor) return fail("Loop Release OFF cursor creation failed");
+    std::array<SamplerVoice, 1> voices{};
+    auto layer = SamplerLayer::create(voices);
+    if (!layer || !layer->note_on(60U, *cursor, *envelope, false))
+        return fail("Loop Release OFF voice start failed");
+
+    layer->note_off(60U);
+    std::array<float, 4> left{};
+    std::array<float, 4> right{};
+    if (!layer->render_add(left, right)
+        || !near(left[0], 1.5F) || !near(left[1], 1.5F)
+        || !near(left[2], 1.0F) || !near(left[3], 0.0F))
+        return fail("Loop Release OFF did not exit at the next boundary and play its tail");
+    if (layer->active_voice_count() != 0U)
+        return fail("Loop Release OFF voice did not retire at release completion");
     return 0;
 }
 
@@ -145,6 +228,8 @@ int main() {
         || test_sampler_layer_note_lifecycle_and_capacity() != 0
         || test_note_off_matching_and_zero_release() != 0
         || test_release_completion_retires_voice_for_all_playback_modes() != 0
+        || test_loop_release_layer_waits_then_exits_loop() != 0
+        || test_loop_release_off_exits_at_boundary_and_plays_tail() != 0
         || test_invalid_envelope_parameters() != 0)
         return 1;
     std::cout << "Sampler layer tests passed\n";
