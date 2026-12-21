@@ -169,7 +169,7 @@ int test_granular_layer_in_engine() {
     if (!voice) return fail("granular layer engine voice preparation failed");
     std::array<GranularVoice, 1> voices{*voice};
     auto granular_layer = GranularLayer::create(voices);
-    if (!granular_layer || !granular_layer->note_on(60U, *envelope))
+    if (!granular_layer || !granular_layer->note_on(60U, *envelope, 0.0))
         return fail("granular layer engine note-on failed");
     const std::array<LayerEngine, kLayerCount> layers{
         LayerEngine::silent(), LayerEngine::silent(),
