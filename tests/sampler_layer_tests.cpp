@@ -149,23 +149,38 @@ int test_loop_release_layer_waits_then_exits_loop() {
     if (!layer || !layer->note_on(60U, *cursor, *envelope, true))
         return fail("Loop Release layer voice start failed");
 
-    std::array<float, 2> left{};
-    std::array<float, 2> right{};
-    if (!layer->render_add(left, right) || !near(left[0], 2.0F) || !near(left[1], 3.0F))
+    std::array<float, 1> left{};
+    std::array<float, 1> right{};
+    if (!layer->render_add(left, right) || !near(left[0], 2.0F))
         return fail("Loop Release initial loop output mismatch");
+
     layer->note_off(60U);
-    left.fill(0.0F); right.fill(0.0F);
-    if (!layer->render_add(left, right) || !near(left[0], 0.5F) || !near(left[1], 0.0F))
-        return fail("Loop Release envelope did not complete while looping");
+    std::array<float, 2> release_left{};
+    std::array<float, 2> release_right{};
+    if (!layer->render_add(release_left, release_right)
+        || !near(release_left[0], 1.5F) || !near(release_left[1], 0.0F))
+        return fail("Loop Release envelope output/completion mismatch");
     if (layer->active_voice_count() != 1U)
         return fail("Loop Release voice retired before leaving its loop");
-    left.fill(0.0F); right.fill(0.0F);
-    if (!layer->render_add(left, right) || !layer->active_voice_count()
-        || !near(left[0], 0.0F) || !near(left[1], 0.0F))
-        return fail("Loop Release tail should remain silent while leaving the loop");
-    left.fill(0.0F); right.fill(0.0F);
-    if (!layer->render_add(left, right) || layer->active_voice_count() != 0U)
-        return fail("Loop Release voice did not retire after the one-shot tail");
+
+    // After envelope completion, the cursor must finish the loop and its one-shot
+    // tail. It retires on the frame that reads the final crop sample (frame 5).
+    // The following frame is deliberately prefilled to prove the remainder of
+    // the caller's block is untouched after retirement.
+    std::array<float, 7> tail_left{};
+    std::array<float, 7> tail_right{};
+    tail_left.fill(9.0F);
+    tail_right.fill(9.0F);
+    if (!layer->render_add(tail_left, tail_right))
+        return fail("Loop Release one-shot tail render failed");
+    for (std::size_t frame = 0U; frame < 6U; ++frame) {
+        if (!near(tail_left[frame], 0.0F) || !near(tail_right[frame], 0.0F))
+            return fail("Loop Release tail was not silent after envelope completion");
+    }
+    if (!near(tail_left[6], 9.0F) || !near(tail_right[6], 9.0F))
+        return fail("Sampler modified block frames after voice retirement");
+    if (layer->active_voice_count() != 0U)
+        return fail("Loop Release voice did not retire on the final crop frame");
     return 0;
 }
 
