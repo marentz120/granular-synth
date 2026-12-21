@@ -306,3 +306,30 @@ The channel uses a compile-time-capacity ring buffer with one sentinel slot and 
 **Explicit exclusions:** No numeric grain/voice/block capacity, CPU budget, WCET guarantee, scheduling policy, sample ownership change, or device/framework integration.
 
 **Owner authorization:** Implemented under Adam's standing autonomous R1 engineering delegation and the approved DEC-068 through DEC-070 boundaries.
+
+
+### DEC-072 — Granular Lowest-Known-Free Slot Cursor
+
+**Status:** Approved for incremental engineering implementation under the owner's standing R1 engineering delegation.  
+**Date:** 2026-12-21  
+**Owner:** Adam
+
+**Context:** DEC-071 reduced per-frame grain traversal to active grains, but the deterministic first-inactive-slot spawn search still restarted at slot zero on every spawn. Once a prefix of slots was known to be active, repeatedly scanning that prefix was unnecessary.
+
+**Decision:**
+- Maintain a voice-owned cursor to the lowest slot known to be inactive.
+- Begin first-free-slot search at the cursor rather than slot zero.
+- Advance the cursor after a successful spawn over the now-active prefix.
+- When a grain retires, move the cursor backward if the retired slot is lower than the current cursor.
+- Reset the cursor to zero when runtime state is cleared.
+- Preserve deterministic lowest-index free-slot selection, ascending active-chain order, and the existing sample/DSP behavior.
+- Keep the worst-case spawn search and ordered active-chain insertion explicitly capacity/active-count scaled; make no constant-time or WCET claim.
+
+**Acceptance:**
+- Existing slot-reuse regression exercises retirement of a low-index slot and subsequent reuse without changing the accumulation order.
+- Existing Granular, layer, four-layer/offline golden, RT guard, Debug/Release and selected TSan tests pass on exact HEAD.
+- No allocation, lock, wait, I/O or logging is introduced in Render.
+
+**Explicit exclusions:** No additional index buffer, heap storage, numeric resource budget, spawn admission change, DSP change, device/framework integration, or performance guarantee.
+
+**Owner authorization:** Implemented under Adam's standing autonomous R1 engineering delegation and DEC-071.
