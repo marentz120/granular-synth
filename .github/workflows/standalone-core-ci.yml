@@ -45,6 +45,29 @@ jobs:
       - name: Test
         run: ctest --preset ${{ matrix.preset }}
 
+  linux-address-sanitizer:
+    timeout-minutes: 25
+    name: Linux / AddressSanitizer + UBSan
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Configure AddressSanitizer and UndefinedBehaviorSanitizer
+        run: >
+          cmake -S . -B build-asan
+          -DGS_BUILD_TESTS=ON
+          -DGS_WERROR=ON
+          -DCMAKE_BUILD_TYPE=Debug
+          -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer -g -D_GLIBCXX_ASSERTIONS"
+          -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address,undefined"
+
+      - name: Build
+        run: cmake --build build-asan --parallel 2
+
+      - name: Run all CTest targets under sanitizers
+        run: ctest --test-dir build-asan --output-on-failure
+
   linux-thread-sanitizer:
     timeout-minutes: 20
     name: Linux / ThreadSanitizer
