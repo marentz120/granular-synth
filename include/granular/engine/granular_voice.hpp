@@ -24,6 +24,8 @@ struct GrainState final {
 
 // Deterministic, caller-capacity-bounded granular voice kernel.
 // Grain storage and window data are borrowed; callers prepare and own both off the render path.
+// A running voice and its grain storage are one mutable runtime owner: do not copy a
+// running voice or mutate attached grain storage.
 class GranularVoice final {
 public:
     [[nodiscard]] static std::optional<GranularVoice> create(
