@@ -213,7 +213,8 @@ private:
           initial_scan_position_{initial_scan_position},
           scan_position_{initial_scan_position},
           scan_increment_{scan_increment},
-          playback_increment_{default_playback_increment}
+          playback_increment_{default_playback_increment},
+          default_playback_increment_{default_playback_increment}
     {
     }
 
@@ -230,6 +231,7 @@ private:
         scan_position_ = initial_scan_position_;
         dropped_spawn_count_ = 0U;
         envelope_.reset();
+        playback_increment_ = default_playback_increment_;
     }
 
     [[nodiscard]] std::size_t window_index(std::size_t age) const noexcept {
@@ -296,6 +298,7 @@ private:
     double scan_position_{0.0};
     double scan_increment_{0.0};
     double playback_increment_{1.0};
+    double default_playback_increment_{1.0};
     std::size_t active_head_index_{GrainState::kNoIndex};
     // Lowest slot known to be inactive; retirement moves it backward as needed.
     std::size_t first_free_index_{0U};
