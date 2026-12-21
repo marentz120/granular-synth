@@ -87,6 +87,10 @@ if(BUILD_TESTING AND GS_BUILD_TESTS)
     target_link_libraries(gs_dsp_primitives_tests PRIVATE GranularSynth::Core)
     add_test(NAME gs.dsp_primitives COMMAND gs_dsp_primitives_tests)
 
+    add_executable(gs_sample_buffer_validation_tests tests/sample_buffer_validation_tests.cpp)
+    target_link_libraries(gs_sample_buffer_validation_tests PRIVATE GranularSynth::Core)
+    add_test(NAME gs.sample_buffer_validation COMMAND gs_sample_buffer_validation_tests)
+
     add_executable(gs_sampler_playback_cursor_tests tests/sampler_playback_cursor_tests.cpp)
     target_link_libraries(gs_sampler_playback_cursor_tests PRIVATE GranularSynth::Core)
     add_test(NAME gs.sampler_playback_cursor COMMAND gs_sampler_playback_cursor_tests)
@@ -152,5 +156,11 @@ if(BUILD_TESTING AND GS_BUILD_TESTS)
         COMMAND ${CMAKE_COMMAND}
             -D "GS_GUARD_DIR=${CMAKE_CURRENT_SOURCE_DIR}/include"
             -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/GsNoFrameworkGuard.cmake"
+    )
+
+    add_test(NAME gs.realtime_core_guard
+        COMMAND ${CMAKE_COMMAND}
+            -D "GS_GUARD_DIR=${CMAKE_CURRENT_SOURCE_DIR}/include"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/GsRealtimeCoreGuard.cmake"
     )
 endif()

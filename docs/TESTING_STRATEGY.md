@@ -39,3 +39,11 @@ The framework-independent Audio Path entry utility is validated with headless te
 - Selected global allocation/deallocation instrumentation covers the wrapper failure path; this remains partial evidence, not a complete RT-safety proof.
 
 The current CI matrix runs macOS 15 Debug and Release, plus Linux ThreadSanitizer for the concurrent SPSC and runtime activation tests. The Audio Path contract tests are included in both macOS CTest configurations. Hardware callbacks, device-loss behavior, supported sample-rate/buffer-size matrices, latency, and DSP acceptance tests remain future work.
+
+
+## Prepared sample and Render API validation
+
+- validate_sample_pcm is a preparation-time check for non-finite PCM values; it must run on Loader/Housekeeping, never inside Render.
+- The result reports the first invalid channel/frame in deterministic order. It does not normalize or clamp finite samples.
+- gs.realtime_core_guard mechanically scans production core/engine source for common blocking, I/O, logging and C allocation API tokens.
+- The source-token guard is a conservative regression check only. It is not a complete RT-safety proof; call-graph review, platform-specific inspection and runtime evidence remain necessary.

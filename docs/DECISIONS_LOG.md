@@ -232,3 +232,28 @@ The channel uses a compile-time-capacity ring buffer with one sentinel slot and 
 **Explicit exclusions:** No CoreAudio/CoreMIDI, hardware callback/device adapter, JUCE or other framework, application UI, AU/VST3 adapter, sequencer, effects, recording/Freeze, release packaging, or full real-time-safety claim as part of the initial engine slices. These remain separate workstreams.
 
 **Owner approval:** Explicitly authorized by Adam in ChatGPT on 2026-12-18: “קדימה עד מנוע אודיו”.
+
+
+### DEC-069 — Prepared PCM Validation and Mechanical Render API Guard
+
+**Status:** Approved for incremental engineering implementation under the owner's standing delegation for DEC-068.  
+**Date:** 2026-12-21  
+**Owner:** Adam
+
+**Context:** The R1 engine now consumes immutable borrowed mono/stereo PCM views and renders through a bounded, framework-independent core. Two low-risk validation gaps can be closed without changing product behavior: malformed floating-point sample data can propagate NaN/Inf into DSP, and source-level use of common blocking/I/O APIs is not currently guarded mechanically.
+
+**Decision:**
+- Add an explicit preparation-time PCM validator that scans a prepared SampleBufferView, returns Valid or the first NonFiniteSample with deterministic channel/frame coordinates, and performs no allocation or mutation.
+- The validator belongs to Loader/Housekeeping preparation, never the Render call path. It does not normalize, clamp, reject finite out-of-range samples, change source PCM, or impose a sample format/asset-size policy.
+- Add a conservative CMake source-token guard over production granular/core and granular/engine headers/sources for common mutex, wait, thread, file-I/O, console/logging and C allocation APIs.
+- The source-token guard is regression tooling only. It does not prove absence of indirect calls, aliases, platform APIs, syscalls, deallocation, unbounded algorithms, or complete real-time safety.
+
+**Implementation and acceptance:**
+- Header-only validator with deterministic first-error reporting.
+- Headless tests for valid mono/stereo, NaN, positive infinity and negative infinity detection, including channel/frame coordinates.
+- CTest registration for PCM validation and the mechanical Render API guard.
+- macOS Debug/Release must pass all CTest targets on exact HEAD; Linux TSan remains green for the selected concurrent ownership tests.
+
+**Explicit exclusions:** No file decoder, owning asset store, resampler, sample-rate policy, normalization, clipping policy, memory budget, new Render-time validation, device/framework/UI integration, or complete RT-safety claim.
+
+**Owner approval:** Engineering implementation proceeds under Adam's explicit “קדימה עד מנוע אודיו” instruction and standing autonomous execution delegation.

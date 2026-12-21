@@ -40,3 +40,7 @@
 - No production DSP, audio callback, device integration, framework shell or R1 sound-generation behavior is implemented yet.
 
 For the complete historical Phase 3 document inventory, use [SOURCE_ARCHIVE_INDEX.md](SOURCE_ARCHIVE_INDEX.md).
+
+
+## Runtime and audio-engine validation
+- [Render Call-Graph Audit](RENDER_CALL_GRAPH_AUDIT.md) — static inspection of the current R1 production Render path, bounded-loop inventory, unresolved admission limits and RT-evidence gaps.

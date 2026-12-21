@@ -32,6 +32,7 @@ Render-path constraints: no allocation/deallocation, locks, waits, I/O, logging,
 - PR #46: four-layer Note Off → ADSR Release → voice/grain retirement integration test.
 - PR #48: test-only RT Guard coverage for ADSR and repeated four-layer lifecycle renders, plus CI trigger support for stacked implementation branches. No production DSP or resource budget changed.
 - PR #49: documentation-only exact-head and validation-status update.
+- PR #50 (in progress): preparation-time finite PCM validation and a mechanical Render API source guard.
 
 ## Exact-head PR snapshot — 2026-12-20
 
@@ -124,6 +125,8 @@ The 18 registered CTest targets are:
 - `gs.offline_render`
 - `gs.rt_guard`
 - `gs.no_framework_in_core`
+- `gs.sample_buffer_validation`
+- `gs.realtime_core_guard`
 
 Linux TSan is intentionally scoped by the current workflow to `gs.spsc_transfer_queue` and `gs.runtime_activation_coordinator`; it is not an 18-target TSan run. Earlier slice PRs register fewer CTest targets; their test counts must not be compared as if each historical slice were the final 18-target integration.
 
@@ -210,3 +213,20 @@ For PRs #43–#46 and current PR #49 head, the fetched workflow job summaries es
 PR #48's RtGuard instruments selected global C++ `new/delete` operators. It does not prove absence of direct `malloc/free`, locks, waits, I/O, logging, or blocking calls throughout every production render call path. A complete production Render Call Graph audit remains open.
 
 PR #49 and PR #42 currently have no formal review submissions or inline review comments. No independent reviewer is recorded. Keep the stacked PRs open and Draft until independent review, complete RT-safety audit, final exact-head integration validation, and all other acceptance gates are satisfied. Preserve existing base branches. No merge or release is authorized by this status update.
+
+
+## Incremental engine validation — 2026-12-21
+
+The next engine slice adds two independent safeguards without changing playback or Render semantics:
+
+- validate_sample_pcm scans immutable prepared mono/stereo PCM outside Render and reports the first NaN/Inf location. It does not mutate or normalize sample data.
+- gs.realtime_core_guard performs a conservative source-token scan across production core and engine code for common blocking, I/O, logging and C allocation APIs. It is a regression guard, not a proof of real-time safety.
+- New CTest targets: gs.sample_buffer_validation and gs.realtime_core_guard; expected total: 20.
+- DEC-069 records the scope and limitations.
+
+PR #50 is a Draft implementation slice stacked on PR #49. Exact-head CI and independent review are pending.
+
+
+### Render call-graph audit — 2026-12-21
+
+Added RENDER_CALL_GRAPH_AUDIT.md. The source inspection found no direct forbidden API calls in the reviewed production Render path. It identified caller-capacity-scaled voice/grain loops, full grain-pool scans on spawn/retirement, unmeasured libm timing and incomplete indirect/platform API coverage as remaining risks. This is not a complete RT-safety proof. See DEC-069 and the audit document.
