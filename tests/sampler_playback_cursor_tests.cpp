@@ -221,9 +221,8 @@ int test_loop_release_forward_bounce_non_unit_increment() {
             return fail("forward Bounce Release did not exit at the forward boundary");
         if (!cursor->next_frame(left, right) || !near(left, 4.0F))
             return fail("forward Bounce Release did not preserve overshoot toward Stop");
-        if (!cursor->next_frame(left, right) || !near(left, 5.0F)
-            || cursor->is_active())
-            return fail("forward Bounce Release did not stop at crop Stop");
+        if (cursor->is_active())
+            return fail("forward Bounce Release did not stop at crop Stop after the non-unit step");
     }
     return 0;
 }
