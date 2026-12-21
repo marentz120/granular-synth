@@ -110,7 +110,7 @@ int test_deterministic_granular_offline_golden() {
     std::array<GranularVoice, 1> voices{*prepared_voice};
     auto granular_layer = GranularLayer::create(voices);
     const auto envelope = EnvelopeParameters::create(0U, 0U, 1.0F, 0U);
-    if (!granular_layer || !envelope || !granular_layer->note_on(60U, *envelope))
+    if (!granular_layer || !envelope || !granular_layer->note_on(60U, *envelope, 1.0))
         return fail("granular offline layer activation failed");
 
     std::array<std::array<float, 5>, kLayerCount> scratch_left{};
@@ -199,7 +199,7 @@ int test_repeated_four_layer_lifecycle_golden() {
         const auto cursor = SamplerPlaybackCursor::create(
             *sample, 0U, pcm.size(), 0.0, 1.0);
         if (!cursor || !sampler_layer->note_on(60U, *cursor, *envelope)
-            || !granular_layer->note_on(61U, *envelope))
+            || !granular_layer->note_on(61U, *envelope, 1.0))
             return fail("four-layer lifecycle note activation failed");
 
         BlockFixture<2U> first;
@@ -277,7 +277,7 @@ int test_four_layer_note_off_release_completion() {
     auto granular_layer = GranularLayer::create(granular_voices);
     if (!granular_layer
         || !sampler_layer->note_on(60U, *cursor, *envelope)
-        || !granular_layer->note_on(61U, *envelope))
+        || !granular_layer->note_on(61U, *envelope, 1.0))
         return fail("four-layer release note-on failed");
 
     std::array<std::array<float, 5>, kLayerCount> scratch_left{};
