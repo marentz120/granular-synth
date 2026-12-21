@@ -257,3 +257,27 @@ The channel uses a compile-time-capacity ring buffer with one sentinel slot and 
 **Explicit exclusions:** No file decoder, owning asset store, resampler, sample-rate policy, normalization, clipping policy, memory budget, new Render-time validation, device/framework/UI integration, or complete RT-safety claim.
 
 **Owner approval:** Engineering implementation proceeds under Adam's explicit “קדימה עד מנוע אודיו” instruction and standing autonomous execution delegation.
+
+### DEC-070 — Expanded Mechanical Render API Regression Guard
+
+**Status:** Approved for incremental implementation under the owner's standing R1 engineering delegation.  
+**Date:** 2026-12-21  
+**Owner:** Adam
+
+**Context:** DEC-069 introduced a conservative source-token guard for common Render-incompatible APIs. Review of the guard's token inventory showed that several standard C++ synchronization facilities and additional allocation/logging entry points were not covered. This is a tooling-coverage improvement; it does not change the Render contract or claim complete RT safety.
+
+**Decision:**
+- Extend the existing CMake source-token guard to flag additional standard synchronization facilities: shared mutex/lock, condition_variable_any, jthread, barrier, latch and counting_semaphore.
+- Flag C++ atomic wait/notify spellings, explicit operator new/delete, aligned_alloc and posix_memalign, plus syslog family calls.
+- Keep the guard limited to production core/engine source files and preserve its conservative token-scan behavior.
+- Keep the guard's documented limitations explicit: token scans can produce false positives and can miss aliases, wrappers, indirect calls, platform APIs, syscalls and behavior in external libraries.
+
+**Acceptance:**
+- The existing `gs.realtime_core_guard` CTest runs the expanded token inventory during Configure/Test workflows.
+- The change does not alter DSP, Sampler, Granular, ownership or Render behavior.
+- macOS 15 Debug/Release pass all 20 CTest targets on the exact head; Linux selected ownership tests pass under ThreadSanitizer.
+- Update the Render audit to record the expanded inventory and its limitations.
+
+**Explicit exclusions:** No numeric resource budget, capacity policy, platform timing guarantee, decoder, device callback, framework, UI, plugin adapter, or complete RT-safety claim.
+
+**Owner authorization:** Implemented under Adam's standing autonomous R1 engineering delegation and the approved DEC-068/DEC-069 boundaries.
