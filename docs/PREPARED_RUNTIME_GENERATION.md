@@ -59,3 +59,19 @@ The regression covers:
 - voice retirement at envelope Idle and reuse of the released slot.
 
 This increment proves concrete SamplerLayer/SamplerVoice containment in a prepared generation. It does not yet aggregate four independent layer generations, integrate the Granular layer into the same owner, or change Sampler musical behavior.
+
+
+## Concrete Granular layer, voice and grain-storage integration
+
+The headless `gs.prepared_granular_layer_generation` target constructs a `GranularLayerRuntimeState` directly in the generation-owned optional slot. Preparation allocates and sizes the per-voice grain storage, prepares the shared window, constructs each `GranularVoice` against those stable buffers, and only then binds the `GranularLayer` span to the completed voice vector.
+
+The runtime state is non-copyable and non-movable. Its vectors are fully reserved/populated during preparation and are not resized or mutated structurally after publication. Render uses the existing GranularLayer/GranularVoice path and caller-prepared storage only.
+
+The regression covers:
+- generation ownership of PCM, window, per-voice grain storage, voices and layer;
+- two simultaneous notes and deterministic capacity rejection;
+- grain spawning and rendered output;
+- note-off, envelope-idle voice retirement and voice-slot reuse;
+- selected allocation/deallocation guard around render and release.
+
+This proves one concrete GranularLayer generation. Four-layer aggregation and cross-generation activation/reclamation remain separate acceptance criteria.

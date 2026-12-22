@@ -550,3 +550,32 @@ Existing DEC-069 through DEC-072 and DEC-074 through DEC-076 remain classified a
 **Explicit exclusions:** No Granular changes, four-layer generation aggregation, new queue, voice stealing policy, Loop Release behavior change, decoder, resampler, device/framework/UI/plugin integration, numeric budget or release work.
 
 **Owner authorization:** Internal engineering implementation under the standing R1 delegation and DEC-077. No merge or release authority is created by this decision.
+
+
+### DEC-081 — Bind Granular Layer, Voices and Grain Storage to Prepared Generation
+
+**Status:** Approved under standing delegation for internal ownership/lifetime integration.  
+**Date:** 2026-12-22  
+**Owner:** Adam
+
+**Context:** DEC-076/078 establish a stable generation owning PCM and runtime state constructed in place. The existing GranularVoice borrows the PCM view, a grain-state span and a window span; GranularLayer borrows its voice-pool span. These borrowers must share one stable generation lifetime.
+
+**Decision:**
+- Construct a non-copyable, non-movable GranularLayerRuntimeState directly in the generation-owned optional slot.
+- Allocate and size the window, per-voice grain storage and voice pool during preparation only.
+- Construct each GranularVoice against its final grain-storage buffer and the generation-owned immutable PCM/window views.
+- Bind GranularLayer to the completed voice pool only after the pool has reached its final storage and will no longer be structurally modified.
+- Keep caller-supplied capacities; do not introduce product-wide voice/grain budgets or fixed platform guarantees.
+- Preserve existing GranularVoice/GranularLayer musical and DSP behavior, note allocation policy and existing ownership-transfer topology.
+- Render uses only prepared storage; allocation, resizing and destruction remain outside Render.
+
+**Acceptance:**
+- Headless tests prove generation ownership of PCM, window, per-voice grain storage, voices and layer.
+- Tests cover simultaneous notes, deterministic caller-capacity rejection, grain spawning/output, note-off, envelope-idle retirement and voice-slot reuse.
+- A selected allocation/deallocation guard covers Render and note-off/release.
+- Exact-head macOS Debug/Release, Linux TSan and Linux ASan/UBSan CTest pass.
+- No move occurs after internal spans are bound; no Render allocation, deallocation, lock, wait, I/O or logging is introduced.
+
+**Explicit exclusions:** No four-layer aggregation, cross-generation activation policy, musical behavior change, voice stealing, new queue, numeric resource budget, sample-rate/buffer guarantee, decoder, resampler, device/framework/UI/plugin integration or release work.
+
+**Owner authorization:** Internal engineering integration within the standing R1 delegation and DEC-077.
