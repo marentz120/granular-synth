@@ -148,6 +148,26 @@ int test_loop_release_on_waits_for_release_complete() {
     return 0;
 }
 
+int test_wrap_fractional_reverse_rounding_stays_in_loop() {
+    const std::array<float, 6> pcm{0, 1, 2, 3, 4, 5};
+    const auto sample = mono_sample(pcm);
+    if (!sample) return fail("fractional reverse-wrap fixture failed");
+    auto cursor = SamplerPlaybackCursor::create_looping(
+        *sample, 0U, 6U, 0U, 4U, 0.3, -0.1, SamplerPlaybackMode::Wrap);
+    if (!cursor) return fail("fractional reverse-wrap cursor creation failed");
+    float left = 0.0F;
+    float right = 0.0F;
+    for (int i = 0; i < 3; ++i) {
+        if (!cursor->next_frame(left, right))
+            return fail("fractional reverse-wrap cursor stopped unexpectedly");
+    }
+    if (cursor->position() < 0.0 || cursor->position() >= 4.0)
+        return fail("fractional reverse-wrap phase escaped its half-open loop range");
+    if (std::abs(cursor->position()) > 1.0e-12)
+        return fail("fractional reverse-wrap did not land at loop start");
+    return 0;
+}
+
 int test_invalid_loop_ranges() {
     const std::array<float, 6> pcm{0, 1, 2, 3, 4, 5};
     const auto sample = mono_sample(pcm);
@@ -170,6 +190,7 @@ int main() {
         || test_wrap_forward_and_reverse() != 0 || test_bounce_forward_and_reverse() != 0
         || test_loop_release_off_exits_at_next_boundary() != 0
         || test_loop_release_on_waits_for_release_complete() != 0
+        || test_wrap_fractional_reverse_rounding_stays_in_loop() != 0
         || test_invalid_loop_ranges() != 0)
         return 1;
     std::cout << "Sampler loop playback tests passed\n";

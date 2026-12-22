@@ -276,6 +276,9 @@ private:
             scan_position_ - static_cast<double>(sample_start_) + scan_increment_, range);
         if (phase < 0.0)
             phase += range;
+        // A tiny negative remainder can round up to range after wrapping.
+        if (phase >= range)
+            phase = 0.0;
         scan_position_ = static_cast<double>(sample_start_) + phase;
     }
 
