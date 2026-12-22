@@ -160,6 +160,58 @@ int test_render_boundary_moves_do_not_allocate()
     retired.reset();
     return 0;
 }
+
+int test_retirement_backpressure_preserves_asset_owner()
+{
+    DestructionCounter destroyed{};
+    AssetCoordinator runtime;
+    auto make_handle = [&destroyed](std::vector<float> pcm) {
+        auto asset = PreparedSampleAsset::create_mono(std::move(pcm));
+        return AssetHandle{asset.release(), CountedDeleter{&destroyed}};
+    };
+
+    auto a = make_handle({0.0F, 0.1F});
+    if (!runtime.try_publish(std::move(a))
+        || runtime.render_boundary() != RenderBoundaryResult::Activated)
+        return fail("backpressure fixture failed to activate A");
+
+    auto b = make_handle({0.2F, 0.3F});
+    if (!runtime.try_publish(std::move(b))
+        || runtime.render_boundary() != RenderBoundaryResult::Activated)
+        return fail("backpressure fixture failed to activate B");
+
+    auto c = make_handle({0.4F, 0.5F});
+    if (!runtime.try_publish(std::move(c)))
+        return fail("backpressure fixture failed to publish C");
+    if (runtime.render_boundary() != RenderBoundaryResult::DeferredRetirementFull)
+        return fail("full retirement queue did not defer C activation");
+    if (!runtime.has_active_for_testing() || !runtime.has_pending_for_testing()
+        || destroyed.count.load(std::memory_order_relaxed) != 0U)
+        return fail("backpressure destroyed or lost an owned asset");
+
+    auto retired_a = runtime.try_take_retired();
+    if (!retired_a || !*retired_a || (*retired_a)->view()->channel(0U)[1U] != 0.1F)
+        return fail("Housekeeping did not receive A");
+    retired_a.reset();
+    if (destroyed.count.load(std::memory_order_relaxed) != 1U)
+        return fail("Housekeeping did not reclaim A");
+
+    if (runtime.render_boundary() != RenderBoundaryResult::Activated)
+        return fail("deferred C activation failed after retirement capacity returned");
+    auto retired_b = runtime.try_take_retired();
+    if (!retired_b || !*retired_b || (*retired_b)->view()->channel(0U)[1U] != 0.3F)
+        return fail("Housekeeping did not receive B");
+    retired_b.reset();
+
+    runtime.request_stop();
+    if (runtime.render_boundary() != RenderBoundaryResult::StopAcknowledged)
+        return fail("backpressure fixture stop failed");
+    auto active_c = runtime.take_active_after_stop();
+    active_c.reset();
+    if (destroyed.count.load(std::memory_order_relaxed) != 3U)
+        return fail("all three assets were not reclaimed exactly once");
+    return 0;
+}
 } // namespace
 
 int main()
@@ -167,7 +219,8 @@ int main()
     if (test_mono_and_stereo_preparation() != 0
         || test_invalid_assets_are_not_published() != 0
         || test_generation_transfer_and_housekeeping_reclamation() != 0
-        || test_render_boundary_moves_do_not_allocate() != 0)
+        || test_render_boundary_moves_do_not_allocate() != 0
+        || test_retirement_backpressure_preserves_asset_owner() != 0)
         return 1;
 
     std::cout << "Prepared sample asset tests passed\n";
