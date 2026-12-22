@@ -415,3 +415,30 @@ The channel uses a compile-time-capacity ring buffer with one sentinel slot and 
 **Explicit exclusions:** No decoder, resampler, file format, device/framework adapter, numeric budget, sample-rate guarantee or performance claim.
 
 **Owner authorization:** DEC-074 and the standing R1 implementation delegation.
+
+
+### DEC-076 — Prepared Runtime Generation Couples PCM and Borrowing Runtime State
+
+**Status:** Approved for incremental implementation under the owner's standing R1 engine delegation.  
+**Date:** 2026-12-22  
+**Owner:** Adam
+
+**Context:** DEC-074/075 establish an owning prepared PCM asset and a borrowed immutable SampleBufferView. A runtime object such as a Sampler cursor or Granular voice may retain that view. Transferring the asset independently from the runtime state does not prove that the view cannot outlive its owner.
+
+**Decision:**
+- Introduce a non-copyable, non-movable prepared generation aggregate that owns one PreparedSampleAsset and the runtime state built from a borrowed view into that asset.
+- Build the runtime state and allocate the aggregate only in the preparation context. A failed builder must yield no publishable generation.
+- Publish and retire the aggregate as one nothrow-movable owning handle through the existing RuntimeActivationCoordinator; do not introduce another queue or change queue capacities.
+- Declare ownership members so runtime state is destroyed before its PCM asset. The generation remains at a stable address after publication.
+- Render may access the generation only while it is active. Housekeeping or post-stop teardown performs destruction after ownership transfer out of Render.
+- This generic primitive is an integration boundary; concrete SamplerPlaybackCursor and GranularVoice adoption remains a separately tested follow-up.
+
+**Acceptance:**
+- Headless tests prove that runtime state can borrow the exact asset view, that one generation handle survives publication/activation/replacement/retirement, and that Housekeeping receives the old generation with its view still valid.
+- Failed runtime-state preparation publishes no partial generation.
+- Debug, Release, TSan and applicable ASan/UBSan CTest targets pass on the exact implementation HEAD.
+- No allocation, deallocation, lock, wait, I/O or logging is added to Render; no numeric budgets or sample-rate/buffer guarantees are introduced.
+
+**Explicit exclusions:** No concrete voice-pool redesign, decoder, resampler, new queue topology, device/framework integration, UI, plugin adapter, or performance/real-time guarantee.
+
+**Owner authorization:** This bounded lifetime aggregate is within the owner's explicit R1 engine scope (DEC-068) and the approved prepared-asset boundary (DEC-074/075).
