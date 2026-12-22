@@ -55,7 +55,7 @@ using Coordinator = granular::core::RuntimeActivationCoordinator<GenerationHandl
 
 int fail(const char* message)
 {
-    std::cerr << message << '\\n';
+    std::cerr << message << '\n';
     return 1;
 }
 
