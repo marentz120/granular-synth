@@ -24,6 +24,9 @@ public:
     PreparedSampleGeneration(PreparedSampleGeneration&&) = delete;
     PreparedSampleGeneration& operator=(PreparedSampleGeneration&&) = delete;
 
+    // The builder receives an empty in-generation slot and must emplace RuntimeState
+    // there before binding any self-referential spans/pointers. RuntimeState is never
+    // moved after those references are established.
     template <typename Builder>
     [[nodiscard]] static std::unique_ptr<PreparedSampleGeneration> prepare(
         std::unique_ptr<PreparedSampleAsset> asset,
@@ -32,34 +35,38 @@ public:
         if (!asset)
             return {};
 
-        const auto sample_view = asset->view();
+        auto generation = std::unique_ptr<PreparedSampleGeneration>(
+            new PreparedSampleGeneration(std::move(asset)));
+        const auto sample_view = generation->asset_->view();
         if (!sample_view)
             return {};
 
-        // Builder execution and generation allocation are preparation work.
-        auto state = std::forward<Builder>(build_runtime_state)(*sample_view);
-        if (!state)
+        // Builder execution, state construction and allocation are preparation work.
+        if (!std::forward<Builder>(build_runtime_state)(
+                *sample_view, generation->runtime_state_))
+            return {};
+        if (!generation->runtime_state_)
             return {};
 
-        return std::unique_ptr<PreparedSampleGeneration>(
-            new PreparedSampleGeneration(std::move(asset), std::move(*state)));
+        return generation;
     }
 
     [[nodiscard]] const PreparedSampleAsset& asset() const noexcept { return *asset_; }
-    [[nodiscard]] const RuntimeState& runtime_state() const noexcept { return runtime_state_; }
-    [[nodiscard]] RuntimeState& runtime_state() noexcept { return runtime_state_; }
+
+    // Access is valid only while this generation is active on Render, or during
+    // teardown after the coordinator has acknowledged Render stop.
+    [[nodiscard]] const RuntimeState& runtime_state() const noexcept { return *runtime_state_; }
+    [[nodiscard]] RuntimeState& runtime_state() noexcept { return *runtime_state_; }
 
 private:
-    PreparedSampleGeneration(
-        std::unique_ptr<PreparedSampleAsset> asset,
-        RuntimeState runtime_state) noexcept(std::is_nothrow_move_constructible_v<RuntimeState>)
-        : asset_{std::move(asset)}, runtime_state_{std::move(runtime_state)}
+    explicit PreparedSampleGeneration(std::unique_ptr<PreparedSampleAsset> asset) noexcept
+        : asset_{std::move(asset)}
     {
     }
 
-    // Reverse member destruction destroys runtime_state_ before asset_.
+    // Reverse member destruction destroys all runtime borrowers before releasing PCM.
     std::unique_ptr<PreparedSampleAsset> asset_;
-    RuntimeState runtime_state_;
+    std::optional<RuntimeState> runtime_state_;
 };
 
 } // namespace granular::core
