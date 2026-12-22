@@ -16,6 +16,11 @@ struct SamplerLayerRuntimeState final {
     explicit SamplerLayerRuntimeState(SampleBufferView borrowed_sample) noexcept
         : sample{borrowed_sample} {}
 
+    SamplerLayerRuntimeState(const SamplerLayerRuntimeState&) = delete;
+    SamplerLayerRuntimeState& operator=(const SamplerLayerRuntimeState&) = delete;
+    SamplerLayerRuntimeState(SamplerLayerRuntimeState&&) = delete;
+    SamplerLayerRuntimeState& operator=(SamplerLayerRuntimeState&&) = delete;
+
     SampleBufferView sample;
     std::array<SamplerVoice, 2U> voices{};
     std::optional<SamplerLayer> layer;
