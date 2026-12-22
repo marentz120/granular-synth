@@ -70,6 +70,10 @@ Maintain the project documents listed in docs/README.md. Keep docs/DECISIONS_LOG
 
 **Standing constraints:** no render-thread allocation/deallocation, locks, waits, I/O, logging or UI/framework calls. Decode, preparation, allocation and reclamation remain off-render. Resource capacities must be caller-supplied/prepared; do not invent production voice/grain/CPU/RAM budgets or supported sample-rate/buffer guarantees. No CoreAudio/CoreMIDI, device callback, framework, app UI or AU/VST3 adapter within the engine milestone.
 
-**Merge authority:** Adam granted standing permission to merge future PRs when relevant CI passes, required independent review is present, and no material unresolved risk remains. Do not fabricate independent review. No Release, publication or version tag is authorized.
+**Approval and merge authority:**
+- Under DEC-077 and within DEC-068, Claude Code may mark decisions **Approved under standing delegation** only for internal engineering that does not change musical or user-visible behavior: refactors, tests, CI/tooling, internal memory/lifecycle/ownership plumbing, and output-preserving performance work (bit-identical or within already-approved golden tolerances).
+- Any decision changing sound or instrument behavior remains **Proposed** until Adam explicitly approves it. This includes DSP semantics, interpolation, envelopes, grain scheduling, gain/mixing, pitch/loop behavior, voice allocation/stealing/retirement, parameter meanings/ranges/defaults/public IDs, persistence formats, R1 requirements, DEC-030 behavior, GR-MEGA mapping, and scope/framework/platform/target changes.
+- Adam's standing merge delegation remains conditional: merge only after relevant exact-head CI passes, required independent review is recorded, and no material unresolved risk remains. An agent's approval of an internal engineering decision does not substitute for required code review or CI.
+- Do not fabricate independent review. No Release, publication or version tag is authorized.
 
 **Workflow:** inspect source and decisions first; use dedicated branches and small commits; add tests with every implementation; run exact-head macOS Debug/Release and relevant Linux TSan; report exact evidence, limitations and progress in Hebrew. Do not skip acceptance gates or claim full real-time safety without evidence.
