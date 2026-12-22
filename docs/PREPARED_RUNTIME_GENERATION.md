@@ -36,3 +36,12 @@ Concrete Sampler/Granular layer aggregation and voice-pool retirement remain fol
 ## Boundaries
 
 No decoder, file I/O, resampler, queue topology, sample-rate guarantee, numeric capacity/budget, device callback, framework, UI or plugin adapter is introduced.
+
+
+## Concrete Sampler cursor integration
+
+The gs.prepared_sampler_generation headless target constructs a SamplerPlaybackCursor inside a SamplerRuntimeState emplaced directly in the generation-owned optional slot. The cursor borrows the generation's immutable PCM view.
+
+The tests cover stereo sample reads and one-shot completion, replacement/retirement through the existing RuntimeActivationCoordinator, continued validity of the retired cursor until Housekeeping takes ownership, and active-generation transfer after acknowledged stop.
+
+This is concrete cursor-to-generation integration. It does not yet claim full SamplerVoice/SamplerLayer or four-layer engine generation aggregation.
