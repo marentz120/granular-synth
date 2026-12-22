@@ -471,3 +471,30 @@ Existing DEC-069 through DEC-072 and DEC-074 through DEC-076 remain classified a
 **Explicit exclusions:** This decision does not grant release, publication, version-tag or product/scope authority. It does not waive CI, evidence, traceability or required review gates for code changes.
 
 **Owner authorization:** Explicit owner instruction recorded in the PR #54 conversation on 2026-12-22.
+
+
+### DEC-078 — Construct Borrowing Runtime State In Place
+
+**Status:** Approved under standing delegation for internal lifetime-safety engineering.  
+**Date:** 2026-12-22  
+**Owner:** Adam
+
+**Context:** Review of DEC-076 found that returning `RuntimeState` by value and moving it into `PreparedSampleGeneration` can invalidate self-referential spans/pointers. A GranularVoice may borrow grain/window arrays held by its containing runtime state; moving that state after binding leaves the voice referencing the moved-from object.
+
+**Decision:**
+- Allocate the non-movable generation owner before runtime-state construction.
+- Store runtime state in an in-generation `std::optional<RuntimeState>` slot.
+- The preparation builder receives the asset's borrowed SampleBufferView and a reference to that empty slot; it must emplace the state in place and bind internal borrows only after emplacement.
+- Do not return runtime state by value or move it after internal references are established.
+- A builder failure or empty slot returns no publishable generation.
+- Runtime-state access is valid only while the generation is active on Render, or during teardown after acknowledged Render stop.
+
+**Acceptance:**
+- Headless regression constructs a self-referential GranularVoice whose grain storage and window are members of the generation-owned runtime state.
+- The test renders enough to spawn a grain and verifies the generation-owned grain slot becomes active.
+- Exact-head macOS Debug/Release, Linux TSan and Linux ASan/UBSan CTest pass.
+- No Render-side allocation/deallocation, lock, wait, I/O or logging is introduced.
+
+**Explicit exclusions:** No change to grain scheduling, voice allocation/retirement policy, DSP output, musical behavior, numeric budgets, queue topology, decoder, resampler or device/framework integration.
+
+**Review origin:** H-1 finding in the PR #58 review thread, 2026-12-22. This decision authorizes the bounded internal lifetime fix; it does not substitute for independent code review.
