@@ -90,3 +90,23 @@ Maintain the project documents listed in docs/README.md. Keep docs/DECISIONS_LOG
 **Next implementation increment:** complete macOS 15 Debug and Release CI for PR #25, inspect all seven CTest results, and resolve any build/test defects within the existing framework-independent scope. No new runtime feature is included.
 
 **Owner authority:** Adam has final authority. DEC-061…063 are recorded as owner-approved in `docs/DECISIONS_LOG.md`. Do not infer approval of any later scope from these decisions.
+
+
+## Current governance addendum — 2026-12-22
+
+This addendum supersedes conflicting role and authorization snapshots elsewhere in this file **only after the governance reconciliation containing it is merged to `main`**. Until then, it is proposed branch content and does not activate authority on `main`.
+
+- **Codex — Builder only.** Implements work within reconciled owner-approved engineering scope; may test, document, commit and prepare PRs. No self-review or autonomous merge.
+- **Claude Code — Independent Reviewer only, read-only.** Reviews the exact current PR HEAD, diff, requirements, tests and CI; reports APPROVE / REQUEST CHANGES / BLOCKED. No file edits, implementation, commits, PR creation or merge.
+- **Adam — Product Owner.** Final authority for product and musical behavior, scope and release.
+- **ChatGPT — Architecture and Governance.** Planning, architecture, risk and governance coordination; does not replace owner approval or independent review.
+
+**Authorization basis:** The reconciliation recognizes the historical owner approvals recorded in PR #58 (DEC-068, DEC-077 v1, DEC-076, DEC-078) and PR #60 (DEC-079). DEC-068 authorizes incremental framework-independent C++20 R1 audio-engine implementation within its stated exclusions. DEC-077 v1 limits delegated decisions to internal engineering that does not change musical or user-visible behavior. DEC-079 is limited to Sampler cursor ownership/lifetime integration without musical behavior changes. These records were absent from the starting `main`; their historical approval is not misrepresented as prior presence on `main`.
+
+**DEC-077 v2:** Adam approved the v2 role and review model on 2026-12-22, subject to the conditions in `docs/DECISIONS_LOG.md`. It supersedes v1 prospectively only after the reconciliation is merged to `main`.
+
+**Mandatory controls:** Every PR requires independent Claude Code review of the exact current HEAD and exact-HEAD CI success. No unresolved Critical or High findings. Musical/output semantics, Granular/Sampler playback behavior, public parameters, product scope, platform/framework and release decisions remain owner-reserved.
+
+**Merge and release controls:** Autonomous/delegated merge is **DISABLED**. Do not auto-apply after reviewer approval. Do not merge PRs, enable auto-merge, create release tags, publish artifacts or declare R1 complete. Merge is a manual owner-controlled action until independent reviewer identity and GitHub review-recording provenance are verifiable and all required gates pass. No agent has release authority.
+
+**Source of truth:** GitHub `main` remains canonical. Decisions in unmerged PRs or branches do not automatically apply to `main`. Verify the target branch's current decision log and this addendum before execution.
