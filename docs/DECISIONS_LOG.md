@@ -211,3 +211,24 @@ The channel uses a compile-time-capacity ring buffer with one sentinel slot and 
 **Implementation policy:** Implement the contract as a small header-only C++20 core utility with deterministic headless tests and macOS Debug/Release CI. Keep the runtime stack unmerged. No merge or release is authorized by this decision.
 
 **Owner approval:** Explicit scope expansion and four-task autonomous execution approved by Adam in ChatGPT on 2026-12-18.
+
+
+### DEC-068 — Owner-Authorized R1 Audio Engine Implementation
+
+**Status:** Approved for incremental implementation by owner instruction in ChatGPT, 2026-12-18.  
+**Date:** 2026-12-18  
+**Owner:** Adam
+
+**Context:** DEC-067 established only the block-processing entry contract. The owner has now explicitly directed the project to continue through delivery of a working audio engine.
+
+**Decision:** Authorize incremental implementation of a framework-independent C++20 R1 audio engine, delivered as small, separately tested vertical slices. The product baseline remains four independent layers, each selecting Granular or Sampler (DEC-017/018). The engine is headless and independent of device, framework, UI and plugin integration.
+
+**Implementation sequence:** DSP primitives; Sampler playback; Granular grain rendering and scheduling; voice/layer runtime; four-layer block rendering; deterministic offline rendering; then measured resource and real-time validation.
+
+**Initial slice:** Add a non-owning immutable mono/stereo SampleBufferView and stateless four-point cubic Hermite interpolator, with deterministic boundary behavior and headless tests. This is an internal implementation primitive. It does not select a final user-facing interpolation mode/default or establish a quality/performance guarantee.
+
+**Constraints:** Render must not allocate/deallocate, lock, wait, perform I/O, log, or access UI/framework APIs. Sample decode, allocation, preparation and reclamation remain off-render using the existing ownership-transfer model. All voice/grain/resource capacities remain caller-supplied/prepared until measured and explicitly decided. Do not invent numeric budgets or supported sample-rate/buffer guarantees.
+
+**Explicit exclusions:** No CoreAudio/CoreMIDI, hardware callback/device adapter, JUCE or other framework, application UI, AU/VST3 adapter, sequencer, effects, recording/Freeze, release packaging, or full real-time-safety claim as part of the initial engine slices. These remain separate workstreams.
+
+**Owner approval:** Explicitly authorized by Adam in ChatGPT on 2026-12-18: “קדימה עד מנוע אודיו”.
