@@ -102,6 +102,7 @@ These answers establish the product baseline; they do **not** close Phase 2, app
 | Q-T15 | Preset file format | JSON · binary · JSON + binary sample chunks | JSON (human-readable, diffable) + external/embedded WAV | Size vs. transparency | PROPOSED |
 | Q-T16 | Audio file decoding | AudioToolbox only · libsndfile/dr_libs | AudioToolbox primary, portable fallback | Platform lock-in vs. dependency | PROPOSED |
 | Q-T17 | Supported sample rates, buffer sizes, latency (REQ-AUD-005) | 44.1–48 kHz only · 44.1–96 · 44.1–192 kHz; buffers 32–2048 · 16–4096 | 44.1–192 kHz, 16–4096 frames, variable block size; 0 added latency except spectral | Wider range = more test matrix | PROPOSED |
+| Q-T18 | Click-safe Granular re-pitch while grains are active | DEC-073 applies one playback increment to all grains owned by a voice; changing it mid-note would move every active grain's position discontinuously | Before adding pitch bend, glide or MPE, define a per-grain phase-continuity model (e.g. phase accumulator or scheduled rate transition) and add discontinuity/click regression tests. Do not mutate the active-note increment in place without this design. | OPEN |
 
 ---
 
@@ -169,6 +170,7 @@ These answers establish the product baseline; they do **not** close Phase 2, app
 | R-07 | Memory with 4 long samples | Medium | Q-T05 |
 | R-08 | Undocumented benchmark behavior → user expectation mismatch | Medium | Owner (Q-P13, Q-P15) |
 | R-09 | Framework licence | Low–Medium | Owner (Q-L04) |
+| R-10 | Mid-note Granular re-pitch can discontinuously move all active grains and create clicks | Medium (deferred feature risk) | CGPT (design), tests; before pitch bend/glide/MPE |
 
 ---
 

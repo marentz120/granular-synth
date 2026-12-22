@@ -22,10 +22,10 @@ public:
     }
 
     [[nodiscard]] bool note_on(
-        std::uint8_t note, EnvelopeParameters envelope) noexcept
+        std::uint8_t note, EnvelopeParameters envelope, double playback_increment) noexcept
     {
         for (auto& voice : voices_) {
-            if (!voice.is_active() && voice.note_on(note, envelope))
+            if (!voice.is_active() && voice.note_on(note, envelope, playback_increment))
                 return true;
         }
         ++rejected_note_count_;
