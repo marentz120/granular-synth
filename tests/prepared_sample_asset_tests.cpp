@@ -1,0 +1,175 @@
+#include "granular/core/prepared_sample_asset.hpp"
+#include "granular/core/runtime_activation_coordinator.hpp"
+#include "gs/test/RtGuard.h"
+
+#include <array>
+#include <atomic>
+#include <cstddef>
+#include <iostream>
+#include <limits>
+#include <memory>
+#include <utility>
+#include <vector>
+
+namespace
+{
+using granular::core::PreparedSampleAsset;
+using granular::core::RenderBoundaryResult;
+
+int fail(const char* message)
+{
+    std::cerr << message << '\\n';
+    return 1;
+}
+
+int test_mono_and_stereo_preparation()
+{
+    auto mono = PreparedSampleAsset::create_mono({0.0F, 0.25F, -0.5F, 1.0F});
+    if (!mono || mono->channel_count() != 1U || mono->frames().value != 4U)
+        return fail("mono asset preparation failed");
+    const auto mono_view = mono->view();
+    if (!mono_view || mono_view->channel(0U)[2U] != -0.5F
+        || !mono_view->channel(1U).empty())
+        return fail("mono asset view mismatch");
+
+    auto stereo = PreparedSampleAsset::create_stereo(
+        {0.0F, 0.25F, 0.5F}, {1.0F, -1.0F, 0.0F});
+    if (!stereo || stereo->channel_count() != 2U || stereo->frames().value != 3U)
+        return fail("stereo asset preparation failed");
+    const auto stereo_view = stereo->view();
+    if (!stereo_view || stereo_view->channel(0U)[1U] != 0.25F
+        || stereo_view->channel(1U)[1U] != -1.0F)
+        return fail("stereo asset view mismatch");
+    return 0;
+}
+
+int test_invalid_assets_are_not_published()
+{
+    if (PreparedSampleAsset::create_mono({}))
+        return fail("empty mono asset was accepted");
+    if (PreparedSampleAsset::create_stereo({0.0F, 1.0F}, {0.0F}))
+        return fail("mismatched stereo asset was accepted");
+    if (PreparedSampleAsset::create_stereo({0.0F}, {}))
+        return fail("empty stereo channel was accepted");
+
+    const auto nan = std::numeric_limits<float>::quiet_NaN();
+    const auto positive_inf = std::numeric_limits<float>::infinity();
+    const auto negative_inf = -std::numeric_limits<float>::infinity();
+    if (PreparedSampleAsset::create_mono({0.0F, nan}))
+        return fail("NaN PCM was accepted");
+    if (PreparedSampleAsset::create_mono({0.0F, positive_inf}))
+        return fail("positive infinity PCM was accepted");
+    if (PreparedSampleAsset::create_stereo({0.0F, 1.0F}, {0.0F, negative_inf}))
+        return fail("negative infinity PCM was accepted");
+    return 0;
+}
+
+struct DestructionCounter
+{
+    std::atomic<unsigned> count{0U};
+};
+
+struct CountedDeleter
+{
+    DestructionCounter* counter{nullptr};
+    void operator()(PreparedSampleAsset* asset) const noexcept
+    {
+        delete asset;
+        counter->count.fetch_add(1U, std::memory_order_relaxed);
+    }
+};
+
+using AssetHandle = std::unique_ptr<PreparedSampleAsset, CountedDeleter>;
+using AssetCoordinator =
+    granular::core::RuntimeActivationCoordinator<AssetHandle, 2U, 1U>;
+
+int test_generation_transfer_and_housekeeping_reclamation()
+{
+    DestructionCounter destroyed{};
+    auto prepared = PreparedSampleAsset::create_mono({0.0F, 0.5F, -0.5F, 0.25F});
+    if (!prepared)
+        return fail("generation asset preparation failed");
+
+    AssetHandle first{prepared.release(), CountedDeleter{&destroyed}};
+    AssetCoordinator runtime;
+    if (!runtime.try_publish(std::move(first)) || first)
+        return fail("asset publication did not transfer ownership");
+    if (runtime.render_boundary() != RenderBoundaryResult::Activated)
+        return fail("asset generation activation failed");
+
+    // The view is borrowed from the active generation and remains stable while
+    // the coordinator owns the generation.
+    auto second = PreparedSampleAsset::create_stereo({1.0F, 0.5F}, {-1.0F, -0.5F});
+    if (!second)
+        return fail("replacement asset preparation failed");
+    AssetHandle replacement{second.release(), CountedDeleter{&destroyed}};
+    if (!runtime.try_publish(std::move(replacement)) || replacement)
+        return fail("replacement publication failed");
+
+    if (runtime.render_boundary() != RenderBoundaryResult::Activated)
+        return fail("replacement activation failed");
+    if (destroyed.count.load(std::memory_order_relaxed) != 0U)
+        return fail("asset was destroyed on Render activation");
+
+    auto retired = runtime.try_take_retired();
+    if (!retired || !*retired || (*retired)->channel_count() != 1U)
+        return fail("old asset was not transferred to Housekeeping");
+    if (destroyed.count.load(std::memory_order_relaxed) != 0U)
+        return fail("retired asset was destroyed before Housekeeping reclamation");
+
+    retired.reset();
+    if (destroyed.count.load(std::memory_order_relaxed) != 1U)
+        return fail("Housekeeping did not reclaim exactly one retired asset");
+
+    runtime.request_stop();
+    if (runtime.render_boundary() != RenderBoundaryResult::StopAcknowledged)
+        return fail("runtime stop was not acknowledged");
+    auto active = runtime.take_active_after_stop();
+    active.reset();
+    if (destroyed.count.load(std::memory_order_relaxed) != 2U)
+        return fail("stopped active asset was not reclaimed exactly once");
+    return 0;
+}
+
+int test_render_boundary_moves_do_not_allocate()
+{
+    using GuardedCoordinator =
+        granular::core::RuntimeActivationCoordinator<std::unique_ptr<PreparedSampleAsset>, 2U, 1U>;
+    GuardedCoordinator runtime;
+    auto a = PreparedSampleAsset::create_mono({0.0F, 0.5F});
+    auto b = PreparedSampleAsset::create_stereo({0.0F, 0.5F}, {1.0F, -1.0F});
+    if (!a || !b || !runtime.try_publish(std::move(a)) || !runtime.try_publish(std::move(b)))
+        return fail("guarded asset publication failed");
+
+    gs::test::resetRealtimeViolations();
+    {
+        gs::test::RealtimeSectionGuard guard;
+        if (runtime.render_boundary() != RenderBoundaryResult::Activated
+            || runtime.render_boundary() != RenderBoundaryResult::Activated)
+            return fail("guarded asset activation failed");
+    }
+    if (gs::test::realtimeViolationCount() != 0U)
+        return fail("asset handle transfer triggered RT allocation/deallocation guard");
+
+    runtime.request_stop();
+    if (runtime.render_boundary() != RenderBoundaryResult::StopAcknowledged)
+        return fail("guarded runtime stop failed");
+    auto active = runtime.take_active_after_stop();
+    active.reset();
+    auto retired = runtime.try_take_retired();
+    retired.reset();
+    return 0;
+}
+} // namespace
+
+int main()
+{
+    if (test_mono_and_stereo_preparation() != 0
+        || test_invalid_assets_are_not_published() != 0
+        || test_generation_transfer_and_housekeeping_reclamation() != 0
+        || test_render_boundary_moves_do_not_allocate() != 0)
+        return 1;
+
+    std::cout << "Prepared sample asset tests passed\\n";
+    return 0;
+}
