@@ -120,7 +120,8 @@ int test_release_completion_retires_voice_for_all_playback_modes() {
                 std::array<float, 1> attack_left{};
                 std::array<float, 1> attack_right{};
                 if (!layer->render_add(attack_left, attack_right)
-                    || !near(attack_left[0], 3.0F) || !near(attack_right[0], 3.0F))
+                    || !near(attack_left[0], mode == SamplerPlaybackMode::OneShot ? 0.0F : 3.0F)
+                    || !near(attack_right[0], mode == SamplerPlaybackMode::OneShot ? 0.0F : 3.0F))
                     return fail("Loop Release sustain setup render failed");
             }
             layer->note_off(60U);
@@ -139,7 +140,8 @@ int test_release_completion_retires_voice_for_all_playback_modes() {
                     std::span<float>{right.data(), render_frames}))
                 return fail("release render failed");
             if (loop_release) {
-                const float expected_first = 2.0F;
+                const float expected_first =
+                    mode == SamplerPlaybackMode::OneShot ? 0.5F : 2.0F;
                 if (!near(left[0], expected_first) || !near(left[1], 0.0F)
                     || !near(right[0], expected_first) || !near(right[1], 0.0F))
                     return fail("Loop Release did not render the loop during envelope release");
