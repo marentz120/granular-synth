@@ -57,17 +57,15 @@ public:
             output_left[frame] += left * gain;
             output_right[frame] += right * gain;
             if (released_ && !envelope_.is_active()) {
-                if (loop_release_enabled_) {
-                    // Loop Release keeps the silent voice alive until the cursor exits
-                    // the loop and completes its one-shot tail.
-                    if (!release_completion_sent_) {
-                        cursor_->release_complete();
-                        release_completion_sent_ = true;
-                    }
-                } else {
-                    reset();
-                    break;
+                // Loop Release controls cursor behavior during the envelope release;
+                // it does not extend voice lifetime after the envelope reaches Idle.
+                // Notify the cursor first, then reclaim the silent voice in both modes.
+                if (loop_release_enabled_ && !release_completion_sent_) {
+                    cursor_->release_complete();
+                    release_completion_sent_ = true;
                 }
+                reset();
+                break;
             }
             if (!cursor_->is_active()) {
                 reset();
