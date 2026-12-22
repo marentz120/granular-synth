@@ -18,7 +18,7 @@ using granular::core::RenderBoundaryResult;
 
 int fail(const char* message)
 {
-    std::cerr << message << '\\n';
+    std::cerr << message << '\n';
     return 1;
 }
 
@@ -170,6 +170,6 @@ int main()
         || test_render_boundary_moves_do_not_allocate() != 0)
         return 1;
 
-    std::cout << "Prepared sample asset tests passed\\n";
+    std::cout << "Prepared sample asset tests passed\n";
     return 0;
 }
