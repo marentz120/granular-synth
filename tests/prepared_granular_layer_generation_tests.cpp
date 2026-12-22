@@ -5,6 +5,7 @@
 #include <array>
 #include <cmath>
 #include <cstddef>
+#include <cstdint>
 #include <iostream>
 #include <memory>
 #include <optional>
@@ -92,12 +93,8 @@ struct GranularLayerRuntimeState final {
 using Generation = PreparedSampleGeneration<GranularLayerRuntimeState>;
 
 int fail(const char* message) {
-    std::cerr << message << '\\n';
+    std::cerr << message << '\n';
     return 1;
-}
-
-bool near(float actual, float expected, float tolerance = 1.0e-5F) noexcept {
-    return std::abs(actual - expected) <= tolerance;
 }
 
 int test_generation_owns_granular_layer_voices_and_grain_storage() {
@@ -178,6 +175,6 @@ int main() {
     if (test_generation_owns_granular_layer_voices_and_grain_storage() != 0
         || test_granular_generation_render_path_has_no_selected_allocations() != 0)
         return 1;
-    std::cout << "Prepared Granular layer generation tests passed\\n";
+    std::cout << "Prepared Granular layer generation tests passed\n";
     return 0;
 }
