@@ -9,21 +9,29 @@ This increment introduces a preparation-time aggregate that owns both the asset 
 ## Lifetime invariant
 
 - Prepare the asset first; its heap address remains stable.
-- A preparation builder receives an immutable borrowed view and constructs runtime state.
-- The generation stores the owning asset before runtime state. Reverse member destruction destroys runtime state before releasing PCM.
+- Allocate the generation before constructing runtime state.
+- The builder receives the immutable borrowed view and an empty `std::optional<RuntimeState>` slot owned by the generation.
+- The builder must `emplace` runtime state directly into that slot, then bind any self-referential spans or pointers to members of the in-place object.
+- Runtime state is never moved after internal borrows are established. Builders must not return a runtime object by value or move it into the generation.
 - The generation is non-copyable and non-movable. Publish its `std::unique_ptr` as the coordinator handle.
-- Render borrows runtime state only while the generation is active.
-- Housekeeping destroys retired generation handles after Render transfers them. After acknowledged stop, teardown reclaims the active generation off Render.
+- The generation stores the owning asset before the runtime-state slot. Reverse member destruction destroys runtime borrowers before releasing PCM.
+- Render borrows runtime state only while the generation is active. Housekeeping destroys retired generation handles after Render transfers them. After acknowledged stop, teardown reclaims the active generation off Render.
 
 ## Failure behavior
 
-A missing asset, invalid view, or failed runtime builder returns an empty owner. No partially initialized generation is published. Builder execution and all allocation remain in preparation.
+A missing asset, invalid view, builder failure, or builder that leaves the runtime-state slot empty returns an empty owner. No partially initialized generation is published. Builder execution, state construction and all allocation remain in preparation.
 
 ## Validation
 
-The headless `gs.prepared_sample_generation` target covers borrowed PCM state, publication, activation, replacement, retirement, Housekeeping reclamation, and failed preparation.
+The headless `gs.prepared_sample_generation` target covers:
+- borrowed PCM binding and generation publication/activation/replacement/retirement;
+- Housekeeping and post-stop reclamation;
+- failed preparation without partial publication;
+- a self-referential `GranularVoice` constructed in the generation-owned state slot, with grain storage and window arrays owned by that same stable state object.
 
-This generic lifetime primitive does not yet adapt concrete `SamplerPlaybackCursor` or `GranularVoice` APIs. That follow-up must bind those concrete runtime objects to a common generation owner and prove voice/grain retirement.
+The Granular regression renders a block that spawns a grain and verifies that the generation's own grain slot becomes active. ASan/UBSan on the exact HEAD is required to validate the lifetime path.
+
+Concrete Sampler/Granular layer aggregation and voice-pool retirement remain follow-up integration work; this increment specifically closes the move-after-binding defect in the generic generation builder.
 
 ## Boundaries
 
