@@ -415,3 +415,86 @@ The channel uses a compile-time-capacity ring buffer with one sentinel slot and 
 **Explicit exclusions:** No decoder, resampler, file format, device/framework adapter, numeric budget, sample-rate guarantee or performance claim.
 
 **Owner authorization:** DEC-074 and the standing R1 implementation delegation.
+
+
+### DEC-076 — Prepared Runtime Generation Couples PCM and Borrowing Runtime State
+
+**Status:** Approved for incremental implementation under the owner's standing R1 engine delegation.  
+**Date:** 2026-12-22  
+**Owner:** Adam
+
+**Context:** DEC-074/075 establish an owning prepared PCM asset and a borrowed immutable SampleBufferView. A runtime object such as a Sampler cursor or Granular voice may retain that view. Transferring the asset independently from the runtime state does not prove that the view cannot outlive its owner.
+
+**Decision:**
+- Introduce a non-copyable, non-movable prepared generation aggregate that owns one PreparedSampleAsset and the runtime state built from a borrowed view into that asset.
+- Build the runtime state and allocate the aggregate only in the preparation context. A failed builder must yield no publishable generation.
+- Publish and retire the aggregate as one nothrow-movable owning handle through the existing RuntimeActivationCoordinator; do not introduce another queue or change queue capacities.
+- Declare ownership members so runtime state is destroyed before its PCM asset. The generation remains at a stable address after publication.
+- Render may access the generation only while it is active. Housekeeping or post-stop teardown performs destruction after ownership transfer out of Render.
+- This generic primitive is an integration boundary; concrete SamplerPlaybackCursor and GranularVoice adoption remains a separately tested follow-up.
+
+**Acceptance:**
+- Headless tests prove that runtime state can borrow the exact asset view, that one generation handle survives publication/activation/replacement/retirement, and that Housekeeping receives the old generation with its view still valid.
+- Failed runtime-state preparation publishes no partial generation.
+- Debug, Release, TSan and applicable ASan/UBSan CTest targets pass on the exact implementation HEAD.
+- No allocation, deallocation, lock, wait, I/O or logging is added to Render; no numeric budgets or sample-rate/buffer guarantees are introduced.
+
+**Explicit exclusions:** No concrete voice-pool redesign, decoder, resampler, new queue topology, device/framework integration, UI, plugin adapter, or performance/real-time guarantee.
+
+**Owner authorization:** This bounded lifetime aggregate is within the owner's explicit R1 engine scope (DEC-068) and the approved prepared-asset boundary (DEC-074/075).
+
+
+### DEC-077 — Scope of Agent Approval Under Standing Delegation
+
+**Status:** Approved by owner for internal engineering decisions within DEC-068.  
+**Date:** 2026-12-22  
+**Owner:** Adam
+
+**Context:** The project uses multiple agent sessions for implementation, technical direction and independent review. The owner clarified which classes of internal engineering decisions may be marked approved under the existing R1 delegation, and which decisions remain reserved for explicit owner approval.
+
+**Decision:**
+
+Within the existing DEC-068 scope, Claude Code may mark a decision **Approved under standing delegation** only for internal engineering work that does not change musical or user-visible behavior:
+- Refactors, test additions, CI and development tooling.
+- Internal memory, lifecycle and ownership plumbing, including prepared assets, queues and runtime-generation ownership.
+- Performance work that preserves output (bit-identical or within already-approved tolerance-identical goldens).
+
+Explicit owner approval is required for any decision that changes how the instrument sounds or behaves. Until that approval is recorded, its status must remain **Proposed**. This includes:
+- DSP output or semantics, including interpolation, envelopes, grain scheduling, gain/mixing, pitch and loop behavior.
+- Voice allocation, stealing or retirement policy.
+- Parameter meaning, ranges, defaults or public IDs; persistence formats.
+- Changes to R1 requirements, DEC-030-style behavior decisions or GR-MEGA reference mapping.
+- Scope, framework, platform or target changes.
+
+Existing DEC-069 through DEC-072 and DEC-074 through DEC-076 remain classified as internal-engineering decisions under this policy and may retain **Approved under standing delegation** status. Apply the same classification to future decisions; do not use this delegation to approve behavior-changing decisions.
+
+**Explicit exclusions:** This decision does not grant release, publication, version-tag or product/scope authority. It does not waive CI, evidence, traceability or required review gates for code changes.
+
+**Owner authorization:** Explicit owner instruction recorded in the PR #54 conversation on 2026-12-22.
+
+
+### DEC-078 — Construct Borrowing Runtime State In Place
+
+**Status:** Approved under standing delegation for internal lifetime-safety engineering.  
+**Date:** 2026-12-22  
+**Owner:** Adam
+
+**Context:** Review of DEC-076 found that returning `RuntimeState` by value and moving it into `PreparedSampleGeneration` can invalidate self-referential spans/pointers. A GranularVoice may borrow grain/window arrays held by its containing runtime state; moving that state after binding leaves the voice referencing the moved-from object.
+
+**Decision:**
+- Allocate the non-movable generation owner before runtime-state construction.
+- Store runtime state in an in-generation `std::optional<RuntimeState>` slot.
+- The preparation builder receives the asset's borrowed SampleBufferView and a reference to that empty slot; it must emplace the state in place and bind internal borrows only after emplacement.
+- Do not return runtime state by value or move it after internal references are established.
+- A builder failure or empty slot returns no publishable generation.
+- Runtime-state access is valid only while the generation is active on Render, or during teardown after acknowledged Render stop.
+
+**Acceptance:**
+- Headless regression constructs a self-referential GranularVoice whose grain storage and window are members of the generation-owned runtime state.
+- The test renders enough to spawn a grain and verifies the generation-owned grain slot becomes active.
+- Exact-head macOS Debug/Release, Linux TSan and Linux ASan/UBSan CTest pass.
+- No Render-side allocation/deallocation, lock, wait, I/O or logging is introduced.
+
+**Explicit exclusions:** No change to grain scheduling, voice allocation/retirement policy, DSP output, musical behavior, numeric budgets, queue topology, decoder, resampler or device/framework integration.
+
+**Review origin:** H-1 finding in the PR #58 review thread, 2026-12-22. This decision authorizes the bounded internal lifetime fix; it does not substitute for independent code review.
