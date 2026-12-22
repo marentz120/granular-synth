@@ -18,6 +18,8 @@ using granular::core::RenderBoundaryResult;
 
 struct BorrowingRuntimeState
 {
+    explicit BorrowingRuntimeState(granular::core::SampleBufferView view) : sample{view} {}
+
     granular::core::SampleBufferView sample;
 
     [[nodiscard]] float read(std::size_t frame) const noexcept
@@ -28,21 +30,20 @@ struct BorrowingRuntimeState
 
 struct SelfReferentialGranularState
 {
-    granular::core::SampleBufferView sample{};
+    explicit SelfReferentialGranularState(granular::core::SampleBufferView view) : sample{view} {}
+
+    granular::core::SampleBufferView sample;
     std::array<granular::core::GrainState, 4U> grains{};
     std::array<float, 8U> window{1.0F, 1.0F, 1.0F, 1.0F, 1.0F, 1.0F, 1.0F, 1.0F};
     std::optional<granular::core::GranularVoice> voice;
 
-    bool prepare(const granular::core::SampleBufferView& view) noexcept
+    bool prepare() noexcept
     {
-        sample = view;
         auto prepared_voice = granular::core::GranularVoice::create(
             sample, grains, window, 0U, sample.frames().value, window.size(), 1U,
             0.0, 0.0, 1.0);
         if (!prepared_voice)
             return false;
-        // The voice is placed in this already-stable generation object. Its spans
-        // continue to refer to this->grains and this->window.
         voice.emplace(std::move(*prepared_voice));
         return true;
     }
@@ -54,7 +55,7 @@ using Coordinator = granular::core::RuntimeActivationCoordinator<GenerationHandl
 
 int fail(const char* message)
 {
-    std::cerr << message << '\n';
+    std::cerr << message << '\\n';
     return 1;
 }
 
@@ -65,7 +66,7 @@ int test_generation_binds_asset_and_borrowed_runtime_state()
         std::move(asset),
         [](const granular::core::SampleBufferView& view,
            std::optional<BorrowingRuntimeState>& slot) {
-            slot.emplace(BorrowingRuntimeState{view});
+            slot.emplace(view);
             return true;
         });
 
@@ -84,7 +85,7 @@ int test_generation_handle_transfer_keeps_view_alive_until_housekeeping()
         std::move(asset),
         [](const granular::core::SampleBufferView& view,
            std::optional<BorrowingRuntimeState>& slot) {
-            slot.emplace(BorrowingRuntimeState{view});
+            slot.emplace(view);
             return true;
         });
     if (!first || !runtime.try_publish(std::move(first)))
@@ -97,7 +98,7 @@ int test_generation_handle_transfer_keeps_view_alive_until_housekeeping()
         std::move(replacement_asset),
         [](const granular::core::SampleBufferView& view,
            std::optional<BorrowingRuntimeState>& slot) {
-            slot.emplace(BorrowingRuntimeState{view});
+            slot.emplace(view);
             return true;
         });
     if (!replacement || !runtime.try_publish(std::move(replacement)))
@@ -133,8 +134,8 @@ int test_self_referential_granular_voice_is_constructed_in_generation_storage()
         std::move(asset),
         [](const granular::core::SampleBufferView& view,
            std::optional<SelfReferentialGranularState>& slot) {
-            slot.emplace();
-            return slot->prepare(view);
+            auto& state = slot.emplace(view);
+            return state.prepare();
         });
 
     if (!generation || !generation->runtime_state().voice)
