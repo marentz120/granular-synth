@@ -66,27 +66,27 @@ Maintain the project documents listed in docs/README.md. Keep docs/DECISIONS_LOG
 
 **Status: APPROVED BY OWNER — DEC-061, DEC-062 and DEC-063 (2026-12-15).**
 
-**Current phase:** Phase 3 — Architecture Closure. Phases 1–2 are merged. Phase 3 remains open and unapproved; PR #6 is a Draft and must not be merged until its closure package and owner receipts are reviewed.
+**Current phase:** Phase 3 — Architecture Closure. Phases 1–2 are merged. The consolidated Phase 3 closure package was merged in PR #20. Phase 3 itself remains open; SG-00…SG-11 are not closed by the documentation package or the build foundation.
 
-**Previously recorded owner authorization:** Milestone A — the framework-independent C++20 build and test foundation, including builds and tests. This does not authorize DSP, audio-engine behavior, a framework, host integration, UI, benchmarks or hardware performance claims. Existing implementation PRs #14–#18 remain Draft and unmerged; their presence is not equivalent to acceptance or merge approval.
+**Previously recorded owner authorization:** Milestone A — framework-independent C++20 build/test foundation, including builds and tests. DEC-061/062 now authorize synchronization and stabilization of that foundation, the core value types and borrowed process-boundary views, the bounded A0 safeguard port, and macOS 15 Debug/Release CI validation on `implementation/standalone-core-mainline`. PR #25 is the active Draft implementation PR.
 
-**Authorized work under the existing scope:**
-- Repository inspection, documentation review and branch/PR synchronization.
-- Build-system maintenance and CI execution for the existing framework-independent core.
-- Debug/Release builds and tests for existing code, including macOS CI validation.
-- Stabilization and defect correction strictly within the existing core value-type, borrowed-view and render-capacity foundations.
-- Documentation consolidation, decision/approval tracking and requirements traceability.
-- Preparation of narrow implementation assignments for owner review.
+**Authorized work:**
+- Repository inspection and synchronization.
+- Framework-independent C++20 core build/test maintenance.
+- Existing domain value types, borrowed bus/process views and render-capacity validation.
+- Warning policy, floating-point compiler constraints, no-framework include guard, CMake presets and test-only RtGuard instrumentation.
+- Debug/Release builds and CI validation on macOS 15.
+- Documentation and requirements/evidence traceability within the approved scope.
 
 **Not authorized:**
 - Production DSP, audio callback or audio-engine implementation.
 - Grain scheduling, sampler, voices, effects, sequencer runtime or real-time queues.
-- JUCE, AppKit, SwiftUI, CoreAudio, CoreMIDI or any other framework/host/device integration.
+- JUCE, AppKit, SwiftUI, CoreAudio, CoreMIDI or other framework/host/device integration.
 - Framework/toolchain lock-in or minimum macOS / architecture commitment.
 - Final public parameter IDs, parameter registry semantics or persistence schema.
 - Numeric CPU, memory, grain, voice or latency budgets; benchmark execution or performance claims.
-- AU/VST3 implementation, scope expansion, merge of PR #20 or PR #24 without separate technical review, release or tag creation. PR #6 and PRs #14–#18 are closed as superseded; governance PR #19 is merged.
+- AU/VST3 implementation, scope expansion, merge of PR #25 before CI and technical review, release or tag creation.
 
-**Next Claude Code milestone proposed:** Milestone A — Foundation Synchronization and CI Validation. Scope is limited to synchronizing the existing PR #14–#18 stack against the reviewed architecture baseline and obtaining macOS 15 Debug/Release CI evidence. No new runtime feature is included. This assignment is **APPROVED under DEC-061**. Porting the listed A0 safeguards into Milestone A is **APPROVED under DEC-062**, subject to the bounded scope and tests in the decision record.
+**Next implementation increment:** complete macOS 15 Debug and Release CI for PR #25, inspect all seven CTest results, and resolve any build/test defects within the existing framework-independent scope. No new runtime feature is included.
 
-**Owner authority:** Adam has final authority. No recommendation, PR description, agent instruction or historical implementation constitutes approval of a new decision. Do not mark a proposal Approved until an explicit owner approval receipt is recorded.
+**Owner authority:** Adam has final authority. DEC-061…063 are recorded as owner-approved in `docs/DECISIONS_LOG.md`. Do not infer approval of any later scope from these decisions.
