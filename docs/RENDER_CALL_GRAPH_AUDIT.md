@@ -3,6 +3,7 @@
 **Date:** 2026-12-21  
 **Render-path source snapshot:** PR #49 head `2ea325364b1e61acbbee97b5f3382b16fd966712`.  
 **Current documentation/tooling snapshot:** PR #51 head `73c41616bf9a2e0b4a134581c8d7c8423da8b544`.  
+**Active-grain index implementation snapshot:** code commit `6269f301efd16e7ae8502d2fa597c6fa06d2c31f`.  
 **Status:** Static source audit with an explicit change-impact record; not a real-time-safety certification.
 
 ## 0. Audit scope and subsequent changes
@@ -56,15 +57,15 @@ The new gs.realtime_core_guard adds a conservative source-token regression scan 
 | Sampler voices per layer | Caller-owned span length | Finite for a prepared instance, but no approved global maximum |
 | Granular voices per layer | Caller-owned span length | Finite for a prepared instance, but no approved global maximum |
 | Grains per voice | Caller-owned span length | Finite for a prepared instance, but no approved global maximum |
-| Granular per-frame accumulation | Every rendered frame scans the full `grain_storage_` span for each active GranularVoice | Render work scales with frames × grain capacity, including inactive slots |
-| Granular spawn search | Linear scan of grain storage for the first inactive slot | Occurs on each scheduled spawn; cost scales with supplied grain capacity |
-| Granular retirement/reset | `clear_runtime` scans the full grain storage | Can occur from Render when the envelope completes; adds a capacity-scaled cleanup pass |
+| Granular per-frame accumulation | Traverses an intrusive active-grain chain, not inactive slots | O(active grains) per frame; chain is kept in ascending storage-index order to preserve accumulation order |
+| Granular spawn search | Scan begins at a cached lowest-known-free slot, then advances the cursor over active slots; sorted active-chain insertion remains | Avoids rescanning a known-active prefix; worst-case scan and ordered insertion remain capacity/active-count scaled |
+| Granular retirement/reset | Retirement unlinks a grain in O(1); `clear_runtime` walks active grains only | Cost scales with active grains, not the entire grain pool |
 | Interpolation / loop phase | Fixed arithmetic plus std::fmod | Platform libm timing has not been measured |
 | Failure silencing | At most five buses × two channels | Fixed by the bus contract |
 
 The code is structurally finite for a prepared instance because its spans have fixed extents during the call. It does not yet have approved numeric maxima for voices, grains, frames or aggregate work. Therefore no worst-case execution-time or CPU-headroom claim can be made.
 
-For a `GranularLayer` with `V` prepared voices, `F` frames in the current block, and `Gᵢ` grain slots in voice `i`, the current render traversal performs a full grain-span scan on every frame of every voice. Its dominant grain-iteration term is therefore proportional to `F × ΣGᵢ` (or `O(F × V × G)` when capacities are uniform), even when most slots are inactive. Scheduled spawn searches and release-completion cleanup add further capacity-scaled passes. These are finite for a prepared instance, but the API currently admits caller-supplied capacities without product maxima; no WCET or CPU-headroom claim follows from finiteness alone.
+The active-index implementation replaces the per-frame full-pool scan with an intrusive active-grain chain stored in each `GrainState`. The chain is maintained in ascending storage-index order, preserving the legacy floating-point accumulation order after slot reuse. Per-frame grain traversal and release cleanup now scale with active grains. Spawn uses a cached lowest-known-free cursor: it scans forward from that cursor, and retirement moves the cursor backward when a lower slot becomes free. This avoids rescanning a prefix known to be active, while worst-case free-slot search and ordered active-chain insertion remain capacity/active-count scaled. No WCET or CPU-headroom claim follows without approved admission limits and measurement.
 
 ## 4. Real-time evidence limits
 
@@ -77,7 +78,7 @@ For a `GranularLayer` with `V` prepared voices, `F` frames in the current block,
 ## 5. Prioritized follow-up
 
 1. **Capacity admission:** define and validate prepared-instance admission limits only after reference-hardware measurements and owner approval. Until then, caller-supplied capacities remain explicit and no product budget is invented.
-2. **Granular retirement cost:** evaluate an active-index structure or another bounded retirement representation to avoid scanning the entire grain pool on a release-completion path. Any replacement must preserve deterministic behavior and be tested against current golden outputs.
+2. **Granular active-grain traversal:** DEC-071 replaces per-frame full-pool scans with an ordered active-grain chain and makes retirement unlink O(1). The first-free-slot search on spawn remains linear in the supplied pool; benchmark before considering a separate free-slot index.
 3. **Platform evidence:** add supported-platform checks for allocation families and synchronization/blocking APIs beyond selected global new/delete instrumentation.
 4. **Performance harness:** measure Sampler, Granular and four-layer worst-case candidates on the approved reference machine before asserting CPU feasibility.
 5. **Ownership integration:** connect prepared sample assets to the existing generation publication/retirement path before any file decoder or device callback is introduced.
