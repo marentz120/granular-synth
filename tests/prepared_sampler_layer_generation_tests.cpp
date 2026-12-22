@@ -104,17 +104,17 @@ int test_generation_owns_sampler_layer_and_voice_pool() {
         return fail("generation-owned Sampler voices did not render stereo PCM");
 
     state.note_off(60U);
-    left.fill(0.0F);
-    right.fill(0.0F);
-    if (!state.render_add(left, right)
-        || !near(left[0], 0.75F) || !near(right[0], -0.375F)
+    std::array<float, 1U> release_left{};
+    std::array<float, 1U> release_right{};
+    if (!state.render_add(release_left, release_right)
+        || !near(release_left[0], 0.75F) || !near(release_right[0], -0.375F)
         || state.active_voice_count() != 2U)
         return fail("Sampler voice release did not progress independently");
 
-    left.fill(0.0F);
-    right.fill(0.0F);
-    if (!state.render_add(left, right)
-        || !near(left[0], 0.5F) || !near(right[0], -0.25F)
+    release_left.fill(0.0F);
+    release_right.fill(0.0F);
+    if (!state.render_add(release_left, release_right)
+        || !near(release_left[0], 0.5F) || !near(release_right[0], -0.25F)
         || state.active_voice_count() != 1U)
         return fail("released Sampler voice did not retire at envelope Idle");
 
