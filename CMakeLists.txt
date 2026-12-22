@@ -113,6 +113,16 @@ if(BUILD_TESTING AND GS_BUILD_TESTS)
     target_link_libraries(gs_prepared_sampler_layer_generation_tests PRIVATE GranularSynth::Core)
     add_test(NAME gs.prepared_sampler_layer_generation COMMAND gs_prepared_sampler_layer_generation_tests)
 
+    add_executable(gs_prepared_granular_layer_generation_tests
+        tests/prepared_granular_layer_generation_tests.cpp
+        tests/support/src/RtGuard.cpp
+    )
+    target_include_directories(gs_prepared_granular_layer_generation_tests PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/support/include"
+    )
+    target_link_libraries(gs_prepared_granular_layer_generation_tests PRIVATE GranularSynth::Core)
+    add_test(NAME gs.prepared_granular_layer_generation COMMAND gs_prepared_granular_layer_generation_tests)
+
     add_executable(gs_sampler_playback_cursor_tests tests/sampler_playback_cursor_tests.cpp)
     target_link_libraries(gs_sampler_playback_cursor_tests PRIVATE GranularSynth::Core)
     add_test(NAME gs.sampler_playback_cursor COMMAND gs_sampler_playback_cursor_tests)
