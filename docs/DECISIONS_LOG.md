@@ -442,3 +442,32 @@ The channel uses a compile-time-capacity ring buffer with one sentinel slot and 
 **Explicit exclusions:** No concrete voice-pool redesign, decoder, resampler, new queue topology, device/framework integration, UI, plugin adapter, or performance/real-time guarantee.
 
 **Owner authorization:** This bounded lifetime aggregate is within the owner's explicit R1 engine scope (DEC-068) and the approved prepared-asset boundary (DEC-074/075).
+
+
+### DEC-077 — Scope of Agent Approval Under Standing Delegation
+
+**Status:** Approved by owner for internal engineering decisions within DEC-068.  
+**Date:** 2026-12-22  
+**Owner:** Adam
+
+**Context:** The project uses multiple agent sessions for implementation, technical direction and independent review. The owner clarified which classes of internal engineering decisions may be marked approved under the existing R1 delegation, and which decisions remain reserved for explicit owner approval.
+
+**Decision:**
+
+Within the existing DEC-068 scope, Claude Code may mark a decision **Approved under standing delegation** only for internal engineering work that does not change musical or user-visible behavior:
+- Refactors, test additions, CI and development tooling.
+- Internal memory, lifecycle and ownership plumbing, including prepared assets, queues and runtime-generation ownership.
+- Performance work that preserves output (bit-identical or within already-approved tolerance-identical goldens).
+
+Explicit owner approval is required for any decision that changes how the instrument sounds or behaves. Until that approval is recorded, its status must remain **Proposed**. This includes:
+- DSP output or semantics, including interpolation, envelopes, grain scheduling, gain/mixing, pitch and loop behavior.
+- Voice allocation, stealing or retirement policy.
+- Parameter meaning, ranges, defaults or public IDs; persistence formats.
+- Changes to R1 requirements, DEC-030-style behavior decisions or GR-MEGA reference mapping.
+- Scope, framework, platform or target changes.
+
+Existing DEC-069 through DEC-072 and DEC-074 through DEC-076 remain classified as internal-engineering decisions under this policy and may retain **Approved under standing delegation** status. Apply the same classification to future decisions; do not use this delegation to approve behavior-changing decisions.
+
+**Explicit exclusions:** This decision does not grant release, publication, version-tag or product/scope authority. It does not waive CI, evidence, traceability or required review gates for code changes.
+
+**Owner authorization:** Explicit owner instruction recorded in the PR #54 conversation on 2026-12-22.
