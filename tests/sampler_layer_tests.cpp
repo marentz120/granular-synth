@@ -3,6 +3,7 @@
 #include <cmath>
 #include <iostream>
 #include <span>
+#include <vector>
 
 namespace {
 using namespace granular::core;
@@ -131,8 +132,14 @@ int test_release_completion_retires_voice_for_all_playback_modes() {
                     std::span<float>{right.data(), render_frames}))
                 return fail("release render failed");
             if (loop_release) {
-                if (layer->active_voice_count() != 1U)
-                    return fail("Loop Release voice retired before its loop-exit tail");
+                const float expected_first = 1.5F;
+                if (!near(left[0], expected_first) || !near(left[1], 0.0F)
+                    || !near(right[0], expected_first) || !near(right[1], 0.0F))
+                    return fail("Loop Release did not render the loop during envelope release");
+                if (layer->active_voice_count() != 0U)
+                    return fail("Loop Release voice remained allocated after envelope Idle");
+                if (!layer->note_on(62U, *cursor, *envelope, true))
+                    return fail("Loop Release voice pool was not reusable after envelope Idle");
             } else {
                 const float expected_first = mode == SamplerPlaybackMode::OneShot ? 0.0F : 1.5F;
                 if (!near(left[0], expected_first) || !near(left[1], 0.0F)
@@ -151,52 +158,44 @@ int test_release_completion_retires_voice_for_all_playback_modes() {
     return 0;
 }
 
-int test_loop_release_layer_waits_then_exits_loop() {
-    const std::array<float, 8> pcm{0, 1, 2, 3, 4, 5, 6, 7};
+int test_loop_release_layer_retires_at_envelope_idle_on_long_crop() {
+    // A long one-shot crop with a short loop and short release reproduces the
+    // starvation case: the voice must be reusable without waiting for crop end.
+    std::vector<float> pcm(480000U, 9.0F);
+    for (std::size_t frame = 1000U; frame < 1016U; ++frame)
+        pcm[frame] = 2.0F;
     const auto sample = SampleBufferView::create(
         {std::span<const float>{pcm}, std::span<const float>{}}, 1U, FrameCount{pcm.size()});
-    const auto envelope = EnvelopeParameters::create(0U, 0U, 1.0F, 2U);
-    if (!sample || !envelope) return fail("Loop Release layer fixtures failed");
+    constexpr std::uint32_t release_frames = 64U;
+    const auto envelope = EnvelopeParameters::create(0U, 0U, 1.0F, release_frames);
+    if (!sample || !envelope) return fail("long-crop Loop Release fixtures failed");
     auto cursor = SamplerPlaybackCursor::create_looping(
-        *sample, 0U, pcm.size(), 1U, 4U, 2.0, 1.0, SamplerPlaybackMode::Wrap);
-    if (!cursor) return fail("Loop Release layer cursor creation failed");
+        *sample, 0U, pcm.size(), 1000U, 1016U, 1000.0, 1.0, SamplerPlaybackMode::Wrap);
+    if (!cursor) return fail("long-crop Loop Release cursor creation failed");
     std::array<SamplerVoice, 1> voices{};
     auto layer = SamplerLayer::create(voices);
     if (!layer || !layer->note_on(60U, *cursor, *envelope, true))
-        return fail("Loop Release layer voice start failed");
-
-    std::array<float, 1> left{};
-    std::array<float, 1> right{};
-    if (!layer->render_add(left, right) || !near(left[0], 2.0F))
-        return fail("Loop Release initial loop output mismatch");
+        return fail("long-crop Loop Release voice start failed");
 
     layer->note_off(60U);
-    std::array<float, 2> release_left{};
-    std::array<float, 2> release_right{};
-    if (!layer->render_add(release_left, release_right)
-        || !near(release_left[0], 1.5F) || !near(release_left[1], 0.0F))
-        return fail("Loop Release envelope output/completion mismatch");
-    if (layer->active_voice_count() != 1U)
-        return fail("Loop Release voice retired before leaving its loop");
+    std::array<float, release_frames> left{};
+    std::array<float, release_frames> right{};
+    if (!layer->render_add(left, right))
+        return fail("long-crop Loop Release render failed");
 
-    // After envelope completion, the cursor must finish the loop and its one-shot
-    // tail. It retires on the frame that reads the final crop sample (frame 5).
-    // The following frame is deliberately prefilled to prove the remainder of
-    // the caller's block is untouched after retirement.
-    std::array<float, 7> tail_left{};
-    std::array<float, 7> tail_right{};
-    tail_left[6] = 9.0F;
-    tail_right[6] = 9.0F;
-    if (!layer->render_add(tail_left, tail_right))
-        return fail("Loop Release one-shot tail render failed");
-    for (std::size_t frame = 0U; frame < 6U; ++frame) {
-        if (!near(tail_left[frame], 0.0F) || !near(tail_right[frame], 0.0F))
-            return fail("Loop Release tail was not silent after envelope completion");
+    bool heard_loop_during_release = false;
+    for (std::size_t frame = 0U; frame < release_frames; ++frame) {
+        if (left[frame] < 0.0F || left[frame] > 2.001F
+            || right[frame] < 0.0F || right[frame] > 2.001F)
+            return fail("Loop Release rendered the post-loop tail instead of loop PCM");
+        heard_loop_during_release = heard_loop_during_release || left[frame] > 0.0F;
     }
-    if (!near(tail_left[6], 9.0F) || !near(tail_right[6], 9.0F))
-        return fail("Sampler modified block frames after voice retirement");
+    if (!heard_loop_during_release)
+        return fail("Loop Release produced no loop audio during envelope release");
     if (layer->active_voice_count() != 0U)
-        return fail("Loop Release voice did not retire on the final crop frame");
+        return fail("Loop Release voice was not reclaimed by release completion");
+    if (!layer->note_on(62U, *cursor, *envelope, true))
+        return fail("one-voice pool remained starved after Loop Release envelope Idle");
     return 0;
 }
 
@@ -244,7 +243,7 @@ int main() {
         || test_sampler_layer_note_lifecycle_and_capacity() != 0
         || test_note_off_matching_and_zero_release() != 0
         || test_release_completion_retires_voice_for_all_playback_modes() != 0
-        || test_loop_release_layer_waits_then_exits_loop() != 0
+        || test_loop_release_layer_retires_at_envelope_idle_on_long_crop() != 0
         || test_loop_release_off_exits_at_boundary_and_plays_tail() != 0
         || test_invalid_envelope_parameters() != 0)
         return 1;
