@@ -185,3 +185,29 @@ The channel uses a compile-time-capacity ring buffer with one sentinel slot and 
 **Not authorized or decided:** Production queue capacities, admission/resource budgets, stale-generation ordering, audio callback/device/framework integration, DSP, CoreAudio/CoreMIDI, UI, persistence, or a complete real-time-safety claim. No merge or release is authorized.
 
 **Execution note:** The standing delegation authorizes implementation within this exact bounded proposal; it does not convert unresolved product/resource decisions into approved values. Any scope expansion or materially different architecture remains a blocker to report to the owner.
+
+
+### DEC-067 — Framework-Independent Audio Processing Entry Contract
+
+**Status:** Approved for bounded implementation by owner instruction in ChatGPT, 2026-12-18.  
+**Date:** 2026-12-18  
+**Owner:** Adam
+
+**Context:** The foundation now provides validated borrowed audio buses and ProcessBlockView, plus bounded runtime generation ownership and activation. The next required seam is a deterministic, framework-independent contract for processing one already-prepared block. The owner explicitly approved expansion of scope and directed execution of the next four implementation tasks without routine stops.
+
+**Decision:** Add a minimal C++20 Audio Path entry contract around the existing ProcessBlockView, without selecting a device API or application framework.
+
+**Contract:**
+- The host/device adapter remains responsible for acquiring device buffers and constructing a valid ProcessBlockView; this increment does not implement a device callback or adapter.
+- One processing invocation handles exactly one validated block. frames() may vary per call and must not exceed the RenderCapacity validated for the exact active generation.
+- Input buses are borrowed, read-only views. Main and four layer outputs are borrowed, writable views. No view or channel span may be retained beyond the call.
+- A processor is invoked synchronously, must be noexcept, and returns true only after writing every sample of every active output channel for the entire block. It must not allocate, deallocate, lock, wait, perform I/O, log, or invoke unbounded work.
+- If the processor returns false, the wrapper clears all active output channels to silence before returning a failure status. This prevents partially written/stale output from escaping.
+- Zero-frame blocks are valid no-op calls; no sample memory is accessed.
+- This contract does not define output bus aliasing, supported sample rates/block sizes, device-loss policy, latency, DSP algorithms, parameter transport, recording taps, or resource budgets. Those remain separately gated.
+
+**Explicit exclusions:** No CoreAudio/CoreMIDI, device selection, framework/JUCE, app shell, DSP, grain/voice/FX/sequencer implementation, AU/VST3 adapter, hardware callback, numeric performance budget, or complete RT-safety claim.
+
+**Implementation policy:** Implement the contract as a small header-only C++20 core utility with deterministic headless tests and macOS Debug/Release CI. Keep the runtime stack unmerged. No merge or release is authorized by this decision.
+
+**Owner approval:** Explicit scope expansion and four-task autonomous execution approved by Adam in ChatGPT on 2026-12-18.
