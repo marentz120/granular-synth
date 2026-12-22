@@ -211,3 +211,60 @@ The channel uses a compile-time-capacity ring buffer with one sentinel slot and 
 **Implementation policy:** Implement the contract as a small header-only C++20 core utility with deterministic headless tests and macOS Debug/Release CI. Keep the runtime stack unmerged. No merge or release is authorized by this decision.
 
 **Owner approval:** Explicit scope expansion and four-task autonomous execution approved by Adam in ChatGPT on 2026-12-18.
+
+
+---
+
+### DEC-077 v2 — Agent Engineering Authority, Review and Merge Governance
+
+**Status:** Proposed — pending explicit owner approval. This proposal supersedes DEC-077 v1 only if and when v2 is approved.
+**Date:** 2026-12-22
+**Owner:** Adam
+
+**Record availability and dependencies:** DEC-068 and DEC-077 v1 were verified in the `implementation/runtime-generation-ownership-v0` branch, which is the head branch of open PR #58 as of 2026-12-22. Neither record exists in the `main` decision log at this proposal's base. This proposal does not claim that either record is present on `main`, and it does not supersede or inherit authority from records absent from the target branch. Before approval or application on a target branch, reconcile these references against that branch's canonical decision log. Any later change to the status of PR #58 or its records must be verified independently.
+
+**Purpose:** Define agent roles and authority boundaries for implementation, review, merge, product decisions, and release activities.
+
+**Roles**
+- **Codex — Builder:** May inspect and edit code, implement approved work, write and run tests, debug, update engineering documentation, create commits, and open PRs within the authorized project scope.
+- **Claude Code — Reviewer only:** Read-only review role. May inspect repository content, diffs, requirements, tests, CI evidence, and risks; may report findings and recommend APPROVE, REQUEST CHANGES, or BLOCKED. Must not edit files, implement fixes, create commits, or open or merge PRs.
+- **Adam — Product Owner:** Retains final authority over product behavior, musical decisions, scope, and release authorization.
+- **ChatGPT — Architecture and governance:** Provides architecture direction, planning, risk assessment, and governance coordination. It does not substitute for owner approval or independent code review.
+
+**Delegated internal engineering authority**
+Codex may independently implement internal engineering work within the standing delegation, including refactoring, tests, CI/build tooling, internal memory/ownership/lifecycle plumbing, thread-safety and real-time-safety corrections, and output-preserving performance improvements. Bug fixes are included only where expected behavior is already defined by an approved requirement or decision. Every change must include rationale, tests, evidence, and traceability.
+
+**Owner-reserved authority**
+Explicit owner approval is required before implementing or approving material changes to DSP output or semantics; interpolation, envelopes, gain, mixing, grain scheduling; Granular or Sampler playback behavior; pitch, looping, voice allocation, stealing or retirement; public parameters, ranges, defaults, IDs or persistence; R1 requirements, product scope, framework or platform commitments. The independent Reviewer must confirm this classification. If the classification is ambiguous, treat the work as owner-reserved and obtain explicit owner approval before implementation or merge. These decisions remain Proposed until owner approval is recorded.
+
+**Independent review**
+Every PR requires independent review by Claude Code in its proposed read-only Reviewer role. The review must identify the exact HEAD SHA, inspect the diff, requirements, tests and CI evidence, record findings and an explicit outcome, and be repeated for the exact current HEAD after any commit changes that head. The Builder cannot review its own work. Review provenance must be verifiable; a comment posted under the repository owner's account does not establish independent reviewer identity. Until a verifiable independent identity and recording mechanism exist, delegated merge authority is unavailable.
+
+**Delegated merge authority**
+Only Codex, in its proposed Builder role, may merge an internal-engineering-only PR under this proposed delegation, and only after every condition below is independently verified:
+1. The PR contains no owner-reserved product or musical behavior change.
+2. The named CI jobs pass on the exact current HEAD SHA: `macOS 15 / ci-debug`, `macOS 15 / ci-release`, and `Linux / ThreadSanitizer`; any additional check required by repository policy must also pass. No required job may be queued, cancelled, skipped, or incomplete.
+3. Claude Code has recorded an independent approval for that exact SHA through a verifiable independent review identity and recording mechanism. Until that mechanism is verifiable, this condition cannot be met and delegated merge is unavailable.
+4. No unresolved Critical or High findings remain.
+5. Requirements, acceptance criteria, dependency order, and target branch are correct.
+6. Branch protection and repository policy are respected.
+7. Merge evidence, including PR, HEAD SHA, CI runs, review outcome, and merge commit SHA, is recorded.
+
+The reviewed branch must include its current target base. If the target branch advances, rerun required CI and review against the resulting exact head before merge. If any condition is unmet or uncertain, the PR remains open. Stacked PRs must be merged in dependency order and against current compatible bases.
+
+**Product-change PRs**
+PRs containing owner-reserved behavior or product changes require explicit owner approval, recorded against the relevant decision, in addition to independent review and exact-HEAD CI success. Agents may prepare such PRs but may not merge them under the internal-engineering delegation.
+
+**Release authority**
+No agent is authorized by this decision to create or publish releases, version tags, binaries, or packages, declare R1 complete, or change commercial/product commitments. Explicit owner authorization is required.
+
+**Historical reconciliation**
+This decision does not retroactively approve historical behavior changes. Earlier decision records that name Claude Code as implementer are historical records and do not establish the proposed future role assignments. Previously approved internal engineering decisions remain valid unless superseded or found defective. Historical behavior changes without clear owner authorization must be listed for reconciliation; this must not unnecessarily block unrelated delegated internal engineering.
+
+**Audit evidence**
+For each autonomous action, preserve relevant decision/requirement references, PR number, exact HEAD SHA, CI run identifiers and conclusions, review outcome and provenance, owner approval references where required, and merge commit SHA.
+
+**Exclusions**
+This decision does not expand product scope, approve musical behavior, waive tests/reviews, override owner decisions, or grant release authority. References to DEC-068 or DEC-077 v1 do not assert that those records are present or approved on `main`; use the record-availability statement above.
+
+**Owner approval:** Pending. This proposal becomes effective only after explicit approval by Adam and recording of the approved version in the canonical decision log.

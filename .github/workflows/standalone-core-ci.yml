@@ -15,7 +15,9 @@ permissions:
 
 jobs:
   macos-core:
-    timeout-minutes: 20
+    # The previous macOS jobs were cancelled after about 21 minutes, consistent
+    # with this 20-minute job timeout. Allow 45 minutes for hosted-runner builds.
+    timeout-minutes: 45
     name: macOS 15 / ${{ matrix.preset }}
     runs-on: macos-15
     strategy:
