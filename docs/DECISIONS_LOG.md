@@ -360,3 +360,34 @@ The channel uses a compile-time-capacity ring buffer with one sentinel slot and 
 **Explicit exclusions:** No MIDI pitch conversion, tuning table, key tracking, pitch bend, MPE event routing, sample-rate conversion policy, new DSP interpolation mode, numeric resource budget, device/framework integration or UI.
 
 **Owner authorization:** Explicit approval in chat on 2026-12-21 ("ok") for the recommendation to expose a caller-supplied per-note playback increment.
+
+
+### DEC-074 — Prepared Owning Sample Asset Boundary
+
+**Status:** Approved for incremental implementation under the owner's standing R1 engine delegation.  
+**Date:** 2026-12-22  
+**Owner:** Adam
+
+**Context:** R1 Sampler and Granular kernels currently consume immutable, non-owning `SampleBufferView` instances. DEC-069 explicitly deferred an owning asset store and file decoder. The owner's R1 delivery scope includes sample assets, while Render must never perform allocation, decoding, I/O, locking, waiting, logging, or reclamation.
+
+**Decision:** Implement a minimal prepared owning PCM asset as a separate core resource, without coupling it to a file format or device/framework API.
+
+- A prepared asset owns decoded planar float PCM storage for one or two channels. Allocation and population happen only in the non-Render preparation context.
+- Construction validates channel count, non-empty/equal frame extents and finite PCM using the existing preparation-time validator. Invalid construction fails without publishing a partially initialized asset.
+- After successful preparation, channel storage is immutable and its address/extent remain stable for the entire published generation lifetime. No resize, mutation, or move of the underlying channel storage is permitted after publication.
+- The asset exposes a borrowed `SampleBufferView`; the view does not extend lifetime and must not outlive the owning asset.
+- Publish/retire the owning handle through the existing generation/SPSC ownership-transfer path. Render may borrow the view only while its generation is active. Housekeeping performs final destruction/reclamation after Render has relinquished the generation.
+- The owning handle's move and moved-from destruction behavior must be non-allocating and non-blocking on Render. Asset destruction and PCM deallocation must never occur on Render.
+- File decoding, file I/O, resampling, channel conversion policy, normalization, compression, persistence and external asset discovery remain separate work. This decision does not select a file format or a sample-rate policy.
+- No global asset/voice/grain/memory budget or supported sample-rate/buffer guarantee is introduced. Prepared capacity remains caller-supplied.
+
+**Acceptance:**
+- Headless tests prove mono/stereo ownership, invalid-extent and non-finite rejection, stable view contents, and view validity while the owner remains alive.
+- Ownership-transfer tests prove the asset handle is not destroyed on Render retirement and is reclaimed only by Housekeeping after the generation is no longer active.
+- Tests cover full retirement-queue behavior: Render retains ownership and defers replacement; it never destroys or overwrites an asset when transfer is unavailable.
+- Debug, Release, TSan and applicable ASan/UBSan CTest targets pass on the exact implementation HEAD.
+- Documentation records the lifetime contract and explicit exclusions.
+
+**Explicit exclusions:** File decoder, resampler, device/framework integration, UI, plugin adapters, runtime asset hot-reload policy beyond existing generation transfer, numeric budgets, and any complete real-time-safety or performance guarantee.
+
+**Owner authorization:** This bounded resource-lifecycle implementation is within Adam's explicit R1 scope authorization (DEC-068) and standing autonomous execution instruction. The design does not supersede the existing queue topology or alter PR base branches.
