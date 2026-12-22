@@ -101,6 +101,10 @@ if(BUILD_TESTING AND GS_BUILD_TESTS)
     target_link_libraries(gs_prepared_sample_asset_tests PRIVATE GranularSynth::Core)
     add_test(NAME gs.prepared_sample_asset COMMAND gs_prepared_sample_asset_tests)
 
+    add_executable(gs_prepared_sample_generation_tests tests/prepared_sample_generation_tests.cpp)
+    target_link_libraries(gs_prepared_sample_generation_tests PRIVATE GranularSynth::Core)
+    add_test(NAME gs.prepared_sample_generation COMMAND gs_prepared_sample_generation_tests)
+
     add_executable(gs_sampler_playback_cursor_tests tests/sampler_playback_cursor_tests.cpp)
     target_link_libraries(gs_sampler_playback_cursor_tests PRIVATE GranularSynth::Core)
     add_test(NAME gs.sampler_playback_cursor COMMAND gs_sampler_playback_cursor_tests)
