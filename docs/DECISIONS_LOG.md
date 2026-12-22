@@ -391,3 +391,27 @@ The channel uses a compile-time-capacity ring buffer with one sentinel slot and 
 **Explicit exclusions:** File decoder, resampler, device/framework integration, UI, plugin adapters, runtime asset hot-reload policy beyond existing generation transfer, numeric budgets, and any complete real-time-safety or performance guarantee.
 
 **Owner authorization:** This bounded resource-lifecycle implementation is within Adam's explicit R1 scope authorization (DEC-068) and standing autonomous execution instruction. The design does not supersede the existing queue topology or alter PR base branches.
+
+
+### DEC-075 — Prepared Owning Sample Asset Implementation
+
+**Status:** Approved implementation of DEC-074 under the owner's standing R1 delegation.  
+**Date:** 2026-12-22  
+**Owner:** Adam
+
+**Decision and implementation boundary:**
+- Add a non-copyable, non-movable `PreparedSampleAsset` that owns one or two planar `std::vector<float>` channels. The asset is created in a preparation context and is intended to be transferred by a nothrow-movable owning handle such as `std::unique_ptr`.
+- Provide explicit mono and stereo factories. Factories reject empty extents, unequal stereo extents and non-finite PCM before returning a publishable owner.
+- Expose a constant-time immutable borrowed `SampleBufferView`. The view does not own or extend the asset lifetime; callers must keep the generation owner alive while any render code uses the view.
+- Keep file decoding, I/O, resampling, normalization and asset discovery out of this increment.
+- Use the existing RuntimeActivationCoordinator/SPSC ownership transfer. The asset's final destruction must occur in Housekeeping or after acknowledged Render shutdown, never during Render activation/retirement.
+
+**Acceptance:**
+- Headless tests cover mono/stereo preparation, invalid extents, NaN and both infinities, borrowed view contents, ownership publication/activation/retirement and Housekeeping reclamation.
+- A selected RT allocation/deallocation guard covers Render-boundary handle moves.
+- The full retirement-queue deferral path is covered by the existing coordinator tests; an asset-specific backpressure regression is required before this increment is considered fully accepted.
+- Exact-head macOS Debug/Release, Linux TSan and Linux ASan/UBSan CTest jobs pass.
+
+**Explicit exclusions:** No decoder, resampler, file format, device/framework adapter, numeric budget, sample-rate guarantee or performance claim.
+
+**Owner authorization:** DEC-074 and the standing R1 implementation delegation.
