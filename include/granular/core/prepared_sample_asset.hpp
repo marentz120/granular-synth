@@ -3,7 +3,6 @@
 #include "granular/core/sample_buffer_validation.hpp"
 
 #include <array>
-#include <cstddef>
 #include <cstdint>
 #include <memory>
 #include <span>
@@ -13,9 +12,8 @@
 namespace granular::core
 {
 
-// Preparation-owned immutable PCM storage. Keep the asset itself at a stable
-// address (normally behind unique_ptr) once its view has been published.
-// Construction and destruction belong to non-Render contexts.
+// Preparation-owned immutable PCM storage. Keep the asset at a stable address
+// (normally behind unique_ptr) after publishing its borrowed view.
 class PreparedSampleAsset final
 {
 public:
@@ -32,7 +30,7 @@ public:
 
         auto asset = std::unique_ptr<PreparedSampleAsset>(
             new PreparedSampleAsset(std::move(pcm), {}, 1U));
-        if (!asset->view().has_value())
+        if (!asset->has_valid_pcm())
             return {};
         return asset;
     }
@@ -46,7 +44,7 @@ public:
 
         auto asset = std::unique_ptr<PreparedSampleAsset>(
             new PreparedSampleAsset(std::move(left), std::move(right), 2U));
-        if (!asset->view().has_value())
+        if (!asset->has_valid_pcm())
             return {};
         return asset;
     }
@@ -61,18 +59,13 @@ public:
         return FrameCount{channels_[0].size()};
     }
 
-    // Borrowed view: valid only while this owning asset remains alive.
+    // Borrowed view. Calling this is constant-time; the owner defines lifetime.
     [[nodiscard]] std::optional<SampleBufferView> view() const noexcept
     {
-        std::array<SampleBufferView::Channel, 2> views{
-            std::span<const float>{channels_[0]},
-            std::span<const float>{channels_[1]}
-        };
-        const auto result = SampleBufferView::create(
-            views, channel_count_, FrameCount{channels_[0].size()});
-        if (!result || !validate_sample_pcm(*result).is_valid())
-            return std::nullopt;
-        return result;
+        return SampleBufferView::create(
+            {std::span<const float>{channels_[0]}, std::span<const float>{channels_[1]}},
+            channel_count_,
+            FrameCount{channels_[0].size()});
     }
 
 private:
@@ -83,6 +76,12 @@ private:
         : channels_{std::move(first), std::move(second)},
           channel_count_{channel_count}
     {
+    }
+
+    [[nodiscard]] bool has_valid_pcm() const noexcept
+    {
+        const auto sample_view = view();
+        return sample_view && validate_sample_pcm(*sample_view).is_valid();
     }
 
     std::array<std::vector<float>, 2> channels_{};
