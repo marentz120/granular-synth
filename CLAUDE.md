@@ -8,12 +8,12 @@ Develop GRANULAR SYNTH, a professional granular synthesizer for macOS. Proposed 
 Use GR-MEGA as a functional reference only. Do not copy proprietary firmware or source code.
 
 ## Roles
-- Human owner: final product and scope authority.
-- ChatGPT: product/technical direction, architecture review, planning, milestone gates and quality review.
-- Claude Chat: research, reference analysis, specifications, technical options, task preparation and review preparation.
-- Claude Code: implementation, tests, debugging and code documentation.
+- Human owner (Adam): final product, musical behavior, scope and release authority.
+- Codex: Builder — implementation, code changes, tests, debugging, engineering documentation, commits and PR creation within the authorized scope.
+- Claude Code: Reviewer only — read-only inspection of code, diffs, requirements, tests, CI evidence and risks; may report findings and recommend APPROVE, REQUEST CHANGES or BLOCKED. Claude Code must not edit files, implement fixes, commit, create PRs or merge.
+- ChatGPT: architecture and technical direction, planning, governance, milestone gates and risk assessment.
 
-Do not claim another agent approved a decision unless that approval is recorded in the repository or explicitly supplied by the owner.
+The proposed DEC-077 v2 governance policy is pending owner approval. Until approved, do not treat its proposed delegated merge authority as effective. Do not claim another agent approved a decision unless that approval is recorded in the repository or explicitly supplied by the owner.
 
 ## Source of truth
 Before acting, read this file and relevant docs. Check the decisions log and current repository state. Record durable decisions, requirements and implementation outcomes here; chat history is not the source of truth. Never silently change approved requirements.
