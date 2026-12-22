@@ -147,6 +147,39 @@ int test_repeated_reset_render_lifecycle() {
     return 0;
 }
 
+int test_active_index_preserves_slot_order_after_reuse() {
+    const std::array<float, 3> pcm{1.0e20F, -1.0e20F, 3.0F};
+    const auto sample = SampleBufferView::create(
+        {std::span<const float>{pcm}, std::span<const float>{}},
+        1U,
+        FrameCount{pcm.size()});
+    const std::array<float, 1> window{1.0F};
+    std::array<GrainState, 3> grains{};
+    if (!sample) return fail("active-index sample fixture failed");
+
+    auto voice = GranularVoice::create(
+        *sample, grains, window, 0U, pcm.size(), 3U, 1U, 0.0, 1.0, 0.0);
+    if (!voice) return fail("active-index voice preparation failed");
+
+    std::array<float, 4> left{};
+    std::array<float, 4> right{};
+    if (!voice->render_add(left, right))
+        return fail("active-index render failed");
+
+    // At frame 3 slot 0 has been reused while slots 1 and 2 remain active.
+    // Ascending slot order must preserve the legacy sum: (1e20 + -1e20) + 3 = 3.
+    if (!near(left[3], 3.0F) || !near(right[3], 3.0F))
+        return fail("active-grain traversal changed the legacy storage-order sum");
+    if (voice->active_grain_count() != 2U || voice->dropped_spawn_count() != 0U)
+        return fail("active-index bookkeeping lost or dropped a reused grain");
+
+    voice->reset();
+    if (voice->active_grain_count() != 0U
+        || grains[0].active || grains[1].active || grains[2].active)
+        return fail("active-index reset did not clear all linked grains");
+    return 0;
+}
+
 int test_invalid_configuration() {
     const std::array<float, 5> pcm{1, 2, 3, 4, 5};
     const std::array<float, 3> window{0, 1, 0};
@@ -169,6 +202,7 @@ int main() {
         || test_stereo_and_window_shape() != 0
         || test_reset_and_rt_allocation_guard() != 0
         || test_repeated_reset_render_lifecycle() != 0
+        || test_active_index_preserves_slot_order_after_reuse() != 0
         || test_invalid_configuration() != 0)
         return 1;
     std::cout << "Granular voice tests passed\n";

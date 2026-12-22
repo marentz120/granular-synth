@@ -1,8 +1,16 @@
 # Render Call-Graph Audit — R1 Audio Engine
 
 **Date:** 2026-12-21  
-**Scope:** Static source inspection of the current framework-independent production Render path at PR #49 head `2ea325364b1e61acbbee97b5f3382b16fd966712`.  
-**Status:** Initial source audit; not a real-time-safety certification.
+**Render-path source snapshot:** PR #49 head `2ea325364b1e61acbbee97b5f3382b16fd966712`.  
+**Current documentation/tooling snapshot:** PR #51 head `73c41616bf9a2e0b4a134581c8d7c8423da8b544`.  
+**Active-grain index implementation snapshot:** code commit `6269f301efd16e7ae8502d2fa597c6fa06d2c31f`.  
+**Status:** Static source audit with an explicit change-impact record; not a real-time-safety certification.
+
+## 0. Audit scope and subsequent changes
+
+The call graph and work-bound findings below were inspected against the production Render implementation at PR #49. PR #50 adds a preparation-only PCM validator, its tests, and the first mechanical source-token guard; its diff does not change the production Render implementation. PR #51 extends that guard and updates this audit/documentation; it also does not change DSP, Sampler, Granular, ownership, or Render behavior. Accordingly, the call-graph findings remain applicable to the unchanged Render implementation, while the guard inventory below reflects PR #51. This is not a claim that every production source file was re-audited at PR #51 HEAD.
+
+The PCM validator must remain in Loader/Housekeeping preparation and must never be called from Render. The token guard remains a spelling-based regression check, not a substitute for call-graph review or platform/runtime evidence.
 
 ## 1. Audited entry and call graph
 
@@ -49,12 +57,15 @@ The new gs.realtime_core_guard adds a conservative source-token regression scan 
 | Sampler voices per layer | Caller-owned span length | Finite for a prepared instance, but no approved global maximum |
 | Granular voices per layer | Caller-owned span length | Finite for a prepared instance, but no approved global maximum |
 | Grains per voice | Caller-owned span length | Finite for a prepared instance, but no approved global maximum |
-| Granular spawn search | Linear scan of grain storage | Occurs on Render; cost scales with supplied grain capacity |
-| Granular retirement/reset | clear_runtime scans the full grain storage | Can occur from Render after envelope completion; cost scales with supplied grain capacity |
+| Granular per-frame accumulation | Traverses an intrusive active-grain chain, not inactive slots | O(active grains) per frame; chain is kept in ascending storage-index order to preserve accumulation order |
+| Granular spawn search | Scan begins at a cached lowest-known-free slot, then advances the cursor over active slots; sorted active-chain insertion remains | Avoids rescanning a known-active prefix; worst-case scan and ordered insertion remain capacity/active-count scaled |
+| Granular retirement/reset | Retirement unlinks a grain in O(1); `clear_runtime` walks active grains only | Cost scales with active grains, not the entire grain pool |
 | Interpolation / loop phase | Fixed arithmetic plus std::fmod | Platform libm timing has not been measured |
 | Failure silencing | At most five buses × two channels | Fixed by the bus contract |
 
 The code is structurally finite for a prepared instance because its spans have fixed extents during the call. It does not yet have approved numeric maxima for voices, grains, frames or aggregate work. Therefore no worst-case execution-time or CPU-headroom claim can be made.
+
+The active-index implementation replaces the per-frame full-pool scan with an intrusive active-grain chain stored in each `GrainState`. The chain is maintained in ascending storage-index order, preserving the legacy floating-point accumulation order after slot reuse. Per-frame grain traversal and release cleanup now scale with active grains. Spawn uses a cached lowest-known-free cursor: it scans forward from that cursor, and retirement moves the cursor backward when a lower slot becomes free. This avoids rescanning a prefix known to be active, while worst-case free-slot search and ordered active-chain insertion remain capacity/active-count scaled. No WCET or CPU-headroom claim follows without approved admission limits and measurement.
 
 ## 4. Real-time evidence limits
 
@@ -67,7 +78,7 @@ The code is structurally finite for a prepared instance because its spans have f
 ## 5. Prioritized follow-up
 
 1. **Capacity admission:** define and validate prepared-instance admission limits only after reference-hardware measurements and owner approval. Until then, caller-supplied capacities remain explicit and no product budget is invented.
-2. **Granular retirement cost:** evaluate an active-index structure or another bounded retirement representation to avoid scanning the entire grain pool on a release-completion path. Any replacement must preserve deterministic behavior and be tested against current golden outputs.
+2. **Granular active-grain traversal:** DEC-071 replaces per-frame full-pool scans with an ordered active-grain chain and makes retirement unlink O(1). The first-free-slot search on spawn remains linear in the supplied pool; benchmark before considering a separate free-slot index.
 3. **Platform evidence:** add supported-platform checks for allocation families and synchronization/blocking APIs beyond selected global new/delete instrumentation.
 4. **Performance harness:** measure Sampler, Granular and four-layer worst-case candidates on the approved reference machine before asserting CPU feasibility.
 5. **Ownership integration:** connect prepared sample assets to the existing generation publication/retirement path before any file decoder or device callback is introduced.
