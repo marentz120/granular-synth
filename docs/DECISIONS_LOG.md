@@ -211,3 +211,33 @@ The channel uses a compile-time-capacity ring buffer with one sentinel slot and 
 **Implementation policy:** Implement the contract as a small header-only C++20 core utility with deterministic headless tests and macOS Debug/Release CI. Keep the runtime stack unmerged. No merge or release is authorized by this decision.
 
 **Owner approval:** Explicit scope expansion and four-task autonomous execution approved by Adam in ChatGPT on 2026-12-18.
+
+
+---
+
+### Governance Reconciliation — DEC-068 / DEC-077 / DEC-079 (2026-12-22)
+
+**Status:** Historical owner approvals reconciled and DEC-077 v2 explicitly approved by Adam on 2026-12-22. This section records the approval and authority boundary on the governance branch; it does not itself activate implementation scopes on `main` until this documentation change is merged by the owner-approved process.
+
+**Canonical source and historical records:** GitHub `main` at reconciliation start was `d768cc889cb275b368ae8fa06568cea5ed8a1c8b`. The historical records are preserved in their originating open PRs: PR #58 contains DEC-068, DEC-077 v1, DEC-076 and DEC-078; PR #60 contains DEC-079; PR #59 contains the original DEC-077 v2 proposal. These records are not silently backdated or represented as having been present on the starting `main`.
+
+**Approval reconciliation:**
+- **DEC-068:** Adam's 2026-12-18 authorization for incremental, framework-independent C++20 R1 audio-engine implementation is recognized as a historical owner approval, originally recorded in PR #58. Its scope and exclusions remain unchanged.
+- **DEC-077 v1:** Adam's 2026-12-22 approval of bounded internal-engineering delegation within DEC-068 is recognized as a historical owner approval, originally recorded in PR #58. Owner-reserved musical, behavioral, scope and release decisions remain reserved.
+- **DEC-076 / DEC-078:** Preserve their approved internal generation-ownership and in-place construction boundaries from PR #58.
+- **DEC-079:** Preserve the bounded Sampler cursor ownership/lifetime integration approval from PR #60; it does not authorize musical behavior changes.
+- **DEC-077 v2:** **Approved by Adam on 2026-12-22** with the restrictions below. This supersedes DEC-077 v1 prospectively only after this reconciliation is merged into the canonical `main` decision log. It does not retroactively authorize actions or merge decisions.
+
+**DEC-077 v2 — approved role model and limits:**
+- **Codex — Builder only:** may implement within the reconciled, already-approved engineering scope; may test, document, commit and prepare PRs. It has no authority to self-review or autonomously merge under this approval.
+- **Claude Code — Independent Reviewer only:** read-only inspection of exact PR HEAD, diff, requirements, tests and CI evidence; may report APPROVE / REQUEST CHANGES / BLOCKED. No edits, commits, PR creation or merge.
+- **Adam — Product Owner:** final authority over product behavior, musical behavior, scope and releases.
+- **ChatGPT — Architecture and Governance:** planning, architecture, risk and governance coordination; does not substitute for owner approval or independent review.
+
+**Mandatory gates:** Every PR requires independent review of the exact current HEAD and required exact-HEAD CI success. No unresolved Critical or High findings may remain. Any change to musical output/semantics, Granular or Sampler playback behavior, public parameters, R1 product scope, framework/platform commitments or release requires explicit owner approval. No agent has release, tag or publication authority.
+
+**Merge authority — explicitly disabled:** Adam's approval of DEC-077 v2 does **not** activate autonomous or delegated merge authority. No automatic merge, auto-apply-after-review, or agent-initiated merge is permitted. Merge remains a manual owner-controlled action until the independent Reviewer's identity and review-recording provenance are verifiable in GitHub and all other applicable gates are demonstrably satisfied. A Builder-authored or owner-account comment is not independent review evidence.
+
+**Dependency and activation order:** DEC-068 → DEC-077 v1 → DEC-076 / DEC-078 → DEC-079. DEC-077 v2 is the governance overlay. This reconciliation recognizes the historical approvals but does not claim they were present on the starting `main`; the reconciliation becomes canonical only when this branch's documentation PR is reviewed and merged.
+
+**Owner approval evidence:** Adam explicitly approved DEC-077 v2 in ChatGPT on 2026-12-22, with no automatic merge, and authorized documentation plus GitHub verification. No code or musical behavior change is authorized by this reconciliation.
