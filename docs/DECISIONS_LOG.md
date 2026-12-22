@@ -118,3 +118,22 @@ Statuses: **Proposed**, **Approved**, **Rejected**, **Superseded**.
 - Options considered:
 - Rationale and consequences:
 - Owner approval:
+
+
+### DEC-064 — Bounded Runtime Lifecycle State-Model Implementation
+
+**Status:** Approved  
+**Date:** 2026-12-16  
+**Owner:** Adam
+
+**Context:** DEC-061 restricted implementation to foundation synchronization and CI. The owner has now confirmed that the PR #25 review was satisfactory, reaffirmed the successful macOS 15 Debug/Release CI evidence (7/7 CTest entries in each configuration), and explicitly authorized moving into actual implementation.
+
+**Approval:** Authorize one bounded, framework-independent C++20 implementation increment: a value-only runtime-generation lifecycle state model with deterministic headless tests. This is the first executable slice of the Audio Runtime lifecycle work package.
+
+**Included:** Building/Ready/Published/Active/Retiring/Reclaimable and Failed/Cancelled/Superseded/Reclaimed state transitions; rejection of invalid transitions; generation identity preservation; Debug/Release CI coverage.
+
+**Explicitly not authorized by this decision:** resource ownership or pointer publication, atomic/thread synchronization, bounded queues, render/audio callbacks, DSP, CoreAudio/CoreMIDI, framework/device/host/UI integration, sample decoding, grain/voice scheduling, numeric resource budgets, or claims of real-time safety. Those require their own architecture decisions and evidence. The state model does not prove that reclamation is safe; it only represents the lifecycle state after the caller has independently established the required conditions.
+
+**Implementation policy:** Work on a separate branch based on the reviewed foundation branch. Keep PR #25 unchanged and unmerged. Submit the lifecycle increment as a separate PR for CI and review. No merge or release is authorized by DEC-064.
+
+**Owner approval:** Explicitly approved by Adam in ChatGPT on 2026-12-16.
