@@ -39,7 +39,7 @@ using Handle = std::unique_ptr<Generation>;
 using Coordinator = granular::core::RuntimeActivationCoordinator<Handle, 2U, 1U>;
 
 int fail(const char* message) {
-    std::cerr << message << '\\n';
+    std::cerr << message << '\n';
     return 1;
 }
 
