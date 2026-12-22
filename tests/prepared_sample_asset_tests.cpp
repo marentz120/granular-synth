@@ -214,13 +214,61 @@ int test_retirement_backpressure_preserves_asset_owner()
 }
 } // namespace
 
+
+int test_borrowed_view_remains_valid_while_owner_is_transferred()
+{
+    DestructionCounter destroyed{};
+    auto prepared = PreparedSampleAsset::create_stereo(
+        {0.0F, 0.25F, 0.5F}, {1.0F, -0.5F, -1.0F});
+    if (!prepared)
+        return fail("stable-view fixture preparation failed");
+
+    const auto borrowed = prepared->view();
+    if (!borrowed)
+        return fail("stable-view fixture did not expose a view");
+    const auto* const left_address = borrowed->channel(0U).data();
+    const auto* const right_address = borrowed->channel(1U).data();
+
+    AssetHandle owner{prepared.release(), CountedDeleter{&destroyed}};
+    AssetCoordinator runtime;
+    if (!runtime.try_publish(std::move(owner))
+        || runtime.render_boundary() != RenderBoundaryResult::Activated)
+        return fail("stable-view owner transfer failed");
+
+    // Moving the owning handle through the coordinator must not move the asset
+    // object or its vectors. The borrowed spans remain valid while active.
+    if (borrowed->channel(0U).data() != left_address
+        || borrowed->channel(1U).data() != right_address
+        || borrowed->channel(0U)[2U] != 0.5F
+        || borrowed->channel(1U)[1U] != -0.5F
+        || destroyed.count.load(std::memory_order_relaxed) != 0U)
+        return fail("borrowed view changed or owner was reclaimed while active");
+
+    runtime.request_stop();
+    if (runtime.render_boundary() != RenderBoundaryResult::StopAcknowledged)
+        return fail("stable-view runtime stop was not acknowledged");
+    auto reclaimed = runtime.take_active_after_stop();
+    if (!reclaimed || !*reclaimed)
+        return fail("active asset owner was not returned after stop");
+    if (borrowed->channel(0U)[1U] != 0.25F
+        || borrowed->channel(1U)[2U] != -1.0F
+        || destroyed.count.load(std::memory_order_relaxed) != 0U)
+        return fail("borrowed view became invalid before owner reclamation");
+
+    reclaimed.reset();
+    if (destroyed.count.load(std::memory_order_relaxed) != 1U)
+        return fail("transferred asset was not reclaimed exactly once");
+    return 0;
+}
+
 int main()
 {
     if (test_mono_and_stereo_preparation() != 0
         || test_invalid_assets_are_not_published() != 0
         || test_generation_transfer_and_housekeeping_reclamation() != 0
         || test_render_boundary_moves_do_not_allocate() != 0
-        || test_retirement_backpressure_preserves_asset_owner() != 0)
+        || test_retirement_backpressure_preserves_asset_owner() != 0
+        || test_borrowed_view_remains_valid_while_owner_is_transferred() != 0)
         return 1;
 
     std::cout << "Prepared sample asset tests passed\n";
