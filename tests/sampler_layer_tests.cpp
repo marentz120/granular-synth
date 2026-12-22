@@ -116,6 +116,13 @@ int test_release_completion_retires_voice_for_all_playback_modes() {
             auto layer = SamplerLayer::create(voices);
             if (!layer || !layer->note_on(60U, *cursor, *envelope, loop_release))
                 return fail("release-retirement voice start failed");
+            if (loop_release) {
+                std::array<float, 1> attack_left{};
+                std::array<float, 1> attack_right{};
+                if (!layer->render_add(attack_left, attack_right)
+                    || !near(attack_left[0], 3.0F) || !near(attack_right[0], 3.0F))
+                    return fail("Loop Release sustain setup render failed");
+            }
             layer->note_off(60U);
 
             std::array<float, 4> left{};
@@ -132,7 +139,7 @@ int test_release_completion_retires_voice_for_all_playback_modes() {
                     std::span<float>{right.data(), render_frames}))
                 return fail("release render failed");
             if (loop_release) {
-                const float expected_first = 1.5F;
+                const float expected_first = 2.0F;
                 if (!near(left[0], expected_first) || !near(left[1], 0.0F)
                     || !near(right[0], expected_first) || !near(right[1], 0.0F))
                     return fail("Loop Release did not render the loop during envelope release");
