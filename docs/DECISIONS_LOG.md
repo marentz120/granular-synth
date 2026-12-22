@@ -498,3 +498,28 @@ Existing DEC-069 through DEC-072 and DEC-074 through DEC-076 remain classified a
 **Explicit exclusions:** No change to grain scheduling, voice allocation/retirement policy, DSP output, musical behavior, numeric budgets, queue topology, decoder, resampler or device/framework integration.
 
 **Review origin:** H-1 finding in the PR #58 review thread, 2026-12-22. This decision authorizes the bounded internal lifetime fix; it does not substitute for independent code review.
+
+
+### DEC-079 — Bind Sampler Playback Cursor to Prepared Runtime Generation
+
+**Status:** Approved under standing delegation for internal ownership/lifetime integration.  
+**Date:** 2026-12-22  
+**Owner:** Adam
+
+**Context:** DEC-076/078 establish a stable generation that owns PCM and runtime state constructed in place. The SamplerPlaybackCursor retains a borrowed SampleBufferView and must therefore be created inside that generation's stable runtime-state slot.
+
+**Decision:**
+- Add a concrete Sampler runtime-state fixture that stores the generation's borrowed SampleBufferView and constructs its SamplerPlaybackCursor during preparation.
+- Keep cursor creation and all optional storage construction outside Render.
+- Transfer the owning generation handle through the existing RuntimeActivationCoordinator.
+- Retired cursor state remains valid until Housekeeping receives and destroys its generation; active state is reclaimed only after acknowledged Render stop.
+- Do not alter interpolation, loop, envelope, voice allocation or musical behavior.
+
+**Acceptance:**
+- Headless tests render expected stereo PCM through a cursor borrowing the generation-owned asset.
+- Replacement transfers the old generation to Housekeeping without invalidating its cursor view.
+- Post-stop reclamation transfers the active generation out of Render before destruction.
+- Exact-head Debug, Release, TSan and ASan/UBSan CTest pass.
+- No Render allocation, deallocation, lock, wait, I/O or logging is introduced.
+
+**Explicit exclusions:** No Sampler voice-pool policy change, decoder, resampler, new queue, numeric capacity/budget, sample-rate guarantee or device/framework integration.
