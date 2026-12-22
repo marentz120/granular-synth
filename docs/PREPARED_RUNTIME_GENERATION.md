@@ -45,3 +45,17 @@ The gs.prepared_sampler_generation headless target constructs a SamplerPlaybackC
 The tests cover stereo sample reads and one-shot completion, replacement/retirement through the existing RuntimeActivationCoordinator, continued validity of the retired cursor until Housekeeping takes ownership, and active-generation transfer after acknowledged stop.
 
 This is concrete cursor-to-generation integration. It does not yet claim full SamplerVoice/SamplerLayer or four-layer engine generation aggregation.
+
+
+## Concrete Sampler layer and voice-pool integration
+
+The headless `gs.prepared_sampler_layer_generation` target constructs a `SamplerLayerRuntimeState` directly in the generation-owned optional slot. That state owns its fixed-capacity `SamplerVoice` array and a `SamplerLayer` whose borrowed span refers to that array. Each voice receives a `SamplerPlaybackCursor` built from the generation-owned immutable PCM view.
+
+The regression covers:
+- in-place state construction and a non-movable runtime-state assertion;
+- two simultaneous voices and deterministic rejection when caller-supplied capacity is exhausted;
+- stereo render output from both voices;
+- note-off and independent ADSR release progression;
+- voice retirement at envelope Idle and reuse of the released slot.
+
+This increment proves concrete SamplerLayer/SamplerVoice containment in a prepared generation. It does not yet aggregate four independent layer generations, integrate the Granular layer into the same owner, or change Sampler musical behavior.

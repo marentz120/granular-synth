@@ -247,7 +247,6 @@ The channel uses a compile-time-capacity ring buffer with one sentinel slot and 
 - The validator belongs to Loader/Housekeeping preparation, never the Render call path. It does not normalize, clamp, reject finite out-of-range samples, change source PCM, or impose a sample format/asset-size policy.
 - Add a conservative CMake source-token guard over production granular/core and granular/engine headers/sources for common mutex, wait, thread, file-I/O, console/logging and C allocation APIs.
 - The source-token guard is regression tooling only. It does not prove absence of indirect calls, aliases, platform APIs, syscalls, deallocation, unbounded algorithms, or complete real-time safety.
-
 **Implementation and acceptance:**
 - Header-only validator with deterministic first-error reporting.
 - Headless tests for valid mono/stereo, NaN, positive infinity and negative infinity detection, including channel/frame coordinates.
@@ -499,7 +498,6 @@ Existing DEC-069 through DEC-072 and DEC-074 through DEC-076 remain classified a
 
 **Review origin:** H-1 finding in the PR #58 review thread, 2026-12-22. This decision authorizes the bounded internal lifetime fix; it does not substitute for independent code review.
 
-
 ### DEC-079 — Bind Sampler Playback Cursor to Prepared Runtime Generation
 
 **Status:** Approved under standing delegation for internal ownership/lifetime integration.  
@@ -523,3 +521,32 @@ Existing DEC-069 through DEC-072 and DEC-074 through DEC-076 remain classified a
 - No Render allocation, deallocation, lock, wait, I/O or logging is introduced.
 
 **Explicit exclusions:** No Sampler voice-pool policy change, decoder, resampler, new queue, numeric capacity/budget, sample-rate guarantee or device/framework integration.
+
+### DEC-080 — Bind Sampler Layer and Voice Pool to Prepared Generation
+
+**Status:** Approved under standing delegation for internal ownership/lifetime integration.  
+**Date:** 2026-12-22  
+**Owner:** Adam
+
+**Context:** DEC-076/078 establish a stable generation that owns PCM and runtime state constructed in place. DEC-079 binds a SamplerPlaybackCursor to that generation, but the production SamplerLayer and its caller-owned SamplerVoice pool are still external borrowers. This internal integration slice proves that the layer's span into the voice pool and each voice's cursor borrowing the sample view share one stable owner.
+
+**Decision:**
+- Construct a runtime-state object directly in the generation-owned optional slot.
+- Store the borrowed immutable SampleBufferView and a caller-capacity fixed `std::array<SamplerVoice, N>` in that state.
+- Construct SamplerLayer during preparation from a span over that in-generation voice array; do not move the containing runtime state after the layer span is bound.
+- Construct each SamplerPlaybackCursor on note-on from the generation-owned sample view and pass it into the existing SamplerLayer/SamplerVoice path.
+- Keep all array, layer, envelope and cursor preparation outside Render. Render only uses the already-prepared voice pool and existing no-allocation Sampler code.
+- Preserve existing Sampler playback and envelope semantics. This increment does not alter Loop Release behavior, note mapping, voice stealing or any other musical policy.
+- Keep the existing RuntimeActivationCoordinator and ownership-transfer topology unchanged.
+
+**Acceptance:**
+- Headless tests construct the runtime state in place and statically reject a movable state type.
+- Tests prove two voices can render independently and caller-supplied capacity exhaustion is deterministic.
+- Tests prove stereo PCM output, note-off/release progression, voice retirement and reuse.
+- Exact-head macOS Debug/Release, Linux TSan and Linux ASan/UBSan CTest must pass.
+- No allocation, deallocation, lock, wait, I/O or logging is added to Render; no numeric resource budget or sample-rate/buffer guarantee is introduced.
+- Documentation records the ownership and lifetime contract.
+
+**Explicit exclusions:** No Granular changes, four-layer generation aggregation, new queue, voice stealing policy, Loop Release behavior change, decoder, resampler, device/framework/UI/plugin integration, numeric budget or release work.
+
+**Owner authorization:** Internal engineering implementation under the standing R1 delegation and DEC-077. No merge or release authority is created by this decision.
