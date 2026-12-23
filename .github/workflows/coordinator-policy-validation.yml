@@ -15,7 +15,11 @@ on:
       - ".github/agent-tasks/**"
       - ".github/ISSUE_TEMPLATE/agent-task.yml"
       - ".github/workflows/coordinator-policy-validation.yml"
-      - "scripts/validate_agent_tasks.py"\n      - "scripts/coordinator_state_machine.py"\n      - "scripts/evaluate_exact_sha_gate.py"\n      - "scripts/dispatch_preflight.py"\n      - "tests/coordinator/**"
+      - "scripts/validate_agent_tasks.py"
+      - "scripts/coordinator_state_machine.py"
+      - "scripts/evaluate_exact_sha_gate.py"
+      - "scripts/dispatch_preflight.py"
+      - "tests/coordinator/**"
 
 permissions:
   contents: read
@@ -35,7 +39,10 @@ jobs:
       - name: Validate task manifests
         run: python3 scripts/validate_agent_tasks.py
 
-      - name: Run coordinator control tests\n        run: python3 -m unittest discover -s tests/coordinator -p 'test_*.py' -v\n\n      - name: Confirm dispatch remains disabled
+      - name: Run coordinator control tests
+        run: python3 -m unittest discover -s tests/coordinator -p 'test_*.py' -v
+
+      - name: Confirm dispatch remains disabled
         run: |
           python3 - <<'PY'
           import json
