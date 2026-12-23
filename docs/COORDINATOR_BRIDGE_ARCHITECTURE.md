@@ -190,6 +190,19 @@ Any push after review invalidates the review gate. Any required workflow rerun m
 - Map Flowyble runs to GitHub task/run IDs.
 - GitHub remains canonical; disconnecting Flowyble must not stop or corrupt the workflow.
 
+## 10A. Implementation status — 2026-12-23
+
+The current PR branch now contains non-dispatching control-plane primitives:
+- `scripts/coordinator_state_machine.py`: explicit lifecycle transitions, authorization checks, evidence requirements, and stale-HEAD invalidation.
+- `scripts/evaluate_exact_sha_gate.py`: exact-HEAD Builder/CI/Reviewer evidence validation, reviewer allowlist and read-only attestation checks, Critical/High finding rejection, active authorization and changed-file scope checks.
+- `scripts/dispatch_preflight.py`: runner, identity, provenance and least-privilege attestation checks. This is a readiness audit only and always reports `dispatch_enabled: false`.
+- Unit tests cover valid and rejected transitions, stale evidence, identity separation, least privilege, and fail-closed conditions.
+- The existing base-triggered Standalone Core CI workflow now runs the coordinator Python suite so the branch can receive CI evidence before the new workflow file is merged.
+
+These scripts validate supplied evidence; they do not independently establish that a reviewer, runner, token permission, or governance decision is genuine. Those facts require trusted GitHub/runner attestations and an owner-approved identity allowlist. No external agent has been dispatched and no external permission has been changed.
+
+Owner policy update: conditional PR merge is authorized only after independent exact-SHA review, complete green CI on that same SHA, no unresolved Critical/High findings, and scope validation. This approval does not waive the active-governance-on-main requirement or any evidence gate. Release, tags, admin permissions and branch-protection changes remain prohibited without separate approval.
+
 ## 11. Required verification scenarios
 
 - Missing/invalid authorization blocks dispatch.
