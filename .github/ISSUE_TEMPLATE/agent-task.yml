@@ -1,0 +1,70 @@
+name: Coordinator task proposal
+description: Propose a bounded GRANULAR SYNTH task for policy review. This form does not dispatch agents.
+title: "[Coordinator] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form records a proposal only. It does not authorize implementation or dispatch Codex/Claude.
+  - type: input
+    id: task_id
+    attributes:
+      label: Task ID
+      description: Proposed stable identifier, for example GS-0001.
+      placeholder: GS-0001
+    validations:
+      required: true
+  - type: input
+    id: authorization
+    attributes:
+      label: Active authorization
+      description: DEC decision and exact source reference active on main. Unmerged PRs are not authorization.
+      placeholder: DEC-0XX — https://github.com/...
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: State the concrete engineering outcome.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: In-scope files and components
+      description: One path or component per line.
+    validations:
+      required: true
+  - type: textarea
+    id: exclusions
+    attributes:
+      label: Explicit exclusions
+      description: Include product behavior, musical behavior, merge/release and permission boundaries.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria and required checks
+      description: Measurable outcomes and tests.
+    validations:
+      required: true
+  - type: textarea
+    id: stop_conditions
+    attributes:
+      label: Stop conditions / owner decisions
+      description: Conditions that must stop execution and require Adam.
+    validations:
+      required: true
+  - type: checkboxes
+    id: review
+    attributes:
+      label: Required review policy
+      options:
+        - label: Independent reviewer, read-only, bound to exact HEAD SHA
+          required: true
+        - label: CI must pass on the exact reviewed HEAD SHA
+          required: true
+        - label: No automatic merge, release, or agent dispatch
+          required: true

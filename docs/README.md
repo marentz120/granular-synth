@@ -13,6 +13,7 @@
 | [GRANULAR_SYNTH_REQUIREMENTS.md](GRANULAR_SYNTH_REQUIREMENTS.md) | Requirement inventory and release tiers | Canonical requirements |
 | [R1_ACCEPTANCE_CRITERIA.md](R1_ACCEPTANCE_CRITERIA.md) | Product-level acceptance criteria | Coverage complete; execution pending |
 | [DSP_ARCHITECTURE.md](DSP_ARCHITECTURE.md) | Consolidated DSP/application architecture and implementation boundary | Architecture proposal; technical gates open |
+| [COORDINATOR_BRIDGE_ARCHITECTURE.md](COORDINATOR_BRIDGE_ARCHITECTURE.md) | GitHub-first agent coordination, exact-SHA gates and staged automation plan | Proposed; no dispatch enabled |
 | [PHASE3_STANDALONE_CLOSURE_DOSSIER.md](PHASE3_STANDALONE_CLOSURE_DOSSIER.md) | Canonical Phase 3 closure decisions, dependencies and evidence requirements | Phase 3 remains open |
 | [PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md](PHASE3_STANDALONE_ARCHITECTURE_READINESS_GATE.md) | SG-00…SG-11 objective readiness criteria | Gates remain open |
 | [DECISIONS_LOG.md](DECISIONS_LOG.md) | Product and technical decision authority | Living; DEC-061…063 approved |
