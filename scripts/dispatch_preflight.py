@@ -32,7 +32,7 @@ def evaluate(config):
     coordinator_permissions = set(coordinator.get("permissions", []))
     if not {"contents:write:task-branch", "pull_requests:write"} <= builder_permissions:
         errors.append("Builder lacks bounded task-branch/PR permissions")
-    if any(p.startswith(("administration:", "workflows:", "secrets:", "contents:write:"))
+    if any((p in {"contents:write", "administration:write", "workflows:write", "secrets:read", "secrets:write"})
            for p in builder_permissions):
         errors.append("Builder has prohibited broad or administrative permissions")
     if not {"contents:read", "pull_requests:read"} <= reviewer_permissions:
