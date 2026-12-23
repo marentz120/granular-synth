@@ -1,7 +1,6 @@
 name: Coordinator task proposal
 description: Propose a bounded GRANULAR SYNTH task for policy review. This form does not dispatch agents.
 title: "[Coordinator] "
-labels: ["agent:proposed"]
 body:
   - type: markdown
     attributes:
