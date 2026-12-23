@@ -26,6 +26,9 @@ jobs:
       - name: Validate task manifests
         run: python3 scripts/validate_agent_tasks.py
 
+      - name: Run coordinator validator tests
+        run: python3 -m unittest discover -s tests/coordinator -p 'test_*.py' -v
+
       - name: Confirm dispatch remains disabled
         run: |
           python3 - <<'PY'
