@@ -579,3 +579,29 @@ Existing DEC-069 through DEC-072 and DEC-074 through DEC-076 remain classified a
 **Explicit exclusions:** No four-layer aggregation, cross-generation activation policy, musical behavior change, voice stealing, new queue, numeric resource budget, sample-rate/buffer guarantee, decoder, resampler, device/framework/UI/plugin integration or release work.
 
 **Owner authorization:** Internal engineering integration within the standing R1 delegation and DEC-077.
+
+
+### DEC-082 — Four-Layer Prepared Generation Ownership
+
+**Status:** Approved by owner for bounded internal ownership implementation.  
+**Date:** 2026-12-23  
+**Owner:** Adam
+
+**Context:** PRs #62 and #63 validate concrete Sampler and Granular runtime-state lifetime patterns in separate headless fixtures. The production `FourLayerAudioEngine` remains a non-owning mixer whose `LayerEngine` entries and scratch spans are supplied by its caller. The existing per-layer generation runtime-state types are test-local, so the current evidence does not yet prove production ownership of four independent layer generations.
+
+**Proposal:** Introduce a non-copyable, non-movable `PreparedFourLayerGeneration` as one activation handle. It owns four independently prepared layer slots, each choosing a concrete Sampler or Granular generation type. Each slot owns its PCM asset, engine-specific runtime state and voice/grain storage. The aggregate owns render scratch storage and constructs the existing non-owning `FourLayerAudioEngine` only after all target storage is final. Publish/retire the complete aggregate as one `std::unique_ptr` through the existing `RuntimeActivationCoordinator`.
+
+**Constraints:**
+- Use closed compile-time engine alternatives; do not add virtual dispatch to Render.
+- All allocation, preparation, storage sizing and borrowed-pointer binding occur before publication.
+- No runtime state is moved after internal spans or pointers are bound.
+- Caller supplies capacities; no product-wide numeric resource budget or sample-rate/buffer guarantee is introduced.
+- A failed layer preparation rejects the complete candidate; active state remains unchanged.
+- Render remains free of allocation, deallocation, locks, waits, I/O and logging.
+- Preserve existing DSP and musical behavior.
+
+**Acceptance:** Four independent production layer generations support arbitrary Sampler/Granular combinations; mixed offline rendering exercises the production aggregate; replacement and retirement transfer the complete aggregate through the existing coordinator; failure atomicity and RT guards are covered; exact-head Debug, Release, TSan and ASan/UBSan CTest pass.
+
+**Explicit exclusions:** New queue topology, device/framework/UI/plugin integration, decoder, resampler, release packaging, numeric budgets and musical behavior changes.
+
+**Owner approval:** Adam explicitly approved the four-layer ownership composition in ChatGPT on 2026-12-25. Implementation is authorized within this exact internal lifetime/ownership scope and DEC-077. No merge, release, musical-behavior change or scope expansion authority is created.
