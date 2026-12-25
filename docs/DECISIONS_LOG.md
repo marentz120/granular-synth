@@ -583,7 +583,7 @@ Existing DEC-069 through DEC-072 and DEC-074 through DEC-076 remain classified a
 
 ### DEC-082 — Four-Layer Prepared Generation Ownership
 
-**Status:** Proposed; not owner-approved.  
+**Status:** Approved by owner for bounded internal ownership implementation.  
 **Date:** 2026-12-23  
 **Owner:** Adam
 
@@ -604,4 +604,4 @@ Existing DEC-069 through DEC-072 and DEC-074 through DEC-076 remain classified a
 
 **Explicit exclusions:** New queue topology, device/framework/UI/plugin integration, decoder, resampler, release packaging, numeric budgets and musical behavior changes.
 
-**Approval boundary:** This is a design proposal only. Implementation may proceed after the owner accepts the ownership composition if code inspection confirms it remains within the existing architecture. No merge or release authority is created.
+**Owner approval:** Adam explicitly approved the four-layer ownership composition in ChatGPT on 2026-12-25. Implementation is authorized within this exact internal lifetime/ownership scope and DEC-077. No merge, release, musical-behavior change or scope expansion authority is created.
