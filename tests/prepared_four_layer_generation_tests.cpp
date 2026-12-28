@@ -178,8 +178,15 @@ int test_failed_preparation_and_coordinator_replacement()
     auto first = make_valid();
     if (!first || !coordinator.try_publish(std::move(first)) || first)
         return fail("initial complete generation publication failed");
-    if (coordinator.render_boundary() != RenderBoundaryResult::Activated)
-        return fail("initial complete generation activation failed");
+    gs::test::resetRealtimeViolations();
+    RenderBoundaryResult initial_activation{};
+    {
+        gs::test::RealtimeSectionGuard guard;
+        initial_activation = coordinator.render_boundary();
+    }
+    if (initial_activation != RenderBoundaryResult::Activated
+        || gs::test::realtimeViolationCount() != 0U)
+        return fail("initial complete generation activation was not RT-safe");
 
     std::array<PreparedLayerPreparation, kLayerCount> invalid_specifications{
         sampler_spec(1.0F), granular_spec(2.0F),
@@ -197,16 +204,30 @@ int test_failed_preparation_and_coordinator_replacement()
     auto second = make_valid();
     if (!second || !coordinator.try_publish(std::move(second)) || second)
         return fail("replacement generation publication failed");
-    if (coordinator.render_boundary() != RenderBoundaryResult::Activated)
-        return fail("replacement generation activation failed");
+    gs::test::resetRealtimeViolations();
+    RenderBoundaryResult replacement_activation{};
+    {
+        gs::test::RealtimeSectionGuard guard;
+        replacement_activation = coordinator.render_boundary();
+    }
+    if (replacement_activation != RenderBoundaryResult::Activated
+        || gs::test::realtimeViolationCount() != 0U)
+        return fail("replacement generation activation was not RT-safe");
 
     auto retired = coordinator.try_take_retired();
     if (!retired || !*retired)
         return fail("prior complete generation was not retired for Housekeeping");
 
     coordinator.request_stop();
-    if (coordinator.render_boundary() != RenderBoundaryResult::StopAcknowledged)
-        return fail("Render stop acknowledgement failed");
+    gs::test::resetRealtimeViolations();
+    RenderBoundaryResult stop_result{};
+    {
+        gs::test::RealtimeSectionGuard guard;
+        stop_result = coordinator.render_boundary();
+    }
+    if (stop_result != RenderBoundaryResult::StopAcknowledged
+        || gs::test::realtimeViolationCount() != 0U)
+        return fail("Render stop acknowledgement was not RT-safe");
     auto active = coordinator.take_active_after_stop();
     if (!active || !*active)
         return fail("active generation was not transferred after stop acknowledgement");
