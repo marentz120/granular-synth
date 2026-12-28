@@ -173,7 +173,9 @@ public:
                 }
             }
 
-            std::array<LayerEngine, kLayerCount> engines{};
+            std::array<LayerEngine, kLayerCount> engines{
+                LayerEngine::silent(), LayerEngine::silent(),
+                LayerEngine::silent(), LayerEngine::silent()};
             for (std::size_t index = 0U; index < kLayerCount; ++index)
             {
                 if (auto* sampler = std::get_if<std::unique_ptr<SamplerGeneration>>(
