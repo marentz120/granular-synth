@@ -42,8 +42,10 @@ struct BlockFixture final
         if (!main_bus || !empty_input)
             return std::nullopt;
 
-        std::array<AudioBusView, kLayerCount> layer_outputs{};
-        std::array<ConstAudioBusView, kLayerCount> layer_inputs{};
+        std::array<AudioBusView, kLayerCount> layer_outputs{
+            *main_bus, *main_bus, *main_bus, *main_bus};
+        std::array<ConstAudioBusView, kLayerCount> layer_inputs{
+            *empty_input, *empty_input, *empty_input, *empty_input};
         for (std::size_t index = 0U; index < kLayerCount; ++index)
         {
             auto bus = AudioBusView::create(
