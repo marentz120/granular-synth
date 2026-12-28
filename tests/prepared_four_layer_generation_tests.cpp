@@ -1,0 +1,224 @@
+#include "granular/engine/prepared_four_layer_generation.hpp"
+#include "gs/test/RtGuard.h"
+
+#include <array>
+#include <cmath>
+#include <iostream>
+#include <memory>
+#include <span>
+#include <utility>
+#include <vector>
+
+namespace
+{
+using namespace granular::core;
+
+int fail(const char* message)
+{
+    std::cerr << message << '\n';
+    return 1;
+}
+
+bool near(float actual, float expected) noexcept
+{
+    return std::abs(actual - expected) <= 1.0e-5F;
+}
+
+template <std::size_t Frames>
+struct BlockFixture final
+{
+    std::array<std::array<float, Frames>, 2U> main{};
+    std::array<std::array<std::array<float, Frames>, 2U>, kLayerCount> layers{};
+
+    [[nodiscard]] std::optional<ProcessBlockView> make_block()
+    {
+        constexpr FrameCount frame_count{Frames};
+        constexpr Generation generation{91U};
+        const auto main_bus = AudioBusView::create(
+            {std::span<float>{main[0]}, std::span<float>{main[1]}}, 2U, frame_count);
+        const auto empty_input = ConstAudioBusView::create({}, 0U, frame_count);
+        if (!main_bus || !empty_input)
+            return std::nullopt;
+
+        std::array<AudioBusView, kLayerCount> layer_outputs{};
+        std::array<ConstAudioBusView, kLayerCount> layer_inputs{};
+        for (std::size_t index = 0U; index < kLayerCount; ++index)
+        {
+            auto bus = AudioBusView::create(
+                {std::span<float>{layers[index][0]},
+                 std::span<float>{layers[index][1]}},
+                2U, frame_count);
+            if (!bus)
+                return std::nullopt;
+            layer_outputs[index] = *bus;
+            layer_inputs[index] = *empty_input;
+        }
+
+        const auto rate = SampleRate::from_hz(48000.0);
+        const auto capacity = RenderCapacity::create(frame_count, generation);
+        if (!rate || !capacity)
+            return std::nullopt;
+        return ProcessBlockView::create(
+            *main_bus, layer_outputs, std::span<const ConstAudioBusView>{},
+            layer_inputs, frame_count, *rate, *capacity, generation, nullptr);
+    }
+};
+
+[[nodiscard]] PreparedLayerPreparation sampler_spec(float value)
+{
+    return SamplerLayerPreparation{
+        PreparedSampleAsset::create_mono(std::vector<float>(8U, value)), 2U};
+}
+
+[[nodiscard]] PreparedLayerPreparation granular_spec(float value)
+{
+    GranularLayerPreparation preparation{};
+    preparation.asset = PreparedSampleAsset::create_mono(
+        std::vector<float>(8U, value));
+    preparation.voice_capacity = 2U;
+    preparation.grains_per_voice = 8U;
+    preparation.window = {1.0F, 1.0F, 1.0F, 1.0F};
+    preparation.grain_size_frames = 4U;
+    preparation.spawn_interval_frames = 4U;
+    preparation.initial_scan_position = 0.0;
+    preparation.scan_increment = 0.0;
+    preparation.default_playback_increment = 1.0;
+    return preparation;
+}
+
+int test_all_sampler_all_granular_and_mixed_aggregates()
+{
+    const auto envelope = EnvelopeParameters::create(0U, 0U, 1.0F, 0U);
+    if (!envelope)
+        return fail("four-layer envelope fixture failed");
+
+    const std::array<std::array<bool, kLayerCount>, 3U> combinations{{
+        {{true, true, true, true}},
+        {{false, false, false, false}},
+        {{true, false, false, true}}
+    }};
+
+    for (const auto& combination : combinations)
+    {
+        std::array<PreparedLayerPreparation, kLayerCount> specifications{};
+        for (std::size_t index = 0U; index < kLayerCount; ++index)
+        {
+            const float value = static_cast<float>(index + 1U);
+            specifications[index] = combination[index]
+                ? sampler_spec(value) : granular_spec(value);
+        }
+
+        auto generation = PreparedFourLayerGeneration::prepare(
+            std::move(specifications), 4U);
+        if (!generation)
+            return fail("valid four-layer combination failed preparation");
+
+        for (std::size_t index = 0U; index < kLayerCount; ++index)
+        {
+            const auto started = combination[index]
+                ? generation->sampler_note_on(index, 60U,
+                    0.0, 1.0, *envelope)
+                : generation->granular_note_on(index, 60U, *envelope, 1.0);
+            if (!started)
+                return fail("prepared four-layer slot rejected note-on");
+        }
+
+        BlockFixture<4U> fixture;
+        auto block = fixture.make_block();
+        if (!block)
+            return fail("four-layer aggregate process block creation failed");
+
+        gs::test::resetRealtimeViolations();
+        {
+            gs::test::RealtimeSectionGuard guard;
+            if (!generation->process(*block))
+                return fail("prepared four-layer aggregate render failed");
+        }
+        if (gs::test::realtimeViolationCount() != 0U)
+            return fail("prepared four-layer render allocated or deallocated");
+
+        for (std::size_t index = 0U; index < kLayerCount; ++index)
+        {
+            const float expected = static_cast<float>(index + 1U);
+            for (std::size_t frame = 0U; frame < 4U; ++frame)
+            {
+                if (!near(fixture.layers[index][0][frame], expected)
+                    || !near(fixture.layers[index][1][frame], expected))
+                    return fail("aggregate layer routing changed its expected output");
+            }
+        }
+        for (std::size_t frame = 0U; frame < 4U; ++frame)
+        {
+            if (!near(fixture.main[0][frame], 10.0F)
+                || !near(fixture.main[1][frame], 10.0F))
+                return fail("aggregate master sum did not include all four layers");
+        }
+    }
+    return 0;
+}
+
+int test_failed_preparation_and_coordinator_replacement()
+{
+    using Coordinator =
+        RuntimeActivationCoordinator<std::unique_ptr<PreparedFourLayerGeneration>, 2U, 1U>;
+
+    auto make_valid = [] {
+        std::array<PreparedLayerPreparation, kLayerCount> specifications{
+            sampler_spec(1.0F), granular_spec(2.0F),
+            sampler_spec(3.0F), granular_spec(4.0F)};
+        return PreparedFourLayerGeneration::prepare(
+            std::move(specifications), 4U);
+    };
+
+    Coordinator coordinator;
+    auto first = make_valid();
+    if (!first || !coordinator.try_publish(std::move(first)) || first)
+        return fail("initial complete generation publication failed");
+    if (coordinator.render_boundary() != RenderBoundaryResult::Activated)
+        return fail("initial complete generation activation failed");
+
+    std::array<PreparedLayerPreparation, kLayerCount> invalid_specifications{
+        sampler_spec(1.0F), granular_spec(2.0F),
+        sampler_spec(3.0F), granular_spec(4.0F)};
+    auto* invalid_sampler =
+        std::get_if<SamplerLayerPreparation>(&invalid_specifications[0]);
+    if (invalid_sampler == nullptr)
+        return fail("invalid preparation fixture construction failed");
+    invalid_sampler->voice_capacity = 0U;
+    auto rejected = PreparedFourLayerGeneration::prepare(
+        std::move(invalid_specifications), 4U);
+    if (rejected || !coordinator.has_active_for_testing())
+        return fail("failed preparation disturbed the active generation");
+
+    auto second = make_valid();
+    if (!second || !coordinator.try_publish(std::move(second)) || second)
+        return fail("replacement generation publication failed");
+    if (coordinator.render_boundary() != RenderBoundaryResult::Activated)
+        return fail("replacement generation activation failed");
+
+    auto retired = coordinator.try_take_retired();
+    if (!retired || !*retired)
+        return fail("prior complete generation was not retired for Housekeeping");
+
+    coordinator.request_stop();
+    if (coordinator.render_boundary() != RenderBoundaryResult::StopAcknowledged)
+        return fail("Render stop acknowledgement failed");
+    auto active = coordinator.take_active_after_stop();
+    if (!active || !*active)
+        return fail("active generation was not transferred after stop acknowledgement");
+    return 0;
+}
+} // namespace
+
+int main()
+{
+    static_assert(!std::is_copy_constructible_v<PreparedFourLayerGeneration>);
+    static_assert(!std::is_move_constructible_v<PreparedFourLayerGeneration>);
+
+    if (test_all_sampler_all_granular_and_mixed_aggregates() != 0
+        || test_failed_preparation_and_coordinator_replacement() != 0)
+        return 1;
+
+    std::cout << "Prepared four-layer generation tests passed\n";
+    return 0;
+}
