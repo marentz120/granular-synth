@@ -605,3 +605,16 @@ Existing DEC-069 through DEC-072 and DEC-074 through DEC-076 remain classified a
 **Explicit exclusions:** New queue topology, device/framework/UI/plugin integration, decoder, resampler, release packaging, numeric budgets and musical behavior changes.
 
 **Owner approval:** Adam explicitly approved the four-layer ownership composition in ChatGPT on 2026-12-25. Implementation is authorized within this exact internal lifetime/ownership scope and DEC-077. No merge, release, musical-behavior change or scope expansion authority is created.
+
+
+### DEC-082 — Implementation Evidence (PR #66)
+
+The bounded production implementation is recorded in PR #66, `R1: implement owner-approved four-layer prepared generation`.
+
+- `include/granular/engine/prepared_four_layer_generation.hpp` adds the non-copyable/non-movable aggregate owner and caller-supplied Sampler/Granular preparation specifications.
+- Four independently owned `PreparedSampleGeneration` instances keep each PCM asset and its engine-specific runtime state stable. The aggregate owns all render scratch storage and binds the existing `FourLayerAudioEngine` only after preparation is complete.
+- The aggregate is a single `std::unique_ptr` activation handle and is compatible with the existing `RuntimeActivationCoordinator`; no queue topology or capacity policy is changed.
+- `gs.prepared_four_layer_generation` exercises all-Sampler, all-Granular and mixed production aggregates, independent layer routing, master summation, failed-preparation atomicity, replacement, retirement, stop handoff and selected RT allocation/deallocation guards for Render and activation boundaries.
+- No musical behavior, DSP policy, device/framework integration or release scope is changed.
+
+Validation checkpoint on code SHA `f4e79fbdb5e7adb3d40c029a2974bca0296a1b14` (2026-12-28): Linux ASan/UBSan Build and all 26 CTest targets passed; Linux TSan Build and both configured ownership tests passed. macOS Debug and Release were still queued at that checkpoint. Subsequent changes add activation-boundary RT guards and this implementation record; exact-head validation must be re-established on the resulting SHA before the gate is considered complete.
