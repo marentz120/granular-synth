@@ -257,8 +257,9 @@ int test_all_sampler_all_granular_and_mixed_aggregates()
                 return fail("note-off render allocated or deallocated");
             for (std::size_t layer = 0U; layer < kLayerCount; ++layer)
             {
-                const float expected = (layer == index ? 1.0F : 2.0F)
-                    * static_cast<float>(layer + 1U);
+                const float voice_count = layer < index
+                    ? 0.0F : (layer == index ? 1.0F : 2.0F);
+                const float expected = voice_count * static_cast<float>(layer + 1U);
                 for (std::size_t frame = 0U; frame < 4U; ++frame)
                 {
                     if (!near(one_note_left.layers[layer][0][frame], expected)
