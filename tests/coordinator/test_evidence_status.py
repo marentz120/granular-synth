@@ -45,10 +45,12 @@ class EvidenceTests(unittest.TestCase):
 class StatusTests(unittest.TestCase):
     def task(self):
         return {"task_id": "GS-0067", "pr_state": "open", "head_sha": SHA,
-            "authorization_active": True, "dispatch_enabled": False, "critical_high_findings": 0,\n            "builder_identity": "codex:builder-1",
+            "authorization_active": True, "dispatch_enabled": False, "critical_high_findings": 0,
+            "builder_identity": "codex:builder-1",
             "checks": [{"head_sha": SHA, "status": "completed", "conclusion": "success"}],
             "reviews": [{"head_sha": SHA, "state": "APPROVED", "independent": True,
-                         "read_only": True, "identity_verified": True,\n                         "reviewer_identity": "claude:reviewer-1"}]}
+                         "read_only": True, "identity_verified": True,
+                         "reviewer_identity": "claude:reviewer-1"}]}
 
     def test_complete_exact_head_evidence_passes(self):
         self.assertEqual(classify(self.task())["status"], "PASSED")
@@ -115,7 +117,8 @@ class StatusTests(unittest.TestCase):
         task = self.task()
         task["critical_high_findings"] = 1
         self.assertEqual(classify(task)["status"], "BLOCKED")
-\n    def test_dispatch_is_always_disabled(self):
+
+    def test_dispatch_is_always_disabled(self):
         task = self.task()
         task["dispatch_enabled"] = True
         self.assertEqual(classify(task)["status"], "BLOCKED")
