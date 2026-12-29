@@ -1,6 +1,7 @@
 {
   "task_id": "GS-0068",
   "title": "Coordinator Bridge Stage 1 non-dispatching completion",
+  "base_branch": "architecture/coordinator-bridge-design-v0",
   "authorization": {
     "decision_id": "DEC-077",
     "source_ref": "https://github.com/marentz120/granular-synth/pull/61",
@@ -14,7 +15,9 @@
     "scripts/validate_agent_tasks.py",
     "scripts/evaluate_exact_sha_gate.py",
     "scripts/dispatch_preflight.py",
+    "scripts/github_snapshot.py",
     "tests/coordinator/**",
+    ".github/agent-tasks/**",
     ".github/workflows/coordinator-policy-validation.yml"
   ],
   "exclusions": [
