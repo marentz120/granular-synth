@@ -12,7 +12,6 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import quote
 
 from coordinator_status import classify
 
@@ -218,7 +217,13 @@ def collect_snapshot(repository: str, pr_number: int, task_id: str, token: str,
         optional=True,
     )
 
-    if not all(isinstance(value, list) for value in (reviews, checks.get("check_runs", []), commits, changed_files)):
+    if (
+        not isinstance(reviews, list)
+        or not isinstance(checks, dict)
+        or not isinstance(checks.get("check_runs"), list)
+        or not isinstance(commits, list)
+        or not isinstance(changed_files, list)
+    ):
         raise RuntimeError("GitHub PR, review, check or commit response has an unexpected shape")
     if not isinstance(main_ref, dict):
         raise RuntimeError("cannot verify current main ref")
