@@ -1,0 +1,105 @@
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+
+from github_snapshot import normalize_snapshot
+
+
+HEAD = "a" * 40
+
+
+def task_manifest():
+    return {
+        "task_id": "GS-0068",
+        "authorization": {"decision_id": "DEC-077"},
+        "required_checks": ["Coordinator Policy Validation"],
+    }
+
+
+def github_fixtures():
+    return {
+        "repository": "marentz120/granular-synth",
+        "pr_number": 68,
+        "task": task_manifest(),
+        "pr": {
+            "state": "open",
+            "head": {"sha": HEAD},
+            "base": {"ref": "architecture/coordinator-bridge-design-v0", "sha": "b" * 40},
+        },
+        "reviews": [
+            {
+                "commit_id": HEAD,
+                "state": "APPROVED",
+                "submitted_at": "2026-12-29T10:00:00Z",
+                "user": {"id": 202, "login": "reviewer-account"},
+            }
+        ],
+        "check_runs": [
+            {
+                "name": "Validate task contract (non-dispatching)",
+                "head_sha": HEAD,
+                "status": "completed",
+                "conclusion": "success",
+                "completed_at": "2026-12-29T10:00:00Z",
+                "details_url": "https://github.com/example/checks/1",
+            }
+        ],
+        "commits": [{"author": {"id": 101, "login": "builder-account"}}],
+        "changed_files": [{"filename": "scripts/coordinator_status.py"}],
+        "main_sha": "c" * 40,
+        "decisions_log": "",
+        "identity_policy": {},
+    }
+
+
+class GitHubSnapshotTests(unittest.TestCase):
+    def test_raw_github_review_does_not_imply_trusted_identity_or_read_only(self):
+        report = normalize_snapshot(**github_fixtures())
+        snapshot = report["snapshot"]
+        self.assertFalse(snapshot["authorization_active"])
+        self.assertFalse(snapshot["builder_identity_verified"])
+        self.assertFalse(snapshot["reviews"][0]["identity_verified"])
+        self.assertFalse(snapshot["reviews"][0]["read_only"])
+        self.assertEqual(report["projection"]["status"], "BLOCKED")
+        self.assertFalse(report["dispatch_enabled"])
+
+    def test_owner_allowlist_is_read_from_explicit_main_decision_text(self):
+        fixtures = github_fixtures()
+        fixtures["decisions_log"] = (
+            "### DEC-077 - Coordinator authorization\n"
+            "**Status:** Approved\n"
+            "Approved for bounded internal engineering.\n"
+        )
+        fixtures["identity_policy"] = {
+            "builder_github_ids": ["101"],
+            "reviewer_github_ids": ["202"],
+            "read_only_reviewer_github_ids": ["202"],
+        }
+        report = normalize_snapshot(**fixtures)
+        self.assertTrue(report["snapshot"]["authorization_active"])
+        self.assertTrue(report["snapshot"]["builder_identity_verified"])
+        self.assertTrue(report["snapshot"]["reviews"][0]["identity_verified"])
+        self.assertTrue(report["snapshot"]["reviews"][0]["read_only"])
+        # GitHub API reviews alone do not attest a complete Critical/High findings count.
+        self.assertIsNone(report["snapshot"]["critical_high_findings"])
+        self.assertEqual(report["projection"]["status"], "BLOCKED")
+
+    def test_review_on_old_head_is_not_current(self):
+        fixtures = github_fixtures()
+        fixtures["reviews"][0]["commit_id"] = "d" * 40
+        report = normalize_snapshot(**fixtures)
+        self.assertEqual(report["snapshot"]["reviews"][0]["head_sha"], "d" * 40)
+        self.assertEqual(report["projection"]["status"], "BLOCKED")
+
+    def test_snapshot_includes_changed_files_and_exact_base(self):
+        report = normalize_snapshot(**github_fixtures())
+        self.assertEqual(report["head_sha"], HEAD)
+        self.assertEqual(report["base_branch"], "architecture/coordinator-bridge-design-v0")
+        self.assertEqual(report["changed_files"], ["scripts/coordinator_status.py"])
+        self.assertEqual(report["main_sha"], "c" * 40)
+
+
+if __name__ == "__main__":
+    unittest.main()
