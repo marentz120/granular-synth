@@ -19,12 +19,16 @@ on:
       - "scripts/coordinator_state_machine.py"
       - "scripts/coordinator_evidence.py"
       - "scripts/coordinator_status.py"
+      - "scripts/github_snapshot.py"
+      - ".github/coordinator/**"
       - "scripts/evaluate_exact_sha_gate.py"
       - "scripts/dispatch_preflight.py"
       - "tests/coordinator/**"
 
 permissions:
   contents: read
+  pull-requests: read
+  checks: read
 
 jobs:
   validate-task-contract:
@@ -43,6 +47,15 @@ jobs:
 
       - name: Run coordinator control tests
         run: python3 -m unittest discover -s tests/coordinator -p 'test_*.py' -v
+
+      - name: Capture authoritative GitHub snapshot (read-only)
+        if: github.event_name == 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PULL_REQUEST_NUMBER: ${{ github.event.pull_request.number }}
+          TASK_ID: GS-0068
+        run: python3 scripts/github_snapshot.py
 
       - name: Confirm dispatch remains disabled
         run: |
