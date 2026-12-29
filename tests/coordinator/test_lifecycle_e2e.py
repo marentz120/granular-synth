@@ -86,7 +86,23 @@ class CoordinatorLifecycleE2ETests(unittest.TestCase):
             self.assertEqual(records[-1]["head_sha"], HEAD)
 
             invalidated = invalidate_for_new_head(HEAD, NEW_HEAD, state)
-            self.assertEqual(invalidated, State.CI_PENDING)
+            self.assertEqual(invalidated, State.BUILDING)
+            with self.assertRaises(TransitionError):
+                transition(
+                    invalidated,
+                    State.BUILT,
+                    Evidence(builder_commit_sha=HEAD),
+                    current_head_sha=NEW_HEAD,
+                )
+            self.assertEqual(
+                transition(
+                    invalidated,
+                    State.BUILT,
+                    Evidence(builder_commit_sha=NEW_HEAD),
+                    current_head_sha=NEW_HEAD,
+                ),
+                State.BUILT,
+            )
             self._record(
                 audit,
                 state,
