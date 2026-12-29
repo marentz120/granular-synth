@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 
-from github_snapshot import normalize_snapshot
+from github_snapshot import normalize_snapshot, render_step_summary
 
 
 HEAD = "a" * 40
@@ -89,9 +89,26 @@ class GitHubSnapshotTests(unittest.TestCase):
     def test_review_on_old_head_is_not_current(self):
         fixtures = github_fixtures()
         fixtures["reviews"][0]["commit_id"] = "d" * 40
+        fixtures["decisions_log"] = (
+            "### DEC-077 - Coordinator authorization\\n"
+            "**Status:** Approved\\n"
+        )
+        fixtures["identity_policy"] = {
+            "builder_github_ids": ["101"],
+            "reviewer_github_ids": ["202"],
+            "read_only_reviewer_github_ids": ["202"],
+        }
         report = normalize_snapshot(**fixtures)
         self.assertEqual(report["snapshot"]["reviews"][0]["head_sha"], "d" * 40)
-        self.assertEqual(report["projection"]["status"], "BLOCKED")
+        self.assertEqual(report["projection"]["status"], "STALE")
+
+    def test_actions_summary_contains_status_and_snapshot_digest(self):
+        report = normalize_snapshot(**github_fixtures())
+        summary = render_step_summary(report)
+        self.assertIn("Coordinator — authoritative GitHub snapshot", summary)
+        self.assertIn(f"`{HEAD}`", summary)
+        self.assertIn("Snapshot SHA-256:", summary)
+        self.assertIn("Dispatch enabled: `false`", summary)
 
     def test_snapshot_includes_changed_files_and_exact_base(self):
         report = normalize_snapshot(**github_fixtures())
