@@ -14,6 +14,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+from coordinator_evidence import append_evidence, make_transition_record
 from coordinator_status import classify
 
 
@@ -279,6 +280,32 @@ def render_step_summary(report: dict) -> str:
     return "\n".join(rows)
 
 
+def write_evidence_bundle(report: dict, snapshot_path: str | Path,
+                         audit_path: str | Path) -> dict:
+    """Persist one exact-HEAD snapshot and one hash-chained lifecycle evidence record."""
+    snapshot_target = Path(snapshot_path)
+    audit_target = Path(audit_path)
+    snapshot_target.parent.mkdir(parents=True, exist_ok=True)
+    snapshot_target.write_text(
+        json.dumps(report, sort_keys=True, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    snapshot = report["snapshot"]
+    record = make_transition_record(
+        task_id=report["task_id"],
+        prior_state="GITHUB_SNAPSHOT_COLLECTED",
+        new_state=report["projection"]["status"],
+        head_sha=report["head_sha"],
+        actor="github-actions:coordinator-policy-validation",
+        actor_source="github-api-read-only",
+        policy_decision=report["projection"]["status"],
+        ci_evidence=snapshot["checks"],
+        review_evidence=snapshot["reviews"],
+        timestamp=report["collected_at"],
+    )
+    return append_evidence(audit_target, record)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repository", default=os.environ.get("GITHUB_REPOSITORY", ""))
@@ -299,6 +326,18 @@ def main() -> int:
 
     rendered = json.dumps(report, sort_keys=True, indent=2)
     print(rendered)
+    snapshot_path = os.environ.get("COORDINATOR_SNAPSHOT_PATH")
+    audit_path = os.environ.get("COORDINATOR_AUDIT_PATH")
+    if snapshot_path or audit_path:
+        if not snapshot_path or not audit_path:
+            print("SNAPSHOT_ERROR: both evidence output paths must be configured", file=sys.stderr)
+            return 1
+        try:
+            stored_record = write_evidence_bundle(report, snapshot_path, audit_path)
+        except (OSError, ValueError) as exc:
+            print(f"EVIDENCE_WRITE_ERROR: {exc}", file=sys.stderr)
+            return 1
+        print(f"EVIDENCE_RECORD_HASH={stored_record['record_hash']}")
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
         with Path(summary_path).open("a", encoding="utf-8") as summary_file:
