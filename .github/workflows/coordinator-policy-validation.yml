@@ -29,6 +29,7 @@ permissions:
   contents: read
   pull-requests: read
   checks: read
+  artifact-metadata: write
 
 jobs:
   validate-task-contract:
@@ -55,7 +56,22 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           PULL_REQUEST_NUMBER: ${{ github.event.pull_request.number }}
           TASK_ID: GS-0068
+          COORDINATOR_SNAPSHOT_PATH: ${{ runner.temp }}/coordinator-snapshot.json
+          COORDINATOR_AUDIT_PATH: ${{ runner.temp }}/coordinator-audit.jsonl
         run: python3 scripts/github_snapshot.py
+
+      - name: Upload exact-HEAD coordinator evidence
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coordinator-evidence-pr-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
+          path: |
+            ${{ runner.temp }}/coordinator-snapshot.json
+            ${{ runner.temp }}/coordinator-audit.jsonl
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 9
+          overwrite: false
 
       - name: Confirm dispatch remains disabled
         run: |
