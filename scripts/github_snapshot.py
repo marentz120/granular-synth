@@ -150,6 +150,13 @@ def normalize_snapshot(
         "task_id": task.get("task_id", "UNKNOWN"),
         "pr_state": pr.get("state", "unknown"),
         "head_sha": head_sha,
+        "base_branch": pr.get("base", {}).get("ref", ""),
+        "expected_base_branch": task.get("base_branch", ""),
+        "changed_files": [
+            item.get("filename") for item in changed_files
+            if isinstance(item, dict) and isinstance(item.get("filename"), str)
+        ],
+        "allowed_paths": task.get("scope", []),
         "authorization_active": _decision_is_active(decisions_log, decision_id),
         "dispatch_enabled": False,
         "builder_identity": builder_identity,
