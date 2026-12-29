@@ -120,6 +120,7 @@ def main():
         validate_schema(load_json(schema_path))
 
         manifests = sorted(path for path in ROOT.glob("*.json") if path.name != "schema.json")
+        require(bool(manifests), "no task manifests found; refusing an empty coordinator contract")
         seen_ids = set()
         for path in manifests:
             task_id = validate_manifest(path, load_json(path))
