@@ -129,8 +129,10 @@ class CoordinatorLifecycleE2ETests(unittest.TestCase):
  "builder_identity_ids": ["codex:builder-1"],
                 "builder_identity_verified": True,
                 "critical_high_findings": 0,
+                "required_checks": ["coordinator-ci"],
                 "checks": [
-                    {"head_sha": HEAD, "status": "completed", "conclusion": "success"}
+                    {"name": "coordinator-ci", "head_sha": HEAD,
+                     "status": "completed", "conclusion": "success"}
                 ],
                 "reviews": [
                     {
