@@ -48,7 +48,8 @@ class StatusTests(unittest.TestCase):
             "authorization_active": True, "dispatch_enabled": False, "critical_high_findings": 0,
             "builder_identity": "codex:builder-1",
  "builder_identity_ids": ["codex:builder-1"], "builder_identity_verified": True,
-            "required_checks": ["coordinator-ci"],\n            "checks": [{"name": "coordinator-ci", "head_sha": SHA, "status": "completed", "conclusion": "success"}],
+            "required_checks": ["coordinator-ci"],
+            "checks": [{"name": "coordinator-ci", "head_sha": SHA, "status": "completed", "conclusion": "success"}],
             "reviews": [{"head_sha": SHA, "state": "APPROVED", "independent": True,
                          "read_only": True, "identity_verified": True,
                          "reviewer_identity": "claude:reviewer-1"}]}
