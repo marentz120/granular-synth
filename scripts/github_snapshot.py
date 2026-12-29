@@ -155,6 +155,7 @@ def normalize_snapshot(
         "builder_identity": builder_identity,
         "builder_identity_ids": builder_identity_ids,
         "builder_identity_verified": builder_verified,
+        "required_checks": task.get("required_checks", []),
         "checks": normalized_checks,
         "reviews": normalized_reviews,
         # GitHub review records do not, by themselves, prove that structured findings
