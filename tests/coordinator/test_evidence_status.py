@@ -48,7 +48,7 @@ class StatusTests(unittest.TestCase):
             "authorization_active": True, "dispatch_enabled": False, "critical_high_findings": 0,
             "builder_identity": "codex:builder-1",
  "builder_identity_ids": ["codex:builder-1"], "builder_identity_verified": True,
-            "checks": [{"head_sha": SHA, "status": "completed", "conclusion": "success"}],
+            "required_checks": ["coordinator-ci"],\n            "checks": [{"name": "coordinator-ci", "head_sha": SHA, "status": "completed", "conclusion": "success"}],
             "reviews": [{"head_sha": SHA, "state": "APPROVED", "independent": True,
                          "read_only": True, "identity_verified": True,
                          "reviewer_identity": "claude:reviewer-1"}]}
@@ -86,6 +86,25 @@ class StatusTests(unittest.TestCase):
         task["authorization_active"] = False
         self.assertEqual(classify(task)["status"], "BLOCKED")
 
+
+    def test_missing_required_check_blocks_even_when_another_check_passes(self):
+        task = self.task()
+        task["required_checks"].append("release-ci")
+        self.assertEqual(classify(task)["status"], "MISSING")
+
+    def test_all_declared_required_checks_must_pass(self):
+        task = self.task()
+        task["required_checks"].append("release-ci")
+        task["checks"].append({
+            "name": "release-ci", "head_sha": SHA,
+            "status": "completed", "conclusion": "failure",
+        })
+        self.assertEqual(classify(task)["status"], "FAILED")
+
+    def test_duplicate_required_check_names_are_rejected(self):
+        task = self.task()
+        task["required_checks"].append("coordinator-ci")
+        self.assertEqual(classify(task)["status"], "MISSING")
 
     def test_skipped_or_neutral_required_check_cannot_pass(self):
         for conclusion in ("skipped", "neutral"):
