@@ -21,7 +21,7 @@ def classify(task: dict) -> dict:
 
     required = {
         "task_id", "pr_state", "head_sha", "checks", "reviews",
-        "authorization_active", "builder_identity", "builder_identity_verified",
+        "authorization_active", "builder_identity", "builder_identity_ids", "builder_identity_verified",
     }
     missing = sorted(required - task.keys())
     if missing:
@@ -46,8 +46,15 @@ def classify(task: dict) -> dict:
         return _result(task_id, "MISSING", "current PR HEAD SHA is missing or malformed")
 
     builder_identity = task["builder_identity"]
+    builder_identity_ids = task["builder_identity_ids"]
     if not isinstance(builder_identity, str) or not builder_identity.strip():
         return _result(task_id, "BLOCKED", "Builder identity is missing or unverified")
+    if (
+        not isinstance(builder_identity_ids, list)
+        or not builder_identity_ids
+        or any(not isinstance(identity, str) or not identity.strip() for identity in builder_identity_ids)
+    ):
+        return _result(task_id, "BLOCKED", "Builder identity set is missing or malformed")
     if task["builder_identity_verified"] is not True:
         return _result(task_id, "BLOCKED", "Builder identity provenance is not verified")
 
@@ -90,7 +97,7 @@ def classify(task: dict) -> dict:
             and review.get("identity_verified") is True
             and isinstance(reviewer_identity, str)
             and reviewer_identity.strip()
-            and reviewer_identity != builder_identity
+            and reviewer_identity not in builder_identity_ids
         ):
             valid.append(review)
     if not valid:
