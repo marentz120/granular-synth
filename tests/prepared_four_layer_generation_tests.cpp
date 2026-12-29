@@ -315,10 +315,28 @@ int test_failed_preparation_and_coordinator_replacement()
             std::move(specifications), 4U);
     };
 
+    auto activate_all_layers = [](PreparedFourLayerGeneration& generation) {
+        const auto envelope = EnvelopeParameters::create(0U, 0U, 1.0F, 0U);
+        if (!envelope)
+            return false;
+        for (std::size_t index = 0U; index < kLayerCount; ++index)
+        {
+            const bool started = (index % 2U == 0U)
+                ? generation.sampler_note_on(index, 60U, 0.0, 1.0, *envelope)
+                : generation.granular_note_on(index, 60U, *envelope, 1.0);
+            if (!started)
+                return false;
+        }
+        return true;
+    };
+
     Coordinator coordinator;
     auto first = make_valid();
-    if (!first || !coordinator.try_publish(std::move(first)) || first)
+    if (!first || !activate_all_layers(*first))
+        return fail("initial active generation preparation failed");
+    if (!coordinator.try_publish(std::move(first)) || first)
         return fail("initial complete generation publication failed");
+
     gs::test::resetRealtimeViolations();
     RenderBoundaryResult initial_activation{};
     {
@@ -329,13 +347,54 @@ int test_failed_preparation_and_coordinator_replacement()
         || gs::test::realtimeViolationCount() != 0U)
         return fail("initial complete generation activation was not RT-safe");
 
+    const auto render_active_generation = [&coordinator]() {
+        BlockFixture<4U> fixture;
+        auto block = fixture.make_block();
+        if (!block)
+            return false;
+
+        bool processed = false;
+        gs::test::resetRealtimeViolations();
+        {
+            gs::test::RealtimeSectionGuard guard;
+            processed = coordinator.process_active(
+                [&block](std::unique_ptr<PreparedFourLayerGeneration>& active) noexcept {
+                    return active
+                        && process_audio_block(*active, *block) == AudioProcessResult::Processed;
+                });
+        }
+        if (!processed || gs::test::realtimeViolationCount() != 0U)
+            return false;
+
+        for (std::size_t layer = 0U; layer < kLayerCount; ++layer)
+        {
+            const float expected = static_cast<float>(layer + 1U);
+            for (std::size_t frame = 0U; frame < 4U; ++frame)
+            {
+                if (!near(fixture.layers[layer][0][frame], expected)
+                    || !near(fixture.layers[layer][1][frame], expected))
+                    return false;
+            }
+        }
+        for (std::size_t frame = 0U; frame < 4U; ++frame)
+        {
+            if (!near(fixture.main[0][frame], 10.0F)
+                || !near(fixture.main[1][frame], 10.0F))
+                return false;
+        }
+        return true;
+    };
+
+    if (!render_active_generation())
+        return fail("active aggregate did not render through the existing Coordinator");
+
     std::array<PreparedLayerPreparation, kLayerCount> invalid_specifications{
         sampler_spec(1.0F), granular_spec(2.0F),
         sampler_spec(3.0F), granular_spec(4.0F)};
     auto* invalid_sampler =
         std::get_if<SamplerLayerPreparation>(&invalid_specifications[0]);
     if (invalid_sampler == nullptr)
-        return fail("invalid preparation fixture construction failed");
+        return fail("invalid Sampler preparation fixture construction failed");
     invalid_sampler->voice_capacity = 0U;
     auto rejected_sampler = PreparedFourLayerGeneration::prepare(
         std::move(invalid_specifications), 4U);
@@ -362,6 +421,9 @@ int test_failed_preparation_and_coordinator_replacement()
         0U);
     if (rejected_capacity || !coordinator.has_active_for_testing())
         return fail("invalid render capacity disturbed the active generation");
+
+    if (!render_active_generation())
+        return fail("active aggregate stopped rendering after failed candidate preparation");
 
     auto second = make_valid();
     if (!second || !coordinator.try_publish(std::move(second)) || second)
