@@ -129,35 +129,44 @@ int test_all_sampler_all_granular_and_mixed_aggregates()
                 return fail("prepared four-layer slot exceeded caller-supplied voice capacity");
         }
 
-        BlockFixture<4U> fixture;
-        auto block = fixture.make_block();
-        if (!block)
-            return fail("four-layer aggregate process block creation failed");
+        // Render through the production process-block contract in two variable-size
+        // blocks, not through a manually assembled set of borrowed LayerEngine pointers.
+        BlockFixture<2U> first;
+        BlockFixture<2U> second;
+        auto first_block = first.make_block();
+        auto second_block = second.make_block();
+        if (!first_block || !second_block)
+            return fail("four-layer aggregate offline blocks could not be prepared");
 
         gs::test::resetRealtimeViolations();
         {
             gs::test::RealtimeSectionGuard guard;
-            if (!generation->process(*block))
-                return fail("prepared four-layer aggregate render failed");
+            if (process_audio_block(*generation, *first_block) != AudioProcessResult::Processed
+                || process_audio_block(*generation, *second_block) != AudioProcessResult::Processed)
+                return fail("prepared four-layer aggregate offline render failed");
         }
         if (gs::test::realtimeViolationCount() != 0U)
-            return fail("prepared four-layer render allocated or deallocated");
+            return fail("prepared four-layer offline render allocated or deallocated");
 
         for (std::size_t index = 0U; index < kLayerCount; ++index)
         {
             const float expected = 2.0F * static_cast<float>(index + 1U);
-            for (std::size_t frame = 0U; frame < 4U; ++frame)
+            for (std::size_t frame = 0U; frame < 2U; ++frame)
             {
-                if (!near(fixture.layers[index][0][frame], expected)
-                    || !near(fixture.layers[index][1][frame], expected))
-                    return fail("aggregate layer routing changed its expected output");
+                if (!near(first.layers[index][0][frame], expected)
+                    || !near(first.layers[index][1][frame], expected)
+                    || !near(second.layers[index][0][frame], expected)
+                    || !near(second.layers[index][1][frame], expected))
+                    return fail("aggregate layer routing changed across offline block boundary");
             }
         }
-        for (std::size_t frame = 0U; frame < 4U; ++frame)
+        for (std::size_t frame = 0U; frame < 2U; ++frame)
         {
-            if (!near(fixture.main[0][frame], 20.0F)
-                || !near(fixture.main[1][frame], 20.0F))
-                return fail("aggregate master sum did not include all four layers");
+            if (!near(first.main[0][frame], 20.0F)
+                || !near(first.main[1][frame], 20.0F)
+                || !near(second.main[0][frame], 20.0F)
+                || !near(second.main[1][frame], 20.0F))
+                return fail("aggregate master sum did not remain deterministic across blocks");
         }
 
         // Note-off must route to one layer only, then retire without RT allocation.
