@@ -132,15 +132,28 @@ class GitHubSnapshotTests(unittest.TestCase):
         self.assertEqual(records[0]["record_hash"], record["record_hash"])
         self.assertEqual(records[0]["actor_source"], "github-api-read-only")
 
-    def test_wrong_base_branch_blocks_live_projection(self):
+    def _trusted_gate_fixtures(self):
         fixtures = github_fixtures()
+        fixtures["decisions_log"] = (
+            "### DEC-077 - Coordinator authorization\n"
+            "**Status:** Approved\n"
+        )
+        fixtures["identity_policy"] = {
+            "builder_github_ids": ["101"],
+            "reviewer_github_ids": ["202"],
+            "read_only_reviewer_github_ids": ["202"],
+        }
+        return fixtures
+
+    def test_wrong_base_branch_blocks_live_projection(self):
+        fixtures = self._trusted_gate_fixtures()
         fixtures["pr"]["base"]["ref"] = "main"
         report = normalize_snapshot(**fixtures)
         self.assertEqual(report["projection"]["status"], "BLOCKED")
         self.assertTrue(any("base branch" in reason for reason in report["projection"]["reasons"]))
 
     def test_out_of_scope_changed_file_blocks_live_projection(self):
-        fixtures = github_fixtures()
+        fixtures = self._trusted_gate_fixtures()
         fixtures["changed_files"].append({"filename": "src/audio/render.cpp"})
         report = normalize_snapshot(**fixtures)
         self.assertEqual(report["projection"]["status"], "BLOCKED")
