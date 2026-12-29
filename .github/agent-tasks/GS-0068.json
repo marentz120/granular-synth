@@ -38,7 +38,7 @@
     "End-to-end coordinator tests pass in GitHub Actions on the exact PR HEAD"
   ],
   "required_checks": [
-    "Coordinator Policy Validation"
+    "Validate task contract (non-dispatching)"
   ],
   "review_policy": {
     "independent": true,
