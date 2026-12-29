@@ -45,10 +45,10 @@ class EvidenceTests(unittest.TestCase):
 class StatusTests(unittest.TestCase):
     def task(self):
         return {"task_id": "GS-0067", "pr_state": "open", "head_sha": SHA,
-            "authorization_active": True, "dispatch_enabled": False, "critical_high_findings": 0,
+            "authorization_active": True, "dispatch_enabled": False, "critical_high_findings": 0,\n            "builder_identity": "codex:builder-1",
             "checks": [{"head_sha": SHA, "status": "completed", "conclusion": "success"}],
             "reviews": [{"head_sha": SHA, "state": "APPROVED", "independent": True,
-                         "read_only": True, "identity_verified": True}]}
+                         "read_only": True, "identity_verified": True,\n                         "reviewer_identity": "claude:reviewer-1"}]}
 
     def test_complete_exact_head_evidence_passes(self):
         self.assertEqual(classify(self.task())["status"], "PASSED")
@@ -83,7 +83,39 @@ class StatusTests(unittest.TestCase):
         task["authorization_active"] = False
         self.assertEqual(classify(task)["status"], "BLOCKED")
 
-    def test_dispatch_is_always_disabled(self):
+
+    def test_skipped_or_neutral_required_check_cannot_pass(self):
+        for conclusion in ("skipped", "neutral"):
+            with self.subTest(conclusion=conclusion):
+                task = self.task()
+                task["checks"][0]["conclusion"] = conclusion
+                self.assertEqual(classify(task)["status"], "FAILED")
+
+    def test_reviewer_must_be_distinct_from_builder(self):
+        task = self.task()
+        task["reviews"][0]["reviewer_identity"] = task["builder_identity"]
+        self.assertEqual(classify(task)["status"], "BLOCKED")
+
+    def test_authorization_requires_boolean_true(self):
+        task = self.task()
+        task["authorization_active"] = "true"
+        self.assertEqual(classify(task)["status"], "BLOCKED")
+
+    def test_malformed_check_entry_fails_closed(self):
+        task = self.task()
+        task["checks"][0] = "success"
+        self.assertEqual(classify(task)["status"], "MISSING")
+
+    def test_malformed_sha_fails_closed(self):
+        task = self.task()
+        task["head_sha"] = "g" * 40
+        self.assertEqual(classify(task)["status"], "MISSING")
+
+    def test_unresolved_high_findings_fail_closed(self):
+        task = self.task()
+        task["critical_high_findings"] = 1
+        self.assertEqual(classify(task)["status"], "BLOCKED")
+\n    def test_dispatch_is_always_disabled(self):
         task = self.task()
         task["dispatch_enabled"] = True
         self.assertEqual(classify(task)["status"], "BLOCKED")
