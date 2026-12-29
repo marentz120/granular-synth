@@ -71,14 +71,14 @@ struct BlockFixture final
 [[nodiscard]] PreparedLayerPreparation sampler_spec(float value)
 {
     return SamplerLayerPreparation{
-        PreparedSampleAsset::create_mono(std::vector<float>(8U, value)), 2U};
+        PreparedSampleAsset::create_mono(std::vector<float>(64U, value)), 2U};
 }
 
 [[nodiscard]] PreparedLayerPreparation granular_spec(float value)
 {
     GranularLayerPreparation preparation{};
     preparation.asset = PreparedSampleAsset::create_mono(
-        std::vector<float>(8U, value));
+        std::vector<float>(64U, value));
     preparation.voice_capacity = 2U;
     preparation.grains_per_voice = 8U;
     preparation.window = {1.0F, 1.0F, 1.0F, 1.0F};
@@ -263,7 +263,17 @@ int test_all_sampler_all_granular_and_mixed_aggregates()
                 {
                     if (!near(one_note_left.layers[layer][0][frame], expected)
                         || !near(one_note_left.layers[layer][1][frame], expected))
+                    {
+                        std::cerr << "Note-off mismatch: combination=" << mask
+                                  << " selected_layer=" << index
+                                  << " output_layer=" << layer
+                                  << " frame=" << frame
+                                  << " expected=" << expected
+                                  << " left=" << one_note_left.layers[layer][0][frame]
+                                  << " right=" << one_note_left.layers[layer][1][frame]
+                                  << '\\n';
                         return fail("note-off affected an unrelated layer or lost the remaining note");
+                    }
                 }
             }
 
