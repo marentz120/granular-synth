@@ -90,6 +90,76 @@ struct BlockFixture final
     return preparation;
 }
 
+[[nodiscard]] PreparedLayerPreparation stereo_sampler_spec(float left, float right)
+{
+    return SamplerLayerPreparation{
+        PreparedSampleAsset::create_stereo(
+            std::vector<float>(8U, left), std::vector<float>(8U, right)),
+        2U};
+}
+
+[[nodiscard]] PreparedLayerPreparation stereo_granular_spec(float left, float right)
+{
+    GranularLayerPreparation preparation{};
+    preparation.asset = PreparedSampleAsset::create_stereo(
+        std::vector<float>(8U, left), std::vector<float>(8U, right));
+    preparation.voice_capacity = 2U;
+    preparation.grains_per_voice = 8U;
+    preparation.window = {1.0F, 1.0F, 1.0F, 1.0F};
+    preparation.grain_size_frames = 4U;
+    preparation.spawn_interval_frames = 4U;
+    preparation.initial_scan_position = 0.0;
+    preparation.scan_increment = 0.0;
+    preparation.default_playback_increment = 1.0;
+    return preparation;
+}
+
+int test_stereo_pcm_preserved_by_sampler_and_granular_aggregate()
+{
+    std::array<PreparedLayerPreparation, kLayerCount> specifications{
+        stereo_sampler_spec(0.25F, 0.5F),
+        stereo_granular_spec(0.75F, 0.125F),
+        sampler_spec(0.0F),
+        granular_spec(0.0F),
+    };
+    auto generation = PreparedFourLayerGeneration::prepare(
+        std::move(specifications), 4U);
+    const auto envelope = EnvelopeParameters::create(0U, 0U, 1.0F, 0U);
+    if (!generation || !envelope)
+        return fail("stereo aggregate preparation failed");
+    if (!generation->sampler_note_on(0U, 60U, 0.0, 1.0, *envelope)
+        || !generation->granular_note_on(1U, 61U, *envelope, 1.0))
+        return fail("stereo Sampler/Granular note-on failed");
+
+    BlockFixture<4U> fixture;
+    auto block = fixture.make_block();
+    if (!block)
+        return fail("stereo aggregate process block creation failed");
+
+    gs::test::resetRealtimeViolations();
+    {
+        gs::test::RealtimeSectionGuard guard;
+        if (process_audio_block(*generation, *block) != AudioProcessResult::Processed)
+            return fail("stereo aggregate offline render failed");
+    }
+    if (gs::test::realtimeViolationCount() != 0U)
+        return fail("stereo aggregate render allocated or deallocated");
+
+    for (std::size_t frame = 0U; frame < 4U; ++frame)
+    {
+        if (!near(fixture.layers[0][0][frame], 0.25F)
+            || !near(fixture.layers[0][1][frame], 0.5F)
+            || !near(fixture.layers[1][0][frame], 0.75F)
+            || !near(fixture.layers[1][1][frame], 0.125F)
+            || !near(fixture.layers[2][0][frame], 0.0F)
+            || !near(fixture.layers[3][1][frame], 0.0F)
+            || !near(fixture.main[0][frame], 1.0F)
+            || !near(fixture.main[1][frame], 0.625F))
+            return fail("stereo layer routing or master summation changed channel data");
+    }
+    return 0;
+}
+
 int test_all_sampler_all_granular_and_mixed_aggregates()
 {
     const auto envelope = EnvelopeParameters::create(0U, 0U, 1.0F, 0U);
@@ -321,7 +391,8 @@ int main()
     static_assert(!std::is_copy_constructible_v<PreparedFourLayerGeneration>);
     static_assert(!std::is_move_constructible_v<PreparedFourLayerGeneration>);
 
-    if (test_all_sampler_all_granular_and_mixed_aggregates() != 0
+    if (test_stereo_pcm_preserved_by_sampler_and_granular_aggregate() != 0
+        || test_all_sampler_all_granular_and_mixed_aggregates() != 0
         || test_failed_preparation_and_coordinator_replacement() != 0)
         return 1;
 
