@@ -59,6 +59,11 @@ class CoordinatorTaskValidatorTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("external dispatch remains disabled", result.stdout)
 
+    def test_rejects_empty_task_manifest_directory(self):
+        result = self.run_validator(manifests={})
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("no task manifests found", result.stderr)
+
     def test_rejects_schema_that_enables_dispatch(self):
         schema = {
             **SCHEMA,
