@@ -16,6 +16,8 @@ HEAD = "a" * 40
 def task_manifest():
     return {
         "task_id": "GS-0068",
+        "base_branch": "architecture/coordinator-bridge-design-v0",
+        "scope": ["scripts/**"],
         "authorization": {"decision_id": "DEC-077"},
         "required_checks": ["Validate task contract (non-dispatching)"],
     }
@@ -129,6 +131,20 @@ class GitHubSnapshotTests(unittest.TestCase):
         self.assertEqual(records[0]["new_state"], "BLOCKED")
         self.assertEqual(records[0]["record_hash"], record["record_hash"])
         self.assertEqual(records[0]["actor_source"], "github-api-read-only")
+
+    def test_wrong_base_branch_blocks_live_projection(self):
+        fixtures = github_fixtures()
+        fixtures["pr"]["base"]["ref"] = "main"
+        report = normalize_snapshot(**fixtures)
+        self.assertEqual(report["projection"]["status"], "BLOCKED")
+        self.assertTrue(any("base branch" in reason for reason in report["projection"]["reasons"]))
+
+    def test_out_of_scope_changed_file_blocks_live_projection(self):
+        fixtures = github_fixtures()
+        fixtures["changed_files"].append({"filename": "src/audio/render.cpp"})
+        report = normalize_snapshot(**fixtures)
+        self.assertEqual(report["projection"]["status"], "BLOCKED")
+        self.assertTrue(any("outside authorized scope" in reason for reason in report["projection"]["reasons"]))
 
     def test_snapshot_includes_changed_files_and_exact_base(self):
         report = normalize_snapshot(**github_fixtures())
