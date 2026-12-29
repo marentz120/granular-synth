@@ -17,7 +17,7 @@ def task_manifest():
     return {
         "task_id": "GS-0068",
         "authorization": {"decision_id": "DEC-077"},
-        "required_checks": ["Coordinator Policy Validation"],
+        "required_checks": ["Validate task contract (non-dispatching)"],
     }
 
 
