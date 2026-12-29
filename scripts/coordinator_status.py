@@ -21,7 +21,7 @@ def classify(task: dict) -> dict:
 
     required = {
         "task_id", "pr_state", "head_sha", "checks", "reviews",
-        "authorization_active", "builder_identity",
+        "authorization_active", "builder_identity", "builder_identity_verified",
     }
     missing = sorted(required - task.keys())
     if missing:
@@ -48,6 +48,8 @@ def classify(task: dict) -> dict:
     builder_identity = task["builder_identity"]
     if not isinstance(builder_identity, str) or not builder_identity.strip():
         return _result(task_id, "BLOCKED", "Builder identity is missing or unverified")
+    if task["builder_identity_verified"] is not True:
+        return _result(task_id, "BLOCKED", "Builder identity provenance is not verified")
 
     checks = task["checks"]
     if not isinstance(checks, list) or not checks:
