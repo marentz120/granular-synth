@@ -24,6 +24,15 @@ class CoordinatorStateMachineTests(unittest.TestCase):
         with self.assertRaisesRegex(TransitionError, "commit SHA"):
             transition(State.BUILDING, State.BUILT)
 
+    def test_builder_commit_must_match_current_head(self):
+        with self.assertRaisesRegex(TransitionError, "current exact HEAD"):
+            transition(
+                State.BUILDING,
+                State.BUILT,
+                Evidence(builder_commit_sha="sha-a"),
+                current_head_sha="sha-b",
+            )
+
     def test_ci_must_match_current_head(self):
         with self.assertRaisesRegex(TransitionError, "exact HEAD SHA"):
             transition(State.CI_PENDING, State.REVIEW_PENDING,
@@ -48,8 +57,22 @@ class CoordinatorStateMachineTests(unittest.TestCase):
     def test_new_head_invalidates_review_and_gate(self):
         self.assertEqual(
             invalidate_for_new_head("sha-a", "sha-b", State.GATE_PASSED),
-            State.CI_PENDING,
+            State.BUILDING,
         )
+
+    def test_new_head_invalidates_all_post_build_states(self):
+        for state in (
+            State.BUILT,
+            State.CI_PENDING,
+            State.REVIEW_PENDING,
+            State.GATE_PASSED,
+            State.OWNER_DECISION_REQUIRED,
+        ):
+            with self.subTest(state=state):
+                self.assertEqual(
+                    invalidate_for_new_head("sha-a", "sha-b", state),
+                    State.BUILDING,
+                )
 
     def test_same_head_preserves_state(self):
         self.assertEqual(
