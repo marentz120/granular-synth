@@ -159,6 +159,56 @@ int test_all_sampler_all_granular_and_mixed_aggregates()
                 || !near(fixture.main[1][frame], 20.0F))
                 return fail("aggregate master sum did not include all four layers");
         }
+
+        // Note-off must route to one layer only, then retire without RT allocation.
+        for (std::size_t index = 0U; index < kLayerCount; ++index)
+        {
+            generation->note_off(index, 60U);
+            BlockFixture<4U> one_note_left;
+            auto one_note_block = one_note_left.make_block();
+            if (!one_note_block)
+                return fail("post-note-off block creation failed");
+            gs::test::resetRealtimeViolations();
+            {
+                gs::test::RealtimeSectionGuard guard;
+                if (!generation->process(*one_note_block))
+                    return fail("post-note-off render failed");
+            }
+            if (gs::test::realtimeViolationCount() != 0U)
+                return fail("note-off render allocated or deallocated");
+            for (std::size_t layer = 0U; layer < kLayerCount; ++layer)
+            {
+                const float expected = layer == index
+                    ? 2.0F * static_cast<float>(layer + 1U)
+                    : 4.0F * static_cast<float>(layer + 1U);
+                for (std::size_t frame = 0U; frame < 4U; ++frame)
+                {
+                    if (!near(one_note_left.layers[layer][0][frame], expected)
+                        || !near(one_note_left.layers[layer][1][frame], expected))
+                        return fail("note-off affected an unrelated layer or lost the remaining note");
+                }
+            }
+
+            generation->note_off(index, 64U);
+            BlockFixture<4U> silent_after_release;
+            auto silent_block = silent_after_release.make_block();
+            if (!silent_block)
+                return fail("post-release silent block creation failed");
+            gs::test::resetRealtimeViolations();
+            {
+                gs::test::RealtimeSectionGuard guard;
+                if (!generation->process(*silent_block))
+                    return fail("post-release silent render failed");
+            }
+            if (gs::test::realtimeViolationCount() != 0U)
+                return fail("post-release render allocated or deallocated");
+            for (std::size_t frame = 0U; frame < 4U; ++frame)
+            {
+                if (!near(silent_after_release.layers[index][0][frame], 0.0F)
+                    || !near(silent_after_release.layers[index][1][frame], 0.0F))
+                    return fail("note-off did not retire the selected layer's voices/grains");
+            }
+        }
     }
     return 0;
 }
