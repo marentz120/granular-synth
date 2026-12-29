@@ -90,8 +90,8 @@ class GitHubSnapshotTests(unittest.TestCase):
         fixtures = github_fixtures()
         fixtures["reviews"][0]["commit_id"] = "d" * 40
         fixtures["decisions_log"] = (
-            "### DEC-077 - Coordinator authorization\\n"
-            "**Status:** Approved\\n"
+            "### DEC-077 - Coordinator authorization\n"
+            "**Status:** Approved\n"
         )
         fixtures["identity_policy"] = {
             "builder_github_ids": ["101"],
