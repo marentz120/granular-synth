@@ -110,6 +110,7 @@ class CoordinatorLifecycleE2ETests(unittest.TestCase):
                 "authorization_active": True,
                 "dispatch_enabled": False,
                 "builder_identity": "codex:builder-1",
+ "builder_identity_ids": ["codex:builder-1"],
                 "builder_identity_verified": True,
                 "critical_high_findings": 0,
                 "checks": [
