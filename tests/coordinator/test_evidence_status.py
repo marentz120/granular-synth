@@ -46,7 +46,7 @@ class StatusTests(unittest.TestCase):
     def task(self):
         return {"task_id": "GS-0067", "pr_state": "open", "head_sha": SHA,
             "authorization_active": True, "dispatch_enabled": False, "critical_high_findings": 0,
-            "builder_identity": "codex:builder-1",
+            "builder_identity": "codex:builder-1", "builder_identity_verified": True,
             "checks": [{"head_sha": SHA, "status": "completed", "conclusion": "success"}],
             "reviews": [{"head_sha": SHA, "state": "APPROVED", "independent": True,
                          "read_only": True, "identity_verified": True,
