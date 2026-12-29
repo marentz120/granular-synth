@@ -45,6 +45,9 @@ class EvidenceTests(unittest.TestCase):
 class StatusTests(unittest.TestCase):
     def task(self):
         return {"task_id": "GS-0067", "pr_state": "open", "head_sha": SHA,
+            "base_branch": "approved-base", "expected_base_branch": "approved-base",
+            "changed_files": ["scripts/coordinator_status.py"],
+            "allowed_paths": ["scripts/**"],
             "authorization_active": True, "dispatch_enabled": False, "critical_high_findings": 0,
             "builder_identity": "codex:builder-1",
  "builder_identity_ids": ["codex:builder-1"], "builder_identity_verified": True,
@@ -53,6 +56,21 @@ class StatusTests(unittest.TestCase):
             "reviews": [{"head_sha": SHA, "state": "APPROVED", "independent": True,
                          "read_only": True, "identity_verified": True,
                          "reviewer_identity": "claude:reviewer-1"}]}
+
+    def test_unapproved_base_branch_blocks(self):
+        task = self.task()
+        task["base_branch"] = "main"
+        self.assertEqual(classify(task)["status"], "BLOCKED")
+
+    def test_out_of_scope_changed_file_blocks(self):
+        task = self.task()
+        task["changed_files"].append("src/audio/voice.cpp")
+        self.assertEqual(classify(task)["status"], "BLOCKED")
+
+    def test_missing_changed_file_evidence_fails_closed(self):
+        task = self.task()
+        task["changed_files"] = []
+        self.assertEqual(classify(task)["status"], "MISSING")
 
     def test_complete_exact_head_evidence_passes(self):
         self.assertEqual(classify(self.task())["status"], "PASSED")
