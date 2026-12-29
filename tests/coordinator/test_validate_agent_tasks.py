@@ -17,6 +17,7 @@ def manifest(task_id="GS-0001"):
     return {
         "task_id": task_id,
         "title": "Validate coordinator task",
+        "base_branch": "approved-base",
         "authorization": {
             "decision_id": "DEC-077",
             "source_ref": "https://github.com/example/repository/pull/1",
@@ -58,6 +59,13 @@ class CoordinatorTaskValidatorTests(unittest.TestCase):
         result = self.run_validator(manifests={"task.json": manifest()})
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("external dispatch remains disabled", result.stdout)
+
+    def test_rejects_empty_authorized_base_branch(self):
+        task = manifest()
+        task["base_branch"] = "   "
+        result = self.run_validator(manifests={"task.json": task})
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("base_branch", result.stderr)
 
     def test_rejects_empty_task_manifest_directory(self):
         result = self.run_validator(manifests={})
