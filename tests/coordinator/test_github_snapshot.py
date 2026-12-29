@@ -1,10 +1,13 @@
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 
-from github_snapshot import normalize_snapshot, render_step_summary
+from coordinator_evidence import read_evidence
+from github_snapshot import normalize_snapshot, render_step_summary, write_evidence_bundle
 
 
 HEAD = "a" * 40
@@ -109,6 +112,23 @@ class GitHubSnapshotTests(unittest.TestCase):
         self.assertIn(f"`{HEAD}`", summary)
         self.assertIn("Snapshot SHA-256:", summary)
         self.assertIn("Dispatch enabled: `false`", summary)
+
+    def test_snapshot_and_hash_chained_audit_are_persisted(self):
+        report = normalize_snapshot(**github_fixtures())
+        with tempfile.TemporaryDirectory() as directory:
+            snapshot_path = Path(directory) / "snapshot.json"
+            audit_path = Path(directory) / "audit.jsonl"
+            record = write_evidence_bundle(report, snapshot_path, audit_path)
+
+            stored_snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+            records = read_evidence(audit_path)
+
+        self.assertEqual(stored_snapshot["head_sha"], HEAD)
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]["head_sha"], HEAD)
+        self.assertEqual(records[0]["new_state"], "BLOCKED")
+        self.assertEqual(records[0]["record_hash"], record["record_hash"])
+        self.assertEqual(records[0]["actor_source"], "github-api-read-only")
 
     def test_snapshot_includes_changed_files_and_exact_base(self):
         report = normalize_snapshot(**github_fixtures())
