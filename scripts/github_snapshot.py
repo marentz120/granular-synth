@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import json
 import os
 import re
@@ -243,6 +244,41 @@ def collect_snapshot(repository: str, pr_number: int, task_id: str, token: str,
     )
 
 
+def render_step_summary(report: dict) -> str:
+    """Render a compact, immutable-per-run evidence view for the GitHub Actions summary."""
+    canonical = json.dumps(report, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    digest = hashlib.sha256(canonical).hexdigest()
+    projection = report["projection"]
+    snapshot = report["snapshot"]
+    rows = [
+        "## Coordinator — authoritative GitHub snapshot",
+        "",
+        f"- Repository: `{report['repository']}`",
+        f"- Pull request: #{report['pr_number']}",
+        f"- Exact HEAD: `{report['head_sha']}`",
+        f"- Base: `{report['base_branch']}`",
+        f"- Main SHA: `{report['main_sha']}`",
+        f"- Status: **{projection['status']}**",
+        f"- Active authorization on main: `{snapshot['authorization_active']}`",
+        f"- Builder provenance verified: `{snapshot['builder_identity_verified']}`",
+        f"- CI records: {len(snapshot['checks'])}",
+        f"- Review records: {len(snapshot['reviews'])}",
+        f"- Dispatch enabled: `false`",
+        "",
+        "### Gate reasons",
+    ]
+    rows.extend(f"- {reason}" for reason in projection["reasons"])
+    rows.extend(["", "### Exact-HEAD CI"])
+    rows.extend(
+        f"- {check['name']}: {check['status']} / {check.get('conclusion') or 'no conclusion'}"
+        for check in snapshot["checks"]
+    )
+    rows.extend(["", "### Changed files"])
+    rows.extend(f"- `{name}`" for name in report["changed_files"])
+    rows.extend(["", f"Snapshot SHA-256: `{digest}`", ""])
+    return "\n".join(rows)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repository", default=os.environ.get("GITHUB_REPOSITORY", ""))
@@ -261,7 +297,12 @@ def main() -> int:
         print(f"SNAPSHOT_ERROR: {exc}", file=sys.stderr)
         return 1
 
-    print(json.dumps(report, sort_keys=True, indent=2))
+    rendered = json.dumps(report, sort_keys=True, indent=2)
+    print(rendered)
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary_path:
+        with Path(summary_path).open("a", encoding="utf-8", newline="\\n") as summary_file:
+            summary_file.write(render_step_summary(report))
     print(f"COORDINATOR_STATUS={report['projection']['status']}")
     print("DISPATCH_ENABLED=false")
     return 0
