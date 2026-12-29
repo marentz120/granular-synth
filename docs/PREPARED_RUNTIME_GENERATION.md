@@ -75,3 +75,18 @@ The regression covers:
 - selected allocation/deallocation guard around render and release.
 
 This proves one concrete GranularLayer generation. Four-layer aggregation and cross-generation activation/reclamation remain separate acceptance criteria.
+
+
+## Production four-layer prepared generation
+
+The production `PreparedFourLayerGeneration` is the single non-copyable, non-movable activation handle for four independent layer generations. Each slot is a closed Sampler-or-Granular alternative backed by its own `PreparedSampleGeneration`, so each PCM asset and its runtime borrowers share one stable lifetime.
+
+Sampler slots own their `SamplerVoice` pool and `SamplerLayer`. Granular slots own the prepared window, per-voice grain buffers, `GranularVoice` pool and `GranularLayer`. Runtime states are emplaced in their final generation-owned optional slots; no state is moved after spans are bound.
+
+The aggregate owns eight render scratch buffers. It binds the existing `FourLayerAudioEngine` only after all layer owners and scratch storage have reached their final storage. The mixer remains non-owning. The aggregate handle is transferred as one `std::unique_ptr<PreparedFourLayerGeneration>` through the existing `RuntimeActivationCoordinator`; no queue topology or capacity change is introduced.
+
+Preparation is all-or-nothing. An invalid asset, zero/invalid caller-supplied capacity, invalid Granular configuration, failed layer builder or allocation exception returns no aggregate. The currently active generation is unaffected because publication is attempted only after the complete candidate exists.
+
+The production `gs.prepared_four_layer_generation` target covers all-Sampler, all-Granular and mixed arrangements, per-layer routing, master summation, guarded Render, failed preparation, coordinator replacement/retirement and post-stop ownership transfer. The coordinator boundary is also guarded against selected allocation/deallocation.
+
+No DSP or musical policy is changed. All note, voice, grain, envelope and rendering behavior remains delegated to the existing Sampler/Granular layer implementations.

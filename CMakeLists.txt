@@ -147,6 +147,16 @@ if(BUILD_TESTING AND GS_BUILD_TESTS)
     target_link_libraries(gs_four_layer_audio_engine_tests PRIVATE GranularSynth::Core)
     add_test(NAME gs.four_layer_audio_engine COMMAND gs_four_layer_audio_engine_tests)
 
+    add_executable(gs_prepared_four_layer_generation_tests
+        tests/prepared_four_layer_generation_tests.cpp
+        tests/support/src/RtGuard.cpp
+    )
+    target_include_directories(gs_prepared_four_layer_generation_tests PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/support/include"
+    )
+    target_link_libraries(gs_prepared_four_layer_generation_tests PRIVATE GranularSynth::Core)
+    add_test(NAME gs.prepared_four_layer_generation COMMAND gs_prepared_four_layer_generation_tests)
+
     add_executable(gs_sampler_layer_tests tests/sampler_layer_tests.cpp)
     target_link_libraries(gs_sampler_layer_tests PRIVATE GranularSynth::Core)
     add_test(NAME gs.sampler_layer COMMAND gs_sampler_layer_tests)

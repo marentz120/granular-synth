@@ -14,11 +14,18 @@ on:
 permissions:
   contents: read
 
+# Keep only the newest validation run for an implementation branch.
+# Push and pull_request events share the same branch-level concurrency group.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
 jobs:
   macos-core:
     timeout-minutes: 20
     name: macOS 15 / ${{ matrix.preset }}
-    runs-on: macos-15
+    # Use the macOS 15 Intel pool for the required Debug/Release gate; arm64 remains a separate validation target.
+    runs-on: macos-15-intel
     strategy:
       fail-fast: false
       matrix:

@@ -92,6 +92,18 @@ public:
         return RenderBoundaryResult::Activated;
     }
 
+    // Invoke the active handle on the sole Render thread after render_boundary().
+    // Do not call after render_boundary() returns StopAcknowledged. The Processor must
+    // be nothrow and must itself obey the active handle's real-time contract.
+    template <typename Processor>
+        requires std::is_nothrow_invocable_r_v<bool, Processor&, Handle&>
+    [[nodiscard]] bool process_active(Processor&& processor) noexcept
+    {
+        if (!active_)
+            return false;
+        return processor(*active_);
+    }
+
     // Housekeeping is the sole normal-context retirement consumer.
     [[nodiscard]] std::optional<Handle> try_take_retired() noexcept
     {
