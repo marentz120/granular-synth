@@ -301,7 +301,7 @@ def main() -> int:
     print(rendered)
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
-        with Path(summary_path).open("a", encoding="utf-8", newline="\\n") as summary_file:
+        with Path(summary_path).open("a", encoding="utf-8") as summary_file:
             summary_file.write(render_step_summary(report))
     print(f"COORDINATOR_STATUS={report['projection']['status']}")
     print("DISPATCH_ENABLED=false")
