@@ -20,7 +20,7 @@ def classify(task: dict) -> dict:
         return _result("UNKNOWN", "MISSING", "task snapshot must be an object")
 
     required = {
-        "task_id", "pr_state", "head_sha", "checks", "reviews",
+        "task_id", "pr_state", "head_sha", "checks", "reviews", "required_checks",
         "authorization_active", "builder_identity", "builder_identity_ids", "builder_identity_verified",
     }
     missing = sorted(required - task.keys())
@@ -58,22 +58,55 @@ def classify(task: dict) -> dict:
     if task["builder_identity_verified"] is not True:
         return _result(task_id, "BLOCKED", "Builder identity provenance is not verified")
 
+    required_checks = task["required_checks"]
+    if (
+        not isinstance(required_checks, list)
+        or not required_checks
+        or any(not isinstance(name, str) or not name.strip() for name in required_checks)
+        or len(set(required_checks)) != len(required_checks)
+    ):
+        return _result(task_id, "MISSING", "required CI check names are missing, malformed or duplicated")
+
     checks = task["checks"]
     if not isinstance(checks, list) or not checks:
         return _result(task_id, "MISSING", "CI check evidence is missing")
     if any(not isinstance(check, dict) for check in checks):
         return _result(task_id, "MISSING", "CI check records must be objects")
-    if any(check.get("head_sha") != head for check in checks):
-        return _result(task_id, "STALE", "one or more CI checks do not match current HEAD")
-    if any(check.get("status") not in {"queued", "in_progress", "completed"} for check in checks):
-        return _result(task_id, "MISSING", "CI check status is unknown")
     if any(
-        check.get("status") == "completed" and check.get("conclusion") != "success"
+        not isinstance(check.get("name"), str) or not check.get("name", "").strip()
         for check in checks
     ):
+        return _result(task_id, "MISSING", "CI check names are missing or malformed")
+    if any(check.get("head_sha") != head for check in checks):
+        return _result(task_id, "STALE", "one or more CI checks do not match current HEAD")
+
+    checks_by_name = {}
+    for check in checks:
+        checks_by_name.setdefault(check["name"], []).append(check)
+    missing_checks = [name for name in required_checks if name not in checks_by_name]
+    if missing_checks:
+        return _result(
+            task_id, "MISSING",
+            "required CI checks are absent: " + ", ".join(missing_checks),
+        )
+
+    required_records = [
+        check
+        for name in required_checks
+        for check in checks_by_name[name]
+    ]
+    if any(
+        check.get("status") not in {"queued", "in_progress", "completed"}
+        for check in required_records
+    ):
+        return _result(task_id, "MISSING", "required CI check status is unknown")
+    if any(
+        check.get("status") == "completed" and check.get("conclusion") != "success"
+        for check in required_records
+    ):
         return _result(task_id, "FAILED", "every required CI check must complete successfully")
-    if any(check.get("status") != "completed" for check in checks):
-        return _result(task_id, "PENDING", "CI is still running")
+    if any(check.get("status") != "completed" for check in required_records):
+        return _result(task_id, "PENDING", "one or more required CI checks are still running")
 
     reviews = task["reviews"]
     if not isinstance(reviews, list) or not reviews:
