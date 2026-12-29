@@ -3,62 +3,110 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
-VALID_CHECK = {"queued", "in_progress", "completed"}
-VALID_CONCLUSION = {"success", "failure", "cancelled", "timed_out", "action_required", "skipped", "neutral"}
+_SHA = re.compile(r"^[0-9a-f]{40}$")
+
+
+def _result(task_id: str, status: str, reason: str) -> dict:
+    return {"task_id": task_id, "status": status, "reasons": [reason]}
 
 
 def classify(task: dict) -> dict:
     """Classify one normalized task/PR/check/review snapshot without guessing."""
-    required = {"task_id", "pr_state", "head_sha", "checks", "reviews", "authorization_active"}
+    if not isinstance(task, dict):
+        return _result("UNKNOWN", "MISSING", "task snapshot must be an object")
+
+    required = {
+        "task_id", "pr_state", "head_sha", "checks", "reviews",
+        "authorization_active", "builder_identity",
+    }
     missing = sorted(required - task.keys())
     if missing:
-        return {"task_id": task.get("task_id", "UNKNOWN"), "status": "MISSING", "reasons": ["missing fields: " + ", ".join(missing)]}
-    reasons = []
-    status = "PENDING"
+        return _result(
+            task.get("task_id", "UNKNOWN"),
+            "MISSING",
+            "missing fields: " + ", ".join(missing),
+        )
+
+    task_id = task["task_id"]
+    if not isinstance(task_id, str) or not task_id.strip():
+        return _result("UNKNOWN", "MISSING", "task_id must be a non-empty string")
     if task.get("dispatch_enabled") is not False:
-        return {"task_id": task["task_id"], "status": "BLOCKED", "reasons": ["dispatch must remain hard-disabled"]}
-    if not task["authorization_active"]:
-        return {"task_id": task["task_id"], "status": "BLOCKED", "reasons": ["active authorization is absent"]}
+        return _result(task_id, "BLOCKED", "dispatch must remain hard-disabled")
+    if task["authorization_active"] is not True:
+        return _result(task_id, "BLOCKED", "active authorization is absent or unverified")
     if task["pr_state"] != "open":
-        return {"task_id": task["task_id"], "status": "BLOCKED", "reasons": ["PR is not open"]}
+        return _result(task_id, "BLOCKED", "PR is not open")
+
     head = task["head_sha"]
-    if not isinstance(head, str) or len(head) != 40:
-        return {"task_id": task["task_id"], "status": "MISSING", "reasons": ["current PR HEAD SHA is missing or malformed"]}
+    if not isinstance(head, str) or not _SHA.fullmatch(head):
+        return _result(task_id, "MISSING", "current PR HEAD SHA is missing or malformed")
+
+    builder_identity = task["builder_identity"]
+    if not isinstance(builder_identity, str) or not builder_identity.strip():
+        return _result(task_id, "BLOCKED", "Builder identity is missing or unverified")
 
     checks = task["checks"]
     if not isinstance(checks, list) or not checks:
-        return {"task_id": task["task_id"], "status": "MISSING", "reasons": ["CI check evidence is missing"]}
-    stale = [c for c in checks if c.get("head_sha") != head]
-    if stale:
-        return {"task_id": task["task_id"], "status": "STALE", "reasons": ["one or more CI checks do not match current HEAD"]}
-    if any(c.get("status") not in VALID_CHECK for c in checks):
-        return {"task_id": task["task_id"], "status": "MISSING", "reasons": ["CI check status is unknown"]}
-    failed = [c for c in checks if c.get("status") == "completed" and c.get("conclusion") not in VALID_CONCLUSION]
-    if failed or any(c.get("status") == "completed" and c.get("conclusion") not in {"success", "skipped", "neutral"} for c in checks):
-        return {"task_id": task["task_id"], "status": "FAILED", "reasons": ["one or more CI checks failed or were cancelled"]}
-    if any(c.get("status") != "completed" for c in checks):
-        return {"task_id": task["task_id"], "status": "PENDING", "reasons": ["CI is still running"]}
+        return _result(task_id, "MISSING", "CI check evidence is missing")
+    if any(not isinstance(check, dict) for check in checks):
+        return _result(task_id, "MISSING", "CI check records must be objects")
+    if any(check.get("head_sha") != head for check in checks):
+        return _result(task_id, "STALE", "one or more CI checks do not match current HEAD")
+    if any(check.get("status") not in {"queued", "in_progress", "completed"} for check in checks):
+        return _result(task_id, "MISSING", "CI check status is unknown")
+    if any(
+        check.get("status") == "completed" and check.get("conclusion") != "success"
+        for check in checks
+    ):
+        return _result(task_id, "FAILED", "every required CI check must complete successfully")
+    if any(check.get("status") != "completed" for check in checks):
+        return _result(task_id, "PENDING", "CI is still running")
 
     reviews = task["reviews"]
     if not isinstance(reviews, list) or not reviews:
-        return {"task_id": task["task_id"], "status": "MISSING", "reasons": ["independent review evidence is missing"]}
-    current = [r for r in reviews if r.get("head_sha") == head]
+        return _result(task_id, "MISSING", "independent review evidence is missing")
+    if any(not isinstance(review, dict) for review in reviews):
+        return _result(task_id, "MISSING", "review records must be objects")
+
+    current = [review for review in reviews if review.get("head_sha") == head]
     if not current:
-        return {"task_id": task["task_id"], "status": "STALE", "reasons": ["no review is tied to current HEAD"]}
-    valid = [r for r in current if r.get("state") == "APPROVED" and r.get("independent") is True and r.get("read_only") is True and r.get("identity_verified") is True]
+        return _result(task_id, "STALE", "no review is tied to current HEAD")
+    if any(review.get("state") == "CHANGES_REQUESTED" for review in current):
+        return _result(task_id, "FAILED", "review requested changes")
+
+    valid = []
+    for review in current:
+        reviewer_identity = review.get("reviewer_identity")
+        if (
+            review.get("state") == "APPROVED"
+            and review.get("independent") is True
+            and review.get("read_only") is True
+            and review.get("identity_verified") is True
+            and isinstance(reviewer_identity, str)
+            and reviewer_identity.strip()
+            and reviewer_identity != builder_identity
+        ):
+            valid.append(review)
     if not valid:
-        if any(r.get("state") == "CHANGES_REQUESTED" for r in current):
-            return {"task_id": task["task_id"], "status": "FAILED", "reasons": ["review requested changes"]}
-        return {"task_id": task["task_id"], "status": "BLOCKED", "reasons": ["reviewer identity, independence, read-only provenance, or approval is unverified"]}
-    if task.get("critical_high_findings", 0) != 0:
-        return {"task_id": task["task_id"], "status": "BLOCKED", "reasons": ["unresolved Critical/High findings exist"]}
-    return {"task_id": task["task_id"], "status": "PASSED", "reasons": ["CI and independent review match current HEAD"]}
+        return _result(
+            task_id,
+            "BLOCKED",
+            "reviewer identity must be verified, distinct from Builder, independent, read-only, and approved",
+        )
+
+    findings = task.get("critical_high_findings", 0)
+    if type(findings) is not int or findings != 0:
+        return _result(task_id, "BLOCKED", "unresolved Critical/High findings exist")
+    return _result(task_id, "PASSED", "CI and independent review match current HEAD")
 
 
 def render_report(snapshot: dict) -> str:
+    if not isinstance(snapshot, dict):
+        raise ValueError("snapshot must be an object")
     tasks = snapshot.get("tasks")
     if not isinstance(tasks, list):
         raise ValueError("snapshot.tasks must be an array")
