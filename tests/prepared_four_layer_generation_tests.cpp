@@ -271,7 +271,7 @@ int test_all_sampler_all_granular_and_mixed_aggregates()
                                   << " expected=" << expected
                                   << " left=" << one_note_left.layers[layer][0][frame]
                                   << " right=" << one_note_left.layers[layer][1][frame]
-                                  << '\\n';
+                                  << std::endl;
                         return fail("note-off affected an unrelated layer or lost the remaining note");
                     }
                 }
