@@ -116,12 +116,17 @@ int test_all_sampler_all_granular_and_mixed_aggregates()
 
         for (std::size_t index = 0U; index < kLayerCount; ++index)
         {
-            const auto started = combination[index]
-                ? generation->sampler_note_on(index, 60U,
-                    0.0, 1.0, *envelope)
-                : generation->granular_note_on(index, 60U, *envelope, 1.0);
-            if (!started)
-                return fail("prepared four-layer slot rejected note-on");
+            const auto start_note = [&](std::uint8_t note) {
+                return combination[index]
+                    ? generation->sampler_note_on(
+                        index, note, 0.0, 1.0, *envelope)
+                    : generation->granular_note_on(
+                        index, note, *envelope, 1.0);
+            };
+            if (!start_note(60U) || !start_note(64U))
+                return fail("prepared four-layer slot rejected available voices");
+            if (start_note(67U))
+                return fail("prepared four-layer slot exceeded caller-supplied voice capacity");
         }
 
         BlockFixture<4U> fixture;
@@ -140,7 +145,7 @@ int test_all_sampler_all_granular_and_mixed_aggregates()
 
         for (std::size_t index = 0U; index < kLayerCount; ++index)
         {
-            const float expected = static_cast<float>(index + 1U);
+            const float expected = 2.0F * static_cast<float>(index + 1U);
             for (std::size_t frame = 0U; frame < 4U; ++frame)
             {
                 if (!near(fixture.layers[index][0][frame], expected)
@@ -150,8 +155,8 @@ int test_all_sampler_all_granular_and_mixed_aggregates()
         }
         for (std::size_t frame = 0U; frame < 4U; ++frame)
         {
-            if (!near(fixture.main[0][frame], 10.0F)
-                || !near(fixture.main[1][frame], 10.0F))
+            if (!near(fixture.main[0][frame], 20.0F)
+                || !near(fixture.main[1][frame], 20.0F))
                 return fail("aggregate master sum did not include all four layers");
         }
     }
