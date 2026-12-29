@@ -1,0 +1,56 @@
+{
+  "task_id": "GS-0068",
+  "title": "Coordinator Bridge Stage 1 non-dispatching completion",
+  "authorization": {
+    "decision_id": "DEC-077",
+    "source_ref": "https://github.com/marentz120/granular-synth/pull/61",
+    "owner_approval_record": "Adam's explicit instruction on 2026-12-29 authorizes continued GitHub-native Stage 1 development in non-dispatching mode only. PR #61 remains unmerged; this manifest does not claim that DEC-077 is active on main."
+  },
+  "objective": "Complete and validate the GitHub-native Coordinator Bridge lifecycle, evidence, policy and status reporting while external agent dispatch remains disabled.",
+  "scope": [
+    "scripts/coordinator_state_machine.py",
+    "scripts/coordinator_evidence.py",
+    "scripts/coordinator_status.py",
+    "scripts/validate_agent_tasks.py",
+    "scripts/evaluate_exact_sha_gate.py",
+    "scripts/dispatch_preflight.py",
+    "tests/coordinator/**",
+    ".github/workflows/coordinator-policy-validation.yml"
+  ],
+  "exclusions": [
+    "No external Builder or Reviewer dispatch",
+    "No runner installation, secret creation or token acquisition",
+    "No repository or organization administrative permissions",
+    "No merge, release, tag or main branch changes",
+    "No change to Granular Synth musical behavior or audio DSP"
+  ],
+  "dependencies": [
+    "PR #65 coordinator architecture remains an unmerged prerequisite branch; do not change this task's base branch",
+    "Canonical owner authorization must be reconciled on main before any readiness gate may pass"
+  ],
+  "acceptance_criteria": [
+    "Task validation rejects missing, malformed, duplicate and empty task-manifest sets",
+    "State transitions require owner authorization and exact-head CI and review evidence",
+    "Append-only audit records verify a complete hash chain and detect tampering",
+    "A changed PR HEAD invalidates prior CI and Review evidence",
+    "Status reporting fails closed for skipped checks and unverified or self-review provenance",
+    "Every workflow remains non-dispatching and uses read-only minimum permissions",
+    "End-to-end coordinator tests pass in GitHub Actions on the exact PR HEAD"
+  ],
+  "required_checks": [
+    "Coordinator Policy Validation"
+  ],
+  "review_policy": {
+    "independent": true,
+    "read_only": true,
+    "exact_head_sha": true
+  },
+  "stop_conditions": [
+    "Keep task readiness BLOCKED while DEC-077 authorization is absent from main",
+    "Stop before any external dispatch until Builder, Reviewer and isolated runner provenance are verified",
+    "Stop if proposed credentials require permissions broader than the documented least-privilege scope",
+    "Stop on unresolved Critical or High findings or any scope expansion",
+    "Keep every pull request open unless all exact-SHA merge gates are independently verified"
+  ],
+  "dispatch_enabled": false
+}
