@@ -94,6 +94,11 @@ class StatusTests(unittest.TestCase):
                 task["checks"][0]["conclusion"] = conclusion
                 self.assertEqual(classify(task)["status"], "FAILED")
 
+    def test_unverified_builder_identity_blocks(self):
+        task = self.task()
+        task["builder_identity_verified"] = False
+        self.assertEqual(classify(task)["status"], "BLOCKED")
+
     def test_reviewer_must_be_distinct_from_builder(self):
         task = self.task()
         task["reviews"][0]["reviewer_identity"] = task["builder_identity"]
