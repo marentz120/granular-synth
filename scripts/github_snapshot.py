@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""Read-only GitHub PR/CI/review snapshot for the non-dispatching coordinator."""
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import quote
+
+from coordinator_status import classify
+
+
+API_ROOT = "https://api.github.com"
+
+
+def _api_get(url: str, token: str, *, optional: bool = False):
+    if not token:
+        raise RuntimeError("GITHUB_TOKEN is required; no credentials are read from files")
+    request = urllib.request.Request(
+        url,
+        headers={
+            "Accept": "application/vnd.github+json",
+            "Authorization": f"Bearer {token}",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "granular-synth-coordinator-readonly",
+        },
+        method="GET",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        if optional and exc.code == 404:
+            return None
+        raise RuntimeError(f"GitHub API GET failed ({exc.code}) for {url}") from exc
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f"GitHub API request failed for {url}: {exc}") from exc
+
+
+def _decode_contents(record) -> str:
+    if not isinstance(record, dict):
+        return ""
+    encoded = record.get("content", "")
+    if not encoded:
+        return ""
+    try:
+        return base64.b64decode(encoded).decode("utf-8")
+    except (ValueError, UnicodeDecodeError) as exc:
+        raise RuntimeError("GitHub Contents API returned invalid base64 UTF-8") from exc
+
+
+def _decision_is_active(decisions_log: str, decision_id: str) -> bool:
+    pattern = re.compile(
+        rf"(?ms)^###\s+{re.escape(decision_id)}(?:\s|$)(.*?)(?=^###\s+DEC-[0-9]+|\Z)"
+    )
+    match = pattern.search(decisions_log)
+    if not match:
+        return False
+    return re.search(r"(?im)^\*\*Status:\*\*\s*Approved\b", match.group(1)) is not None
+
+
+def _string_id(value) -> str:
+    return str(value) if value is not None else ""
+
+
+def normalize_snapshot(
+    *,
+    repository: str,
+    pr_number: int,
+    task: dict,
+    pr: dict,
+    reviews: list,
+    check_runs: list,
+    commits: list,
+    changed_files: list,
+    main_sha: str,
+    decisions_log: str,
+    identity_policy: dict | None = None,
+) -> dict:
+    """Convert authoritative GitHub API responses into a fail-closed status snapshot."""
+    identity_policy = identity_policy if isinstance(identity_policy, dict) else {}
+    head_sha = pr.get("head", {}).get("sha", "")
+    decision_id = task.get("authorization", {}).get("decision_id", "")
+
+    approved_builders = {
+        _string_id(item) for item in identity_policy.get("builder_github_ids", [])
+    }
+    approved_reviewers = {
+        _string_id(item) for item in identity_policy.get("reviewer_github_ids", [])
+    }
+    read_only_reviewers = {
+        _string_id(item) for item in identity_policy.get("read_only_reviewer_github_ids", [])
+    }
+
+    builder_ids = sorted({
+        _string_id(commit.get("author", {}).get("id"))
+        for commit in commits
+        if isinstance(commit, dict) and isinstance(commit.get("author"), dict)
+        and commit.get("author", {}).get("id") is not None
+    })
+    builder_ids = [identity for identity in builder_ids if identity]
+    builder_verified = bool(builder_ids) and all(
+        identity in approved_builders for identity in builder_ids
+    )
+    builder_identity_ids = [f"github-user:{identity}" for identity in builder_ids]
+    if not builder_identity_ids:
+        builder_identity_ids = ["unverified-builder"]
+    builder_identity = ",".join(builder_identity_ids)
+
+    normalized_reviews = []
+    for review in reviews:
+        if not isinstance(review, dict):
+            continue
+        user = review.get("user") or {}
+        reviewer_id = _string_id(user.get("id")) if isinstance(user, dict) else ""
+        reviewer_identity = f"github-user:{reviewer_id}" if reviewer_id else ""
+        builder_identity_set = set(builder_identity_ids)
+        normalized_reviews.append({
+            "head_sha": review.get("commit_id", ""),
+            "state": review.get("state", ""),
+            "reviewer_identity": reviewer_identity,
+            "identity_verified": bool(reviewer_id and reviewer_id in approved_reviewers),
+            "read_only": bool(reviewer_id and reviewer_id in read_only_reviewers),
+            "independent": bool(reviewer_identity and reviewer_identity not in builder_identity_set),
+            "submitted_at": review.get("submitted_at"),
+        })
+
+    normalized_checks = []
+    for check in check_runs:
+        if not isinstance(check, dict):
+            continue
+        normalized_checks.append({
+            "name": check.get("name", "UNKNOWN"),
+            "head_sha": check.get("head_sha", head_sha),
+            "status": check.get("status", "unknown"),
+            "conclusion": check.get("conclusion"),
+            "completed_at": check.get("completed_at"),
+            "details_url": check.get("details_url"),
+        })
+
+    snapshot = {
+        "task_id": task.get("task_id", "UNKNOWN"),
+        "pr_state": pr.get("state", "unknown"),
+        "head_sha": head_sha,
+        "authorization_active": _decision_is_active(decisions_log, decision_id),
+        "dispatch_enabled": False,
+        "builder_identity": builder_identity,
+        "builder_identity_ids": builder_identity_ids,
+        "builder_identity_verified": builder_verified,
+        "checks": normalized_checks,
+        "reviews": normalized_reviews,
+        # GitHub review records do not, by themselves, prove that structured findings
+        # were fully enumerated. Keep this unknown until trusted review attestation exists.
+        "critical_high_findings": None,
+    }
+    projection = classify(snapshot)
+    return {
+        "collected_at": datetime.now(timezone.utc).isoformat(),
+        "source": "github-api-read-only",
+        "repository": repository,
+        "pr_number": pr_number,
+        "task_id": task.get("task_id", "UNKNOWN"),
+        "head_sha": head_sha,
+        "base_branch": pr.get("base", {}).get("ref", ""),
+        "base_sha": pr.get("base", {}).get("sha", ""),
+        "main_sha": main_sha,
+        "changed_files": [
+            item.get("filename") for item in changed_files
+            if isinstance(item, dict) and isinstance(item.get("filename"), str)
+        ],
+        "required_checks": task.get("required_checks", []),
+        "authorization_decision_id": decision_id,
+        "snapshot": snapshot,
+        "projection": projection,
+        "dispatch_enabled": False,
+    }
+
+
+def collect_snapshot(repository: str, pr_number: int, task_id: str, token: str,
+                     request_json=None) -> dict:
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository):
+        raise ValueError("repository must be owner/name")
+    if pr_number <= 0:
+        raise ValueError("pull request number must be positive")
+    task_path = Path(".github") / "agent-tasks" / f"{task_id}.json"
+    try:
+        task = json.loads(task_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f"cannot load task manifest {task_path}: {exc}") from exc
+
+    get_json = request_json or (lambda url, optional=False: _api_get(url, token, optional=optional))
+    root = f"{API_ROOT}/repos/{repository}"
+    pr = get_json(f"{root}/pulls/{pr_number}")
+    if not isinstance(pr, dict):
+        raise RuntimeError("GitHub PR response is missing or malformed")
+    head_sha = pr.get("head", {}).get("sha")
+    if not isinstance(head_sha, str) or not re.fullmatch(r"[0-9a-f]{40}", head_sha):
+        raise RuntimeError("GitHub PR HEAD SHA is missing or malformed")
+
+    reviews = get_json(f"{root}/pulls/{pr_number}/reviews?per_page=100")
+    checks = get_json(f"{root}/commits/{head_sha}/check-runs?per_page=100")
+    commits = get_json(f"{root}/pulls/{pr_number}/commits?per_page=100")
+    changed_files = get_json(f"{root}/pulls/{pr_number}/files?per_page=100")
+    main_ref = get_json(f"{root}/git/ref/heads/main")
+    decisions_record = get_json(
+        f"{root}/contents/docs/DECISIONS_LOG.md?ref=main",
+        optional=True,
+    )
+    identity_record = get_json(
+        f"{root}/contents/.github/coordinator/identity-policy.json?ref=main",
+        optional=True,
+    )
+
+    if not all(isinstance(value, list) for value in (reviews, checks.get("check_runs", []), commits, changed_files)):
+        raise RuntimeError("GitHub PR, review, check or commit response has an unexpected shape")
+    if not isinstance(main_ref, dict):
+        raise RuntimeError("cannot verify current main ref")
+
+    return normalize_snapshot(
+        repository=repository,
+        pr_number=pr_number,
+        task=task,
+        pr=pr,
+        reviews=reviews,
+        check_runs=checks.get("check_runs", []),
+        commits=commits,
+        changed_files=changed_files,
+        main_sha=main_ref.get("object", {}).get("sha", ""),
+        decisions_log=_decode_contents(decisions_record),
+        identity_policy=json.loads(_decode_contents(identity_record) or "{}"),
+    )
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repository", default=os.environ.get("GITHUB_REPOSITORY", ""))
+    parser.add_argument("--pr", type=int, default=int(os.environ.get("PULL_REQUEST_NUMBER", "0")))
+    parser.add_argument("--task", default=os.environ.get("TASK_ID", "GS-0068"))
+    args = parser.parse_args()
+
+    try:
+        report = collect_snapshot(
+            repository=args.repository,
+            pr_number=args.pr,
+            task_id=args.task,
+            token=os.environ.get("GITHUB_TOKEN", ""),
+        )
+    except (RuntimeError, ValueError) as exc:
+        print(f"SNAPSHOT_ERROR: {exc}", file=sys.stderr)
+        return 1
+
+    print(json.dumps(report, sort_keys=True, indent=2))
+    print(f"COORDINATOR_STATUS={report['projection']['status']}")
+    print("DISPATCH_ENABLED=false")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
