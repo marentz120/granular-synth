@@ -96,17 +96,14 @@ int test_all_sampler_all_granular_and_mixed_aggregates()
     if (!envelope)
         return fail("four-layer envelope fixture failed");
 
-    const std::array<std::array<bool, kLayerCount>, 3U> combinations{{
-        {{true, true, true, true}},
-        {{false, false, false, false}},
-        {{true, false, false, true}}
-    }};
-
-    for (const auto& combination : combinations)
+    // Exercise the complete Cartesian product: 2^4 concrete Sampler/Granular layouts.
+    for (std::size_t mask = 0U; mask < (1U << kLayerCount); ++mask)
     {
+        std::array<bool, kLayerCount> combination{};
         std::array<PreparedLayerPreparation, kLayerCount> specifications{};
         for (std::size_t index = 0U; index < kLayerCount; ++index)
         {
+            combination[index] = (mask & (1U << index)) != 0U;
             const float value = static_cast<float>(index + 1U);
             specifications[index] = combination[index]
                 ? sampler_spec(value) : granular_spec(value);
@@ -196,10 +193,31 @@ int test_failed_preparation_and_coordinator_replacement()
     if (invalid_sampler == nullptr)
         return fail("invalid preparation fixture construction failed");
     invalid_sampler->voice_capacity = 0U;
-    auto rejected = PreparedFourLayerGeneration::prepare(
+    auto rejected_sampler = PreparedFourLayerGeneration::prepare(
         std::move(invalid_specifications), 4U);
-    if (rejected || !coordinator.has_active_for_testing())
-        return fail("failed preparation disturbed the active generation");
+    if (rejected_sampler || !coordinator.has_active_for_testing())
+        return fail("failed Sampler preparation disturbed the active generation");
+
+    std::array<PreparedLayerPreparation, kLayerCount> invalid_granular_specifications{
+        sampler_spec(1.0F), granular_spec(2.0F),
+        sampler_spec(3.0F), granular_spec(4.0F)};
+    auto* invalid_granular =
+        std::get_if<GranularLayerPreparation>(&invalid_granular_specifications[1]);
+    if (invalid_granular == nullptr)
+        return fail("invalid Granular preparation fixture construction failed");
+    invalid_granular->grains_per_voice = 0U;
+    auto rejected_granular = PreparedFourLayerGeneration::prepare(
+        std::move(invalid_granular_specifications), 4U);
+    if (rejected_granular || !coordinator.has_active_for_testing())
+        return fail("failed Granular preparation disturbed the active generation");
+
+    auto rejected_capacity = PreparedFourLayerGeneration::prepare(
+        std::array<PreparedLayerPreparation, kLayerCount>{
+            sampler_spec(1.0F), sampler_spec(2.0F),
+            sampler_spec(3.0F), sampler_spec(4.0F)},
+        0U);
+    if (rejected_capacity || !coordinator.has_active_for_testing())
+        return fail("invalid render capacity disturbed the active generation");
 
     auto second = make_valid();
     if (!second || !coordinator.try_publish(std::move(second)) || second)
