@@ -2,6 +2,7 @@
 """Deterministic, fail-closed status projection for canonical GitHub task snapshots."""
 from __future__ import annotations
 
+import fnmatch
 import json
 import re
 import sys
@@ -20,7 +21,8 @@ def classify(task: dict) -> dict:
         return _result("UNKNOWN", "MISSING", "task snapshot must be an object")
 
     required = {
-        "task_id", "pr_state", "head_sha", "checks", "reviews", "required_checks",
+        "task_id", "pr_state", "head_sha", "base_branch", "expected_base_branch",
+        "changed_files", "allowed_paths", "checks", "reviews", "required_checks",
         "authorization_active", "builder_identity", "builder_identity_ids", "builder_identity_verified",
     }
     missing = sorted(required - task.keys())
@@ -40,6 +42,39 @@ def classify(task: dict) -> dict:
         return _result(task_id, "BLOCKED", "active authorization is absent or unverified")
     if task["pr_state"] != "open":
         return _result(task_id, "BLOCKED", "PR is not open")
+
+    base_branch = task["base_branch"]
+    expected_base_branch = task["expected_base_branch"]
+    if not isinstance(base_branch, str) or not base_branch.strip():
+        return _result(task_id, "MISSING", "PR base branch is missing")
+    if not isinstance(expected_base_branch, str) or not expected_base_branch.strip():
+        return _result(task_id, "MISSING", "authorized base branch is missing")
+    if base_branch != expected_base_branch:
+        return _result(task_id, "BLOCKED", "PR base branch differs from the task's authorized base")
+
+    changed_files = task["changed_files"]
+    allowed_paths = task["allowed_paths"]
+    if (
+        not isinstance(changed_files, list)
+        or not changed_files
+        or any(not isinstance(path, str) or not path.strip() for path in changed_files)
+    ):
+        return _result(task_id, "MISSING", "PR changed-file evidence is missing or malformed")
+    if (
+        not isinstance(allowed_paths, list)
+        or not allowed_paths
+        or any(not isinstance(pattern, str) or not pattern.strip() for pattern in allowed_paths)
+    ):
+        return _result(task_id, "MISSING", "authorized path scope is missing or malformed")
+    outside_scope = [
+        path for path in changed_files
+        if not any(fnmatch.fnmatchcase(path, pattern) for pattern in allowed_paths)
+    ]
+    if outside_scope:
+        return _result(
+            task_id, "BLOCKED",
+            "PR contains paths outside authorized scope: " + ", ".join(outside_scope),
+        )
 
     head = task["head_sha"]
     if not isinstance(head, str) or not _SHA.fullmatch(head):
