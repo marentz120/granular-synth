@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(".github/agent-tasks")
 REQUIRED = {
-    "task_id", "title", "authorization", "objective", "scope", "exclusions",
+    "task_id", "title", "base_branch", "authorization", "objective", "scope", "exclusions",
     "acceptance_criteria", "required_checks", "review_policy", "stop_conditions",
 }
 OPTIONAL = {"dependencies", "dispatch_enabled"}
@@ -78,6 +78,7 @@ def validate_manifest(path, data):
             f"{path}: task_id must match GS-####")
 
     nonempty_string(data["title"], f"{path}: title", minimum=8, maximum=120)
+    nonempty_string(data["base_branch"], f"{path}: base_branch")
     nonempty_string(data["objective"], f"{path}: objective", minimum=20)
 
     authorization = data["authorization"]
@@ -120,6 +121,7 @@ def main():
         validate_schema(load_json(schema_path))
 
         manifests = sorted(path for path in ROOT.glob("*.json") if path.name != "schema.json")
+        require(bool(manifests), "no task manifests found; refusing an empty coordinator contract")
         seen_ids = set()
         for path in manifests:
             task_id = validate_manifest(path, load_json(path))

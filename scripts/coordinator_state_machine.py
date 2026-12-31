@@ -24,11 +24,11 @@ TRANSITIONS = {
     State.AUTHORIZATION_CHECK: {State.READY_FOR_BUILDER, State.BLOCKED},
     State.READY_FOR_BUILDER: {State.BUILDING, State.BLOCKED},
     State.BUILDING: {State.BUILT, State.BLOCKED},
-    State.BUILT: {State.CI_PENDING, State.BLOCKED},
-    State.CI_PENDING: {State.REVIEW_PENDING, State.BLOCKED},
+    State.BUILT: {State.CI_PENDING, State.BUILDING, State.BLOCKED},
+    State.CI_PENDING: {State.REVIEW_PENDING, State.BUILDING, State.BLOCKED},
     State.REVIEW_PENDING: {State.GATE_PASSED, State.BUILDING, State.BLOCKED},
-    State.GATE_PASSED: {State.OWNER_DECISION_REQUIRED, State.BLOCKED},
-    State.OWNER_DECISION_REQUIRED: {State.CLOSED, State.BLOCKED},
+    State.GATE_PASSED: {State.OWNER_DECISION_REQUIRED, State.BUILDING, State.BLOCKED},
+    State.OWNER_DECISION_REQUIRED: {State.CLOSED, State.BUILDING, State.BLOCKED},
     State.BLOCKED: {State.AUTHORIZATION_CHECK, State.CLOSED},
     State.CLOSED: set(),
 }
@@ -58,8 +58,9 @@ def transition(current, target, evidence=None, current_head_sha=""):
         raise TransitionError(f"illegal transition: {current.value} -> {target.value}")
     if target == State.READY_FOR_BUILDER and not evidence.authorization_active:
         raise TransitionError("active owner authorization is required")
-    if target == State.BUILT and not evidence.builder_commit_sha:
-        raise TransitionError("Builder commit SHA evidence is required")
+    if target == State.BUILT:
+        if not current_head_sha or evidence.builder_commit_sha != current_head_sha:
+            raise TransitionError("Builder commit SHA must match the current exact HEAD")
     if target == State.REVIEW_PENDING:
         if not current_head_sha or evidence.ci_passed_sha != current_head_sha:
             raise TransitionError("CI must pass on the current exact HEAD SHA")
@@ -80,7 +81,12 @@ def invalidate_for_new_head(previous_head_sha, new_head_sha, current_state):
     """A changed HEAD invalidates prior CI/review/gate evidence."""
     state = State(current_state)
     if previous_head_sha != new_head_sha and state in {
-        State.REVIEW_PENDING, State.GATE_PASSED, State.OWNER_DECISION_REQUIRED
+        State.BUILT,
+        State.CI_PENDING,
+        State.REVIEW_PENDING,
+        State.GATE_PASSED,
+        State.OWNER_DECISION_REQUIRED,
     }:
-        return State.CI_PENDING
+        # The new commit needs fresh Builder provenance before CI can be trusted.
+        return State.BUILDING
     return state

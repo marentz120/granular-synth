@@ -7,6 +7,7 @@
   "required": [
     "task_id",
     "title",
+    "base_branch",
     "authorization",
     "objective",
     "scope",
@@ -19,6 +20,7 @@
   "properties": {
     "task_id": { "type": "string", "pattern": "^GS-[0-9]{4,}$" },
     "title": { "type": "string", "minLength": 8, "maxLength": 120 },
+    "base_branch": { "type": "string", "minLength": 1 },
     "authorization": {
       "type": "object",
       "additionalProperties": false,
