@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 
 from coordinator_evidence import read_evidence
-from github_snapshot import normalize_snapshot, render_step_summary, write_evidence_bundle
+from github_snapshot import _get_all_pages, normalize_snapshot, render_step_summary, write_evidence_bundle
 
 
 HEAD = "a" * 40
@@ -60,6 +60,50 @@ def github_fixtures():
 
 
 class GitHubSnapshotTests(unittest.TestCase):
+    def test_rest_list_pagination_collects_every_page(self):
+        calls = []
+
+        def get_json(url):
+            calls.append(url)
+            if "page=1" in url:
+                return [{"id": 1}, {"id": 2}]
+            if "page=2" in url:
+                return [{"id": 3}]
+            raise AssertionError(f"unexpected page request: {url}")
+
+        records = _get_all_pages(get_json, "https://api.github.com/example", page_size=2)
+        self.assertEqual([item["id"] for item in records], [1, 2, 3])
+        self.assertEqual(len(calls), 2)
+
+    def test_check_run_pagination_uses_total_count(self):
+        calls = []
+
+        def get_json(url):
+            calls.append(url)
+            if "page=1" in url:
+                return {"total_count": 3, "check_runs": [{"id": 1}, {"id": 2}]}
+            if "page=2" in url:
+                return {"total_count": 3, "check_runs": [{"id": 3}]}
+            raise AssertionError(f"unexpected page request: {url}")
+
+        records = _get_all_pages(
+            get_json,
+            "https://api.github.com/example/check-runs",
+            page_size=2,
+            collection_key="check_runs",
+        )
+        self.assertEqual([item["id"] for item in records], [1, 2, 3])
+        self.assertEqual(len(calls), 2)
+
+    def test_check_run_pagination_rejects_missing_total_count(self):
+        with self.assertRaisesRegex(RuntimeError, "total_count"):
+            _get_all_pages(
+                lambda url: {"check_runs": []},
+                "https://api.github.com/example/check-runs",
+                page_size=2,
+                collection_key="check_runs",
+            )
+
     def test_raw_github_review_does_not_imply_trusted_identity_or_read_only(self):
         report = normalize_snapshot(**github_fixtures())
         snapshot = report["snapshot"]
