@@ -71,6 +71,25 @@ def _string_id(value) -> str:
     return str(value) if value is not None else ""
 
 
+def _get_all_pages(get_json, url: str, *, page_size: int = 100) -> list:
+    """Fetch a complete GitHub REST collection; fail rather than accept a truncated page set."""
+    if not isinstance(page_size, int) or page_size < 1 or page_size > 100:
+        raise ValueError("page_size must be between 1 and 100")
+    separator = "&" if "?" in url else "?"
+    results = []
+    page = 1
+    while True:
+        payload = get_json(f"{url}{separator}per_page={page_size}&page={page}")
+        if not isinstance(payload, list):
+            raise RuntimeError("GitHub collection response must be an array")
+        if len(payload) > page_size:
+            raise RuntimeError("GitHub collection page exceeds the requested page size")
+        results.extend(payload)
+        if len(payload) < page_size:
+            return results
+        page += 1
+
+
 def normalize_snapshot(
     *,
     repository: str,
@@ -213,10 +232,11 @@ def collect_snapshot(repository: str, pr_number: int, task_id: str, token: str,
     if not isinstance(head_sha, str) or not re.fullmatch(r"[0-9a-f]{40}", head_sha):
         raise RuntimeError("GitHub PR HEAD SHA is missing or malformed")
 
-    reviews = get_json(f"{root}/pulls/{pr_number}/reviews?per_page=100")
-    checks = get_json(f"{root}/commits/{head_sha}/check-runs?per_page=100")
-    commits = get_json(f"{root}/pulls/{pr_number}/commits?per_page=100")
-    changed_files = get_json(f"{root}/pulls/{pr_number}/files?per_page=100")
+    reviews = _get_all_pages(get_json, f"{root}/pulls/{pr_number}/reviews")
+    check_payload = get_json(f"{root}/commits/{head_sha}/check-runs?per_page=100")
+    checks = check_payload.get("check_runs") if isinstance(check_payload, dict) else None
+    commits = _get_all_pages(get_json, f"{root}/pulls/{pr_number}/commits")
+    changed_files = _get_all_pages(get_json, f"{root}/pulls/{pr_number}/files")
     main_ref = get_json(f"{root}/git/ref/heads/main")
     decisions_record = get_json(
         f"{root}/contents/docs/DECISIONS_LOG.md?ref=main",
@@ -229,8 +249,7 @@ def collect_snapshot(repository: str, pr_number: int, task_id: str, token: str,
 
     if (
         not isinstance(reviews, list)
-        or not isinstance(checks, dict)
-        or not isinstance(checks.get("check_runs"), list)
+        or not isinstance(checks, list)
         or not isinstance(commits, list)
         or not isinstance(changed_files, list)
     ):
@@ -244,7 +263,7 @@ def collect_snapshot(repository: str, pr_number: int, task_id: str, token: str,
         task=task,
         pr=pr,
         reviews=reviews,
-        check_runs=checks.get("check_runs", []),
+        check_runs=checks,
         commits=commits,
         changed_files=changed_files,
         main_sha=main_ref.get("object", {}).get("sha", ""),
