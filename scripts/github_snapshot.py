@@ -71,21 +71,38 @@ def _string_id(value) -> str:
     return str(value) if value is not None else ""
 
 
-def _get_all_pages(get_json, url: str, *, page_size: int = 100) -> list:
+def _get_all_pages(get_json, url: str, *, page_size: int = 100,
+                   collection_key: str | None = None) -> list:
     """Fetch a complete GitHub REST collection; fail rather than accept a truncated page set."""
     if not isinstance(page_size, int) or page_size < 1 or page_size > 100:
         raise ValueError("page_size must be between 1 and 100")
     separator = "&" if "?" in url else "?"
     results = []
     page = 1
+    expected_total = None
     while True:
         payload = get_json(f"{url}{separator}per_page={page_size}&page={page}")
-        if not isinstance(payload, list):
-            raise RuntimeError("GitHub collection response must be an array")
-        if len(payload) > page_size:
+        if collection_key is None:
+            if not isinstance(payload, list):
+                raise RuntimeError("GitHub collection response must be an array")
+            items = payload
+        else:
+            if not isinstance(payload, dict) or not isinstance(payload.get(collection_key), list):
+                raise RuntimeError(f"GitHub collection response must contain {collection_key}")
+            items = payload[collection_key]
+            total = payload.get("total_count")
+            if type(total) is not int or total < 0:
+                raise RuntimeError("GitHub collection total_count is missing or malformed")
+            if expected_total is not None and total != expected_total:
+                raise RuntimeError("GitHub collection total_count changed during pagination")
+            expected_total = total
+        if len(items) > page_size:
             raise RuntimeError("GitHub collection page exceeds the requested page size")
-        results.extend(payload)
-        if len(payload) < page_size:
+        results.extend(items)
+        if collection_key is not None:
+            if len(results) >= expected_total:
+                return results
+        elif len(items) < page_size:
             return results
         page += 1
 
@@ -233,8 +250,11 @@ def collect_snapshot(repository: str, pr_number: int, task_id: str, token: str,
         raise RuntimeError("GitHub PR HEAD SHA is missing or malformed")
 
     reviews = _get_all_pages(get_json, f"{root}/pulls/{pr_number}/reviews")
-    check_payload = get_json(f"{root}/commits/{head_sha}/check-runs?per_page=100")
-    checks = check_payload.get("check_runs") if isinstance(check_payload, dict) else None
+    checks = _get_all_pages(
+        get_json,
+        f"{root}/commits/{head_sha}/check-runs",
+        collection_key="check_runs",
+    )
     commits = _get_all_pages(get_json, f"{root}/pulls/{pr_number}/commits")
     changed_files = _get_all_pages(get_json, f"{root}/pulls/{pr_number}/files")
     main_ref = get_json(f"{root}/git/ref/heads/main")
